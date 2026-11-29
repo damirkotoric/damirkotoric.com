@@ -15,15 +15,17 @@ import { CtaSection } from "@/components/cta-section";
 import { products } from "@/data/showcase";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 
-const PATH = "/ai-integration-services";
+const PATH = "/ai-development-services";
 const HEADLINE = "AI integration for product teams";
 const PRICE_FLOOR = "$15K";
 const PRICE_FLOOR_USD = 15000;
 const SPRINT_PRICE = "$4K";
 const DESCRIPTION =
-  "AI integration services for products that already exist. I design and build the AI features: web, iOS and Android. Fixed-price projects from $15K USD.";
+  "AI development services for products that already exist. I design and build the AI integration: web, iOS and Android. Fixed price from $15K USD.";
 
-const title = `AI integration services • ${FULL_NAME}`;
+// The headline says it the way a person would. The title tag carries the
+// term people search for, which has far more volume behind it.
+const title = `AI development services for product teams • ${FULL_NAME}`;
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -89,6 +91,11 @@ const steps = [
 
 const faqs = [
   {
+    question: "Is this AI integration or AI development?",
+    answer:
+      "Integration: adding AI to a product that already exists. AI development usually also covers building a product from nothing, and that work lives on the MVP page.",
+  },
+  {
     question: "Can you add AI to a product we already have?",
     answer:
       "That is most of this work. I build the feature into your existing codebase and match what is already there, rather than bolting a separate tool onto the side of it.",
@@ -123,7 +130,8 @@ const structuredData = {
       "@type": "Service",
       "@id": `${SITE_URL}${PATH}#service`,
       name: HEADLINE,
-      serviceType: "AI integration services",
+      serviceType: "AI development services",
+      alternateName: "AI integration services",
       description: DESCRIPTION,
       url: `${SITE_URL}${PATH}`,
       provider: { "@id": PERSON_ID },
@@ -152,7 +160,7 @@ const sectionLabel =
   "mb-10 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
 const gutter = "px-6 lg:px-16 2xl:px-40 3xl:px-80";
 
-export default function AiIntegrationServicesPage() {
+export default function AiDevelopmentServicesPage() {
   const pageTestimonials = testimonialNames
     .map((name) => getTestimonialByName(name))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
