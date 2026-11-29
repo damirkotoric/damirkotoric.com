@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/page-metadata";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
 import { Testimonial } from "@/components/testimonial";
@@ -172,7 +173,15 @@ export default function AiSoftwareDevelopmentPage() {
           <div className="max-w-[600px]">
             <HeroContent>
               <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Link href="/" className="transition hover:text-foreground">
+                <Link href="/" className="flex items-center gap-2 transition hover:text-foreground">
+                  <Avatar size="sm">
+                    <AvatarImage
+                      src="/images/damir-contact.jpg"
+                      alt=""
+                      className="object-cover"
+                    />
+                    <AvatarFallback>DK</AvatarFallback>
+                  </Avatar>
                   {FULL_NAME}
                 </Link>
                 <span className="opacity-50">/</span>
@@ -181,9 +190,8 @@ export default function AiSoftwareDevelopmentPage() {
                 {HEADLINE}
               </h1>
               <p className="mb-8 max-w-[560px] text-lg leading-relaxed text-pretty">
-                I design and build AI features inside real products: web, iOS
-                and Android. One person does both jobs, because the interface
-                around a model is where these features succeed or fail.
+                I design and build AI features inside real products, from
+                first concept to shipped build. Web, iOS and Android.
               </p>
               <div className="flex flex-col gap-4 sm:flex-row">
                 <ContactFormTrigger className="w-full sm:w-auto" />
