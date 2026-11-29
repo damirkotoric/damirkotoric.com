@@ -38,23 +38,23 @@ export const metadata: Metadata = pageMetadata({
 const failures: { kind: FigureKind; heading: string; body: string }[] = [
   {
     kind: "progress",
-    heading: "What it does while it thinks",
-    body: "A spinner for eleven seconds reads as broken. The wait has to show progress, stay interruptible, and give people something to do while it runs.",
+    heading: "It reads 116 reviews before it can answer",
+    body: "That is not instant, and a spinner for eleven seconds reads as broken. The wait has to show what it is working through, stay interruptible, and leave people something to do.",
   },
   {
     kind: "correction",
-    heading: "What happens when it is wrong",
-    body: "It will be wrong. The question is whether someone can see that it is wrong, correct it in one step, and keep their work. Most AI features have no answer here.",
+    heading: "It tells you when it is unsure",
+    body: "The verdict carries its own confidence score: 15%, low, based on 116 detailed reviews, with score-only reviews excluded. A feature that cannot admit uncertainty gets trusted exactly once.",
   },
   {
     kind: "cost",
-    heading: "How much it costs per use",
-    body: "Token cost is a product decision, not an infrastructure one. Which model runs where, what gets cached and what never reaches the API at all is designed, not discovered in the first invoice.",
+    heading: "Every hotel page is another hundred reviews",
+    body: "Send all of them to a frontier model on every page load and the thing costs more to run than it earns. What gets filtered before the call, what gets cached and which model handles which step is a pricing decision, not an infrastructure one.",
   },
   {
     kind: "provenance",
-    heading: "Whether anyone trusts the output",
-    body: "People need to see where an answer came from before they will act on it. Citations, confidence and the option to look at the source are interface work, not model work.",
+    heading: "It quotes the review, not just the verdict",
+    body: "It does not only say bedbugs. It says mentioned three times, most recently five months ago, and shows you the review that said it. People act on the quote. A summary on its own gets ignored.",
   },
 ];
 
@@ -234,18 +234,27 @@ export default function AiDevelopmentServicesPage() {
               The model is the easy part.
             </p>
             <p className="mt-6 text-lg leading-relaxed text-pretty">
-              Everyone can call the same APIs. What separates an AI feature
-              people use from one they try once is everything wrapped around the
-              call, and almost all of it is design work with engineering
-              consequences.
+              Everyone can call the same APIs. Take one of my own products.{" "}
+              <Link
+                href="https://donotstay.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline transition-colors hover:text-muted-foreground"
+              >
+                DoNotStay
+              </Link>{" "}
+              reads every review on a hotel page and tells you what is actually
+              wrong with the place. The model does the reading. These four
+              decisions are what made it usable, and almost all of them are
+              design work with engineering consequences.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
             {failures.map((item) => (
               <div key={item.heading} className="max-w-[520px]">
-                <HardPartFigure kind={item.kind} />
                 <h3 className="mb-3 text-xl font-bold tracking-tight">{item.heading}</h3>
                 <p className="leading-relaxed text-pretty text-muted-foreground">{item.body}</p>
+                <HardPartFigure kind={item.kind} />
               </div>
             ))}
           </div>

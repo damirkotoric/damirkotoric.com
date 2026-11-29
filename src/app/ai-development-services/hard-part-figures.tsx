@@ -250,7 +250,7 @@ const figures: Record<FigureKind, () => React.JSX.Element> = {
 export function HardPartFigure({ kind }: FigureProps) {
   const Figure = figures[kind];
   return (
-    <div className="mb-6 w-full max-w-[240px]">
+    <div className="mt-6 w-full max-w-[240px]">
       <Figure />
     </div>
   );
