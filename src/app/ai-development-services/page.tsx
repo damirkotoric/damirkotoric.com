@@ -232,7 +232,7 @@ export default function AiDevelopmentServicesPage() {
               Everyone has the same models now. Your last agency, your next hire
               and the founder down the hall are all prompting the same thing,
               and most of what comes out looks like it. What is scarce is the
-              judgment around the model, and that is the part it does not have.
+              judgment around the model.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
