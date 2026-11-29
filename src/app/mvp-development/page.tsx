@@ -405,7 +405,7 @@ export default function MvpDevelopmentPage() {
             Adding AI to a product you already have rather than building a new
             one?{" "}
             <Link
-              href="/ai-software-development"
+              href="/ai-integration-services"
               className="underline transition-colors hover:text-muted-foreground"
             >
               That work lives here

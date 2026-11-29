@@ -15,15 +15,15 @@ import { CtaSection } from "@/components/cta-section";
 import { products } from "@/data/showcase";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 
-const PATH = "/ai-software-development";
-const HEADLINE = "AI software development for product teams";
+const PATH = "/ai-integration-services";
+const HEADLINE = "AI integration for product teams";
 const PRICE_FLOOR = "$15K";
 const PRICE_FLOOR_USD = 15000;
 const SPRINT_PRICE = "$4K";
 const DESCRIPTION =
-  "I design and build AI features inside real products: web, iOS and Android. Designing AI products since 2016. Fixed-price projects from $15K USD.";
+  "AI integration services for products that already exist. I design and build the AI features: web, iOS and Android. Fixed-price projects from $15K USD.";
 
-const title = `AI software development • ${FULL_NAME}`;
+const title = `AI integration services • ${FULL_NAME}`;
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -123,7 +123,7 @@ const structuredData = {
       "@type": "Service",
       "@id": `${SITE_URL}${PATH}#service`,
       name: HEADLINE,
-      serviceType: "AI software development",
+      serviceType: "AI integration services",
       description: DESCRIPTION,
       url: `${SITE_URL}${PATH}`,
       provider: { "@id": PERSON_ID },
@@ -152,7 +152,7 @@ const sectionLabel =
   "mb-10 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
 const gutter = "px-6 lg:px-16 2xl:px-40 3xl:px-80";
 
-export default function AiSoftwareDevelopmentPage() {
+export default function AiIntegrationServicesPage() {
   const pageTestimonials = testimonialNames
     .map((name) => getTestimonialByName(name))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));

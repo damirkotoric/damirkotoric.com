@@ -16,8 +16,8 @@ export function Footer() {
           <Link href="/mvp-development" className="hover:text-foreground">
             MVP development
           </Link>
-          <Link href="/ai-software-development" className="hover:text-foreground">
-            AI development
+          <Link href="/ai-integration-services" className="hover:text-foreground">
+            AI integration
           </Link>
           <Link href="/testimonials" className="hover:text-foreground">
             Testimonials
