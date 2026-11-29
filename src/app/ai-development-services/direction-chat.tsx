@@ -1,95 +1,114 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 /**
- * A build session, recreated. It carries the section's argument better than any
- * diagram: the model produces something reasonable, and the value added is the
- * correction. Wording is tightened from real messages, not transcribed.
+ * A looping column of build-session corrections.
+ *
+ * It carries the section's argument better than a diagram of it: the model
+ * produces something reasonable every time, and the value added is the note
+ * that follows. Wording is drawn from real sessions and tightened for someone
+ * with no context, so it is labelled as a recreation.
  */
 
 const AVATAR = "/images/mvp-montage/damir-avatar.webp";
-const TYPE_MS = 24;
+const SECONDS = 90;
 
-const messages = [
-  { mine: false, text: "Done. Three feature cards, each with an icon and a drop shadow." },
-  {
-    mine: true,
-    text: "The shadow should just be a shadow. Only the things you can click get the lighter one, so it says hey, I'm interactive. Call it interactive shadow.",
-  },
-  {
-    mine: false,
-    text: "Renamed the token. Interactive shadow on the cards that link somewhere, flat on the rest.",
-  },
-  {
-    mine: true,
-    text: "Now lose the icons. Three generic glyphs in a row is how people tell nobody looked at it.",
-  },
+const exchanges: [string, string][] = [
+  [
+    "Added three feature cards with icons and a drop shadow.",
+    "The shadow should just be a shadow. Only the things you can click get the lighter one, so it says hey, I'm interactive. Call it interactive shadow.",
+  ],
+  [
+    "Dark mode is in.",
+    "You inverted it. The shadows vanished and one chart is still white. Every colour needs a dark value, not a filter over the light one.",
+  ],
+  [
+    "Here is the pricing section, three tiers.",
+    "We sell one thing. Three tiers because every SaaS has three is not a reason.",
+  ],
+  [
+    "Empty state added.",
+    "No items yet is not an empty state. Say what goes here and put the button that creates the first one.",
+  ],
+  ["Icons added to each menu item.", "Generic glyphs in a row is the tell that nobody looked at it. Lose them."],
+  [
+    "The form validates on submit.",
+    "On blur. Nobody wants to learn about five mistakes at once after they thought they were finished.",
+  ],
+  [
+    "Added a loading spinner.",
+    "Eleven seconds of spinner reads as broken. Show what it is working through and let them cancel it.",
+  ],
+  ["Copy is in.", "This is written for me. Write it for someone who landed ten seconds ago and owes us nothing."],
+  [
+    "Shipped the iOS build.",
+    "It drifted from web two sprints ago. Same tokens on both or it is not a design system, it is two apps.",
+  ],
+  [
+    "Testimonials are in a carousel.",
+    "A carousel hides everything after the first slide. Show three and stack them on mobile.",
+  ],
 ];
 
-const last = messages.length - 1;
+function Thread({ ariaHidden }: { ariaHidden?: boolean }) {
+  return (
+    <div className="flex flex-col gap-3" aria-hidden={ariaHidden}>
+      {exchanges.map(([theirs, mine]) => (
+        <div key={mine} className="flex flex-col gap-3">
+          <p className="max-w-[86%] self-start rounded-2xl rounded-bl-sm border border-border bg-background px-4 py-2.5 text-sm leading-relaxed">
+            {theirs}
+          </p>
+          <div className="flex max-w-[92%] items-end gap-2.5 self-end">
+            <p className="rounded-2xl rounded-br-sm bg-foreground px-4 py-2.5 text-sm leading-relaxed text-background">
+              {mine}
+            </p>
+            <Image
+              src={AVATAR}
+              alt=""
+              width={192}
+              height={192}
+              className="size-8 shrink-0 rounded-full"
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function DirectionChat() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.4, once: true });
   const still = useReducedMotion() === true;
-  const run = inView && !still;
-
-  const [typed, setTyped] = useState(0);
-  const full = messages[last].text;
-
-  useEffect(() => {
-    if (!run) return;
-    const start = window.setTimeout(() => {
-      const timer = window.setInterval(
-        () => setTyped((n) => (n >= full.length ? (window.clearInterval(timer), n) : n + 1)),
-        TYPE_MS,
-      );
-    }, 2200);
-    return () => window.clearTimeout(start);
-  }, [run, full.length]);
-
-  const shown = still || !run ? full : full.slice(0, typed);
 
   return (
-    <div ref={ref} className="w-full">
-      <div className="flex flex-col gap-3">
-        {messages.map((message, i) => (
+    <div className="lg:sticky lg:top-24">
+      <div
+        className="group relative h-[520px] overflow-hidden lg:h-[640px]"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)",
+        }}
+      >
+        {still ? (
+          <Thread />
+        ) : (
           <motion.div
-            key={message.text}
-            initial={still ? false : { opacity: 0, y: 10 }}
-            animate={still || run ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-            transition={
-              still ? { duration: 0 } : { duration: 0.45, delay: i * 0.55, ease: "easeOut" }
-            }
-            className={`flex max-w-[86%] items-end gap-2.5 ${
-              message.mine ? "self-end" : "self-start"
-            }`}
+            className="flex flex-col gap-3"
+            animate={{ y: ["0%", "-50%"] }}
+            transition={{ duration: SECONDS, repeat: Infinity, ease: "linear" }}
           >
-            <p
-              className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                message.mine
-                  ? "rounded-br-sm bg-foreground text-background"
-                  : "rounded-bl-sm border border-border bg-background"
-              }`}
-            >
-              {i === last ? shown : message.text}
-            </p>
-            {message.mine && (
-              <Image
-                src={AVATAR}
-                alt=""
-                width={192}
-                height={192}
-                className="size-8 shrink-0 rounded-full"
-              />
-            )}
+            {/* twice, so the loop has no seam */}
+            <Thread />
+            <Thread ariaHidden />
           </motion.div>
-        ))}
+        )}
       </div>
-      <p className="mt-5 text-right text-xs text-muted-foreground">A build session, recreated</p>
+      <p className="mt-5 text-right text-xs text-muted-foreground">
+        Recreated from real build sessions
+      </p>
     </div>
   );
 }

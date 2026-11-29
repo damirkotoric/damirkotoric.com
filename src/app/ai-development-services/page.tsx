@@ -42,15 +42,15 @@ const shortfalls = [
   },
   {
     heading: "AI builds what you asked for, not what you need",
-    body: "A model takes the brief literally and builds it, fast. Seventeen years in, I can usually tell you which part of your brief is the problem before it gets built.",
+    body: "It takes the brief literally. I can usually tell you which part of yours is the problem before it gets built.",
   },
   {
     heading: "AI cannot see the whole product",
-    body: "It works on the file in front of it. It does not know this screen contradicts last week's, or that iOS drifted from web two sprints ago.",
+    body: "It works on the file in front of it. It does not know this screen contradicts last week's, or that iOS drifted from web.",
   },
   {
     heading: "AI never says no",
-    body: "Ask for a bad idea and you get a well-built bad idea. Telling you when you are wrong is the part clients mention most.",
+    body: "Ask for a bad idea and you get a well-built bad idea. Saying so is the part clients mention most.",
   },
 ];
 
@@ -225,27 +225,27 @@ export default function AiDevelopmentServicesPage() {
         {/* The argument */}
         <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
           <h2 className={sectionLabel}>The hard part</h2>
-          <div className="mb-16 grid grid-cols-1 items-center gap-12 lg:mb-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20">
-            <div className="max-w-[620px]">
+          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,5fr)] lg:gap-24">
+            <div className="max-w-[560px]">
             <p className="text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
               The model is the easy part.
             </p>
             <p className="mt-6 text-lg leading-relaxed text-pretty">
-              Everyone has the same models now. Your last agency, your next hire
-              and the founder down the hall are all prompting the same thing,
-              and most of what comes out looks like it. What is scarce is the
-              judgment around the model.
+              Everyone has the same models now, and most of what comes out
+              looks like it. What is scarce is the judgment around them.
             </p>
+              <div className="mt-14 flex flex-col gap-10">
+                {shortfalls.map((item) => (
+                  <div key={item.heading}>
+                    <h3 className="mb-2 text-xl font-bold tracking-tight">{item.heading}</h3>
+                    <p className="leading-relaxed text-pretty text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
             <DirectionChat />
-          </div>
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
-            {shortfalls.map((item) => (
-              <div key={item.heading} className="max-w-[520px]">
-                <h3 className="mb-3 text-xl font-bold tracking-tight">{item.heading}</h3>
-                <p className="leading-relaxed text-pretty text-muted-foreground">{item.body}</p>
-              </div>
-            ))}
           </div>
         </section>
 
