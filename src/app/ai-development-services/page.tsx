@@ -8,7 +8,6 @@ import { Testimonial } from "@/components/testimonial";
 import { getTestimonialByName } from "@/data/testimonials";
 import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { HeroShowreel } from "@/components/hero-showreel";
-import { HardPartFigure, type FigureKind } from "./hard-part-figures";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
@@ -34,27 +33,23 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
 });
 
-// The argument: the model is commodity, the interface around it is not.
-const failures: { kind: FigureKind; heading: string; body: string }[] = [
+// The argument: everyone has the same models, so judgment is what is scarce.
+const shortfalls = [
   {
-    kind: "progress",
-    heading: "It reads 116 reviews before it can answer",
-    body: "That is not instant, and a spinner for eleven seconds reads as broken. The wait has to show what it is working through, stay interruptible, and leave people something to do.",
+    heading: "AI has no taste",
+    body: "Left alone it makes slop, and slop is recognisable. Generic icon grids, boxes nested inside boxes, five weights of grey, no contrast anywhere. Someone has to override the default on every screen. My products look handcrafted, and almost none of it was typed by hand.",
   },
   {
-    kind: "correction",
-    heading: "It tells you when it is unsure",
-    body: "The verdict carries its own confidence score: 15%, low, based on 116 detailed reviews, with score-only reviews excluded. A feature that cannot admit uncertainty gets trusted exactly once.",
+    heading: "AI builds what you asked for, not what you need",
+    body: "The first description of a product is never the right one. A model takes the brief literally and builds it, fast. Seventeen years in, I can usually tell you which part of your brief is going to be the problem before it gets built. That conversation is worth more than the build.",
   },
   {
-    kind: "cost",
-    heading: "Every hotel page is another hundred reviews",
-    body: "Send all of them to a frontier model on every page load and the thing costs more to run than it earns. What gets filtered before the call, what gets cached and which model handles which step is a pricing decision, not an infrastructure one.",
+    heading: "AI cannot see the whole product",
+    body: "It works on the file in front of it. It does not know this screen contradicts the one from last week, or that the iOS build drifted from the web one two sprints ago. Holding the whole thing in your head is still a person's job.",
   },
   {
-    kind: "provenance",
-    heading: "It quotes the review, not just the verdict",
-    body: "It does not only say bedbugs. It says mentioned three times, most recently five months ago, and shows you the review that said it. People act on the quote. A summary on its own gets ignored.",
+    heading: "AI never says no",
+    body: "Ask for a bad idea and you get a well-built bad idea. Nothing in the loop pushes back. I will tell you when the thing you asked for is wrong, which is the part clients mention most.",
   },
 ];
 
@@ -234,27 +229,17 @@ export default function AiDevelopmentServicesPage() {
               The model is the easy part.
             </p>
             <p className="mt-6 text-lg leading-relaxed text-pretty">
-              Everyone can call the same APIs. Take one of my own products.{" "}
-              <Link
-                href="https://donotstay.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline transition-colors hover:text-muted-foreground"
-              >
-                DoNotStay
-              </Link>{" "}
-              reads every review on a hotel page and tells you what is actually
-              wrong with the place. The model does the reading. These four
-              decisions are what made it usable, and almost all of them are
-              design work with engineering consequences.
+              Everyone has the same models now. Your last agency, your next hire
+              and the founder down the hall are all prompting the same thing,
+              and most of what comes out looks like it. What is scarce is the
+              judgment around the model, and that is the part it does not have.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
-            {failures.map((item) => (
+            {shortfalls.map((item) => (
               <div key={item.heading} className="max-w-[520px]">
                 <h3 className="mb-3 text-xl font-bold tracking-tight">{item.heading}</h3>
                 <p className="leading-relaxed text-pretty text-muted-foreground">{item.body}</p>
-                <HardPartFigure kind={item.kind} />
               </div>
             ))}
           </div>
