@@ -8,6 +8,7 @@ import { Testimonial } from "@/components/testimonial";
 import { getTestimonialByName } from "@/data/testimonials";
 import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { HeroShowreel } from "@/components/hero-showreel";
+import { HardPartFigure, type FigureKind } from "./hard-part-figures";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
@@ -34,20 +35,24 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // The argument: the model is commodity, the interface around it is not.
-const failures = [
+const failures: { kind: FigureKind; heading: string; body: string }[] = [
   {
+    kind: "progress",
     heading: "What it does while it thinks",
     body: "A spinner for eleven seconds reads as broken. The wait has to show progress, stay interruptible, and give people something to do while it runs.",
   },
   {
+    kind: "correction",
     heading: "What happens when it is wrong",
     body: "It will be wrong. The question is whether someone can see that it is wrong, correct it in one step, and keep their work. Most AI features have no answer here.",
   },
   {
+    kind: "cost",
     heading: "How much it costs per use",
     body: "Token cost is a product decision, not an infrastructure one. Which model runs where, what gets cached and what never reaches the API at all is designed, not discovered in the first invoice.",
   },
   {
+    kind: "provenance",
     heading: "Whether anyone trusts the output",
     body: "People need to see where an answer came from before they will act on it. Citations, confidence and the option to look at the source are interface work, not model work.",
   },
@@ -181,7 +186,7 @@ export default function AiDevelopmentServicesPage() {
           <div className="max-w-[600px]">
             <HeroContent>
               <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Link href="/" className="flex items-center gap-2 transition hover:text-foreground">
+                <Link href="/" className="flex items-center gap-2 font-medium transition hover:text-foreground">
                   <Avatar size="sm">
                     <AvatarImage
                       src="/images/damir-contact.jpg"
@@ -235,6 +240,7 @@ export default function AiDevelopmentServicesPage() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
             {failures.map((item) => (
               <div key={item.heading} className="max-w-[520px]">
+                <HardPartFigure kind={item.kind} />
                 <h3 className="mb-3 text-xl font-bold tracking-tight">{item.heading}</h3>
                 <p className="leading-relaxed text-pretty text-muted-foreground">{item.body}</p>
               </div>
