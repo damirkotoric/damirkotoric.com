@@ -76,48 +76,61 @@ function Progress() {
 function Correction() {
   const { ref, running, still } = useFigureState();
   const resting = still || !running;
+  const WRONG = { x: 84, w: 50 };
+  const FIXED = { x: 142, w: 44 };
+  const TAIL = { from: 142, to: 194, w: 30 };
 
+  // The state worth holding is the corrected one: the old token struck through
+  // and dimmed, the new one beside it. That reads on its own as a still frame,
+  // which the bare "before" state does not.
   return (
     <svg ref={ref} viewBox={VIEW_BOX} className="w-full" aria-hidden="true">
       <rect x="8" y="39" width="38" height="10" rx="5" className="fill-border" />
       <rect x="52" y="39" width="26" height="10" rx="5" className="fill-border" />
-      <rect x="146" y="39" width="32" height="10" rx="5" className="fill-border" />
 
-      {/* the wrong one */}
+      {/* the wrong token, struck through rather than removed */}
       <motion.rect
-        x="84"
+        x={WRONG.x}
         y="39"
-        width="54"
+        width={WRONG.w}
         height="10"
         rx="5"
         className="fill-foreground"
         initial={false}
-        animate={resting ? { opacity: 0.18 } : { opacity: [1, 1, 1, 0.18, 0.18, 1] }}
-        transition={resting ? { duration: 0 } : loop([0, 0.22, 0.34, 0.42, 0.9, 1])}
+        animate={resting ? { opacity: 0.3 } : { opacity: [1, 1, 1, 0.3, 0.3, 1] }}
+        transition={resting ? { duration: 0 } : loop([0, 0.14, 0.26, 0.36, 0.9, 0.97])}
       />
       <motion.rect
-        x="84"
+        x={WRONG.x}
         y="43"
         height="2"
         rx="1"
-        className="fill-muted-foreground"
+        className="fill-foreground"
         initial={false}
-        animate={resting ? { width: 0, opacity: 0 } : { width: [0, 0, 54, 54, 0, 0], opacity: [0, 0, 1, 1, 0, 0] }}
-        transition={resting ? { duration: 0 } : loop([0, 0.22, 0.34, 0.44, 0.48, 1])}
+        animate={resting ? { width: WRONG.w } : { width: [0, 0, WRONG.w, WRONG.w, 0] }}
+        transition={resting ? { duration: 0 } : loop([0, 0.14, 0.26, 0.9, 0.97])}
       />
-      {/* the replacement */}
+
+      {/* its replacement, and the text that moves aside for it */}
       <motion.rect
+        x={FIXED.x}
         y="39"
         height="10"
         rx="5"
         className="fill-foreground"
         initial={false}
-        animate={
-          resting
-            ? { x: 84, width: 46, opacity: 1 }
-            : { x: [84, 84, 84, 84], width: [0, 0, 46, 0], opacity: [0, 0, 1, 0] }
-        }
-        transition={resting ? { duration: 0 } : loop([0, 0.42, 0.56, 0.92])}
+        animate={resting ? { width: FIXED.w } : { width: [0, 0, FIXED.w, FIXED.w, 0] }}
+        transition={resting ? { duration: 0 } : loop([0, 0.3, 0.44, 0.9, 0.97])}
+      />
+      <motion.rect
+        y="39"
+        width={TAIL.w}
+        height="10"
+        rx="5"
+        className="fill-border"
+        initial={false}
+        animate={resting ? { x: TAIL.to } : { x: [TAIL.from, TAIL.from, TAIL.to, TAIL.to, TAIL.from] }}
+        transition={resting ? { duration: 0 } : loop([0, 0.3, 0.44, 0.9, 0.97])}
       />
     </svg>
   );

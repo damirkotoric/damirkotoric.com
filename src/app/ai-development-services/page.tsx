@@ -94,21 +94,21 @@ const steps = [
   },
 ];
 
-const faqs = [
-  {
-    question: "Is this AI integration or AI development?",
-    answer:
-      "Integration: adding AI to a product that already exists. AI development usually also covers building a product from nothing, and that work lives on the MVP page.",
-  },
+const faqs: {
+  question: string;
+  answer: string;
+  action?: { href: string; label: string };
+}[] = [
   {
     question: "Can you add AI to a product we already have?",
     answer:
-      "That is most of this work. I build the feature into your existing codebase and match what is already there, rather than bolting a separate tool onto the side of it.",
+      "That is most of this work. I build the feature into your existing codebase and match what is already there, rather than bolting a separate tool onto the side of it. You keep your stack, your design system and your release process.",
   },
   {
-    question: "We want a whole new product, not a feature.",
+    question: "What if we need the whole product built, not just the AI part?",
     answer:
-      "Then start on the MVP page. Same person, same price floor, different shape of project.",
+      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and takes longer, so it has its own page.",
+    action: { href: "/mvp-development", label: "See MVP development" },
   },
   {
     question: "Do you do the design as well as the engineering?",
@@ -155,7 +155,10 @@ const structuredData = {
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.action ? `${faq.answer} ${faq.action.label}.` : faq.answer,
+        },
       })),
     },
   ],
@@ -250,7 +253,7 @@ export default function AiDevelopmentServicesPage() {
 
         {/* Proof */}
         <section className={`${gutter} py-24 lg:py-40`}>
-          <h2 className={sectionLabel}>Not new to this</h2>
+          <h2 className={sectionLabel}>Track record</h2>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
             {outcomes.map((outcome) => (
               <div key={outcome.number}>
@@ -334,7 +337,21 @@ export default function AiDevelopmentServicesPage() {
             {faqs.map((faq) => (
               <div key={faq.question} className="max-w-[520px]">
                 <dt className="mb-2 text-xl font-bold tracking-tight">{faq.question}</dt>
-                <dd className="leading-relaxed text-pretty text-muted-foreground">{faq.answer}</dd>
+                <dd className="leading-relaxed text-pretty text-muted-foreground">
+                  {faq.answer}
+                  {faq.action && (
+                    <>
+                      {" "}
+                      <Link
+                        href={faq.action.href}
+                        className="text-foreground underline transition-colors hover:text-muted-foreground"
+                      >
+                        {faq.action.label}
+                      </Link>
+                      .
+                    </>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

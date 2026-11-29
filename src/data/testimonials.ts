@@ -65,6 +65,7 @@ export const testimonials: TestimonialData[] = [
   {
     summary:
       "A one-of-a-kind designer with a true sense for product. An unbeatable match.",
+    highlight: "A one-of-a-kind designer",
     quote:
       "Damir is a one-of-a-kind designer with a true sense for product, making it a pleasure to work together. An unbeatable match in every way.",
     name: "Roelof Pieters",
