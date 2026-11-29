@@ -37,19 +37,19 @@ export const metadata: Metadata = pageMetadata({
 const shortfalls = [
   {
     heading: "AI has no taste",
-    body: "Left alone it makes slop, and slop is recognisable. Generic icon grids, boxes nested inside boxes, five weights of grey, no contrast anywhere. Someone has to override the default on every screen. My products look handcrafted, and almost none of it was typed by hand.",
+    body: "Left alone it makes slop, and slop is recognisable. My products look handcrafted, and almost none of it was typed by hand.",
   },
   {
     heading: "AI builds what you asked for, not what you need",
-    body: "The first description of a product is never the right one. A model takes the brief literally and builds it, fast. Seventeen years in, I can usually tell you which part of your brief is going to be the problem before it gets built. That conversation is worth more than the build.",
+    body: "A model takes the brief literally and builds it, fast. Seventeen years in, I can usually tell you which part of your brief is the problem before it gets built.",
   },
   {
     heading: "AI cannot see the whole product",
-    body: "It works on the file in front of it. It does not know this screen contradicts the one from last week, or that the iOS build drifted from the web one two sprints ago. Holding the whole thing in your head is still a person's job.",
+    body: "It works on the file in front of it. It does not know this screen contradicts last week's, or that iOS drifted from web two sprints ago.",
   },
   {
     heading: "AI never says no",
-    body: "Ask for a bad idea and you get a well-built bad idea. Nothing in the loop pushes back. I will tell you when the thing you asked for is wrong, which is the part clients mention most.",
+    body: "Ask for a bad idea and you get a well-built bad idea. Telling you when you are wrong is the part clients mention most.",
   },
 ];
 
