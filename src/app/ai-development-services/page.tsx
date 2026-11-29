@@ -8,6 +8,7 @@ import { Testimonial } from "@/components/testimonial";
 import { getTestimonialByName } from "@/data/testimonials";
 import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { HeroShowreel } from "@/components/hero-showreel";
+import { DirectionChat } from "./direction-chat";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
@@ -224,7 +225,8 @@ export default function AiDevelopmentServicesPage() {
         {/* The argument */}
         <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
           <h2 className={sectionLabel}>The hard part</h2>
-          <div className="mb-16 max-w-[680px] lg:mb-24">
+          <div className="mb-16 grid grid-cols-1 items-center gap-12 lg:mb-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20">
+            <div className="max-w-[620px]">
             <p className="text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
               The model is the easy part.
             </p>
@@ -234,6 +236,8 @@ export default function AiDevelopmentServicesPage() {
               and most of what comes out looks like it. What is scarce is the
               judgment around the model.
             </p>
+            </div>
+            <DirectionChat />
           </div>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
             {shortfalls.map((item) => (
