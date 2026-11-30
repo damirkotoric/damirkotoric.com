@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { PixelatedAvatar } from "@/components/pixelated-avatar";
+import { HeroStage } from "@/components/hero-stage";
 import { Highlighter } from "@/components/ui/highlighter";
 import { FULL_NAME, ROLE } from "@/data/socials";
 
@@ -26,9 +26,9 @@ export default function OgImagePage() {
         </p>
       </div>
 
-      {/* Right half - Avatar */}
-      <div className="w-1/2 h-full pr-24">
-        <PixelatedAvatar variant="large" size="fill" />
+      {/* Right half - the homepage hero: Damir among the products he built */}
+      <div className="w-1/2 h-full pt-6">
+        <HeroStage />
       </div>
     </div>
   );

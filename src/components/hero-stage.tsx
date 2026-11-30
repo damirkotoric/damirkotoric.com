@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
+import { useHydrated } from "@/hooks/use-hydrated";
 import Image from "next/image";
 import {
   motion,
@@ -126,7 +127,6 @@ const PIECES: Piece[] = [
   },
 ];
 
-const subscribeNever = () => () => {};
 
 // The layered shadow is sized for big panels; small screens get a tighter one.
 const SHADOW = "shadow-lg lg:shadow-layered";
@@ -148,7 +148,7 @@ function PieceMedia({ piece, animated, playing, delay }: { piece: Piece } & Piec
   // The theme is only known in the browser. Until the page has hydrated the
   // loop has no source, so the markup matches the server's and a dark-mode
   // visitor never downloads the light loop first.
-  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const hydrated = useHydrated();
   const { resolvedTheme } = useTheme();
   const theme = hydrated ? resolvedTheme : undefined;
   const file = theme === "dark" && piece.dark ? `${piece.id}-dark` : piece.id;
@@ -303,7 +303,10 @@ export function HeroStage({ className, variant = "large" }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const playing = useInView(stageRef, { margin: "20% 0px" });
   const prefersReducedMotion = useReducedMotion();
-  const animated = !prefersReducedMotion;
+  // The server can't know the visitor's motion preference, so the first
+  // render must match its markup; reduced motion applies once hydrated.
+  const hydrated = useHydrated();
+  const animated = !(hydrated && prefersReducedMotion);
   const targetX = useMotionValue(0);
   const targetY = useMotionValue(0);
   const pointerX = useSpring(targetX, { stiffness: 50, damping: 18 });
