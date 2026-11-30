@@ -7,6 +7,8 @@ import { motion, useInView } from "motion/react";
 type Tool = {
   name: string;
   slug?: string;
+  /** Hex color (no #) for light mode — only needed when the CDN default is white */
+  color?: string;
   icon?: string;
   /** Hex color (no #) for dark mode — only needed for dark-branded CDN icons */
   darkColor?: string;
@@ -38,14 +40,22 @@ const toolCategories: ToolCategory[] = [
     tools: [
       { name: "Xcode (iOS)", icon: "/images/tools/tool-xcode.svg", darkInvert: true },
       { name: "Android Studio", icon: "/images/tools/tool-android-studio.svg", darkInvert: true },
+      { name: "Unity", slug: "unity", color: "000000", darkColor: "ffffff" },
       { name: "Next.js", slug: "nextdotjs", darkColor: "ffffff" },
       { name: "React", slug: "react" },
       { name: "TypeScript", slug: "typescript" },
       { name: "Tailwind", slug: "tailwindcss" },
+      { name: "shadcn/ui", slug: "shadcnui", darkColor: "ffffff" },
+      { name: "Vite", slug: "vite" },
+      { name: "TanStack", slug: "tanstack" },
+      { name: "Storybook", slug: "storybook" },
       { name: "VS Code", icon: "/images/tools/tool-vscode.svg" },
       { name: "GitHub", slug: "github", darkColor: "ffffff" },
+      { name: "Docker", slug: "docker" },
+      { name: "Postman", slug: "postman" },
       { name: "Vercel", slug: "vercel", darkColor: "ffffff" },
       { name: "Supabase", slug: "supabase" },
+      { name: "Stripe", slug: "stripe" },
       { name: "Sanity CMS", slug: "sanity", darkColor: "ffffff" },
       { name: "Bunny.net", icon: "/images/tools/tool-bunny.svg" },
     ],
@@ -54,6 +64,10 @@ const toolCategories: ToolCategory[] = [
     name: "AI & Automation",
     tools: [
       { name: "Claude Code", slug: "claude" },
+      { name: "Anthropic API", slug: "anthropic", darkColor: "ffffff" },
+      { name: "OpenAI API", icon: "/images/tools/tool-openai.svg", darkInvert: true },
+      { name: "fal.ai", icon: "/images/tools/tool-fal.png" },
+      { name: "Deepgram", slug: "deepgram" },
       { name: "Resend", slug: "resend", darkColor: "ffffff" },
       { name: "Typeform", icon: "/images/tools/tool-typeform.svg", darkInvert: true },
     ],
@@ -63,6 +77,10 @@ const toolCategories: ToolCategory[] = [
     tools: [
       { name: "CleanShot X", icon: "/images/tools/tool-cleanshot.png" },
       { name: "CapCut", icon: "/images/tools/tool-capcut.svg", darkInvert: true },
+      { name: "DaVinci Resolve", slug: "davinciresolve", darkColor: "ffffff" },
+      { name: "Blender", slug: "blender" },
+      { name: "Cinema 4D", slug: "cinema4d", darkColor: "ffffff" },
+      { name: "LottieFiles", slug: "lottiefiles" },
       { name: "Kling.ai", icon: "/images/tools/tool-kling.svg", darkInvert: true },
       { name: "Gemini", icon: "/images/tools/tool-gemini.svg" },
     ],
@@ -73,6 +91,8 @@ const toolCategories: ToolCategory[] = [
       { name: "Google Drive", slug: "googledrive" },
       { name: "Notion", slug: "notion", darkColor: "ffffff" },
       { name: "Slack", icon: "/images/tools/tool-slack.svg" },
+      { name: "Miro", slug: "miro", darkColor: "ffffff" },
+      { name: "Loom", slug: "loom" },
       { name: "JIRA", slug: "jira" },
       { name: "Asana", slug: "asana" },
     ],
@@ -81,12 +101,13 @@ const toolCategories: ToolCategory[] = [
 
 function ToolIcon({ tool }: { tool: Tool }) {
   if (tool.slug) {
-    const lightSrc = `https://cdn.simpleicons.org/${tool.slug}`;
+    const baseSrc = `https://cdn.simpleicons.org/${tool.slug}`;
+    const lightSrc = tool.color ? `${baseSrc}/${tool.color}` : baseSrc;
     if (tool.darkColor) {
       return (
         <>
           <img src={lightSrc} alt="" width={20} height={20} loading="lazy" className="h-5 w-5 dark:hidden" />
-          <img src={`${lightSrc}/${tool.darkColor}`} alt="" width={20} height={20} loading="lazy" className="hidden h-5 w-5 dark:block" />
+          <img src={`${baseSrc}/${tool.darkColor}`} alt="" width={20} height={20} loading="lazy" className="hidden h-5 w-5 dark:block" />
         </>
       );
     }
