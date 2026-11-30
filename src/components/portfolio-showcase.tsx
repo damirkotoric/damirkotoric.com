@@ -125,14 +125,14 @@ function PortfolioShowcaseItem({ item, isPersonalProject }: { item: PortfolioIte
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="grid grid-cols-1 lg:grid-cols-[33%_2fr] lg:items-start gap-6 lg:gap-8 2xl:gap-16"
+      className="grid grid-cols-1 lg:grid-cols-[33%_2fr] lg:items-start gap-6 lg:gap-8 2xl:gap-24 3xl:gap-32"
     >
       {/* Text content */}
       <motion.div variants={textVariants}>
         <h3 className="mb-2 text-xl lg:text-3xl font-bold leading-tight tracking-tight">
           {itemTitle}
         </h3>
-        <p className="text-muted-foreground lg:text-lg mb-3 lg:mb-4">{item.description}</p>
+        <p className="text-balance text-muted-foreground lg:text-lg mb-3 lg:mb-4">{item.description}</p>
         {isPersonalProject ? (
           <Button variant="outline" trailingIcon={<ArrowUpRight />} asChild>
             <Link href={item.href} target="_blank" rel="noopener noreferrer">Visit site</Link>
