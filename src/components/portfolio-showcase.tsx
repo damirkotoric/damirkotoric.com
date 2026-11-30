@@ -125,23 +125,26 @@ function PortfolioShowcaseItem({ item, isPersonalProject }: { item: PortfolioIte
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="grid grid-cols-1 lg:grid-cols-[33%_2fr] lg:items-start gap-6 lg:gap-8 2xl:gap-24 3xl:gap-32"
+      className="grid grid-cols-1 lg:grid-cols-[33%_2fr] gap-6 lg:gap-8 2xl:gap-24 3xl:gap-32"
     >
-      {/* Text content */}
-      <motion.div variants={textVariants}>
-        <h3 className="mb-2 text-xl lg:text-3xl font-bold leading-tight tracking-tight">
-          {itemTitle}
-        </h3>
-        <p className="text-balance text-muted-foreground lg:text-lg mb-3 lg:mb-4">{item.description}</p>
-        {isPersonalProject ? (
-          <Button variant="outline" trailingIcon={<ArrowUpRight />} asChild>
-            <Link href={item.href} target="_blank" rel="noopener noreferrer">Visit site</Link>
-          </Button>
-        ) : (
-          <Button variant="outline" asChild>
-            <Link href={item.href}>View project</Link>
-          </Button>
-        )}
+      {/* Text content: on large screens it stays in view while its image
+          scrolls past, and lets go 80px before the image ends. */}
+      <motion.div variants={textVariants} className="lg:pb-20">
+        <div className="lg:sticky lg:top-24">
+          <h3 className="mb-2 text-xl lg:text-3xl font-bold leading-tight tracking-tight">
+            {itemTitle}
+          </h3>
+          <p className="text-balance text-muted-foreground lg:text-lg mb-3 lg:mb-4">{item.description}</p>
+          {isPersonalProject ? (
+            <Button variant="outline" trailingIcon={<ArrowUpRight />} asChild>
+              <Link href={item.href} target="_blank" rel="noopener noreferrer">Visit site</Link>
+            </Button>
+          ) : (
+            <Button variant="outline" asChild>
+              <Link href={item.href}>View project</Link>
+            </Button>
+          )}
+        </div>
       </motion.div>
 
       {/* Image */}

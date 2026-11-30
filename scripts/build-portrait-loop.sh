@@ -10,8 +10,10 @@
 # The cut-out does not key the backdrop colour. The photo's lit side has blown
 # highlights on the temple and hair that are exactly the backdrop's colour, so
 # any key eats into the face. The head moves less than 4px at 1080 across the
-# whole loop, so the still's own alpha channel is the matte: pulled in a few
-# pixels and feathered, it covers the motion and leaves no fringe on dark.
+# whole loop, so the still's own alpha channel is the matte, used as it is:
+# its edge keeps the bright rim light, so the loop and the still that shows
+# before it look the same. (Choking it a few pixels lost that rim, and the
+# swap from still to video showed.)
 #
 # Usage: ./scripts/build-portrait-loop.sh /path/to/source.mp4
 set -euo pipefail
@@ -25,14 +27,12 @@ S=1080
 
 mkdir -p "$OUT"
 
-# The still's alpha, choked ~3px and feathered: blur, then stretch so the
-# half-way point of the blur becomes fully transparent.
+# The still's alpha, at the loop's size.
 node -e "
 const sharp = require('sharp');
 (async () => {
   const a = await sharp('public/images/damir.avif').resize($S, $S).extractChannel('alpha').png().toBuffer();
-  const soft = await sharp(a).blur(3).png().toBuffer();
-  await sharp(soft).linear(2, -255).toFile('$TMP/matte.png');
+  await sharp(a).toFile('$TMP/matte.png');
 })();
 "
 
@@ -45,7 +45,7 @@ MATTE="[0:v]scale=$S:$S,format=rgba[rgb];[1:v]format=gray[a];[rgb][a]alphamerge"
 # VP9 with alpha — Chrome, Firefox, Edge.
 ffmpeg -loglevel error -y -i "$SRC" -loop 1 -i "$TMP/matte.png" \
   -filter_complex "$MATTE,format=yuva420p[v]" -map "[v]" -frames:v "$FRAMES" -an \
-  -c:v libvpx-vp9 -crf 34 -b:v 0 -row-mt 1 -deadline good -cpu-used 2 \
+  -c:v libvpx-vp9 -crf 30 -b:v 0 -row-mt 1 -deadline good -cpu-used 2 \
   "$OUT/portrait-loop.webm"
 
 # HEVC with alpha — Safari, which decodes alpha from nothing else.
