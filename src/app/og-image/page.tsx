@@ -18,7 +18,7 @@ export default function OgImagePage() {
     >
       {/* Left half - Text content */}
       <div className="w-1/2 flex flex-col justify-center pl-16 pr-8">
-        <h1 className="text-[72px] font-bold leading-[1.05] text-foreground">
+        <h1 className="w-min text-[96px] font-bold leading-[1.0] text-foreground">
           {FULL_NAME}
         </h1>
         <p className="relative text-[28px] font-semibold text-muted-foreground mt-3 tracking-tight">
@@ -28,7 +28,8 @@ export default function OgImagePage() {
 
       {/* Right half - the homepage hero: Damir among the products he built */}
       <div className="w-1/2 h-full pt-6">
-        <HeroStage />
+        {/* The bust is 40% larger than on the homepage, centred on the same axis. */}
+        <HeroStage portraitClassName="left-[-0.4%] w-[100.8%]" />
       </div>
     </div>
   );

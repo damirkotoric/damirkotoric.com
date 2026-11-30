@@ -290,6 +290,8 @@ type HeroStageProps = {
   className?: string;
   /** Mobile is its own scene, sized by its width: fewer, larger pieces and no parallax. */
   variant?: "large" | "mobile";
+  /** Overrides the portrait's placement, e.g. a larger bust on the share image. */
+  portraitClassName?: string;
 };
 
 /**
@@ -299,7 +301,7 @@ type HeroStageProps = {
  * with a cursor, shift against it by depth. Everything is placed in shares
  * of one scene box, so the composition scales as a unit.
  */
-export function HeroStage({ className, variant = "large" }: HeroStageProps) {
+export function HeroStage({ className, variant = "large", portraitClassName }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const playing = useInView(stageRef, { margin: "20% 0px" });
   const prefersReducedMotion = useReducedMotion();
@@ -366,7 +368,8 @@ export function HeroStage({ className, variant = "large" }: HeroStageProps) {
             // a small one the copy follows it, so it fades out instead.
             compact
               ? "left-[11%] w-[78%] [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)]"
-              : "left-[14%] w-[72%]"
+              : "left-[14%] w-[72%]",
+            portraitClassName
           )}
         />
       </div>
