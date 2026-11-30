@@ -98,7 +98,7 @@ function DarkMode({ after, polished, note, pinned }: Phase) {
   const hairline = "inset 0 0 0 1px rgba(255,255,255,0.16)";
   const none = "inset 0 0 0 0 rgba(255,255,255,0)";
   return (
-    <div className="flex w-full flex-col gap-3 rounded-xl bg-foreground p-4">
+    <div className="flex w-full flex-col gap-3 rounded-xl bg-foreground p-4 dark:bg-background">
       <div className="flex items-center justify-between">
         <motion.span
           className="h-2.5 w-1/3 rounded-full"
@@ -441,7 +441,7 @@ export function DirectionChat() {
 
       <div
         aria-hidden="true"
-        className="grid h-[380px] overflow-hidden rounded-2xl border border-border bg-background shadow-sm grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+        className="grid h-[380px] grid-cols-[minmax(0,2fr)_minmax(0,3fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered dark:bg-accent"
       >
         {/* Left: the call about what the thing should be. */}
         <div className="flex flex-col gap-3 overflow-hidden border-r border-border bg-muted/40 p-4 text-sm leading-relaxed">
