@@ -371,7 +371,11 @@ export function HeroStage({ className, variant = "large", sceneClassName, portra
             // a small one the copy follows it, so it fades out instead.
             compact
               ? "left-[11%] w-[78%] [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)]"
-              : "left-[14%] w-[72%]",
+              : // The head should line up with the top of the copy. On short,
+                // wide screens 72% of the scene leaves the head well below it,
+                // so the bust grows with the stage's height (its head starts
+                // 17.7% down the image), centred where it was.
+                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:max(72%,calc(61cqh+195px))]",
             portraitClassName
           )}
         />
