@@ -225,7 +225,7 @@ export default function AiDevelopmentServicesPage() {
         {/* The argument */}
         <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
           <h2 className={sectionLabel}>The hard part</h2>
-          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,5fr)] lg:gap-24">
+          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-20">
             <div className="max-w-[560px]">
             <p className="text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
               The model is the easy part.

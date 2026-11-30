@@ -30,6 +30,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ScoreGauge } from "@/components/score-gauge";
 import { ThemedImage } from "@/components/themed-image";
+import { dottedCanvas } from "@/lib/utils";
 
 // How a project runs, as ten short animated slides. Slides 1 to 7 are drawn in code and
 // illustrate the process. Slides 8 to 10 show Beamy, a product I designed and built.
@@ -332,9 +333,6 @@ const boardColumns = [
     ],
   },
 ];
-
-const dottedCanvas =
-  "bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-[size:14px_14px]";
 
 function AnalysisBoard() {
   const still = useStill();
