@@ -25,7 +25,8 @@ const AI_MS_PER_CHAR = 12;
 const GAP_MS = 1400;
 const WORK_MS = 1600;
 const NOTE_MS = 1400;
-const HOLD_MS = 3400;
+const POLISH_MS = 1200;
+const HOLD_MS = 3000;
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const change = { duration: 0.7, ease };
@@ -35,8 +36,11 @@ const change = { duration: 0.7, ease };
 const line = "rounded-full bg-muted-foreground/25";
 const panel = "rounded-xl border border-border bg-background";
 
+/** Two beats of change: what the chat asked for, then what the pinned note asked for. */
+type Phase = { after: boolean; polished: boolean; since: number };
+
 /** Three tiers because every product has three, against the one thing on sale. */
-function Pricing({ after }: { after: boolean }) {
+function Pricing({ after, polished }: Phase) {
   return (
     <div className="flex w-full items-stretch justify-center gap-3">
       {[0, 1, 2].map((tier) => (
@@ -46,19 +50,19 @@ function Pricing({ after }: { after: boolean }) {
           animate={{
             opacity: after && tier !== 1 ? 0 : 1,
             width: after && tier !== 1 ? 0 : after ? 150 : 86,
-            height: after ? 108 : tier === 1 ? 108 : 88,
+            height: after ? 112 : tier === 1 ? 108 : 88,
           }}
           transition={change}
         >
+          <span className={`${line} h-1.5 w-10`} />
           <motion.span
             className="rounded-full bg-foreground"
-            animate={{ width: after ? 56 : 26, height: after ? 16 : 8 }}
+            animate={{ width: polished ? 104 : after ? 56 : 44, height: polished ? 28 : after ? 16 : 12 }}
             transition={change}
           />
-          <span className={`${line} h-1.5 w-12`} />
           <motion.span
             className="rounded-full bg-foreground"
-            animate={{ width: after ? 84 : 44, height: after ? 20 : 12 }}
+            animate={{ width: after ? 80 : 40, height: 18, opacity: polished ? 1 : 0.85 }}
             transition={change}
           />
         </motion.div>
@@ -67,102 +71,168 @@ function Pricing({ after }: { after: boolean }) {
   );
 }
 
-/** An inverted palette, against a dark mode that was designed. */
-function DarkMode({ after }: { after: boolean }) {
+/**
+ * An inverted palette, against a dark mode that was designed. Inverting does
+ * not produce something broken, it produces something flat: every surface
+ * lands on the same value, so the cards stop being cards and the hierarchy
+ * the light theme had is gone.
+ */
+function DarkMode({ after, polished }: Phase) {
+  const flat = "rgba(255,255,255,0.04)";
+  const lifted = "rgba(255,255,255,0.10)";
+  const hairline = "inset 0 0 0 1px rgba(255,255,255,0.16)";
+  const none = "inset 0 0 0 0 rgba(255,255,255,0)";
   return (
-    <motion.div
-      className="flex w-full flex-col gap-2.5 rounded-xl p-3"
-      animate={{ backgroundColor: "var(--color-foreground)" }}
-      transition={change}
-    >
-      <motion.span
-        className="h-2.5 w-1/3 rounded-full"
-        animate={{ backgroundColor: after ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.85)" }}
-      />
+    <div className="flex w-full flex-col gap-3 rounded-xl bg-foreground p-4">
+      <div className="flex items-center justify-between">
+        <motion.span
+          className="h-2.5 w-1/3 rounded-full"
+          animate={{ backgroundColor: after ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.3)" }}
+          transition={change}
+        />
+        <motion.span
+          className="h-5 w-14 rounded-full"
+          animate={{ backgroundColor: after ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.14)" }}
+          transition={change}
+        />
+      </div>
       <div className="flex gap-2.5">
         {[0, 1, 2].map((card) => (
           <motion.div
             key={card}
-            className="flex h-20 flex-1 flex-col justify-end gap-1.5 rounded-lg p-2"
-            animate={
-              after
-                ? { backgroundColor: "rgba(255,255,255,0.08)", boxShadow: "0 0 0 1px rgba(255,255,255,0.12)" }
-                : card === 1
-                  ? { backgroundColor: "#ffffff", boxShadow: "0 0 0 1px rgba(255,255,255,0.9)" }
-                  : { backgroundColor: "rgba(255,255,255,0.08)", boxShadow: "0 0 14px 1px rgba(255,255,255,0.55)" }
-            }
+            className="flex h-[72px] flex-1 flex-col justify-end gap-1.5 rounded-lg p-2"
+            animate={{
+              backgroundColor: after ? lifted : flat,
+              boxShadow: polished ? hairline : none,
+            }}
             transition={change}
           >
             <motion.span
               className="h-1.5 w-2/3 rounded-full"
-              animate={{ backgroundColor: !after && card === 1 ? "rgba(0,0,0,0.25)" : "rgba(255,255,255,0.35)" }}
+              animate={{ backgroundColor: after ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.16)" }}
               transition={change}
             />
             <motion.span
               className="h-1.5 w-1/2 rounded-full"
-              animate={{ backgroundColor: !after && card === 1 ? "rgba(0,0,0,0.25)" : "rgba(255,255,255,0.35)" }}
+              animate={{ backgroundColor: after ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.12)" }}
               transition={change}
             />
           </motion.div>
         ))}
       </div>
-    </motion.div>
-  );
-}
-
-/** A shrug, against an empty state that gets someone started. */
-function EmptyState({ after }: { after: boolean }) {
-  return (
-    <div className="flex w-full justify-center">
-      <div className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-muted-foreground/40 px-4 py-7">
-        <span className={`${line} h-2 w-24`} />
-        <motion.span
-          className={`${line} h-1.5`}
-          animate={{ width: after ? 160 : 0, opacity: after ? 1 : 0 }}
-          transition={change}
-        />
-        <motion.span
-          className="rounded-full bg-foreground"
-          animate={{ width: after ? 72 : 0, height: after ? 20 : 0, marginTop: after ? 6 : 0 }}
-          transition={change}
-        />
-      </div>
     </div>
   );
 }
 
-/** A spinner, against something that says what it is doing. */
-function Loading({ after }: { after: boolean }) {
+/**
+ * A shrug, against an empty state that gets someone started. The first pass
+ * is not malformed, it is just a centred apology: an icon and a line saying
+ * there is nothing here, which the person already knew.
+ */
+function EmptyState({ after, polished }: Phase) {
   return (
-    <div className="flex h-28 w-full items-center justify-center">
+    <div className="flex w-full flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <span className={`${line} h-2.5 w-20`} />
+        <span className="h-5 w-14 rounded-full border border-border" />
+      </div>
+      <motion.div
+        className={`${panel} flex flex-col items-center justify-center px-4`}
+        animate={{ paddingTop: 22, paddingBottom: 22, gap: 8 }}
+        transition={change}
+      >
+        <span className="size-7 rounded-lg bg-muted-foreground/15" />
+        <span className={`${line} h-2 w-20`} />
+        <motion.span
+          className={`${line} h-1.5`}
+          animate={{ width: after ? 150 : 0, opacity: after ? 1 : 0 }}
+          transition={change}
+        />
+        <motion.span
+          className="rounded-full bg-foreground"
+          animate={{
+            width: after ? 76 : 0,
+            height: after ? 22 : 0,
+            marginTop: polished ? 16 : after ? 2 : 0,
+          }}
+          transition={change}
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+const STEP_MS = 1700;
+
+/**
+ * A spinner, against something that says what it is doing. The list works
+ * through its steps the way the real thing would: one running, then ticked,
+ * then the next.
+ */
+function Loading({ after, polished, since }: Phase) {
+  const stage = Math.floor(Math.max(0, since) / STEP_MS);
+  return (
+    <div className="relative flex h-36 w-full items-center justify-center">
       <motion.span
         className="absolute size-9 rounded-full border-2 border-border border-t-foreground"
         animate={after ? { opacity: 0, scale: 0.9 } : { opacity: 1, scale: 1, rotate: 360 }}
         transition={after ? change : { rotate: { duration: 1, repeat: Infinity, ease: "linear" } }}
       />
       <motion.div
-        className="flex w-full flex-col gap-2"
-        animate={{ opacity: after ? 1 : 0 }}
+        className={`${panel} w-full p-3`}
+        animate={{ opacity: after ? 1 : 0, scale: after ? 1 : 0.97 }}
         transition={change}
       >
-        {[0, 1, 2].map((row) => (
-          <div key={row} className="flex items-center gap-2">
-            <motion.span
-              className={`size-3 shrink-0 rounded-full ${row === 2 ? "border border-border" : "bg-foreground"}`}
-              animate={{ scale: after ? 1 : 0.6 }}
-              transition={{ ...change, delay: after ? 0.1 + row * 0.12 : 0 }}
-            />
-            <motion.span
-              className={`${line} h-1.5`}
-              animate={{ width: after ? ["62%", "48%", "40%"][row] : "0%" }}
-              transition={{ ...change, delay: after ? 0.1 + row * 0.12 : 0 }}
-            />
-          </div>
-        ))}
+        <motion.div className="flex flex-col" animate={{ gap: polished ? 8 : 22 }} transition={change}>
+          {[0, 1, 2].map((row) => {
+            const running = stage === row;
+            const ticked = stage > row;
+            return (
+              <div key={row} className="flex items-center gap-2.5">
+                <span className="relative flex size-4 shrink-0 items-center justify-center">
+                  {ticked ? (
+                    <motion.svg
+                      viewBox="0 0 16 16"
+                      className="size-4 fill-foreground"
+                      initial={{ scale: 0.6, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.3, ease }}
+                    >
+                      <circle cx="8" cy="8" r="8" />
+                      <path
+                        d="M4.6 8.2l2.2 2.2 4.6-4.6"
+                        className="fill-none stroke-background"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </motion.svg>
+                  ) : running ? (
+                    <motion.span
+                      className="size-4 rounded-full border-2 border-border border-t-foreground"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
+                    />
+                  ) : (
+                    <span className="size-4 rounded-full border border-border" />
+                  )}
+                </span>
+                <motion.span
+                  className={`${line} h-1.5`}
+                  animate={{
+                    width: after ? ["64%", "50%", "42%"][row] : "0%",
+                    opacity: ticked || running ? 1 : 0.5,
+                  }}
+                  transition={change}
+                />
+              </div>
+            );
+          })}
+        </motion.div>
         <motion.span
-          className="mt-1 h-5 w-16 rounded-full border border-border"
-          animate={{ opacity: after ? 1 : 0 }}
-          transition={{ ...change, delay: after ? 0.5 : 0 }}
+          className="block h-5 w-16 rounded-full border border-border"
+          animate={{ opacity: after ? 1 : 0, marginTop: polished ? 10 : 20 }}
+          transition={change}
         />
       </motion.div>
     </div>
@@ -177,7 +247,8 @@ const exchanges: {
   mine: string;
   note: string;
   at: string;
-  Screen: (props: { after: boolean }) => ReactNode;
+  extra?: number;
+  Screen: (props: Phase) => ReactNode;
 }[] = [
   {
     id: "pricing",
@@ -191,7 +262,7 @@ const exchanges: {
     id: "dark",
     theirs: "Dark mode is in. I inverted the palette and adjusted the greys.",
     mine: "That is a filter, not dark mode. Every colour needs its own dark value from the first commit.",
-    note: "Borders are glowing",
+    note: "Cards need a hairline",
     at: "right-4 bottom-5",
     Screen: DarkMode,
   },
@@ -206,9 +277,10 @@ const exchanges: {
   {
     id: "loading",
     theirs: "Added a loading spinner while the analysis runs.",
-    mine: "Eleven seconds of spinner reads as broken. Show what it is working through, and let them cancel.",
+    mine: "Eleven seconds of spinner reads as broken. Show a granular list of the actions it is working through, and let them cancel.",
     note: "Tighten these gaps",
-    at: "right-4 top-4",
+    at: "right-4 top-1/2 -translate-y-1/2",
+    extra: 3200,
     Screen: Loading,
   },
 ];
@@ -271,7 +343,7 @@ export function DirectionChat() {
 
   const timings = useMemo(
     () =>
-      exchanges.map(({ theirs, mine }) => {
+      exchanges.map(({ theirs, mine, extra = 0 }) => {
         const streamEnd = THINK_MS + theirs.length * AI_MS_PER_CHAR;
         const typeStart = streamEnd + GAP_MS;
         const typed = cadence(mine);
@@ -285,7 +357,8 @@ export function DirectionChat() {
           workStart,
           changeAt,
           noteAt,
-          total: noteAt + HOLD_MS,
+          polishAt: noteAt + POLISH_MS,
+          total: noteAt + POLISH_MS + HOLD_MS + extra,
         };
       }),
     [],
@@ -335,6 +408,7 @@ export function DirectionChat() {
   const working = !done && elapsed >= step.workStart && elapsed < step.changeAt;
   const after = done || elapsed >= step.changeAt;
   const note = done || elapsed >= step.noteAt;
+  const polished = done || elapsed >= step.polishAt;
   const progress = done ? 1 : Math.min(1, elapsed / step.total);
   const { Screen } = exchange;
 
@@ -395,7 +469,7 @@ export function DirectionChat() {
 
         {/* Right: the screen it changes, and the note pinned onto it. */}
         <div className={`${dottedCanvas} relative flex items-center justify-center p-6`}>
-          <Screen after={after} />
+          <Screen after={after} polished={polished} since={elapsed - step.changeAt} />
           <motion.span
             className={`absolute ${exchange.at} flex items-center gap-2 whitespace-nowrap rounded-full bg-background px-3 py-1.5 text-xs shadow-md`}
             initial={false}
