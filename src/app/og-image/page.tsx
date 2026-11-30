@@ -22,7 +22,7 @@ export default function OgImagePage() {
           {FULL_NAME}
         </h1>
         <p className="relative text-[28px] font-semibold text-muted-foreground mt-3 tracking-tight">
-          <Highlighter color="var(--highlight)" delay={0} className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
+          <Highlighter color="var(--highlight)" delay={0} padding={[4, 16]} className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
         </p>
       </div>
 
@@ -30,9 +30,9 @@ export default function OgImagePage() {
           stretched over everything right of the name and only just bleeds off,
           so the pieces spread into the room; the bust stays the size it was. */}
       <div className="absolute inset-y-0 left-[420px] w-[800px]">
-        {/* A still can't show the build, so two pieces stay mid-wireframe. */}
+        {/* A still can't show the build: Rankdat as a bare wireframe, Stay caught mid-build. */}
         <HeroStage
-          wireframes={["rankdat", "donotstay-panel"]}
+          stills={{ rankdat: "lofi", "donotstay-panel": "wire" }}
           sceneClassName="inset-0 aspect-auto w-auto"
           portraitClassName="left-[15%] w-[75.6%]"
         />

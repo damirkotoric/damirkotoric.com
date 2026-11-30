@@ -132,6 +132,9 @@ const PIECES: Piece[] = [
 const SHADOW = "shadow-lg lg:shadow-layered";
 const FRAME = cn("overflow-hidden border border-border bg-card", SHADOW);
 
+/** "lofi": the bare wireframe. "wire": the wireframe laid over the product, mid-build. */
+type BuildStage = "lofi" | "wire";
+
 type PieceState = {
   /** False for visitors who prefer reduced motion: stills, no drift. */
   animated: boolean;
@@ -139,13 +142,13 @@ type PieceState = {
   playing: boolean;
   /** Seconds before the loop first starts, so the pieces build in turn. */
   delay: number;
-  /** Stills only: show the wireframe stage of the build instead of the finished product. */
-  wireframe?: boolean;
+  /** Stills only: show a stage of the build instead of the finished product. */
+  still?: BuildStage;
 };
 
 // Each loop opens on an empty canvas, draws the layout as a wireframe,
 // resolves into the product, runs, and then plays back to empty.
-function PieceMedia({ piece, animated, playing, delay, wireframe }: { piece: Piece } & PieceState) {
+function PieceMedia({ piece, animated, playing, delay, still }: { piece: Piece } & PieceState) {
   const videoRef = useRef<HTMLVideoElement>(null);
   // The theme is only known in the browser. Until the page has hydrated the
   // loop has no source, so the markup matches the server's and a dark-mode
@@ -195,7 +198,7 @@ function PieceMedia({ piece, animated, playing, delay, wireframe }: { piece: Pie
   }
   return (
     <Image
-      src={`/images/hero/${file}${wireframe ? "-wire" : ""}.avif`}
+      src={`/images/hero/${file}${still ? `-${still}` : ""}.avif`}
       width={piece.width}
       height={piece.height}
       alt={piece.alt}
@@ -245,7 +248,7 @@ function FloatingPiece({
   pointerY,
   animated,
   playing,
-  wireframe,
+  still,
 }: {
   piece: Piece;
   /** Position and width in this scene, as shares of it. */
@@ -282,7 +285,7 @@ function FloatingPiece({
               : { duration: 0 }
           }
         >
-          <PieceFrame piece={piece} animated={animated} playing={playing} wireframe={wireframe} delay={0.5 + index * 0.45} />
+          <PieceFrame piece={piece} animated={animated} playing={playing} still={still} delay={0.5 + index * 0.45} />
         </motion.div>
       </motion.div>
     </motion.div>
@@ -293,8 +296,8 @@ type HeroStageProps = {
   className?: string;
   /** Mobile is its own scene, sized by its width: fewer, larger pieces and no parallax. */
   variant?: "large" | "mobile";
-  /** Pieces whose still shows the wireframe stage, so a still image carries both looks. */
-  wireframes?: readonly string[];
+  /** Pieces whose still shows a stage of the build, so a still image carries both looks. */
+  stills?: Readonly<Record<string, BuildStage>>;
   /** Overrides the scene box, e.g. to fill a wide share image. */
   sceneClassName?: string;
   /** Overrides the portrait's placement, e.g. a larger bust on the share image. */
@@ -308,7 +311,7 @@ type HeroStageProps = {
  * with a cursor, shift against it by depth. Everything is placed in shares
  * of one scene box, so the composition scales as a unit.
  */
-export function HeroStage({ className, variant = "large", wireframes, sceneClassName, portraitClassName }: HeroStageProps) {
+export function HeroStage({ className, variant = "large", stills, sceneClassName, portraitClassName }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const playing = useInView(stageRef, { margin: "20% 0px" });
   const prefersReducedMotion = useReducedMotion();
@@ -367,7 +370,7 @@ export function HeroStage({ className, variant = "large", wireframes, sceneClass
             pointerY={pointerY}
             animated={animated}
             playing={playing}
-            wireframe={wireframes?.includes(piece.id)}
+            still={stills?.[piece.id]}
           />
         ))}
         <LivePortrait
