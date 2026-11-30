@@ -30,9 +30,9 @@ export default function OgImagePage() {
           stretched over everything right of the name and only just bleeds off,
           so the pieces spread into the room; the bust stays the size it was. */}
       <div className="absolute inset-y-0 left-[420px] w-[800px]">
-        {/* A still can't show the build, so two pieces stay mid-wireframe. */}
+        {/* A still can't show the build: Rankdat is caught mid-build, Stay as a bare wireframe. */}
         <HeroStage
-          wireframes={["rankdat", "donotstay-panel"]}
+          stills={{ rankdat: "wire", "donotstay-panel": "lofi" }}
           sceneClassName="inset-0 aspect-auto w-auto"
           portraitClassName="left-[15%] w-[75.6%]"
         />
