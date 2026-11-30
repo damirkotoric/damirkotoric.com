@@ -115,7 +115,7 @@ export default function HomePage() {
                     <span className="mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                       €35M uplift at Booking.com
                     </span>
-                    <h1 className="mb-3 text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">
+                    <h1 className="mb-3 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">
                       {FULL_NAME}
                     </h1>
                     <p className="relative mb-3 text-2xl font-semibold text-muted-foreground sm:text-[28px]">

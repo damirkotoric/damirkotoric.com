@@ -246,7 +246,7 @@ export default function DetailsPage() {
             </Link>
             <span className="opacity-50">/</span>
           </nav>
-          <h1 className="mb-5 max-w-[900px] text-5xl font-black leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
+          <h1 className="mb-5 max-w-[900px] text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
             {TITLE}
           </h1>
           <p className="max-w-[560px] text-lg leading-relaxed text-pretty">{DESCRIPTION}</p>
@@ -275,7 +275,7 @@ export default function DetailsPage() {
                   <div className="mb-10 flex min-h-[48vh] items-center justify-center overflow-hidden rounded-lg bg-muted">
                     {detail.media}
                   </div>
-                  <h2 className="mb-6 max-w-[720px] text-3xl font-bold leading-tight tracking-tight text-balance lg:text-4xl">
+                  <h2 className="mb-6 max-w-[720px] font-display text-3xl font-bold leading-tight tracking-tight text-balance lg:text-4xl">
                     {detail.title}
                   </h2>
                   <dl className="grid max-w-[900px] grid-cols-1 gap-8 sm:grid-cols-2">

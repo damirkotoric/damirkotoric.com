@@ -30,6 +30,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { ScoreGauge } from "@/components/score-gauge";
 import { ThemedImage } from "@/components/themed-image";
+import { CommentPin } from "@/components/comment-pin";
+import { dottedCanvas } from "@/lib/utils";
 
 // How a project runs, as ten short animated slides. Slides 1 to 7 are drawn in code and
 // illustrate the process. Slides 8 to 10 show Beamy, a product I designed and built.
@@ -332,9 +334,6 @@ const boardColumns = [
     ],
   },
 ];
-
-const dottedCanvas =
-  "bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-[size:14px_14px]";
 
 function AnalysisBoard() {
   const still = useStill();
@@ -639,9 +638,9 @@ function Comment({
 }) {
   const still = useStill();
   return (
-    // `className` places the centre of the avatar pin, not the corner of the comment.
-    <motion.div
-      className={`absolute z-10 flex -translate-x-3.5 -translate-y-3.5 items-start gap-1.5 ${className}`}
+    <CommentPin
+      text={text}
+      className={className}
       initial={{ opacity: 0, scale: 0.6 }}
       animate={{ opacity: [0, 1, 1, 0], scale: [0.6, 1, 1, 0.9] }}
       transition={timing(still, {
@@ -649,19 +648,7 @@ function Comment({
         duration: 2.1,
         times: [0, 0.12, 0.85, 1],
       })}
-    >
-      <Image
-        src={`${DIR}/damir-avatar.webp`}
-        alt=""
-        width={192}
-        height={192}
-        className="size-7 shrink-0 rounded-full rounded-bl-none border border-background shadow-layered"
-      />
-      {/* On a dark wireframe a background-coloured comment disappears into it, so it takes the highlight colour there. */}
-      <span className="rounded-lg rounded-tl-none border border-border bg-background px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shadow-layered dark:border-transparent dark:bg-highlight dark:text-highlight-foreground">
-        {text}
-      </span>
-    </motion.div>
+    />
   );
 }
 

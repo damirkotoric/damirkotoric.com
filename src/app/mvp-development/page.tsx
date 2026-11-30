@@ -187,7 +187,7 @@ export default function MvpDevelopmentPage() {
                 </Link>
                 <span className="opacity-50">/</span>
               </nav>
-              <h1 className="mb-5 text-5xl font-black leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
+              <h1 className="mb-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
                 {HEADLINE}
               </h1>
               <p className="mb-8 max-w-[520px] text-lg leading-relaxed text-pretty">
@@ -340,7 +340,7 @@ export default function MvpDevelopmentPage() {
         {/* Design quality */}
         <section className={`${gutter} pt-8 lg:pt-16`}>
           <div className="max-w-[640px]">
-            <h2 className="mb-4 text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
+            <h2 className="mb-4 font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
               Your MVP looks like a funded company&apos;s product
             </h2>
             <p className="text-lg leading-relaxed text-pretty">

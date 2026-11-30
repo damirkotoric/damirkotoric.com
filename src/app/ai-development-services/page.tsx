@@ -8,6 +8,7 @@ import { Testimonial } from "@/components/testimonial";
 import { getTestimonialByName } from "@/data/testimonials";
 import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { HeroShowreel } from "@/components/hero-showreel";
+import { DirectionChat } from "./direction-chat";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
@@ -33,23 +34,23 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
 });
 
-// The argument: the model is commodity, the interface around it is not.
-const failures = [
+// The argument: everyone has the same models, so judgment is what is scarce.
+const shortfalls = [
   {
-    heading: "What it does while it thinks",
-    body: "A spinner for eleven seconds reads as broken. The wait has to show progress, stay interruptible, and give people something to do while it runs.",
+    heading: "AI has no taste",
+    body: "Left alone it makes slop, and slop is recognisable. My products look handcrafted, and almost none of it was typed by hand.",
   },
   {
-    heading: "What happens when it is wrong",
-    body: "It will be wrong. The question is whether someone can see that it is wrong, correct it in one step, and keep their work. Most AI features have no answer here.",
+    heading: "AI builds what you asked for, not what you need",
+    body: "It takes the brief literally. I can usually tell you which part of yours is the problem before it gets built.",
   },
   {
-    heading: "How much it costs per use",
-    body: "Token cost is a product decision, not an infrastructure one. Which model runs where, what gets cached and what never reaches the API at all is designed, not discovered in the first invoice.",
+    heading: "AI cannot see the whole product",
+    body: "It works on the file in front of it. It does not know this screen contradicts last week's, or that iOS drifted from web.",
   },
   {
-    heading: "Whether anyone trusts the output",
-    body: "People need to see where an answer came from before they will act on it. Citations, confidence and the option to look at the source are interface work, not model work.",
+    heading: "AI never says no",
+    body: "Ask for a bad idea and you get a well-built bad idea. Saying so is the part clients mention most.",
   },
 ];
 
@@ -89,21 +90,21 @@ const steps = [
   },
 ];
 
-const faqs = [
-  {
-    question: "Is this AI integration or AI development?",
-    answer:
-      "Integration: adding AI to a product that already exists. AI development usually also covers building a product from nothing, and that work lives on the MVP page.",
-  },
+const faqs: {
+  question: string;
+  answer: string;
+  action?: { href: string; label: string };
+}[] = [
   {
     question: "Can you add AI to a product we already have?",
     answer:
-      "That is most of this work. I build the feature into your existing codebase and match what is already there, rather than bolting a separate tool onto the side of it.",
+      "That is most of this work. I build the feature into your existing codebase and match what is already there, rather than bolting a separate tool onto the side of it. You keep your stack, your design system and your release process.",
   },
   {
-    question: "We want a whole new product, not a feature.",
+    question: "What if we need the whole product built, not just the AI part?",
     answer:
-      "Then start on the MVP page. Same person, same price floor, different shape of project.",
+      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and takes longer, so it has its own page.",
+    action: { href: "/mvp-development", label: "See MVP development" },
   },
   {
     question: "Do you do the design as well as the engineering?",
@@ -150,7 +151,10 @@ const structuredData = {
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.action ? `${faq.answer} ${faq.action.label}.` : faq.answer,
+        },
       })),
     },
   ],
@@ -181,7 +185,7 @@ export default function AiDevelopmentServicesPage() {
           <div className="max-w-[600px]">
             <HeroContent>
               <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Link href="/" className="flex items-center gap-2 transition hover:text-foreground">
+                <Link href="/" className="flex items-center gap-2 font-medium transition hover:text-foreground">
                   <Avatar size="sm">
                     <AvatarImage
                       src="/images/damir-contact.jpg"
@@ -194,7 +198,7 @@ export default function AiDevelopmentServicesPage() {
                 </Link>
                 <span className="opacity-50">/</span>
               </nav>
-              <h1 className="mb-5 text-5xl font-black leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
+              <h1 className="mb-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
                 {HEADLINE}
               </h1>
               <p className="mb-8 max-w-[560px] text-lg leading-relaxed text-pretty">
@@ -221,30 +225,33 @@ export default function AiDevelopmentServicesPage() {
         {/* The argument */}
         <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
           <h2 className={sectionLabel}>The hard part</h2>
-          <div className="mb-16 max-w-[680px] lg:mb-24">
-            <p className="text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
+          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-20">
+            <div className="max-w-[560px]">
+            <p className="font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
               The model is the easy part.
             </p>
             <p className="mt-6 text-lg leading-relaxed text-pretty">
-              Everyone can call the same APIs. What separates an AI feature
-              people use from one they try once is everything wrapped around the
-              call, and almost all of it is design work with engineering
-              consequences.
+              Everyone has the same models now, and most of what comes out
+              looks like it. What is scarce is the judgment around them.
             </p>
-          </div>
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-14">
-            {failures.map((item) => (
-              <div key={item.heading} className="max-w-[520px]">
-                <h3 className="mb-3 text-xl font-bold tracking-tight">{item.heading}</h3>
-                <p className="leading-relaxed text-pretty text-muted-foreground">{item.body}</p>
+              <div className="mt-14 flex flex-col gap-10">
+                {shortfalls.map((item) => (
+                  <div key={item.heading}>
+                    <h3 className="mb-2 text-xl font-bold tracking-tight">{item.heading}</h3>
+                    <p className="leading-relaxed text-pretty text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+            <DirectionChat />
           </div>
         </section>
 
         {/* Proof */}
         <section className={`${gutter} py-24 lg:py-40`}>
-          <h2 className={sectionLabel}>Not new to this</h2>
+          <h2 className={sectionLabel}>Track record</h2>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
             {outcomes.map((outcome) => (
               <div key={outcome.number}>
@@ -328,7 +335,21 @@ export default function AiDevelopmentServicesPage() {
             {faqs.map((faq) => (
               <div key={faq.question} className="max-w-[520px]">
                 <dt className="mb-2 text-xl font-bold tracking-tight">{faq.question}</dt>
-                <dd className="leading-relaxed text-pretty text-muted-foreground">{faq.answer}</dd>
+                <dd className="leading-relaxed text-pretty text-muted-foreground">
+                  {faq.answer}
+                  {faq.action && (
+                    <>
+                      {" "}
+                      <Link
+                        href={faq.action.href}
+                        className="text-foreground underline transition-colors hover:text-muted-foreground"
+                      >
+                        {faq.action.label}
+                      </Link>
+                      .
+                    </>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
