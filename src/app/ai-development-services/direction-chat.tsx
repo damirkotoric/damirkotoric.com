@@ -252,11 +252,6 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
             );
           })}
         </motion.div>
-        <motion.span
-          className="block h-5 w-16 rounded-full border border-border"
-          animate={{ opacity: after ? 1 : 0, marginTop: polished ? 10 : 20 }}
-          transition={change}
-        />
       </motion.div>
     </div>
   );
@@ -296,7 +291,7 @@ const exchanges: {
   {
     id: "loading",
     theirs: "Added a loading spinner while the analysis runs.",
-    mine: "Eleven seconds of spinner reads as broken. Show a granular list of the actions it is working through, and let them cancel.",
+    mine: "Eleven seconds of spinner reads as broken. Show a granular list of the actions it is working through.",
     note: "Tighten these gaps",
     extra: 3200,
     Screen: Loading,
@@ -431,7 +426,7 @@ export function DirectionChat() {
   const { Screen } = exchange;
 
   return (
-    <figure className="lg:sticky lg:top-1/2 lg:-translate-y-1/2">
+    <figure className="w-full">
       <ul className="sr-only">
         {exchanges.map(({ id, theirs: said, mine: replied, note: pinned }) => (
           <li key={id}>
