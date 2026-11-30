@@ -275,7 +275,7 @@ export default function DetailsPage() {
                   <div className="mb-10 flex min-h-[48vh] items-center justify-center overflow-hidden rounded-lg bg-muted">
                     {detail.media}
                   </div>
-                  <h2 className="mb-6 max-w-[720px] text-3xl font-bold leading-tight tracking-tight text-balance lg:text-4xl">
+                  <h2 className="mb-6 max-w-[720px] font-display text-3xl font-bold leading-tight tracking-tight text-balance lg:text-4xl">
                     {detail.title}
                   </h2>
                   <dl className="grid max-w-[900px] grid-cols-1 gap-8 sm:grid-cols-2">
