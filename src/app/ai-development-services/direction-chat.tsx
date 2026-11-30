@@ -1,29 +1,32 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { Pause, Play } from "@phosphor-icons/react/dist/ssr";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 
 /**
- * Build-session corrections, one exchange at a time.
+ * Build-session corrections, played one exchange at a time.
  *
- * It carries the section's argument better than a diagram of it: the model
- * produces something reasonable every time, and the value added is the note
- * that follows. Wording is drawn from real sessions and tightened for someone
- * with no context, so it is labelled as a recreation.
+ * The states mirror a real session: the model thinks, streams its reply in
+ * word chunks, then the correction is typed out at human speed. Everything is
+ * derived from a single clock, so the progress bar cannot drift from the text
+ * and pausing freezes the two together.
  */
 
 const AVATAR = "/images/mvp-montage/damir-avatar.webp";
-const SLIDE_MS = 9000;
 
-const exchanges: { id: string; theirs: string; mine: string; ms?: number }[] = [
+const THINK_MS = 1000;
+const AI_MS_PER_CHAR = 9;
+const GAP_MS = 550;
+const HOLD_MS = 2800;
+
+const exchanges: { id: string; theirs: string; mine: string }[] = [
   {
     id: "shadow",
     theirs: "Added the three feature cards. Each one has an icon, a heading and a drop shadow.",
     mine: "The shadow should just be a shadow. Only the things you can click get the lighter one, so it says hey, I'm interactive. Call it interactive shadow and put it in the tokens, so we stop deciding this per component.",
-    ms: 10500,
   },
   {
     id: "dark",
@@ -49,7 +52,6 @@ const exchanges: { id: string; theirs: string; mine: string; ms?: number }[] = [
     id: "drift",
     theirs: "Shipped the iOS build with the new settings screen.",
     mine: "It drifted from web two sprints ago. The spacing scale is different and the switch is a different shape. Same tokens on both, or it is not a design system, it is two apps that look similar.",
-    ms: 10500,
   },
   {
     id: "loading",
@@ -73,78 +75,149 @@ const exchanges: { id: string; theirs: string; mine: string; ms?: number }[] = [
   },
 ];
 
-const thread: Variants = {
-  hide: { opacity: 0, transition: { duration: 0.3 } },
-  show: { opacity: 1, transition: { staggerChildren: 0.9, delayChildren: 0.15 } },
-};
+/**
+ * Per-character timings for the typed message. A fixed interval reads as a
+ * machine, so each key gets a little weight of its own: spaces take longer,
+ * punctuation buys a beat, and a deterministic wobble keeps it off the
+ * metronome without needing randomness that would differ between renders.
+ */
+function cadence(text: string) {
+  const stops: number[] = [];
+  let clock = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const previous = text[i - 1];
+    let step = 22;
+    if (text[i] === " ") step = 34;
+    if (previous === ",") step = 95;
+    if (previous === ".") step = 180;
+    step *= 0.75 + 0.5 * (((i * 2654435761) % 97) / 97);
+    clock += step;
+    stops.push(clock);
+  }
+  return { stops, total: clock };
+}
 
-const bubble: Variants = {
-  hide: { opacity: 0, y: 12, scale: 0.97 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: "easeOut" } },
-};
+/** Never reveal half a word: the model streams in chunks, not letters. */
+function toWordBoundary(text: string, count: number) {
+  if (count >= text.length) return text.length;
+  if (count <= 0) return 0;
+  const space = text.lastIndexOf(" ", count);
+  return space <= 0 ? 0 : space;
+}
 
 export function DirectionChat() {
   const reduced = useReducedMotion();
-  const [{ index, stamp }, setShown] = useState({ index: 0, stamp: 0 });
+  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const playing = !paused && !reduced;
-  const duration = exchanges[index].ms ?? SLIDE_MS;
-  const show = (next: number) => setShown({ index: next, stamp: stamp + 1 });
+
+  const timings = useMemo(
+    () =>
+      exchanges.map(({ theirs, mine }) => {
+        const think = THINK_MS;
+        const stream = theirs.length * AI_MS_PER_CHAR;
+        const typed = cadence(mine);
+        return {
+          think,
+          streamEnd: think + stream,
+          typeStart: think + stream + GAP_MS,
+          stops: typed.stops,
+          total: think + stream + GAP_MS + typed.total + HOLD_MS,
+        };
+      }),
+    [],
+  );
+
+  const step = timings[index];
+  const show = (next: number) => {
+    setIndex(next);
+    setElapsed(0);
+  };
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(
-      () => setShown({ index: (index + 1) % exchanges.length, stamp: stamp + 1 }),
-      duration,
-    );
-    return () => clearTimeout(timer);
-  }, [playing, index, stamp, duration]);
+    let frame = 0;
+    let origin: number | null = null;
+    const tick = (now: number) => {
+      if (origin === null) origin = now;
+      const next = now - origin;
+      if (next >= step.total) {
+        setIndex((current) => (current + 1) % exchanges.length);
+        setElapsed(0);
+        return;
+      }
+      setElapsed(next);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, index, step.total]);
+
+  const exchange = exchanges[index];
+  const done = reduced || paused;
+  const thinking = !done && elapsed < step.think;
+  const theirs = done
+    ? exchange.theirs
+    : exchange.theirs.slice(
+        0,
+        toWordBoundary(
+          exchange.theirs,
+          Math.round(((elapsed - step.think) / (step.streamEnd - step.think)) * exchange.theirs.length),
+        ),
+      );
+  const typed = done ? exchange.mine.length : countTyped(step.stops, elapsed - step.typeStart);
+  const mine = done ? exchange.mine : exchange.mine.slice(0, typed);
+  const typing = !done && typed > 0 && typed < exchange.mine.length;
+  const caret = typing && Math.floor(elapsed / 500) % 2 === 0;
+  const progress = done ? 1 : Math.min(1, elapsed / step.total);
 
   return (
     <figure className="lg:sticky lg:top-24">
-      <div className="relative flex h-[340px] items-center sm:h-[300px]">
-        {exchanges.map((exchange, position) => (
-          <motion.div
-            key={exchange.id}
-            aria-hidden="true"
-            variants={thread}
-            initial={false}
-            animate={position === index ? "show" : "hide"}
-            className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-3"
-          >
-            {position === index && (
-              <Fragment key={stamp}>
-                <motion.p
-                  variants={bubble}
-                  className="max-w-[86%] self-start rounded-2xl rounded-bl-sm border border-border bg-background px-4 py-2.5 text-sm leading-relaxed"
-                >
-                  {exchange.theirs}
-                </motion.p>
-                <motion.div variants={bubble} className="flex max-w-[94%] items-end gap-2.5 self-end">
-                  <p className="rounded-2xl rounded-br-sm bg-foreground px-4 py-2.5 text-sm leading-relaxed text-background">
-                    {exchange.mine}
-                  </p>
-                  <Image
-                    src={AVATAR}
-                    alt=""
-                    width={192}
-                    height={192}
-                    className="size-8 shrink-0 rounded-full"
-                  />
-                </motion.div>
-              </Fragment>
-            )}
-          </motion.div>
+      <ul className="sr-only">
+        {exchanges.map(({ id, theirs: said, mine: replied }) => (
+          <li key={id}>
+            <span>{said}</span> <span>{replied}</span>
+          </li>
         ))}
+      </ul>
+
+      <div aria-hidden="true" className="flex h-[360px] flex-col items-start gap-3 sm:h-[320px]">
+        <div className="max-w-[86%] rounded-2xl rounded-bl-sm border border-border bg-background px-4 py-2.5 text-sm leading-relaxed">
+          {thinking ? (
+            <span className="flex h-5 items-center gap-1">
+              {[0, 1, 2].map((dot) => (
+                <span
+                  key={dot}
+                  className={`size-1.5 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
+                />
+              ))}
+            </span>
+          ) : (
+            theirs
+          )}
+        </div>
+
+        {(mine.length > 0 || done) && (
+          <div className="flex max-w-[94%] items-end gap-2.5 self-end">
+            <p className="rounded-2xl rounded-br-sm bg-foreground px-4 py-2.5 text-sm leading-relaxed text-background">
+              {mine}
+              <span
+                className={`ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.15em] bg-background ${caret ? "opacity-100" : "opacity-0"}`}
+              />
+            </p>
+            <Image src={AVATAR} alt="" width={192} height={192} className="size-8 shrink-0 rounded-full" />
+          </div>
+        )}
       </div>
 
       <div className="mt-6 flex items-center gap-3">
         <div className="flex items-center rounded-full bg-background px-3 py-1.5">
-          {exchanges.map((exchange, position) => (
+          {exchanges.map(({ id, theirs: said }, position) => (
             <button
-              key={exchange.id}
+              key={id}
               type="button"
-              aria-label={exchange.theirs}
+              aria-label={said}
               aria-current={position === index}
               onClick={() => show(position)}
               className="group cursor-pointer rounded-full p-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -153,12 +226,9 @@ export function DirectionChat() {
                 className={`relative block h-2 overflow-hidden rounded-full bg-muted-foreground/40 transition-[width,background-color] duration-300 ${position === index ? "w-10" : "w-2 group-hover:bg-foreground"}`}
               >
                 {position === index && (
-                  <motion.span
-                    key={String(playing) + stamp}
+                  <span
                     className="absolute inset-0 origin-left rounded-full bg-foreground"
-                    initial={{ scaleX: playing ? 0 : 1 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: playing ? duration / 1000 : 0, ease: "linear" }}
+                    style={{ transform: `scaleX(${progress})` }}
                   />
                 )}
               </span>
@@ -170,10 +240,7 @@ export function DirectionChat() {
           size="icon"
           className="rounded-full"
           aria-label={paused ? "Play" : "Pause"}
-          onClick={() => {
-            setPaused(!paused);
-            show(index);
-          }}
+          onClick={() => setPaused(!paused)}
         >
           {paused ? <Play weight="fill" /> : <Pause weight="fill" />}
         </Button>
@@ -183,4 +250,16 @@ export function DirectionChat() {
       </div>
     </figure>
   );
+}
+
+function countTyped(stops: number[], since: number) {
+  if (since <= 0) return 0;
+  let low = 0;
+  let high = stops.length;
+  while (low < high) {
+    const mid = (low + high) >> 1;
+    if (stops[mid] <= since) low = mid + 1;
+    else high = mid;
+  }
+  return low;
 }
