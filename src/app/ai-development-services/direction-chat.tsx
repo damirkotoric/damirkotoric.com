@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Pause, Play } from "@phosphor-icons/react/dist/ssr";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
+import { CommentPin } from "@/components/comment-pin";
 import { dottedCanvas } from "@/lib/utils";
 
 /**
@@ -37,16 +38,29 @@ const line = "rounded-full bg-muted-foreground/25";
 const panel = "rounded-xl border border-border bg-background";
 
 /** Two beats of change: what the chat asked for, then what the pinned note asked for. */
-type Phase = { after: boolean; polished: boolean; since: number };
+type Phase = {
+  after: boolean;
+  polished: boolean;
+  since: number;
+  note: string;
+  pinned: boolean;
+};
+
+/** The note holds on screen until the slide ends, so the caller owns its timing. */
+const pin = (pinned: boolean) => ({
+  initial: false as const,
+  animate: pinned ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 },
+  transition: { duration: 0.32, ease },
+});
 
 /** Three tiers because every product has three, against the one thing on sale. */
-function Pricing({ after, polished }: Phase) {
+function Pricing({ after, polished, note, pinned }: Phase) {
   return (
     <div className="flex w-full items-stretch justify-center gap-3">
       {[0, 1, 2].map((tier) => (
         <motion.div
           key={tier}
-          className={`${panel} flex flex-col items-center justify-center gap-2 p-3`}
+          className={`${panel} relative flex flex-col items-center justify-center gap-2 p-3`}
           animate={{
             opacity: after && tier !== 1 ? 0 : 1,
             width: after && tier !== 1 ? 0 : after ? 150 : 86,
@@ -65,6 +79,7 @@ function Pricing({ after, polished }: Phase) {
             animate={{ width: after ? 80 : 40, height: 18, opacity: polished ? 1 : 0.85 }}
             transition={change}
           />
+          {tier === 1 && <CommentPin text={note} className="top-full left-0" {...pin(pinned)} />}
         </motion.div>
       ))}
     </div>
@@ -77,7 +92,7 @@ function Pricing({ after, polished }: Phase) {
  * lands on the same value, so the cards stop being cards and the hierarchy
  * the light theme had is gone.
  */
-function DarkMode({ after, polished }: Phase) {
+function DarkMode({ after, polished, note, pinned }: Phase) {
   const flat = "rgba(255,255,255,0.04)";
   const lifted = "rgba(255,255,255,0.10)";
   const hairline = "inset 0 0 0 1px rgba(255,255,255,0.16)";
@@ -100,7 +115,7 @@ function DarkMode({ after, polished }: Phase) {
         {[0, 1, 2].map((card) => (
           <motion.div
             key={card}
-            className="flex h-[72px] flex-1 flex-col justify-end gap-1.5 rounded-lg p-2"
+            className="relative flex h-[72px] flex-1 flex-col justify-end gap-1.5 rounded-lg p-2"
             animate={{
               backgroundColor: after ? lifted : flat,
               boxShadow: polished ? hairline : none,
@@ -117,6 +132,7 @@ function DarkMode({ after, polished }: Phase) {
               animate={{ backgroundColor: after ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.12)" }}
               transition={change}
             />
+            {card === 0 && <CommentPin text={note} className="top-full left-full" {...pin(pinned)} />}
           </motion.div>
         ))}
       </div>
@@ -129,7 +145,7 @@ function DarkMode({ after, polished }: Phase) {
  * is not malformed, it is just a centred apology: an icon and a line saying
  * there is nothing here, which the person already knew.
  */
-function EmptyState({ after, polished }: Phase) {
+function EmptyState({ after, polished, note, pinned }: Phase) {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex items-center justify-between">
@@ -137,7 +153,7 @@ function EmptyState({ after, polished }: Phase) {
         <span className="h-5 w-14 rounded-full border border-border" />
       </div>
       <motion.div
-        className={`${panel} flex flex-col items-center justify-center px-4`}
+        className={`${panel} relative flex flex-col items-center justify-center px-4`}
         animate={{ paddingTop: 22, paddingBottom: 22, gap: 8 }}
         transition={change}
       >
@@ -157,6 +173,7 @@ function EmptyState({ after, polished }: Phase) {
           }}
           transition={change}
         />
+        <CommentPin text={note} className="top-full left-[22%]" {...pin(pinned)} />
       </motion.div>
     </div>
   );
@@ -169,7 +186,7 @@ const STEP_MS = 1700;
  * through its steps the way the real thing would: one running, then ticked,
  * then the next.
  */
-function Loading({ after, polished, since }: Phase) {
+function Loading({ after, polished, since, note, pinned }: Phase) {
   const stage = Math.floor(Math.max(0, since) / STEP_MS);
   return (
     <div className="relative flex h-36 w-full items-center justify-center">
@@ -183,7 +200,12 @@ function Loading({ after, polished, since }: Phase) {
         animate={{ opacity: after ? 1 : 0, scale: after ? 1 : 0.97 }}
         transition={change}
       >
-        <motion.div className="flex flex-col" animate={{ gap: polished ? 8 : 22 }} transition={change}>
+        <motion.div
+          className="relative flex flex-col"
+          animate={{ gap: polished ? 8 : 22 }}
+          transition={change}
+        >
+          <CommentPin text={note} className="top-full left-[8%]" {...pin(pinned)} />
           {[0, 1, 2].map((row) => {
             const running = stage === row;
             const ticked = stage > row;
@@ -246,7 +268,6 @@ const exchanges: {
   theirs: string;
   mine: string;
   note: string;
-  at: string;
   extra?: number;
   Screen: (props: Phase) => ReactNode;
 }[] = [
@@ -255,7 +276,6 @@ const exchanges: {
     theirs: "Here is the pricing section. Three tiers, with the middle one marked most popular.",
     mine: "We sell one thing. Three tiers because every product has three is not a reason.",
     note: "Price should be bigger",
-    at: "left-5 top-4",
     Screen: Pricing,
   },
   {
@@ -263,7 +283,6 @@ const exchanges: {
     theirs: "Dark mode is in. I inverted the palette and adjusted the greys.",
     mine: "That is a filter, not dark mode. Every colour needs its own dark value from the first commit.",
     note: "Cards need a hairline",
-    at: "right-4 bottom-5",
     Screen: DarkMode,
   },
   {
@@ -271,7 +290,6 @@ const exchanges: {
     theirs: "Added the empty state for the library.",
     mine: "No items yet is a shrug. Say what goes here and give them the button that makes the first one.",
     note: "More room above this",
-    at: "left-5 bottom-5",
     Screen: EmptyState,
   },
   {
@@ -279,7 +297,6 @@ const exchanges: {
     theirs: "Added a loading spinner while the analysis runs.",
     mine: "Eleven seconds of spinner reads as broken. Show a granular list of the actions it is working through, and let them cancel.",
     note: "Tighten these gaps",
-    at: "right-4 top-1/2 -translate-y-1/2",
     extra: 3200,
     Screen: Loading,
   },
@@ -469,16 +486,13 @@ export function DirectionChat() {
 
         {/* Right: the screen it changes, and the note pinned onto it. */}
         <div className={`${dottedCanvas} relative flex items-center justify-center p-6`}>
-          <Screen after={after} polished={polished} since={elapsed - step.changeAt} />
-          <motion.span
-            className={`absolute ${exchange.at} flex items-center gap-2 whitespace-nowrap rounded-full bg-background px-3 py-1.5 text-xs shadow-md`}
-            initial={false}
-            animate={note ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.9, y: 6 }}
-            transition={{ duration: 0.35, ease }}
-          >
-            <Image src={AVATAR} alt="" width={192} height={192} className="size-5 shrink-0 rounded-full" />
-            {exchange.note}
-          </motion.span>
+          <Screen
+            after={after}
+            polished={polished}
+            since={elapsed - step.changeAt}
+            note={exchange.note}
+            pinned={note}
+          />
         </div>
       </div>
 
