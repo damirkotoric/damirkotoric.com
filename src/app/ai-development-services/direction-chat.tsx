@@ -55,33 +55,37 @@ const pin = (pinned: boolean) => ({
   transition: { duration: 0.32, ease },
 });
 
-/** Three tiers because every product has three, against the one thing on sale. */
-function Pricing({ after, polished, note, pinned }: Phase) {
+/**
+ * A real note from the Beamy build. Every card got the same shadow, when the
+ * shadow is what tells you which one you can press.
+ */
+function Shadow({ after, polished, note, pinned }: Phase) {
+  const radius = ["rounded-sm", "rounded-xl", "rounded-md"];
   return (
-    <div className="flex w-full items-stretch justify-center gap-3">
-      {[0, 1, 2].map((tier) => (
+    <div className="relative flex w-full gap-2.5">
+      {[0, 1, 2].map((card) => (
         <motion.div
-          key={tier}
-          className={`${panel} relative flex flex-col items-center justify-center gap-2 p-3`}
+          key={card}
+          className={`relative flex h-24 flex-1 flex-col justify-end gap-1.5 border border-border bg-background p-2.5 ${polished ? "rounded-xl" : radius[card]}`}
           animate={{
-            opacity: after && tier !== 1 ? 0 : 1,
-            width: after && tier !== 1 ? 0 : after ? 150 : 86,
-            height: after ? 112 : tier === 1 ? 108 : 88,
+            boxShadow: after
+              ? card === 1
+                ? "0 1px 2px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.10)"
+                : "0 0 0 0 rgba(0,0,0,0)"
+              : "0 10px 18px rgba(0,0,0,0.16)",
           }}
           transition={change}
         >
-          <span className={`${line} h-1.5 w-10`} />
-          <motion.span
-            className="rounded-full bg-foreground"
-            animate={{ width: polished ? 104 : after ? 56 : 44, height: polished ? 28 : after ? 16 : 12 }}
-            transition={change}
-          />
-          <motion.span
-            className="rounded-full bg-foreground"
-            animate={{ width: after ? 80 : 40, height: 18, opacity: polished ? 1 : 0.85 }}
-            transition={change}
-          />
-          {tier === 1 && <CommentPin text={note} className="top-1/2 left-[38%]" {...pin(pinned)} />}
+          <span className={`${line} h-1.5 w-2/3`} />
+          <span className={`${line} h-1.5 w-1/2`} />
+          {card === 1 && (
+            <motion.span
+              className="mt-1 h-4 rounded-full bg-foreground"
+              animate={{ width: after ? 44 : 0, opacity: after ? 1 : 0 }}
+              transition={change}
+            />
+          )}
+          {card === 1 && <CommentPin text={note} className="top-full left-[30%]" {...pin(pinned)} />}
         </motion.div>
       ))}
     </div>
@@ -89,54 +93,38 @@ function Pricing({ after, polished, note, pinned }: Phase) {
 }
 
 /**
- * Everything the brief listed, against the one number worth looking at. The
- * model is not wrong here, it built what it was asked for: twelve cards is
- * the literal reading of twelve metrics.
+ * Also from Beamy. The model picked a duration that feels considered and is
+ * just long enough to be a wait.
  */
-function Dashboard({ after, polished, note, pinned }: Phase) {
+function Timing({ after, polished, note, pinned }: Phase) {
+  const seconds = after ? 2 : 3;
   return (
     <div className="relative w-full">
-      <motion.div
-        className="grid grid-cols-4 gap-2"
-        animate={{ opacity: after ? 0 : 1, scale: after ? 0.97 : 1 }}
-        transition={change}
-      >
-        {Array.from({ length: 12 }, (_, tile) => (
-          <div key={tile} className={`${panel} flex flex-col gap-1.5 p-2`}>
-            <span className={`${line} h-1 w-2/3`} />
-            <span className="h-2.5 w-1/2 rounded-full bg-foreground" />
-          </div>
-        ))}
-      </motion.div>
-
-      <motion.div
-        className="absolute inset-0 flex flex-col gap-2"
-        animate={{ opacity: after ? 1 : 0, scale: after ? 1 : 1.03 }}
-        transition={change}
-      >
+      <div className={`${panel} relative h-24 overflow-hidden`}>
         <motion.div
-          className="relative flex flex-col gap-2 p-3"
-          animate={{
-            borderColor: polished ? "transparent" : "var(--color-border)",
-            backgroundColor: polished ? "transparent" : "var(--color-background)",
+          key={`${seconds}-${polished}`}
+          className="absolute inset-y-3 left-3 w-[55%] rounded-lg border border-border bg-muted"
+          initial={{ x: "150%" }}
+          animate={{ x: polished ? ["150%", "0%", "0%"] : ["150%", "-7%", "0%"] }}
+          transition={{
+            duration: seconds,
+            times: polished ? [0, 0.75, 1] : [0, 0.7, 1],
+            ease: polished ? [0.22, 1, 0.36, 1] : "easeOut",
+            repeat: Infinity,
+            repeatDelay: 0.7,
           }}
-          transition={change}
-          style={{ borderWidth: 1, borderRadius: 12, borderStyle: "solid" }}
+        />
+      </div>
+      <div className="mt-2.5 flex items-center gap-2">
+        <motion.span
+          className="rounded-full bg-foreground px-2 py-0.5 text-[10px] font-semibold text-background"
+          animate={{ opacity: 1 }}
         >
-          <span className={`${line} h-1.5 w-20`} />
-          <span className="h-6 w-36 rounded-full bg-foreground" />
-          <CommentPin text={note} className="top-1/2 left-[32%]" {...pin(pinned)} />
-        </motion.div>
-        <div className="grid grid-cols-3 gap-2">
-          {[0, 1, 2].map((tile) => (
-            <div key={tile} className={`${panel} flex flex-col gap-1.5 p-2`}>
-              <span className={`${line} h-1 w-2/3`} />
-              <span className="h-2.5 w-1/2 rounded-full bg-foreground" />
-            </div>
-          ))}
-        </div>
-        <span className={`${line} mt-1 h-1.5 w-24`} />
-      </motion.div>
+          {seconds.toFixed(1)}s
+        </motion.span>
+        <span className={`${line} h-1.5 w-16`} />
+      </div>
+      <CommentPin text={note} className="top-[62%] left-[34%]" {...pin(pinned)} />
     </div>
   );
 }
@@ -257,6 +245,140 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
   );
 }
 
+/** Everything on the page at once, against something you move through. */
+function Carousel({ after, polished, note, pinned }: Phase) {
+  return (
+    <div className="relative w-full">
+      <motion.div
+        className="flex flex-col gap-2"
+        animate={{ opacity: after ? 0 : 1 }}
+        transition={change}
+      >
+        {[0, 1, 2].map((card) => (
+          <div key={card} className={`${panel} flex flex-col gap-1.5 p-2.5`}>
+            <span className={`${line} h-1.5 w-full`} />
+            <span className={`${line} h-1.5 w-2/3`} />
+          </div>
+        ))}
+      </motion.div>
+
+      <motion.div
+        className="absolute inset-0 flex flex-col items-center justify-center gap-3"
+        animate={{ opacity: after ? 1 : 0 }}
+        transition={change}
+      >
+        <div className="flex w-full items-stretch gap-2 overflow-hidden">
+          <motion.div
+            className={`${panel} flex shrink-0 flex-col justify-center gap-2 p-3`}
+            animate={{ width: polished ? "82%" : "100%" }}
+            transition={change}
+          >
+            <span className={`${line} h-1.5 w-5/6`} />
+            <span className={`${line} h-1.5 w-2/3`} />
+            <span className={`${line} h-1.5 w-1/2`} />
+          </motion.div>
+          <motion.div
+            className={`${panel} shrink-0`}
+            animate={{ width: polished ? "16%" : "0%", opacity: polished ? 1 : 0 }}
+            transition={change}
+          />
+        </div>
+        <div className="flex items-center gap-1.5">
+          {[0, 1, 2].map((dot) => (
+            <span
+              key={dot}
+              className={`size-1.5 rounded-full ${dot === 0 ? "bg-foreground" : "bg-muted-foreground/35"}`}
+            />
+          ))}
+        </div>
+      </motion.div>
+      <CommentPin text={note} className="top-[14%] left-[44%]" {...pin(pinned)} />
+    </div>
+  );
+}
+
+/** The same screen on two platforms, built from the same design, drifted apart. */
+function Drift({ after, polished, note, pinned }: Phase) {
+  const rows = [0, 1, 2];
+  return (
+    <div className="relative flex w-full items-start gap-3">
+      {[0, 1].map((platform) => {
+        const phone = platform === 1;
+        return (
+          <motion.div
+            key={platform}
+            className={`${panel} ${phone ? "w-[38%]" : "flex-1"} p-2.5`}
+            animate={{ rowGap: 0 }}
+          >
+            <motion.div
+              className="flex flex-col"
+              animate={{ rowGap: after || !phone ? "10px" : "3px" }}
+              transition={change}
+            >
+              {rows.map((row) => (
+                <motion.div
+                  key={row}
+                  className="flex items-center justify-between gap-2"
+                  animate={{ height: polished ? 18 : phone ? 14 : 18 }}
+                  transition={change}
+                >
+                  <span className={`${line} h-1.5 flex-1`} />
+                  <motion.span
+                    className="shrink-0 border border-border"
+                    animate={{
+                      width: 16,
+                      height: 9,
+                      borderRadius: after || !phone ? 999 : 2,
+                    }}
+                    transition={change}
+                  />
+                </motion.div>
+              ))}
+            </motion.div>
+          </motion.div>
+        );
+      })}
+      <CommentPin text={note} className="top-[78%] left-[20%]" {...pin(pinned)} />
+    </div>
+  );
+}
+
+/** A desktop layout narrowed until it technically fits on a phone. */
+function Thumbs({ after, polished, note, pinned }: Phase) {
+  return (
+    <div className="relative flex w-full justify-center">
+      <div className={`${panel} w-[52%] p-2.5`}>
+        <motion.div
+          className="flex"
+          animate={{ flexDirection: after ? "column" : "row", gap: after ? "8px" : "4px" }}
+          transition={change}
+        >
+          {[0, 1, 2].map((item) => (
+            <motion.div
+              key={item}
+              className="flex flex-1 items-center gap-2 rounded-md border border-border p-1.5"
+              animate={{ flexDirection: after ? "row" : "column" }}
+              transition={change}
+            >
+              <motion.span
+                className="shrink-0 rounded-full bg-foreground"
+                animate={{ width: polished ? 26 : after ? 18 : 9, height: polished ? 26 : after ? 18 : 9 }}
+                transition={change}
+              />
+              <motion.span
+                className={`${line} h-1.5`}
+                animate={{ width: after ? "70%" : "80%" }}
+                transition={change}
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+      <CommentPin text={note} className="top-[70%] left-[26%]" {...pin(pinned)} />
+    </div>
+  );
+}
+
 /* The exchanges ----------------------------------------------------------- */
 
 const exchanges: {
@@ -268,18 +390,18 @@ const exchanges: {
   Screen: (props: Phase) => ReactNode;
 }[] = [
   {
-    id: "pricing",
-    theirs: "Here is the pricing section. Three tiers, with the middle one marked most popular.",
-    mine: "We sell one thing. Three tiers because every product has three is not a reason.",
-    note: "Price should be bigger",
-    Screen: Pricing,
+    id: "shadow",
+    theirs: "Added the three link cards. Each one has a drop shadow.",
+    mine: "The shadow should just be a shadow. It is the interactive elements that need the lighter one, to say hey, I'm interactive. Call it interactive shadow and put it in the tokens.",
+    note: "Same radius on all three",
+    Screen: Shadow,
   },
   {
-    id: "dashboard",
-    theirs: "Dashboard is in. All twelve metrics from the brief, a card each.",
-    mine: "Nobody reads twelve numbers. One of these actually matters. Make that one the page and put the rest behind a link.",
-    note: "Lose the box on the big one",
-    Screen: Dashboard,
+    id: "timing",
+    theirs: "Added the transition between steps. Three seconds, ease out.",
+    mine: "Three seconds is a wait, not a transition. Make it two.",
+    note: "Lose the bounce at the end",
+    Screen: Timing,
   },
   {
     id: "empty",
@@ -295,6 +417,27 @@ const exchanges: {
     note: "Tighten these gaps",
     extra: 3200,
     Screen: Loading,
+  },
+  {
+    id: "carousel",
+    theirs: "All eleven testimonials are stacked down the page.",
+    mine: "Make this an interactive carousel.",
+    note: "Peek the next one",
+    Screen: Carousel,
+  },
+  {
+    id: "drift",
+    theirs: "Shipped the iOS settings screen.",
+    mine: "It drifted from web. Different spacing scale, different switch shape. Same tokens on both, or it is two apps that look similar.",
+    note: "Match the row heights too",
+    Screen: Drift,
+  },
+  {
+    id: "thumbs",
+    theirs: "Mobile layout is in. The columns narrow down at 390.",
+    mine: "That is the desktop squeezed. Nobody is hitting a target that size with a thumb.",
+    note: "44 minimum on the tap targets",
+    Screen: Thumbs,
   },
 ];
 
