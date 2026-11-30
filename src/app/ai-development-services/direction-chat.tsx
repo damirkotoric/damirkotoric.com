@@ -46,12 +46,12 @@ const exchanges: { id: string; theirs: string; mine: string }[] = [
   {
     id: "copy",
     theirs: "Copy is in for the services section.",
-    mine: "This is written for me, not for someone who landed ten seconds ago and owes us nothing. Cut every sentence that explains a decision instead of making a promise.",
+    mine: "This is written for me, not for someone who landed ten seconds ago and owes us nothing. Every line explains our thinking. Not one of them says what they get.",
   },
   {
     id: "drift",
     theirs: "Shipped the iOS build with the new settings screen.",
-    mine: "It drifted from web two sprints ago. The spacing scale is different and the switch is a different shape. Same tokens on both, or it is not a design system, it is two apps that look similar.",
+    mine: "It drifted from web. The spacing scale is different and the switch is a different shape. Same tokens on both, or it is not a design system, it is two apps that look similar.",
   },
   {
     id: "loading",
