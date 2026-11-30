@@ -57,37 +57,48 @@ const pin = (pinned: boolean) => ({
 
 /**
  * A real note from the Beamy build. Every card got the same shadow, when the
- * shadow is what tells you which one you can press.
+ * shadow is what tells you which one you can press. The note that follows
+ * carries the same thought: once elevation marks the interactive card, the
+ * others do not need an outline to be read as cards.
  */
 function Shadow({ after, polished, note, pinned }: Phase) {
-  const radius = ["rounded-sm", "rounded-xl", "rounded-md"];
+  const lifted = "0 1px 2px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.10)";
+  const heavy = "0 10px 18px rgba(0,0,0,0.16)";
+  const none = "0 0 0 0 rgba(0,0,0,0)";
   return (
     <div className="relative flex w-full gap-2.5">
-      {[0, 1, 2].map((card) => (
-        <motion.div
-          key={card}
-          className={`relative flex h-24 flex-1 flex-col justify-end gap-1.5 border border-border bg-background p-2.5 ${polished ? "rounded-xl" : radius[card]}`}
-          animate={{
-            boxShadow: after
-              ? card === 1
-                ? "0 1px 2px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.10)"
-                : "0 0 0 0 rgba(0,0,0,0)"
-              : "0 10px 18px rgba(0,0,0,0.16)",
-          }}
-          transition={change}
-        >
-          <span className={`${line} h-1.5 w-2/3`} />
-          <span className={`${line} h-1.5 w-1/2`} />
-          {card === 1 && (
-            <motion.span
-              className="mt-1 h-4 rounded-full bg-foreground"
-              animate={{ width: after ? 44 : 0, opacity: after ? 1 : 0 }}
-              transition={change}
-            />
-          )}
-          {card === 1 && <CommentPin text={note} className="top-full left-[30%]" {...pin(pinned)} />}
-        </motion.div>
-      ))}
+      {[0, 1, 2].map((card) => {
+        const interactive = card === 1;
+        return (
+          <motion.div
+            key={card}
+            className="relative flex h-24 flex-1 flex-col justify-end gap-1.5 rounded-xl border p-2.5"
+            animate={{
+              boxShadow: after ? (interactive ? lifted : none) : heavy,
+              borderColor:
+                polished && !interactive ? "transparent" : "var(--color-border)",
+              backgroundColor:
+                polished && !interactive
+                  ? "var(--color-muted)"
+                  : "var(--color-background)",
+            }}
+            transition={change}
+          >
+            <span className={`${line} h-1.5 w-2/3`} />
+            <span className={`${line} h-1.5 w-1/2`} />
+            {interactive && (
+              <motion.span
+                className="mt-1 h-4 rounded-full bg-foreground"
+                animate={{ width: after ? 44 : 0, opacity: after ? 1 : 0 }}
+                transition={change}
+              />
+            )}
+            {interactive && (
+              <CommentPin text={note} className="top-full left-[6%]" {...pin(pinned)} />
+            )}
+          </motion.div>
+        );
+      })}
     </div>
   );
 }
@@ -162,7 +173,7 @@ function EmptyState({ after, polished, note, pinned }: Phase) {
           }}
           transition={change}
         />
-        <CommentPin text={note} className="top-[60%] left-[14%]" {...pin(pinned)} />
+        <CommentPin text={note} className="top-[64%] left-[22%]" {...pin(pinned)} />
       </motion.div>
     </div>
   );
@@ -393,7 +404,7 @@ const exchanges: {
     id: "shadow",
     theirs: "Added the three link cards. Each one has a drop shadow.",
     mine: "The shadow should just be a shadow. It is the interactive elements that need the lighter one, to say hey, I'm interactive. Call it interactive shadow and put it in the tokens.",
-    note: "Same radius on all three",
+    note: "Flat ones need no border",
     Screen: Shadow,
   },
   {
@@ -407,7 +418,7 @@ const exchanges: {
     id: "empty",
     theirs: "Added the empty state for the library.",
     mine: "No items yet tells users nothing. Say what goes here, and put the button that makes the first one right there.",
-    note: "More room above this",
+    note: "Bigger gap here",
     Screen: EmptyState,
   },
   {
