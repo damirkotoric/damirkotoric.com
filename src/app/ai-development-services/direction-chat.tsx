@@ -10,178 +10,162 @@ import { dottedCanvas } from "@/lib/utils";
 /**
  * A build session, replayed one correction at a time.
  *
- * Chat on the left, the thing being changed on the right, the way the work
- * actually happens: the model produces something reasonable, the correction
- * lands, and the screen changes because of it. Each exchange is drawn from a
- * real session and tightened for someone with no context, so it is labelled
- * as a recreation.
+ * Two kinds of direction, which is the point of the section: the call about
+ * what the thing should be, typed into the chat on the left, and the note
+ * about how it looks, pinned straight onto the screen on the right.
  *
- * Every phase is derived from one clock, so the progress bar cannot drift
- * from the text and pausing freezes the lot.
+ * Every phase comes from one clock, so the progress bar cannot drift from
+ * the text and pausing freezes the lot.
  */
 
 const AVATAR = "/images/mvp-montage/damir-avatar.webp";
 
 const THINK_MS = 900;
-const AI_MS_PER_CHAR = 11;
-const GAP_MS = 1500;
-const WORK_MS = 2000;
-const REPLY_MS_PER_CHAR = 11;
-const HOLD_MS = 3600;
+const AI_MS_PER_CHAR = 12;
+const GAP_MS = 1400;
+const WORK_MS = 1600;
+const NOTE_MS = 1400;
+const HOLD_MS = 3400;
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const change = { duration: 0.65, ease };
+const change = { duration: 0.7, ease };
 
-/* The right pane: what the model made, and what it became. ---------------- */
+/* The screen being worked on ---------------------------------------------- */
 
-function Pane({ children }: { children: ReactNode }) {
-  return <div className="flex w-full flex-col gap-2">{children}</div>;
-}
+const line = "rounded-full bg-muted-foreground/25";
+const panel = "rounded-xl border border-border bg-background";
 
-const bar = "rounded-full bg-muted-foreground/25";
-const block = "rounded-lg border border-border bg-background";
-
-/** Four cells that do not line up, against one honest stack. */
-function Stack({ after }: { after: boolean }) {
+/** Three tiers because every product has three, against the one thing on sale. */
+function Pricing({ after }: { after: boolean }) {
   return (
-    <Pane>
-      <div className="grid grid-cols-2 gap-2">
-        {[0, 1, 2, 3].map((cell) => (
-          <motion.div
-            key={cell}
-            className={block}
-            animate={{
-              height: after ? 34 : cell % 2 === 0 ? 62 : 34,
-              width: after ? "100%" : undefined,
-            }}
-            transition={change}
-            style={after ? { gridColumn: "span 2" } : undefined}
-          />
-        ))}
-      </div>
-    </Pane>
-  );
-}
-
-/** A section written around an image nobody has. */
-function Invented({ after }: { after: boolean }) {
-  return (
-    <Pane>
-      <div className={`${bar} h-2 w-1/3`} />
-      <div className={`${bar} h-1.5 w-full`} />
-      <div className={`${bar} h-1.5 w-4/5`} />
-      <motion.div
-        className="mt-1 flex items-center justify-center rounded-lg border border-dashed border-muted-foreground/40 text-[10px] text-muted-foreground"
-        animate={{ height: after ? 0 : 64, opacity: after ? 0 : 1, marginTop: after ? 0 : 4 }}
-        transition={change}
-      >
-        Deal pipeline diagram
-      </motion.div>
-      <div className={`${bar} h-1.5 w-full`} />
-      <div className={`${bar} h-1.5 w-2/3`} />
-    </Pane>
-  );
-}
-
-/** The same label in both themes: hardcoded, then answering to the theme. */
-function Tokens({ after }: { after: boolean }) {
-  return (
-    <div className="flex w-full gap-2">
-      {[false, true].map((dark) => (
-        <div
-          key={String(dark)}
-          className={`relative flex-1 overflow-hidden rounded-lg border border-border ${dark ? "bg-foreground" : "bg-background"}`}
+    <div className="flex w-full items-stretch justify-center gap-3">
+      {[0, 1, 2].map((tier) => (
+        <motion.div
+          key={tier}
+          className={`${panel} flex flex-col items-center justify-center gap-2 p-3`}
+          animate={{
+            opacity: after && tier !== 1 ? 0 : 1,
+            width: after && tier !== 1 ? 0 : after ? 150 : 86,
+            height: after ? 108 : tier === 1 ? 108 : 88,
+          }}
+          transition={change}
         >
-          <div className="flex h-20 flex-col justify-end gap-1.5 p-2">
-            <div className={`h-1.5 w-2/3 rounded-full ${dark ? "bg-background/30" : "bg-muted-foreground/25"}`} />
-            <div className={`h-1.5 w-1/2 rounded-full ${dark ? "bg-background/30" : "bg-muted-foreground/25"}`} />
-          </div>
           <motion.span
-            className="absolute top-2 left-2 rounded px-1.5 py-0.5 text-[9px] font-medium"
+            className="rounded-full bg-foreground"
+            animate={{ width: after ? 56 : 26, height: after ? 16 : 8 }}
+            transition={change}
+          />
+          <span className={`${line} h-1.5 w-12`} />
+          <motion.span
+            className="rounded-full bg-foreground"
+            animate={{ width: after ? 84 : 44, height: after ? 20 : 12 }}
+            transition={change}
+          />
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/** An inverted palette, against a dark mode that was designed. */
+function DarkMode({ after }: { after: boolean }) {
+  return (
+    <motion.div
+      className="flex w-full flex-col gap-2.5 rounded-xl p-3"
+      animate={{ backgroundColor: "var(--color-foreground)" }}
+      transition={change}
+    >
+      <motion.span
+        className="h-2.5 w-1/3 rounded-full"
+        animate={{ backgroundColor: after ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.85)" }}
+      />
+      <div className="flex gap-2.5">
+        {[0, 1, 2].map((card) => (
+          <motion.div
+            key={card}
+            className="flex h-20 flex-1 flex-col justify-end gap-1.5 rounded-lg p-2"
             animate={
               after
-                ? dark
-                  ? { backgroundColor: "var(--color-background)", color: "var(--color-foreground)" }
-                  : { backgroundColor: "var(--color-foreground)", color: "var(--color-background)" }
-                : { backgroundColor: "#ffffff", color: "#000000" }
+                ? { backgroundColor: "rgba(255,255,255,0.08)", boxShadow: "0 0 0 1px rgba(255,255,255,0.12)" }
+                : card === 1
+                  ? { backgroundColor: "#ffffff", boxShadow: "0 0 0 1px rgba(255,255,255,0.9)" }
+                  : { backgroundColor: "rgba(255,255,255,0.08)", boxShadow: "0 0 14px 1px rgba(255,255,255,0.55)" }
             }
             transition={change}
           >
-            Caption
-          </motion.span>
-        </div>
-      ))}
+            <motion.span
+              className="h-1.5 w-2/3 rounded-full"
+              animate={{ backgroundColor: !after && card === 1 ? "rgba(0,0,0,0.25)" : "rgba(255,255,255,0.35)" }}
+              transition={change}
+            />
+            <motion.span
+              className="h-1.5 w-1/2 rounded-full"
+              animate={{ backgroundColor: !after && card === 1 ? "rgba(0,0,0,0.25)" : "rgba(255,255,255,0.35)" }}
+              transition={change}
+            />
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+/** A shrug, against an empty state that gets someone started. */
+function EmptyState({ after }: { after: boolean }) {
+  return (
+    <div className="flex w-full justify-center">
+      <div className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-muted-foreground/40 px-4 py-7">
+        <span className={`${line} h-2 w-24`} />
+        <motion.span
+          className={`${line} h-1.5`}
+          animate={{ width: after ? 160 : 0, opacity: after ? 1 : 0 }}
+          transition={change}
+        />
+        <motion.span
+          className="rounded-full bg-foreground"
+          animate={{ width: after ? 72 : 0, height: after ? 20 : 0, marginTop: after ? 6 : 0 }}
+          transition={change}
+        />
+      </div>
     </div>
   );
 }
 
-const RADIUS = 14;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-
-/** A picture of someone else's tool, rebuilt as the thing itself. */
-function Rebuilt({ after }: { after: boolean }) {
+/** A spinner, against something that says what it is doing. */
+function Loading({ after }: { after: boolean }) {
   return (
-    <div className="flex h-24 w-full items-center justify-center">
+    <div className="flex h-28 w-full items-center justify-center">
+      <motion.span
+        className="absolute size-9 rounded-full border-2 border-border border-t-foreground"
+        animate={after ? { opacity: 0, scale: 0.9 } : { opacity: 1, scale: 1, rotate: 360 }}
+        transition={after ? change : { rotate: { duration: 1, repeat: Infinity, ease: "linear" } }}
+      />
       <motion.div
-        className="absolute flex h-20 w-2/3 items-center justify-center rounded-lg bg-muted-foreground/15 text-[10px] text-muted-foreground"
-        animate={{ opacity: after ? 0 : 1, scale: after ? 0.96 : 1 }}
+        className="flex w-full flex-col gap-2"
+        animate={{ opacity: after ? 1 : 0 }}
         transition={change}
       >
-        lighthouse.png
-      </motion.div>
-      <motion.div
-        className="flex items-center gap-4"
-        animate={{ opacity: after ? 1 : 0, scale: after ? 1 : 0.96 }}
-        transition={change}
-      >
-        {[100, 100, 98].map((score, ring) => (
-          <div key={ring} className="relative flex size-10 items-center justify-center">
-            <svg viewBox="0 0 36 36" className="absolute size-10 -rotate-90">
-              <circle cx="18" cy="18" r={RADIUS} className="fill-none stroke-border" strokeWidth="3" />
-              <motion.circle
-                cx="18"
-                cy="18"
-                r={RADIUS}
-                className="fill-none stroke-foreground"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeDasharray={CIRCUMFERENCE}
-                animate={{ strokeDashoffset: after ? CIRCUMFERENCE * (1 - score / 100) : CIRCUMFERENCE }}
-                transition={{ duration: 1.1, delay: after ? 0.15 + ring * 0.12 : 0, ease }}
-              />
-            </svg>
-            <span className="text-[10px] font-semibold">{score}</span>
+        {[0, 1, 2].map((row) => (
+          <div key={row} className="flex items-center gap-2">
+            <motion.span
+              className={`size-3 shrink-0 rounded-full ${row === 2 ? "border border-border" : "bg-foreground"}`}
+              animate={{ scale: after ? 1 : 0.6 }}
+              transition={{ ...change, delay: after ? 0.1 + row * 0.12 : 0 }}
+            />
+            <motion.span
+              className={`${line} h-1.5`}
+              animate={{ width: after ? ["62%", "48%", "40%"][row] : "0%" }}
+              transition={{ ...change, delay: after ? 0.1 + row * 0.12 : 0 }}
+            />
           </div>
         ))}
+        <motion.span
+          className="mt-1 h-5 w-16 rounded-full border border-border"
+          animate={{ opacity: after ? 1 : 0 }}
+          transition={{ ...change, delay: after ? 0.5 : 0 }}
+        />
       </motion.div>
     </div>
-  );
-}
-
-/** Words everywhere, then one thing to look at. */
-function Wordy({ after }: { after: boolean }) {
-  return (
-    <Pane>
-      {[0, 1, 2, 3].map((group) => (
-        <motion.div
-          key={group}
-          className="flex flex-col gap-1"
-          animate={{ height: after && group > 1 ? 0 : "auto", opacity: after && group > 1 ? 0 : 1 }}
-          transition={change}
-        >
-          <div className={`${bar} h-2 w-2/5`} />
-          <div className={`${bar} h-1.5 w-full`} />
-          <motion.div className={`${bar} h-1.5`} animate={{ width: after ? "55%" : "85%" }} transition={change} />
-        </motion.div>
-      ))}
-      <motion.div
-        className={`${block} ${dottedCanvas} flex items-center justify-center`}
-        animate={{ height: after ? 72 : 0, opacity: after ? 1 : 0 }}
-        transition={change}
-      >
-        <span className="size-7 rounded-full bg-foreground" />
-      </motion.div>
-    </Pane>
   );
 }
 
@@ -189,52 +173,43 @@ function Wordy({ after }: { after: boolean }) {
 
 const exchanges: {
   id: string;
-  file: string;
   theirs: string;
   mine: string;
-  reply: string;
-  Visual: (props: { after: boolean }) => ReactNode;
+  note: string;
+  at: string;
+  Screen: (props: { after: boolean }) => ReactNode;
 }[] = [
   {
-    id: "stack",
-    file: "case-study.tsx",
-    theirs:
-      "The grid cells do not line up. I can crop them, stretch the embeds, or lock every cell to one ratio.",
-    mine: "Or I stack them full width and the problem stops existing. Pick the option that deletes the problem, not the one that manages it.",
-    reply: "Stacked. The grid and its three workarounds are gone.",
-    Visual: Stack,
+    id: "pricing",
+    theirs: "Here is the pricing section. Three tiers, with the middle one marked most popular.",
+    mine: "We sell one thing. Three tiers because every product has three is not a reason.",
+    note: "Price should be bigger",
+    at: "left-5 top-4",
+    Screen: Pricing,
   },
   {
-    id: "invented",
-    file: "brokerengine.tsx",
-    theirs: "Laid out the case study. The deal pipeline diagram goes in section two.",
-    mine: "There is no deal pipeline diagram. You invented one and wrote the section around it. Use what I actually have, or cut the section.",
-    reply: "You are right, I made it up. Section cut.",
-    Visual: Invented,
+    id: "dark",
+    theirs: "Dark mode is in. I inverted the palette and adjusted the greys.",
+    mine: "That is a filter, not dark mode. Every colour needs its own dark value from the first commit.",
+    note: "Borders are glowing",
+    at: "right-4 bottom-5",
+    Screen: DarkMode,
   },
   {
-    id: "tokens",
-    file: "image-caption.tsx",
-    theirs: "Added the caption label. Hardcoded white on black so it stays readable over the screenshot.",
-    mine: "You are not using semantic colours? Everything else here flips with the theme and this will not. If there is a real reason, put it in a comment.",
-    reply: "Moved to the tokens. It answers to the theme now.",
-    Visual: Tokens,
+    id: "empty",
+    theirs: "Added the empty state for the library.",
+    mine: "No items yet is a shrug. Say what goes here and give them the button that makes the first one.",
+    note: "More room above this",
+    at: "left-5 bottom-5",
+    Screen: EmptyState,
   },
   {
-    id: "rebuilt",
-    file: "lighthouse.tsx",
-    theirs: "Dropped in a screenshot of the Lighthouse report for the performance section.",
-    mine: "Rebuild it in code instead. Then the numbers count up and it follows the theme. A screenshot of a tool is a picture of somebody else's interface.",
-    reply: "Rebuilt as three rings that animate on scroll.",
-    Visual: Rebuilt,
-  },
-  {
-    id: "wordy",
-    file: "hard-part.tsx",
-    theirs: "Added the section: four points, each with a supporting paragraph.",
-    mine: "That is a lot of words. It is decent, but there is text everywhere and nothing to look at. One visual carries the section. Four vague ones carry nothing.",
-    reply: "Two points cut, one visual in.",
-    Visual: Wordy,
+    id: "loading",
+    theirs: "Added a loading spinner while the analysis runs.",
+    mine: "Eleven seconds of spinner reads as broken. Show what it is working through, and let them cancel.",
+    note: "Tighten these gaps",
+    at: "right-4 top-4",
+    Screen: Loading,
   },
 ];
 
@@ -296,19 +271,21 @@ export function DirectionChat() {
 
   const timings = useMemo(
     () =>
-      exchanges.map(({ theirs, mine, reply }) => {
+      exchanges.map(({ theirs, mine }) => {
         const streamEnd = THINK_MS + theirs.length * AI_MS_PER_CHAR;
         const typeStart = streamEnd + GAP_MS;
         const typed = cadence(mine);
         const workStart = typeStart + typed.total;
         const changeAt = workStart + WORK_MS;
+        const noteAt = changeAt + NOTE_MS;
         return {
           streamEnd,
           typeStart,
           stops: typed.stops,
           workStart,
           changeAt,
-          total: changeAt + reply.length * REPLY_MS_PER_CHAR + HOLD_MS,
+          noteAt,
+          total: noteAt + HOLD_MS,
         };
       }),
     [],
@@ -357,86 +334,77 @@ export function DirectionChat() {
   const caret = typing && Math.floor(elapsed / 500) % 2 === 0;
   const working = !done && elapsed >= step.workStart && elapsed < step.changeAt;
   const after = done || elapsed >= step.changeAt;
-  const reply = done
-    ? exchange.reply
-    : exchange.reply.slice(
-        0,
-        toWordBoundary(exchange.reply, Math.round(((elapsed - step.changeAt) / (exchange.reply.length * REPLY_MS_PER_CHAR)) * exchange.reply.length)),
-      );
+  const note = done || elapsed >= step.noteAt;
   const progress = done ? 1 : Math.min(1, elapsed / step.total);
-  const { Visual } = exchange;
+  const { Screen } = exchange;
 
   return (
     <figure className="lg:sticky lg:top-1/2 lg:-translate-y-1/2">
       <ul className="sr-only">
-        {exchanges.map(({ id, theirs: said, mine: replied }) => (
+        {exchanges.map(({ id, theirs: said, mine: replied, note: pinned }) => (
           <li key={id}>
-            <span>{said}</span> <span>{replied}</span>
+            <span>{said}</span> <span>{replied}</span> <span>{pinned}</span>
           </li>
         ))}
       </ul>
 
       <div
         aria-hidden="true"
-        className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm"
+        className="grid h-[380px] overflow-hidden rounded-2xl border border-border bg-background shadow-sm grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
       >
-        <div className="flex items-center gap-1.5 border-b border-border px-3 py-2">
-          {[0, 1, 2].map((light) => (
-            <span key={light} className="size-2 rounded-full bg-muted-foreground/25" />
-          ))}
-          <span className="ml-2 text-[10px] text-muted-foreground">{exchange.file}</span>
+        {/* Left: the call about what the thing should be. */}
+        <div className="flex flex-col gap-3 overflow-hidden border-r border-border bg-muted/40 p-4 text-sm leading-relaxed">
+          <div className="rounded-2xl rounded-bl-sm bg-background px-3 py-2">
+            {thinking ? (
+              <span className="flex h-5 items-center gap-1">
+                {[0, 1, 2].map((dot) => (
+                  <span
+                    key={dot}
+                    className={`size-1.5 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
+                  />
+                ))}
+              </span>
+            ) : (
+              theirs
+            )}
+          </div>
+
+          {(mine.length > 0 || done) && (
+            <div className="flex items-end gap-2 self-end">
+              <p className="rounded-2xl rounded-br-sm bg-foreground px-3 py-2 text-background">
+                {mine}
+                <span
+                  className={`ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.15em] bg-background ${caret ? "opacity-100" : "opacity-0"}`}
+                />
+              </p>
+              <Image src={AVATAR} alt="" width={192} height={192} className="size-6 shrink-0 rounded-full" />
+            </div>
+          )}
+
+          {working && (
+            <span className="flex items-center gap-2 text-muted-foreground">
+              <motion.span
+                className="size-1.5 rounded-full bg-foreground"
+                animate={{ opacity: [1, 0.25, 1] }}
+                transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
+              />
+              Making the change
+            </span>
+          )}
         </div>
 
-        <div className="grid h-[320px] grid-cols-[minmax(0,9fr)_minmax(0,11fr)]">
-          <div className="flex flex-col gap-2 overflow-hidden border-r border-border p-3 text-[11px] leading-relaxed">
-            <div className="rounded-xl rounded-bl-sm bg-muted px-2.5 py-1.5">
-              {thinking ? (
-                <span className="flex h-4 items-center gap-1">
-                  {[0, 1, 2].map((dot) => (
-                    <span
-                      key={dot}
-                      className={`size-1 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
-                    />
-                  ))}
-                </span>
-              ) : (
-                theirs
-              )}
-            </div>
-
-            {(mine.length > 0 || done) && (
-              <div className="flex items-end gap-1.5 self-end">
-                <p className="rounded-xl rounded-br-sm bg-foreground px-2.5 py-1.5 text-background">
-                  {mine}
-                  <span
-                    className={`ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.15em] bg-background ${caret ? "opacity-100" : "opacity-0"}`}
-                  />
-                </p>
-                <Image src={AVATAR} alt="" width={192} height={192} className="size-5 shrink-0 rounded-full" />
-              </div>
-            )}
-
-            {working && (
-              <span className="flex items-center gap-1.5 text-muted-foreground">
-                <motion.span
-                  className="size-1.5 rounded-full bg-foreground"
-                  animate={{ opacity: [1, 0.25, 1] }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
-                />
-                Editing {exchange.file}
-              </span>
-            )}
-
-            {reply.length > 0 && (
-              <div className="rounded-xl rounded-bl-sm bg-muted px-2.5 py-1.5">{reply}</div>
-            )}
-          </div>
-
-          <div className={`${dottedCanvas} flex items-center justify-center p-5`}>
-            <div className="relative flex w-full items-center justify-center">
-              <Visual after={after} />
-            </div>
-          </div>
+        {/* Right: the screen it changes, and the note pinned onto it. */}
+        <div className={`${dottedCanvas} relative flex items-center justify-center p-6`}>
+          <Screen after={after} />
+          <motion.span
+            className={`absolute ${exchange.at} flex items-center gap-2 whitespace-nowrap rounded-full bg-background px-3 py-1.5 text-xs shadow-md`}
+            initial={false}
+            animate={note ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.9, y: 6 }}
+            transition={{ duration: 0.35, ease }}
+          >
+            <Image src={AVATAR} alt="" width={192} height={192} className="size-5 shrink-0 rounded-full" />
+            {exchange.note}
+          </motion.span>
         </div>
       </div>
 
