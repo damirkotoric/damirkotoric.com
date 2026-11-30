@@ -154,14 +154,14 @@ function EmptyState({ after, polished, note, pinned }: Phase) {
       </div>
       <motion.div
         className={`${panel} relative flex flex-col items-center justify-center px-4`}
-        animate={{ paddingTop: 22, paddingBottom: 22, gap: 8 }}
+        animate={{ paddingTop: 24, paddingBottom: 24 }}
         transition={change}
       >
-        <span className="size-7 rounded-lg bg-muted-foreground/15" />
+        <span className="mb-3 size-7 rounded-lg bg-muted-foreground/15" />
         <span className={`${line} h-2 w-20`} />
         <motion.span
           className={`${line} h-1.5`}
-          animate={{ width: after ? 150 : 0, opacity: after ? 1 : 0 }}
+          animate={{ width: after ? 150 : 0, opacity: after ? 1 : 0, marginTop: 7 }}
           transition={change}
         />
         <motion.span
@@ -169,7 +169,7 @@ function EmptyState({ after, polished, note, pinned }: Phase) {
           animate={{
             width: after ? 76 : 0,
             height: after ? 22 : 0,
-            marginTop: polished ? 16 : after ? 2 : 0,
+            marginTop: polished ? 20 : after ? 10 : 0,
           }}
           transition={change}
         />
