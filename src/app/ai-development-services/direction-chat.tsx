@@ -72,7 +72,7 @@ function Shadow({ after, polished, note, pinned }: Phase) {
         return (
           <motion.div
             key={card}
-            className="relative flex h-24 flex-1 flex-col justify-end gap-1.5 rounded-xl border p-2.5"
+            className="relative flex h-24 flex-1 flex-col justify-start gap-1.5 rounded-xl border p-2.5"
             animate={{
               boxShadow: after ? (interactive ? lifted : none) : heavy,
               borderColor:
@@ -86,10 +86,11 @@ function Shadow({ after, polished, note, pinned }: Phase) {
           >
             <span className={`${line} h-1.5 w-2/3`} />
             <span className={`${line} h-1.5 w-1/2`} />
-            {interactive && (
+            {interactive && after && (
               <motion.span
                 className="mt-1 h-4 rounded-full bg-foreground"
-                animate={{ width: after ? 44 : 0, opacity: after ? 1 : 0 }}
+                initial={{ width: 0, opacity: 0 }}
+                animate={{ width: 44, opacity: 1 }}
                 transition={change}
               />
             )}
