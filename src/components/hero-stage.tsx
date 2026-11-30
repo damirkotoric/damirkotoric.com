@@ -139,11 +139,13 @@ type PieceState = {
   playing: boolean;
   /** Seconds before the loop first starts, so the pieces build in turn. */
   delay: number;
+  /** Stills only: show the wireframe stage of the build instead of the finished product. */
+  wireframe?: boolean;
 };
 
 // Each loop opens on an empty canvas, draws the layout as a wireframe,
 // resolves into the product, runs, and then plays back to empty.
-function PieceMedia({ piece, animated, playing, delay }: { piece: Piece } & PieceState) {
+function PieceMedia({ piece, animated, playing, delay, wireframe }: { piece: Piece } & PieceState) {
   const videoRef = useRef<HTMLVideoElement>(null);
   // The theme is only known in the browser. Until the page has hydrated the
   // loop has no source, so the markup matches the server's and a dark-mode
@@ -193,7 +195,7 @@ function PieceMedia({ piece, animated, playing, delay }: { piece: Piece } & Piec
   }
   return (
     <Image
-      src={`/images/hero/${file}.avif`}
+      src={`/images/hero/${file}${wireframe ? "-wire" : ""}.avif`}
       width={piece.width}
       height={piece.height}
       alt={piece.alt}
@@ -243,6 +245,7 @@ function FloatingPiece({
   pointerY,
   animated,
   playing,
+  wireframe,
 }: {
   piece: Piece;
   /** Position and width in this scene, as shares of it. */
@@ -279,7 +282,7 @@ function FloatingPiece({
               : { duration: 0 }
           }
         >
-          <PieceFrame piece={piece} animated={animated} playing={playing} delay={0.5 + index * 0.45} />
+          <PieceFrame piece={piece} animated={animated} playing={playing} wireframe={wireframe} delay={0.5 + index * 0.45} />
         </motion.div>
       </motion.div>
     </motion.div>
@@ -290,6 +293,8 @@ type HeroStageProps = {
   className?: string;
   /** Mobile is its own scene, sized by its width: fewer, larger pieces and no parallax. */
   variant?: "large" | "mobile";
+  /** Pieces whose still shows the wireframe stage, so a still image carries both looks. */
+  wireframes?: readonly string[];
   /** Overrides the scene box, e.g. to fill a wide share image. */
   sceneClassName?: string;
   /** Overrides the portrait's placement, e.g. a larger bust on the share image. */
@@ -303,7 +308,7 @@ type HeroStageProps = {
  * with a cursor, shift against it by depth. Everything is placed in shares
  * of one scene box, so the composition scales as a unit.
  */
-export function HeroStage({ className, variant = "large", sceneClassName, portraitClassName }: HeroStageProps) {
+export function HeroStage({ className, variant = "large", wireframes, sceneClassName, portraitClassName }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const playing = useInView(stageRef, { margin: "20% 0px" });
   const prefersReducedMotion = useReducedMotion();
@@ -362,6 +367,7 @@ export function HeroStage({ className, variant = "large", sceneClassName, portra
             pointerY={pointerY}
             animated={animated}
             playing={playing}
+            wireframe={wireframes?.includes(piece.id)}
           />
         ))}
         <LivePortrait

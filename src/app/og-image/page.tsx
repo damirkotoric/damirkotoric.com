@@ -27,10 +27,15 @@ export default function OgImagePage() {
       </div>
 
       {/* The homepage hero: Damir among the products he built. The scene is
-          stretched over everything right of the name and bleeds off the edge,
+          stretched over everything right of the name and only just bleeds off,
           so the pieces spread into the room; the bust stays the size it was. */}
-      <div className="absolute inset-y-0 left-[420px] w-[900px]">
-        <HeroStage sceneClassName="inset-0 aspect-auto w-auto" portraitClassName="left-[13.3%] w-[67.2%]" />
+      <div className="absolute inset-y-0 left-[420px] w-[800px]">
+        {/* A still can't show the build, so two pieces stay mid-wireframe. */}
+        <HeroStage
+          wireframes={["rankdat", "donotstay-panel"]}
+          sceneClassName="inset-0 aspect-auto w-auto"
+          portraitClassName="left-[15%] w-[75.6%]"
+        />
       </div>
     </div>
   );
