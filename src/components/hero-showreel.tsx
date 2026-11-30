@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useHydrated } from "@/hooks/use-hydrated";
 
 type Reel = {
   /** Best format first; the browser plays the first it can. */
@@ -44,7 +45,10 @@ export function HeroShowreel({
 }: HeroShowreelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  // Applied only once hydrated, so the first render matches the server's.
+  const hydrated = useHydrated();
+  const reduceMotion = useReducedMotion();
+  const prefersReducedMotion = hydrated && reduceMotion;
 
   // The reel loops for as long as the page is open. It pauses only when the
   // tab is in the background — scrolling past it does not stop it, so it is

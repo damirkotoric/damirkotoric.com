@@ -24,7 +24,8 @@ interface HighlighterProps {
   strokeWidth?: number
   animationDuration?: number
   iterations?: number
-  padding?: number
+  /** Same shapes rough-notation accepts: all sides, [vertical, horizontal], or [top, right, bottom, left]. */
+  padding?: number | [number, number] | [number, number, number, number]
   multiline?: boolean
   isView?: boolean
   delay?: number
@@ -40,7 +41,9 @@ export function Highlighter({
   strokeWidth = 1.5,
   animationDuration = 600,
   iterations = 2,
-  padding = 2,
+  // The hand-drawn stroke wobbles at its ends; the extra horizontal room keeps
+  // it from stopping short of the last letter.
+  padding = [2, 8],
   multiline = true,
   isView = false,
   delay = 0,

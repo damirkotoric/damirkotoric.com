@@ -112,7 +112,7 @@ export default function HomePage() {
                   {/* On small screens the portrait leads and the copy follows. */}
                   <HeroStage variant="mobile" className="mb-2 lg:hidden" />
                   <HeroContent>
-                    <span className="mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
+                    <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                       €35M uplift at Booking.com
                     </span>
                     <h1 className="mb-3 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">

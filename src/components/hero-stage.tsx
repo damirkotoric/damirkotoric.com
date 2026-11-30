@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
+import { useHydrated } from "@/hooks/use-hydrated";
 import Image from "next/image";
 import {
   motion,
@@ -126,7 +127,6 @@ const PIECES: Piece[] = [
   },
 ];
 
-const subscribeNever = () => () => {};
 
 // The layered shadow is sized for big panels; small screens get a tighter one.
 const SHADOW = "shadow-lg lg:shadow-layered";
@@ -139,16 +139,18 @@ type PieceState = {
   playing: boolean;
   /** Seconds before the loop first starts, so the pieces build in turn. */
   delay: number;
+  /** Stills only: show the wireframe stage of the build instead of the finished product. */
+  wireframe?: boolean;
 };
 
 // Each loop opens on an empty canvas, draws the layout as a wireframe,
 // resolves into the product, runs, and then plays back to empty.
-function PieceMedia({ piece, animated, playing, delay }: { piece: Piece } & PieceState) {
+function PieceMedia({ piece, animated, playing, delay, wireframe }: { piece: Piece } & PieceState) {
   const videoRef = useRef<HTMLVideoElement>(null);
   // The theme is only known in the browser. Until the page has hydrated the
   // loop has no source, so the markup matches the server's and a dark-mode
   // visitor never downloads the light loop first.
-  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const hydrated = useHydrated();
   const { resolvedTheme } = useTheme();
   const theme = hydrated ? resolvedTheme : undefined;
   const file = theme === "dark" && piece.dark ? `${piece.id}-dark` : piece.id;
@@ -193,7 +195,7 @@ function PieceMedia({ piece, animated, playing, delay }: { piece: Piece } & Piec
   }
   return (
     <Image
-      src={`/images/hero/${file}.avif`}
+      src={`/images/hero/${file}${wireframe ? "-wire" : ""}.avif`}
       width={piece.width}
       height={piece.height}
       alt={piece.alt}
@@ -243,6 +245,7 @@ function FloatingPiece({
   pointerY,
   animated,
   playing,
+  wireframe,
 }: {
   piece: Piece;
   /** Position and width in this scene, as shares of it. */
@@ -279,7 +282,7 @@ function FloatingPiece({
               : { duration: 0 }
           }
         >
-          <PieceFrame piece={piece} animated={animated} playing={playing} delay={0.5 + index * 0.45} />
+          <PieceFrame piece={piece} animated={animated} playing={playing} wireframe={wireframe} delay={0.5 + index * 0.45} />
         </motion.div>
       </motion.div>
     </motion.div>
@@ -290,6 +293,12 @@ type HeroStageProps = {
   className?: string;
   /** Mobile is its own scene, sized by its width: fewer, larger pieces and no parallax. */
   variant?: "large" | "mobile";
+  /** Pieces whose still shows the wireframe stage, so a still image carries both looks. */
+  wireframes?: readonly string[];
+  /** Overrides the scene box, e.g. to fill a wide share image. */
+  sceneClassName?: string;
+  /** Overrides the portrait's placement, e.g. a larger bust on the share image. */
+  portraitClassName?: string;
 };
 
 /**
@@ -299,11 +308,14 @@ type HeroStageProps = {
  * with a cursor, shift against it by depth. Everything is placed in shares
  * of one scene box, so the composition scales as a unit.
  */
-export function HeroStage({ className, variant = "large" }: HeroStageProps) {
+export function HeroStage({ className, variant = "large", wireframes, sceneClassName, portraitClassName }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const playing = useInView(stageRef, { margin: "20% 0px" });
   const prefersReducedMotion = useReducedMotion();
-  const animated = !prefersReducedMotion;
+  // The server can't know the visitor's motion preference, so the first
+  // render must match its markup; reduced motion applies once hydrated.
+  const hydrated = useHydrated();
+  const animated = !(hydrated && prefersReducedMotion);
   const targetX = useMotionValue(0);
   const targetY = useMotionValue(0);
   const pointerX = useSpring(targetX, { stiffness: 50, damping: 18 });
@@ -340,7 +352,8 @@ export function HeroStage({ className, variant = "large" }: HeroStageProps) {
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
           // has; the small one is the stage itself.
-          compact ? "inset-0" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]"
+          compact ? "inset-0" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
+          sceneClassName
         )}
       >
         {pieces.map((piece, index) => (
@@ -354,6 +367,7 @@ export function HeroStage({ className, variant = "large" }: HeroStageProps) {
             pointerY={pointerY}
             animated={animated}
             playing={playing}
+            wireframe={wireframes?.includes(piece.id)}
           />
         ))}
         <LivePortrait
@@ -363,7 +377,12 @@ export function HeroStage({ className, variant = "large" }: HeroStageProps) {
             // a small one the copy follows it, so it fades out instead.
             compact
               ? "left-[11%] w-[78%] [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)]"
-              : "left-[14%] w-[72%]"
+              : // The head should line up with the top of the copy. On short,
+                // wide screens 72% of the scene leaves the head well below it,
+                // so the bust grows with the stage's height (its head starts
+                // 17.7% down the image), centred where it was.
+                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:max(72%,calc(61cqh+195px))]",
+            portraitClassName
           )}
         />
       </div>
