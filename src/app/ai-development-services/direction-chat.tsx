@@ -87,63 +87,62 @@ function Pricing({ after, polished, note, pinned }: Phase) {
 }
 
 /**
- * An inverted palette, against a dark mode that was designed. Inverting does
- * not produce something broken, it produces something flat: every surface
- * lands on the same value, so the cards stop being cards and the hierarchy
- * the light theme had is gone.
+ * Everything the brief listed, against the one number worth looking at. The
+ * model is not wrong here, it built what it was asked for: twelve cards is
+ * the literal reading of twelve metrics.
  */
-function DarkMode({ after, polished, note, pinned }: Phase) {
-  const flat = "rgba(255,255,255,0.04)";
-  const lifted = "rgba(255,255,255,0.10)";
-  const hairline = "inset 0 0 0 1px rgba(255,255,255,0.16)";
-  const none = "inset 0 0 0 0 rgba(255,255,255,0)";
+function Dashboard({ after, polished, note, pinned }: Phase) {
   return (
-    <div className="flex w-full flex-col gap-3 rounded-xl bg-foreground p-4 dark:bg-background">
-      <div className="flex items-center justify-between">
-        <motion.span
-          className="h-2.5 w-1/3 rounded-full"
-          animate={{ backgroundColor: after ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.3)" }}
-          transition={change}
-        />
-        <motion.span
-          className="h-5 w-14 rounded-full"
-          animate={{ backgroundColor: after ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.14)" }}
-          transition={change}
-        />
-      </div>
-      <div className="flex gap-2.5">
-        {[0, 1, 2].map((card) => (
-          <motion.div
-            key={card}
-            className="relative flex h-[72px] flex-1 flex-col justify-end gap-1.5 rounded-lg p-2"
-            animate={{
-              backgroundColor: after ? lifted : flat,
-              boxShadow: polished ? hairline : none,
-            }}
-            transition={change}
-          >
-            <motion.span
-              className="h-1.5 w-2/3 rounded-full"
-              animate={{ backgroundColor: after ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.16)" }}
-              transition={change}
-            />
-            <motion.span
-              className="h-1.5 w-1/2 rounded-full"
-              animate={{ backgroundColor: after ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.12)" }}
-              transition={change}
-            />
-            {card === 0 && <CommentPin text={note} className="top-full left-full" {...pin(pinned)} />}
-          </motion.div>
+    <div className="relative w-full">
+      <motion.div
+        className="grid grid-cols-4 gap-2"
+        animate={{ opacity: after ? 0 : 1, scale: after ? 0.97 : 1 }}
+        transition={change}
+      >
+        {Array.from({ length: 12 }, (_, tile) => (
+          <div key={tile} className={`${panel} flex flex-col gap-1.5 p-2`}>
+            <span className={`${line} h-1 w-2/3`} />
+            <span className="h-2.5 w-1/2 rounded-full bg-foreground" />
+          </div>
         ))}
-      </div>
+      </motion.div>
+
+      <motion.div
+        className="absolute inset-0 flex flex-col gap-2"
+        animate={{ opacity: after ? 1 : 0, scale: after ? 1 : 1.03 }}
+        transition={change}
+      >
+        <motion.div
+          className="relative flex flex-col gap-2 p-3"
+          animate={{
+            borderColor: polished ? "transparent" : "var(--color-border)",
+            backgroundColor: polished ? "transparent" : "var(--color-background)",
+          }}
+          transition={change}
+          style={{ borderWidth: 1, borderRadius: 12, borderStyle: "solid" }}
+        >
+          <span className={`${line} h-1.5 w-20`} />
+          <span className="h-6 w-36 rounded-full bg-foreground" />
+          <CommentPin text={note} className="top-0 left-[8%]" {...pin(pinned)} />
+        </motion.div>
+        <div className="grid grid-cols-3 gap-2">
+          {[0, 1, 2].map((tile) => (
+            <div key={tile} className={`${panel} flex flex-col gap-1.5 p-2`}>
+              <span className={`${line} h-1 w-2/3`} />
+              <span className="h-2.5 w-1/2 rounded-full bg-foreground" />
+            </div>
+          ))}
+        </div>
+        <span className={`${line} mt-1 h-1.5 w-24`} />
+      </motion.div>
     </div>
   );
 }
 
 /**
- * A shrug, against an empty state that gets someone started. The first pass
- * is not malformed, it is just a centred apology: an icon and a line saying
- * there is nothing here, which the person already knew.
+ * An empty state that states the obvious, against one that gets someone
+ * started. The first pass is not malformed, it just tells the person what
+ * they can already see.
  */
 function EmptyState({ after, polished, note, pinned }: Phase) {
   return (
@@ -279,16 +278,16 @@ const exchanges: {
     Screen: Pricing,
   },
   {
-    id: "dark",
-    theirs: "Dark mode is in. I inverted the palette and adjusted the greys.",
-    mine: "That is a filter, not dark mode. Every colour needs its own dark value from the first commit.",
-    note: "Cards need a hairline",
-    Screen: DarkMode,
+    id: "dashboard",
+    theirs: "Dashboard is in. All twelve metrics from the brief, a card each.",
+    mine: "Nobody reads twelve numbers. One of these actually matters. Make that one the page and put the rest behind a link.",
+    note: "Lose the box on the big one",
+    Screen: Dashboard,
   },
   {
     id: "empty",
     theirs: "Added the empty state for the library.",
-    mine: "No items yet is a shrug. Say what goes here and give them the button that makes the first one.",
+    mine: "No items yet tells them nothing. Say what goes here, and put the button that makes the first one right there.",
     note: "More room above this",
     Screen: EmptyState,
   },
