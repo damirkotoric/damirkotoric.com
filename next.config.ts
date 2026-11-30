@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/mvp",
+        destination: "/mvp-development",
+        permanent: true,
+      },
+      {
         source: "/portfolio/designing-the-payment-ux-at-booking-com",
         destination: "/portfolio/booking-com",
         permanent: true,
