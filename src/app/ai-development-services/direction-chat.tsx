@@ -20,6 +20,8 @@ import { dottedCanvas } from "@/lib/utils";
  */
 
 const AVATAR = "/images/mvp-montage/damir-avatar.webp";
+// Same source the toolbelt uses for the Claude mark, so there is one of them.
+const CLAUDE_MARK = "https://cdn.simpleicons.org/claude";
 
 const THINK_MS = 900;
 const AI_MS_PER_CHAR = 12;
@@ -287,7 +289,7 @@ const exchanges: {
   {
     id: "empty",
     theirs: "Added the empty state for the library.",
-    mine: "No items yet tells them nothing. Say what goes here, and put the button that makes the first one right there.",
+    mine: "No items yet tells users nothing. Say what goes here, and put the button that makes the first one right there.",
     note: "More room above this",
     Screen: EmptyState,
   },
@@ -444,19 +446,31 @@ export function DirectionChat() {
       >
         {/* Left: the call about what the thing should be. */}
         <div className="flex flex-col gap-3 overflow-hidden border-r border-border bg-muted/40 p-4 text-sm leading-relaxed">
-          <div className="rounded-2xl rounded-bl-sm bg-background px-3 py-2">
-            {thinking ? (
-              <span className="flex h-5 items-center gap-1">
-                {[0, 1, 2].map((dot) => (
-                  <span
-                    key={dot}
-                    className={`size-1.5 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
-                  />
-                ))}
-              </span>
-            ) : (
-              theirs
-            )}
+          <div className="flex items-end gap-2">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-background">
+              <img src={CLAUDE_MARK} alt="" width={28} height={28} className="size-3.5 dark:hidden" />
+              <img
+                src={`${CLAUDE_MARK}/ffffff`}
+                alt=""
+                width={28}
+                height={28}
+                className="hidden size-3.5 dark:block"
+              />
+            </span>
+            <div className="rounded-2xl rounded-bl-sm bg-background px-3 py-2">
+              {thinking ? (
+                <span className="flex h-5 items-center gap-1">
+                  {[0, 1, 2].map((dot) => (
+                    <span
+                      key={dot}
+                      className={`size-1.5 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
+                    />
+                  ))}
+                </span>
+              ) : (
+                theirs
+              )}
+            </div>
           </div>
 
           {(mine.length > 0 || done) && (
