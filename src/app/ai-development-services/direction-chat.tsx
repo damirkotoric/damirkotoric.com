@@ -201,7 +201,7 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
       >
         <motion.div
           className="relative flex flex-col"
-          animate={{ gap: polished ? 8 : 22 }}
+          animate={{ rowGap: polished ? "14px" : "30px" }}
           transition={change}
         >
           <CommentPin text={note} className="top-1/2 left-[26%]" {...pin(pinned)} />
