@@ -41,7 +41,7 @@ export default function LinksPage() {
         priority
         className="mb-5 size-28 rounded-full bg-black object-cover shadow-layered dark:ring-1 dark:ring-border"
       />
-      <h1 className="text-3xl font-black tracking-tight">{FULL_NAME}</h1>
+      <h1 className="text-3xl font-bold tracking-tight">{FULL_NAME}</h1>
       <p className="mb-8 text-lg font-semibold text-muted-foreground">{ROLE}</p>
       <ul className="flex w-full flex-col gap-3">
         {links.map(({ label, href, Icon }) => (

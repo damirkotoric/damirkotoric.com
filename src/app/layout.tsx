@@ -17,10 +17,12 @@ const generalSans = localFont({
     {
       path: "./fonts/GeneralSans-Variable.woff2",
       style: "normal",
+      weight: "200 700",
     },
     {
       path: "./fonts/GeneralSans-VariableItalic.woff2",
       style: "italic",
+      weight: "200 700",
     },
   ],
   variable: "--font-general-sans",

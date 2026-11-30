@@ -198,7 +198,7 @@ export default function AiDevelopmentServicesPage() {
                 </Link>
                 <span className="opacity-50">/</span>
               </nav>
-              <h1 className="mb-5 text-5xl font-black leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
+              <h1 className="mb-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
                 {HEADLINE}
               </h1>
               <p className="mb-8 max-w-[560px] text-lg leading-relaxed text-pretty">

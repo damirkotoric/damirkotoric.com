@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: Props) {
             </Link>
             <span className="opacity-50">/</span>
           </nav>
-          <h1 className="mb-4 text-4xl font-black leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mb-4 text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {post.title}
           </h1>
           <p className="mb-12 text-sm text-muted-foreground">

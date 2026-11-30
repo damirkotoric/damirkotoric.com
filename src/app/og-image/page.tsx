@@ -18,7 +18,7 @@ export default function OgImagePage() {
     >
       {/* Left half - Text content */}
       <div className="w-1/2 flex flex-col justify-center pl-16 pr-8">
-        <h1 className="text-[72px] font-black leading-[1.05] text-foreground">
+        <h1 className="text-[72px] font-bold leading-[1.05] text-foreground">
           {FULL_NAME}
         </h1>
         <p className="relative text-[28px] font-semibold text-muted-foreground mt-3 tracking-tight">
