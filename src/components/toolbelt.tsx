@@ -25,6 +25,7 @@ const toolCategories: ToolCategory[] = [
     tools: [
       { name: "Claude", slug: "claude" },
       { name: "Figma", slug: "figma" },
+      { name: "Recraft", icon: "/images/tools/tool-recraft.png" },
       { name: "Adobe Creative Suite", icon: "/images/tools/tool-adobe.svg" },
       { name: "Mobbin", icon: "/images/tools/tool-mobbin.svg" },
       { name: "Optimal Workshop", icon: "/images/tools/tool-optimal.svg", darkInvert: true },
@@ -35,8 +36,8 @@ const toolCategories: ToolCategory[] = [
   {
     name: "Dev & Deployment",
     tools: [
-      { name: "Xcode (iOS)", icon: "/images/tools/tool-xcode.svg" },
-      { name: "Android Studio", icon: "/images/tools/tool-android-studio.svg" },
+      { name: "Xcode (iOS)", icon: "/images/tools/tool-xcode.svg", darkInvert: true },
+      { name: "Android Studio", icon: "/images/tools/tool-android-studio.svg", darkInvert: true },
       { name: "Next.js", slug: "nextdotjs", darkColor: "ffffff" },
       { name: "React", slug: "react" },
       { name: "TypeScript", slug: "typescript" },
@@ -53,17 +54,14 @@ const toolCategories: ToolCategory[] = [
     name: "AI & Automation",
     tools: [
       { name: "Claude Code", slug: "claude" },
-      { name: "Make.com", slug: "make" },
-      { name: "Zapier", slug: "zapier" },
       { name: "Resend", slug: "resend", darkColor: "ffffff" },
       { name: "Typeform", icon: "/images/tools/tool-typeform.svg", darkInvert: true },
-      { name: "Calendly", slug: "calendly" },
     ],
   },
   {
     name: "Content & Media",
     tools: [
-      { name: "ScreenStudio", icon: "/images/tools/tool-screenstudio.webp" },
+      { name: "CleanShot X", icon: "/images/tools/tool-cleanshot.png" },
       { name: "CapCut", icon: "/images/tools/tool-capcut.svg", darkInvert: true },
       { name: "Kling.ai", icon: "/images/tools/tool-kling.svg", darkInvert: true },
       { name: "Gemini", icon: "/images/tools/tool-gemini.svg" },
