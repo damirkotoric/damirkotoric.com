@@ -79,7 +79,7 @@ function Pricing({ after, polished, note, pinned }: Phase) {
             animate={{ width: after ? 80 : 40, height: 18, opacity: polished ? 1 : 0.85 }}
             transition={change}
           />
-          {tier === 1 && <CommentPin text={note} className="top-full left-0" {...pin(pinned)} />}
+          {tier === 1 && <CommentPin text={note} className="top-1/2 left-[38%]" {...pin(pinned)} />}
         </motion.div>
       ))}
     </div>
@@ -123,7 +123,7 @@ function Dashboard({ after, polished, note, pinned }: Phase) {
         >
           <span className={`${line} h-1.5 w-20`} />
           <span className="h-6 w-36 rounded-full bg-foreground" />
-          <CommentPin text={note} className="top-0 left-[8%]" {...pin(pinned)} />
+          <CommentPin text={note} className="top-1/2 left-[32%]" {...pin(pinned)} />
         </motion.div>
         <div className="grid grid-cols-3 gap-2">
           {[0, 1, 2].map((tile) => (
@@ -172,7 +172,7 @@ function EmptyState({ after, polished, note, pinned }: Phase) {
           }}
           transition={change}
         />
-        <CommentPin text={note} className="top-full left-[22%]" {...pin(pinned)} />
+        <CommentPin text={note} className="top-[60%] left-[14%]" {...pin(pinned)} />
       </motion.div>
     </div>
   );
@@ -204,7 +204,7 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
           animate={{ gap: polished ? 8 : 22 }}
           transition={change}
         >
-          <CommentPin text={note} className="top-full left-[8%]" {...pin(pinned)} />
+          <CommentPin text={note} className="top-1/2 left-[26%]" {...pin(pinned)} />
           {[0, 1, 2].map((row) => {
             const running = stage === row;
             const ticked = stage > row;
