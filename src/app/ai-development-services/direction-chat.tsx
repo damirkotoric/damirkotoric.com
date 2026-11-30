@@ -17,10 +17,10 @@ import { Button } from "@/components/ui/button";
 
 const AVATAR = "/images/mvp-montage/damir-avatar.webp";
 
-const THINK_MS = 1000;
-const AI_MS_PER_CHAR = 9;
-const GAP_MS = 550;
-const HOLD_MS = 2800;
+const THINK_MS = 1100;
+const AI_MS_PER_CHAR = 11;
+const GAP_MS = 1900;
+const HOLD_MS = 3200;
 
 const exchanges: { id: string; theirs: string; mine: string }[] = [
   {
@@ -77,20 +77,27 @@ const exchanges: { id: string; theirs: string; mine: string }[] = [
 
 /**
  * Per-character timings for the typed message. A fixed interval reads as a
- * machine, so each key gets a little weight of its own: spaces take longer,
- * punctuation buys a beat, and a deterministic wobble keeps it off the
- * metronome without needing randomness that would differ between renders.
+ * machine. Real typing comes in bursts: letters run quickly, a space costs a
+ * little more, punctuation buys a beat, and every so often the hands stop
+ * while the next clause gets worked out. The wobble is derived from the
+ * character position rather than randomness, so the server and the client
+ * agree and the slide is the same length every loop.
  */
 function cadence(text: string) {
   const stops: number[] = [];
   let clock = 0;
+  let word = 0;
   for (let i = 0; i < text.length; i += 1) {
     const previous = text[i - 1];
-    let step = 22;
-    if (text[i] === " ") step = 34;
-    if (previous === ",") step = 95;
-    if (previous === ".") step = 180;
-    step *= 0.75 + 0.5 * (((i * 2654435761) % 97) / 97);
+    let step = 36;
+    if (text[i] === " ") {
+      step = 46;
+      word += 1;
+      if (word % 6 === 4) step += 240;
+    }
+    if (previous === ",") step = 190;
+    if (previous === ".") step = 360;
+    step *= 0.6 + 0.8 * (((i * 2654435761) % 97) / 97);
     clock += step;
     stops.push(clock);
   }
