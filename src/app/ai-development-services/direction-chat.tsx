@@ -127,16 +127,7 @@ function Timing({ after, polished, note, pinned }: Phase) {
           }}
         />
       </div>
-      <div className="mt-2.5 flex items-center gap-2">
-        <motion.span
-          className="rounded-full bg-foreground px-2 py-0.5 text-[10px] font-semibold text-background"
-          animate={{ opacity: 1 }}
-        >
-          {seconds.toFixed(1)}s
-        </motion.span>
-        <span className={`${line} h-1.5 w-16`} />
-      </div>
-      <CommentPin text={note} className="top-[62%] left-[34%]" {...pin(pinned)} />
+      <CommentPin text={note} className="top-full left-[18%]" {...pin(pinned)} />
     </div>
   );
 }
@@ -413,6 +404,8 @@ const exchanges: {
     theirs: "Added the transition between steps. Three seconds, ease out.",
     mine: "Three seconds is a wait, not a transition. Make it two.",
     note: "Lose the bounce at the end",
+    // The difference is only legible over a few cycles, so this one holds longer.
+    extra: 4200,
     Screen: Timing,
   },
   {
