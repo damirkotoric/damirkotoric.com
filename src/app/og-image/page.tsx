@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 export default function OgImagePage() {
   return (
     <div
-      className="dark w-[1200px] h-[630px] bg-background flex overflow-hidden"
+      className="dark relative w-[1200px] h-[630px] bg-background flex overflow-hidden"
       style={{ minWidth: 1200, minHeight: 630, maxWidth: 1200, maxHeight: 630 }}
     >
       {/* Left half - Text content */}
-      <div className="w-1/2 flex flex-col justify-center pl-16 pr-8">
+      <div className="relative z-10 w-1/2 flex flex-col justify-center pl-16 pr-8">
         <h1 className="w-min text-[96px] font-bold leading-[1.0] text-foreground">
           {FULL_NAME}
         </h1>
@@ -26,10 +26,11 @@ export default function OgImagePage() {
         </p>
       </div>
 
-      {/* Right half - the homepage hero: Damir among the products he built */}
-      <div className="w-1/2 h-full pt-6">
-        {/* The bust is 40% larger than on the homepage, centred on the same axis. */}
-        <HeroStage portraitClassName="left-[-0.4%] w-[100.8%]" />
+      {/* The homepage hero: Damir among the products he built. The scene is
+          stretched over everything right of the name and bleeds off the edge,
+          so the pieces spread into the room; the bust stays the size it was. */}
+      <div className="absolute inset-y-0 left-[420px] w-[900px]">
+        <HeroStage sceneClassName="inset-0 aspect-auto w-auto" portraitClassName="left-[13.3%] w-[67.2%]" />
       </div>
     </div>
   );
