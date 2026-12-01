@@ -3,25 +3,28 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useInView, useReducedMotion } from "motion/react";
+import { useTheme } from "next-themes";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { cn } from "@/lib/utils";
 
-const STILL = "/images/damir.avif";
+// Each theme has its own cut-out. On light, the edge keeps the photo's bright
+// rim, which disappears into the page. On dark that rim reads as a halo, so
+// the dark versions are trimmed a few pixels tighter.
+const STILL = { light: "/images/damir.avif", dark: "/images/damir-dark.avif" };
 
 // Both files carry an alpha channel so the portrait sits on whatever is
-// behind it, light or dark. Safari only decodes alpha from HEVC; everything
-// else takes it from VP9.
-const SOURCES = {
-  hevc: "/videos/portrait-loop.mov",
-  vp9: "/videos/portrait-loop.webm",
-};
+// behind it. Safari only decodes alpha from HEVC; everything else takes it
+// from VP9.
+const LOOP = "/videos/portrait-loop";
+const EXTENSION = { hevc: ".mov", vp9: ".webm" };
 
 // Which file this browser can show with its alpha intact. Read on the client
 // only; the server renders the still.
 const subscribeNever = () => () => {};
-const pickSource = () =>
+const pickCodec = () =>
   /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)
-    ? SOURCES.hevc
-    : SOURCES.vp9;
+    ? "hevc"
+    : "vp9";
 
 /**
  * The portrait, breathing. A silent idle loop takes over from the still
@@ -35,7 +38,14 @@ export function LivePortrait({ className }: { className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const src = useSyncExternalStore(subscribeNever, pickSource, () => null);
+  const codec = useSyncExternalStore(subscribeNever, pickCodec, () => null);
+  // The theme is only known once hydrated; until then there is no loop.
+  const hydrated = useHydrated();
+  const { resolvedTheme } = useTheme();
+  const src =
+    codec && hydrated
+      ? `${LOOP}${resolvedTheme === "dark" ? "-dark" : ""}${EXTENSION[codec]}`
+      : null;
   const inView = useInView(wrapRef, { margin: "25% 0px" });
   const [playing, setPlaying] = useState(false);
 
@@ -58,11 +68,18 @@ export function LivePortrait({ className }: { className?: string }) {
       {/* Once the loop runs the still steps aside, or it would show through
           the transparent video wherever the head has moved. */}
       <Image
-        src={STILL}
+        src={STILL.light}
         alt="Damir Kotorić"
         fill
         sizes="(min-width: 1024px) 50vw, 100vw"
-        className={cn("object-cover", live && playing && "opacity-0")}
+        className={cn("object-cover dark:hidden", live && playing && "opacity-0")}
+      />
+      <Image
+        src={STILL.dark}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className={cn("hidden object-cover dark:block", live && playing && "opacity-0")}
       />
       {live && (
         <video
@@ -73,6 +90,7 @@ export function LivePortrait({ className }: { className?: string }) {
           playsInline
           preload="auto"
           aria-hidden="true"
+          onLoadStart={() => setPlaying(false)}
           onPlaying={() => setPlaying(true)}
           className="absolute inset-0 h-full w-full object-cover"
         />
