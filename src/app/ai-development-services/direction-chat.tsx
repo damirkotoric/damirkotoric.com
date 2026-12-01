@@ -58,45 +58,68 @@ const pin = (pinned: boolean) => ({
 // Larsen's easing-gradients approach: many stops, slow at the top, quick
 // through the middle, soft at the bottom, so neither end has a visible edge.
 const EASED = [
-  "rgba(0,0,0,1) 46%",
-  "rgba(0,0,0,0.97) 54%",
-  "rgba(0,0,0,0.88) 61%",
-  "rgba(0,0,0,0.74) 68%",
-  "rgba(0,0,0,0.55) 75%",
+  "rgba(0,0,0,1) 40%",
+  "rgba(0,0,0,0.97) 50%",
+  "rgba(0,0,0,0.88) 58%",
+  "rgba(0,0,0,0.74) 66%",
+  "rgba(0,0,0,0.55) 74%",
   "rgba(0,0,0,0.35) 82%",
   "rgba(0,0,0,0.18) 89%",
   "rgba(0,0,0,0.06) 95%",
   "rgba(0,0,0,0) 100%",
 ].join(", ");
-const LINEAR = "rgba(0,0,0,1) 58%, rgba(0,0,0,0) 96%";
+// Two stops: a kink where the ramp starts, and still a quarter opaque at the
+// bottom, so the element's own edge shows through the fade meant to hide it.
+const LINEAR = "rgba(0,0,0,1) 58%, rgba(0,0,0,0.22) 100%";
 
 /**
- * A fade that is technically right and optically wrong. A two stop linear
- * ramp is what you reach for, and it leaves a visible line where the fade
- * begins. Masks do not interpolate, so the three states are stacked and
- * crossfaded.
+ * A dummy card, so the fade has content to act on. It sits on the opposite
+ * value to the canvas, or fading its background changes nothing you can see.
  */
-function Fade({ after, polished, note, pinned }: Phase) {
-  const layers = [
-    { id: "linear", stops: LINEAR, drop: 0, on: !after },
-    { id: "eased", stops: EASED, drop: 0, on: after && !polished },
-    { id: "lower", stops: EASED, drop: 14, on: polished },
-  ];
+function FadedCard() {
+  const pale = "rgba(255,255,255,0.32)";
   return (
-    <div className="relative flex h-36 w-full items-start justify-center">
-      {layers.map(({ id, stops, drop, on }) => (
-        <motion.div
-          key={id}
-          className="absolute inset-y-0 w-[56%] rounded-xl bg-foreground"
-          animate={{ opacity: on ? 1 : 0 }}
-          transition={change}
-          style={{
-            maskImage: `linear-gradient(to bottom, ${drop ? `rgba(0,0,0,1) ${drop}%, ` : ""}${stops})`,
-            WebkitMaskImage: `linear-gradient(to bottom, ${drop ? `rgba(0,0,0,1) ${drop}%, ` : ""}${stops})`,
-          }}
-        />
+    <div className="flex h-full flex-col gap-2.5 rounded-xl bg-foreground p-3.5">
+      <div className="flex items-center gap-2.5">
+        <span className="size-7 rounded-lg bg-background/90" />
+        <span className="h-2.5 w-28 rounded-full bg-background/90" />
+      </div>
+      {["94%", "80%", "90%", "72%", "86%", "76%"].map((width) => (
+        <span key={width} className="h-1.5 rounded-full" style={{ width, background: pale }} />
       ))}
-      <CommentPin text={note} className="top-[52%] left-[22%]" {...pin(pinned)} />
+      <div className="mt-auto flex gap-2.5">
+        <span className="h-10 flex-1 rounded-lg" style={{ background: pale }} />
+        <span className="h-10 flex-1 rounded-lg" style={{ background: pale }} />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A fade that is technically right and optically wrong. Two stops is what
+ * you reach for and it reads as a band rather than a fade. Masks do not
+ * interpolate, so both states are stacked and crossfaded.
+ */
+function Fade({ after }: Phase) {
+  return (
+    <div className="relative h-44 w-full">
+      {[
+        { id: "linear", stops: LINEAR, on: !after },
+        { id: "eased", stops: EASED, on: after },
+      ].map(({ id, stops, on }) => {
+        const mask = `linear-gradient(to bottom, ${stops})`;
+        return (
+          <motion.div
+            key={id}
+            className="absolute inset-0"
+            animate={{ opacity: on ? 1 : 0 }}
+            transition={change}
+            style={{ maskImage: mask, WebkitMaskImage: mask }}
+          >
+            <FadedCard />
+          </motion.div>
+        );
+      })}
     </div>
   );
 }
@@ -379,15 +402,14 @@ const exchanges: {
   id: string;
   theirs: string;
   mine: string;
-  note: string;
+  note?: string;
   extra?: number;
   Screen: (props: Phase) => ReactNode;
 }[] = [
   {
     id: "fade",
-    theirs: "Added the fade at the bottom of the portrait.",
+    theirs: "Added the fade at the bottom of the card.",
     mine: "That is a linear fade, so you can see where it starts and where it stops. Ease it. Look up easing gradients, it needs a lot more stops than two.",
-    note: "Start it 40px lower",
     Screen: Fade,
   },
   {
@@ -495,13 +517,14 @@ export function DirectionChat() {
 
   const timings = useMemo(
     () =>
-      exchanges.map(({ theirs, mine, extra = 0 }) => {
+      exchanges.map(({ theirs, mine, note, extra = 0 }) => {
         const streamEnd = THINK_MS + theirs.length * AI_MS_PER_CHAR;
         const typeStart = streamEnd + GAP_MS;
         const typed = cadence(mine);
         const workStart = typeStart + typed.total;
         const changeAt = workStart + WORK_MS;
         const noteAt = changeAt + NOTE_MS;
+        const polishAt = noteAt + POLISH_MS;
         return {
           streamEnd,
           typeStart,
@@ -509,8 +532,8 @@ export function DirectionChat() {
           workStart,
           changeAt,
           noteAt,
-          polishAt: noteAt + POLISH_MS,
-          total: noteAt + POLISH_MS + HOLD_MS + extra,
+          polishAt,
+          total: (note ? polishAt : changeAt) + HOLD_MS + extra,
         };
       }),
     [],
@@ -562,7 +585,8 @@ export function DirectionChat() {
   // The note clears a couple of seconds before the slide ends, the way a
   // resolved comment does once it has been actioned. Paused, it stays up so
   // it can be read.
-  const note = done || (elapsed >= step.noteAt && elapsed < step.total - 2000);
+  const note =
+    Boolean(exchange.note) && (done || (elapsed >= step.noteAt && elapsed < step.total - 2000));
   const polished = done || elapsed >= step.polishAt;
   const progress = done ? 1 : Math.min(1, elapsed / step.total);
   const { Screen } = exchange;
@@ -640,7 +664,7 @@ export function DirectionChat() {
             after={after}
             polished={polished}
             since={elapsed - step.changeAt}
-            note={exchange.note}
+            note={exchange.note ?? ""}
             pinned={note}
           />
         </div>
