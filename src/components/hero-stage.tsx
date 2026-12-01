@@ -347,7 +347,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // Isolated, so the pieces' stacking stays inside the stage.
         "relative isolate",
         // On small screens the scene runs edge to edge, past the page padding.
-        compact ? "-mx-6 aspect-[6/5] w-[calc(100%+3rem)]" : "h-full w-full",
+        // The small stage runs a fifth taller than its scene: that room below
+        // is where the scene blurs and fades out, and where the copy starts.
+        compact ? "-mx-6 aspect-[24/25] w-[calc(100%+3rem)]" : "h-full w-full",
         className
       )}
       style={{ containerType: "size" }}
@@ -357,7 +359,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
           // has; the small one is the stage itself.
-          compact ? "inset-0" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
+          compact ? "inset-x-0 top-0 h-[80%]" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
           sceneClassName
         )}
       >
@@ -401,12 +403,12 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
 const BLUR_STEPS = [1, 2, 4, 8, 12];
 
 /**
- * The bottom of the small-screen scene blurs as it fades out, rather than
- * just fading, so the bust dissolves into the copy below it.
+ * Below the chin the small-screen scene blurs more and more as it fades into
+ * the page, so the copy that slides up over it stays readable.
  */
 function BottomBlur() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[30%]" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[34%]" aria-hidden="true">
       {BLUR_STEPS.map((px, i) => {
         const start = (i / BLUR_STEPS.length) * 100;
         const mask = `linear-gradient(to bottom, transparent ${start}%, black ${start + 100 / BLUR_STEPS.length}%)`;
@@ -418,6 +420,7 @@ function BottomBlur() {
           />
         );
       })}
+      <div className="absolute inset-0 bg-linear-to-b from-transparent from-15% to-background to-70%" />
     </div>
   );
 }
