@@ -347,9 +347,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // Isolated, so the pieces' stacking stays inside the stage.
         "relative isolate",
         // On small screens the scene runs edge to edge, past the page padding.
-        // The small stage runs 180px past its scene: the bust carries on into
+        // The small stage runs 220px past its scene: the bust carries on into
         // that room, which is where it blurs and fades out and the copy starts.
-        compact ? "-mx-6 h-[calc(100vw*5/6+180px)] w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
+        compact ? "-mx-6 h-[calc(100vw*5/6+220px)] w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
         className
       )}
       style={{ containerType: "size" }}
@@ -401,6 +401,15 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   );
 }
 
+// A linear fade shows its start and end as edges. Easing the opacity along an
+// ease-in-out sine curve (the "easing gradients" approach, larsenwork.com/
+// easing-gradients) lets it begin and settle softly. Fully opaque by 70%.
+const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, i) => {
+  const t = i / 12;
+  const opacity = (1 - Math.cos(Math.PI * t)) / 2;
+  return `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${(t * 70).toFixed(1)}%`;
+}).join(", ")})`;
+
 // Each layer blurs what is behind it and is faded in a little lower than the
 // one before, so the blur deepens towards the edge.
 const BLUR_STEPS = [1, 2, 4, 8, 12];
@@ -411,8 +420,8 @@ const BLUR_STEPS = [1, 2, 4, 8, 12];
  */
 function BottomBlur() {
   return (
-    // Starts just below the chin, which sits at about 76% of the stage's width.
-    <div className="pointer-events-none absolute inset-x-0 top-[80vw] bottom-0 z-30" aria-hidden="true">
+    // Starts on the chest, 40px below the chin (at about 76% of the stage's width).
+    <div className="pointer-events-none absolute inset-x-0 top-[calc(80vw+40px)] bottom-0 z-30" aria-hidden="true">
       {BLUR_STEPS.map((px, i) => {
         const start = (i / BLUR_STEPS.length) * 100;
         const mask = `linear-gradient(to bottom, transparent ${start}%, black ${start + 100 / BLUR_STEPS.length}%)`;
@@ -424,7 +433,7 @@ function BottomBlur() {
           />
         );
       })}
-      <div className="absolute inset-0 bg-linear-to-b from-transparent to-background to-55%" />
+      <div className="absolute inset-0" style={{ backgroundImage: EASED_FADE }} />
     </div>
   );
 }
