@@ -347,9 +347,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // Isolated, so the pieces' stacking stays inside the stage.
         "relative isolate",
         // On small screens the scene runs edge to edge, past the page padding.
-        // The small stage runs 80px past its scene: the bust carries on into
+        // The small stage runs 180px past its scene: the bust carries on into
         // that room, which is where it blurs and fades out and the copy starts.
-        compact ? "-mx-6 h-[calc(100vw*5/6+80px)] w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
+        compact ? "-mx-6 h-[calc(100vw*5/6+180px)] w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
         className
       )}
       style={{ containerType: "size" }}
@@ -378,6 +378,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           />
         ))}
         <LivePortrait
+          extend={compact}
           className={cn(
             "absolute bottom-0 z-10",
             // On a large screen the bust stands on the hero's bottom edge. On
@@ -410,7 +411,8 @@ const BLUR_STEPS = [1, 2, 4, 8, 12];
  */
 function BottomBlur() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[22%]" aria-hidden="true">
+    // Starts just below the chin, which sits at about 76% of the stage's width.
+    <div className="pointer-events-none absolute inset-x-0 top-[80vw] bottom-0 z-30" aria-hidden="true">
       {BLUR_STEPS.map((px, i) => {
         const start = (i / BLUR_STEPS.length) * 100;
         const mask = `linear-gradient(to bottom, transparent ${start}%, black ${start + 100 / BLUR_STEPS.length}%)`;
@@ -422,7 +424,7 @@ function BottomBlur() {
           />
         );
       })}
-      <div className="absolute inset-0 bg-linear-to-b from-transparent to-background to-70%" />
+      <div className="absolute inset-0 bg-linear-to-b from-transparent to-background to-55%" />
     </div>
   );
 }

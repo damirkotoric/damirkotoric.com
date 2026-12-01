@@ -110,7 +110,7 @@ export default function HomePage() {
               <ScrollSection id="intro">
                 <div className="pb-12 pt-2 lg:py-24">
                   {/* On small screens the portrait leads and the copy follows. */}
-                  <HeroStage variant="mobile" className="-mb-[60px] lg:hidden" />
+                  <HeroStage variant="mobile" className="-mb-[140px] lg:hidden" />
                   {/* Above the stage, whose faded bottom it overlaps on small screens. */}
                   <div className="relative z-40">
                     <HeroContent>
