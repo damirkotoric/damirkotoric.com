@@ -130,7 +130,9 @@ const PIECES: Piece[] = [
 
 // The layered shadow is sized for big panels; small screens get a tighter one.
 const SHADOW = "shadow-lg lg:shadow-layered";
-const FRAME = cn("overflow-hidden border border-border bg-card", SHADOW);
+// On dark the default border nearly vanishes into the page, so the frames
+// get a stronger edge there.
+const FRAME = cn("overflow-hidden border border-border bg-card dark:border-muted-foreground/35", SHADOW);
 
 /** "lofi": the bare wireframe. "wire": the wireframe laid over the product, mid-build. */
 type BuildStage = "lofi" | "wire";
@@ -389,6 +391,33 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           )}
         />
       </div>
+      {compact && <BottomBlur />}
+    </div>
+  );
+}
+
+// Each layer blurs what is behind it and is faded in a little lower than the
+// one before, so the blur deepens towards the edge.
+const BLUR_STEPS = [1, 2, 4, 8, 12];
+
+/**
+ * The bottom of the small-screen scene blurs as it fades out, rather than
+ * just fading, so the bust dissolves into the copy below it.
+ */
+function BottomBlur() {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[30%]" aria-hidden="true">
+      {BLUR_STEPS.map((px, i) => {
+        const start = (i / BLUR_STEPS.length) * 100;
+        const mask = `linear-gradient(to bottom, transparent ${start}%, black ${start + 100 / BLUR_STEPS.length}%)`;
+        return (
+          <div
+            key={px}
+            className="absolute inset-0"
+            style={{ backdropFilter: `blur(${px}px)`, WebkitBackdropFilter: `blur(${px}px)`, maskImage: mask, WebkitMaskImage: mask }}
+          />
+        );
+      })}
     </div>
   );
 }
