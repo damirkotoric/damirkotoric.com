@@ -401,12 +401,12 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   );
 }
 
-// A linear fade shows its start and end as edges. Easing the opacity along an
-// ease-in-out sine curve (the "easing gradients" approach, larsenwork.com/
-// easing-gradients) lets it begin and settle softly. Fully opaque by 70%.
+// A frosted panel: it starts as 70% of the page colour over the blur, so the
+// copy on it reads against anything behind, then eases (sine, as in
+// larsenwork.com/easing-gradients) to solid by 70% of the way down.
 const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, i) => {
   const t = i / 12;
-  const opacity = (1 - Math.cos(Math.PI * t)) / 2;
+  const opacity = 0.7 + 0.3 * ((1 - Math.cos(Math.PI * t)) / 2);
   return `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${(t * 70).toFixed(1)}%`;
 }).join(", ")})`;
 
