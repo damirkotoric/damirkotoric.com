@@ -61,6 +61,34 @@ FPS=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of
 ffmpeg -loglevel error -y -i "$SRC" -vf "scale=$S:$S" -frames:v "$FRAMES" "$TMP/frames/f%04d.png"
 swift scripts/subject-masks.swift "$TMP/frames" "$TMP/masks"
 
+# The segmentation keeps a pocket of backdrop where the hair meets the top of
+# the right ear (as seen), which shows as a white notch against anything grey
+# behind it. In that patch only, clear the mask wherever the frame is
+# backdrop-coloured: bright and nearly colourless. Skin there is warm and hair
+# is dark, so neither matches.
+node -e "
+const sharp = require('sharp');
+const fs = require('fs');
+const NOTCH = { x0: 715, x1: 780, y0: 505, y1: 615 };
+(async () => {
+  for (const name of fs.readdirSync('$TMP/masks')) {
+    const rgb = await sharp('$TMP/frames/' + name).removeAlpha().raw().toBuffer();
+    const mask = await sharp('$TMP/masks/' + name).extractChannel(0).raw().toBuffer();
+    for (let y = NOTCH.y0; y < NOTCH.y1; y++) {
+      for (let x = NOTCH.x0; x < NOTCH.x1; x++) {
+        const i = y * $S + x;
+        const r = rgb[i * 3], g = rgb[i * 3 + 1], b = rgb[i * 3 + 2];
+        const lo = Math.min(r, g, b), spread = Math.max(r, g, b) - lo;
+        if (spread > 40) continue;
+        const keep = Math.min(1, Math.max(0, (205 - lo) / 40));
+        mask[i] = Math.round(mask[i] * keep);
+      }
+    }
+    await sharp(mask, { raw: { width: $S, height: $S, channels: 1 } }).png().toFile('$TMP/masks/' + name);
+  }
+})();
+"
+
 MATTE="[0:v]format=rgba[rgb];[1:v]format=gray[a];[rgb][a]alphamerge"
 
 # Encodes one loop: VP9 with alpha for Chrome, Firefox and Edge, and HEVC with
