@@ -55,51 +55,48 @@ const pin = (pinned: boolean) => ({
   transition: { duration: 0.32, ease },
 });
 
+// Larsen's easing-gradients approach: many stops, slow at the top, quick
+// through the middle, soft at the bottom, so neither end has a visible edge.
+const EASED = [
+  "rgba(0,0,0,1) 46%",
+  "rgba(0,0,0,0.97) 54%",
+  "rgba(0,0,0,0.88) 61%",
+  "rgba(0,0,0,0.74) 68%",
+  "rgba(0,0,0,0.55) 75%",
+  "rgba(0,0,0,0.35) 82%",
+  "rgba(0,0,0,0.18) 89%",
+  "rgba(0,0,0,0.06) 95%",
+  "rgba(0,0,0,0) 100%",
+].join(", ");
+const LINEAR = "rgba(0,0,0,1) 58%, rgba(0,0,0,0) 96%";
+
 /**
- * A real note from the Beamy build. Every card got the same shadow, when the
- * shadow is what tells you which one you can press. The note that follows
- * carries the same thought: once elevation marks the interactive card, the
- * others do not need an outline to be read as cards.
+ * A fade that is technically right and optically wrong. A two stop linear
+ * ramp is what you reach for, and it leaves a visible line where the fade
+ * begins. Masks do not interpolate, so the three states are stacked and
+ * crossfaded.
  */
-function Shadow({ after, polished, note, pinned }: Phase) {
-  const lifted = "0 1px 2px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.10)";
-  const heavy = "0 10px 18px rgba(0,0,0,0.16)";
-  const none = "0 0 0 0 rgba(0,0,0,0)";
+function Fade({ after, polished, note, pinned }: Phase) {
+  const layers = [
+    { id: "linear", stops: LINEAR, drop: 0, on: !after },
+    { id: "eased", stops: EASED, drop: 0, on: after && !polished },
+    { id: "lower", stops: EASED, drop: 14, on: polished },
+  ];
   return (
-    <div className="relative flex w-full gap-2.5">
-      {[0, 1, 2].map((card) => {
-        const interactive = card === 1;
-        return (
-          <motion.div
-            key={card}
-            className="relative flex h-24 flex-1 flex-col justify-start gap-1.5 rounded-xl border p-2.5"
-            animate={{
-              boxShadow: after ? (interactive ? lifted : none) : heavy,
-              borderColor:
-                polished && !interactive ? "transparent" : "var(--color-border)",
-              backgroundColor:
-                polished && !interactive
-                  ? "var(--color-muted)"
-                  : "var(--color-background)",
-            }}
-            transition={change}
-          >
-            <span className={`${line} h-1.5 w-2/3`} />
-            <span className={`${line} h-1.5 w-1/2`} />
-            {interactive && after && (
-              <motion.span
-                className="mt-1 h-4 rounded-full bg-foreground"
-                initial={{ width: 0, opacity: 0 }}
-                animate={{ width: 44, opacity: 1 }}
-                transition={change}
-              />
-            )}
-            {card === 0 && (
-              <CommentPin text={note} className="top-full left-[55%]" {...pin(pinned)} />
-            )}
-          </motion.div>
-        );
-      })}
+    <div className="relative flex h-36 w-full items-start justify-center">
+      {layers.map(({ id, stops, drop, on }) => (
+        <motion.div
+          key={id}
+          className="absolute inset-y-0 w-[56%] rounded-xl bg-foreground"
+          animate={{ opacity: on ? 1 : 0 }}
+          transition={change}
+          style={{
+            maskImage: `linear-gradient(to bottom, ${drop ? `rgba(0,0,0,1) ${drop}%, ` : ""}${stops})`,
+            WebkitMaskImage: `linear-gradient(to bottom, ${drop ? `rgba(0,0,0,1) ${drop}%, ` : ""}${stops})`,
+          }}
+        />
+      ))}
+      <CommentPin text={note} className="top-[52%] left-[22%]" {...pin(pinned)} />
     </div>
   );
 }
@@ -387,11 +384,11 @@ const exchanges: {
   Screen: (props: Phase) => ReactNode;
 }[] = [
   {
-    id: "shadow",
-    theirs: "Added the three link cards. Each one has a drop shadow.",
-    mine: "All three have the same one, so it says nothing. Only what you can click gets the lighter shadow, to say hey, I'm interactive. Call it interactive shadow and put it in the tokens.",
-    note: "Flat ones need no border",
-    Screen: Shadow,
+    id: "fade",
+    theirs: "Added the fade at the bottom of the portrait.",
+    mine: "That is a linear fade, so you can see where it starts and where it stops. Ease it. Look up easing gradients, it needs a lot more stops than two.",
+    note: "Start it 40px lower",
+    Screen: Fade,
   },
   {
     id: "timing",
