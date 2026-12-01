@@ -94,8 +94,8 @@ function Shadow({ after, polished, note, pinned }: Phase) {
                 transition={change}
               />
             )}
-            {interactive && (
-              <CommentPin text={note} className="top-full left-[6%]" {...pin(pinned)} />
+            {card === 0 && (
+              <CommentPin text={note} className="top-full left-[55%]" {...pin(pinned)} />
             )}
           </motion.div>
         );
@@ -127,7 +127,7 @@ function Timing({ after, polished, note, pinned }: Phase) {
           }}
         />
       </div>
-      <CommentPin text={note} className="top-full left-[18%]" {...pin(pinned)} />
+      <CommentPin text={note} className="top-full left-[10%]" {...pin(pinned)} />
     </div>
   );
 }
@@ -281,10 +281,17 @@ function Carousel({ after, polished, note, pinned }: Phase) {
             <span className={`${line} h-1.5 w-1/2`} />
           </motion.div>
           <motion.div
-            className={`${panel} shrink-0`}
+            className={`${panel} relative shrink-0`}
             animate={{ width: polished ? "16%" : "0%", opacity: polished ? 1 : 0 }}
             transition={change}
-          />
+          >
+            <CommentPin
+              text={note}
+              side="left"
+              className="top-1/2 right-full"
+              {...pin(pinned)}
+            />
+          </motion.div>
         </div>
         <div className="flex items-center gap-1.5">
           {[0, 1, 2].map((dot) => (
@@ -295,7 +302,6 @@ function Carousel({ after, polished, note, pinned }: Phase) {
           ))}
         </div>
       </motion.div>
-      <CommentPin text={note} className="top-[14%] left-[44%]" {...pin(pinned)} />
     </div>
   );
 }
@@ -321,7 +327,7 @@ function Drift({ after, polished, note, pinned }: Phase) {
               {rows.map((row) => (
                 <motion.div
                   key={row}
-                  className="flex items-center justify-between gap-2"
+                  className="relative flex items-center justify-between gap-2"
                   animate={{ height: polished ? 18 : phone ? 14 : 18 }}
                   transition={change}
                 >
@@ -335,13 +341,20 @@ function Drift({ after, polished, note, pinned }: Phase) {
                     }}
                     transition={change}
                   />
+                  {phone && row === 1 && (
+                    <CommentPin
+                      text={note}
+                      side="left"
+                      className="top-1/2 right-full"
+                      {...pin(pinned)}
+                    />
+                  )}
                 </motion.div>
               ))}
             </motion.div>
           </motion.div>
         );
       })}
-      <CommentPin text={note} className="top-[78%] left-[20%]" {...pin(pinned)} />
     </div>
   );
 }
@@ -364,10 +377,14 @@ function Thumbs({ after, polished, note, pinned }: Phase) {
               transition={change}
             >
               <motion.span
-                className="shrink-0 rounded-full bg-foreground"
+                className="relative shrink-0 rounded-full bg-foreground"
                 animate={{ width: polished ? 26 : after ? 18 : 9, height: polished ? 26 : after ? 18 : 9 }}
                 transition={change}
-              />
+              >
+                {item === 0 && (
+                  <CommentPin text={note} className="top-1/2 left-full" {...pin(pinned)} />
+                )}
+              </motion.span>
               <motion.span
                 className={`${line} h-1.5`}
                 animate={{ width: after ? "70%" : "80%" }}
@@ -377,7 +394,6 @@ function Thumbs({ after, polished, note, pinned }: Phase) {
           ))}
         </motion.div>
       </div>
-      <CommentPin text={note} className="top-[70%] left-[26%]" {...pin(pinned)} />
     </div>
   );
 }
