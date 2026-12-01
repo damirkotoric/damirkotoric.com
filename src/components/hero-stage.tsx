@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import Image from "next/image";
 import {
@@ -8,6 +8,8 @@ import {
   useInView,
   useMotionValue,
   useReducedMotion,
+  useMotionValueEvent,
+  useScroll,
   useSpring,
   useTransform,
   type MotionValue,
@@ -315,7 +317,13 @@ type HeroStageProps = {
  */
 export function HeroStage({ className, variant = "large", stills, sceneClassName, portraitClassName }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const playing = useInView(stageRef, { margin: "20% 0px" });
+  const inView = useInView(stageRef, { margin: "20% 0px" });
+  // On small screens the frosted panel covers the scene once it is solid; the
+  // loops stop then, as they do off screen, and pick up where they were.
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
+  const [covered, setCovered] = useState(false);
+  useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.5));
+  const playing = inView && !covered;
   const prefersReducedMotion = useReducedMotion();
   // The server can't know the visitor's motion preference, so the first
   // render must match its markup; reduced motion applies once hydrated.
@@ -378,6 +386,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           />
         ))}
         <LivePortrait
+          paused={!playing}
           extend={compact}
           className={cn(
             "absolute bottom-0 z-10",
@@ -396,35 +405,48 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           )}
         />
       </div>
-      {compact && <BottomBlur />}
+      {compact && <BottomBlur stageRef={stageRef} animated={animated} />}
     </div>
   );
 }
 
-// A frosted panel: it starts as 70% of the page colour over the blur, so the
-// copy on it reads against anything behind, then eases (sine, as in
-// larsenwork.com/easing-gradients) to solid by 70% of the way down.
+// The frosted panel's top edge, in px: it starts as 70% of the page colour
+// over the blur, so the copy on it reads against anything behind, then eases
+// (sine, as in larsenwork.com/easing-gradients) to solid over this distance.
+const FADE_PX = 120;
 const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, i) => {
   const t = i / 12;
   const opacity = 0.7 + 0.3 * ((1 - Math.cos(Math.PI * t)) / 2);
-  return `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${(t * 70).toFixed(1)}%`;
+  return `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${Math.round(t * FADE_PX)}px`;
 }).join(", ")})`;
 
-// Each layer blurs what is behind it and is faded in a little lower than the
-// one before, so the blur deepens towards the edge.
-const BLUR_STEPS = [1, 2, 4, 8, 12];
+// Each layer blurs what is behind it and comes in a little lower than the one
+// before, so the blur deepens down the panel's edge.
+const BLUR_STEPS = [2, 4, 8, 12];
+
+// Where the panel starts: the bottom of the portrait square (top 6.5% of a
+// 5:6 scene, 97% wide), where the extended bust begins.
+const PANEL_TOP_VW = 6.5 * (5 / 6) + 97;
 
 /**
- * Below the chin the small-screen scene blurs more and more as it fades into
- * the page, so the copy that slides up over it stays readable.
+ * The small-screen scene ends in a frosted panel that the copy sits on. As
+ * the page scrolls it slides up over the scene, faster than the page, and
+ * turns solid, so the hero hands over to the page beneath it.
  */
-function BottomBlur() {
+function BottomBlur({ stageRef, animated }: { stageRef: RefObject<HTMLDivElement | null>; animated: boolean }) {
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, (p) => `${(animated ? 1 - p : 1) * PANEL_TOP_VW}vw`);
+  const solid = useTransform(scrollYProgress, [0, 0.45], [0, animated ? 1 : 0]);
+  const step = FADE_PX / BLUR_STEPS.length;
+
   return (
-    // Starts on the chest, 40px below the chin (at about 76% of the stage's width).
-    <div className="pointer-events-none absolute inset-x-0 top-[calc(80vw+40px)] bottom-0 z-30" aria-hidden="true">
+    <motion.div
+      className="pointer-events-none absolute inset-x-0 top-0 z-30 h-full will-change-transform"
+      style={{ y }}
+      aria-hidden="true"
+    >
       {BLUR_STEPS.map((px, i) => {
-        const start = (i / BLUR_STEPS.length) * 100;
-        const mask = `linear-gradient(to bottom, transparent ${start}%, black ${start + 100 / BLUR_STEPS.length}%)`;
+        const mask = `linear-gradient(to bottom, transparent ${Math.round(i * step)}px, black ${Math.round((i + 1) * step)}px)`;
         return (
           <div
             key={px}
@@ -434,6 +456,7 @@ function BottomBlur() {
         );
       })}
       <div className="absolute inset-0" style={{ backgroundImage: EASED_FADE }} />
-    </div>
+      <motion.div className="absolute inset-0 bg-background" style={{ opacity: solid }} />
+    </motion.div>
   );
 }

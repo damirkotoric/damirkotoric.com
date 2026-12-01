@@ -46,8 +46,11 @@ const pickCodec = () =>
 export function LivePortrait({
   className,
   extend = false,
+  paused = false,
 }: {
   className?: string;
+  /** Hold the loop even while on screen, e.g. while something covers it. */
+  paused?: boolean;
   /** Carry the bust on below the square, for a layout that fades it out there. */
   extend?: boolean;
 }) {
@@ -69,13 +72,13 @@ export function LivePortrait({
     const video = videoRef.current;
     if (!video) return;
     const sync = () => {
-      if (inView && !document.hidden) video.play().catch(() => {});
+      if (inView && !paused && !document.hidden) video.play().catch(() => {});
       else video.pause();
     };
     sync();
     document.addEventListener("visibilitychange", sync);
     return () => document.removeEventListener("visibilitychange", sync);
-  }, [inView, src]);
+  }, [inView, paused, src]);
 
   const live = !prefersReducedMotion && src;
 
