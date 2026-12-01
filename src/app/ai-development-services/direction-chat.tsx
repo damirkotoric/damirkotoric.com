@@ -411,14 +411,14 @@ const exchanges: {
   {
     id: "shadow",
     theirs: "Added the three link cards. Each one has a drop shadow.",
-    mine: "The shadow should just be a shadow. It is the interactive elements that need the lighter one, to say hey, I'm interactive. Call it interactive shadow and put it in the tokens.",
+    mine: "All three have the same one, so it says nothing. Only what you can click gets the lighter shadow, to say hey, I'm interactive. Call it interactive shadow and put it in the tokens.",
     note: "Flat ones need no border",
     Screen: Shadow,
   },
   {
     id: "timing",
     theirs: "Added the transition between steps. Three seconds, ease out.",
-    mine: "Three seconds is a wait, not a transition. Make it two.",
+    mine: "3 seconds is a wait, not a transition. Make it 2.",
     note: "Lose the bounce at the end",
     // The difference is only legible over a few cycles, so this one holds longer.
     extra: 4200,
@@ -584,7 +584,10 @@ export function DirectionChat() {
   const caret = typing && Math.floor(elapsed / 500) % 2 === 0;
   const working = !done && elapsed >= step.workStart && elapsed < step.changeAt;
   const after = done || elapsed >= step.changeAt;
-  const note = done || elapsed >= step.noteAt;
+  // The note clears a couple of seconds before the slide ends, the way a
+  // resolved comment does once it has been actioned. Paused, it stays up so
+  // it can be read.
+  const note = done || (elapsed >= step.noteAt && elapsed < step.total - 2000);
   const polished = done || elapsed >= step.polishAt;
   const progress = done ? 1 : Math.min(1, elapsed / step.total);
   const { Screen } = exchange;
