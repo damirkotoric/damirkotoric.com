@@ -347,9 +347,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // Isolated, so the pieces' stacking stays inside the stage.
         "relative isolate",
         // On small screens the scene runs edge to edge, past the page padding.
-        // The small stage runs a fifth taller than its scene: that room below
-        // is where the scene blurs and fades out, and where the copy starts.
-        compact ? "-mx-6 aspect-[24/25] w-[calc(100%+3rem)]" : "h-full w-full",
+        // The small stage runs 80px past its scene: the bust carries on into
+        // that room, which is where it blurs and fades out and the copy starts.
+        compact ? "-mx-6 h-[calc(100vw*5/6+80px)] w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
         className
       )}
       style={{ containerType: "size" }}
@@ -359,7 +359,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
           // has; the small one is the stage itself.
-          compact ? "inset-x-0 top-0 h-[80%]" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
+          compact ? "inset-x-0 top-0 aspect-[6/5]" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
           sceneClassName
         )}
       >
@@ -381,9 +381,11 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           className={cn(
             "absolute bottom-0 z-10",
             // On a large screen the bust stands on the hero's bottom edge. On
-            // a small one the copy follows it, so it fades out instead.
+            // a small one the head stays where it was but the bust is drawn
+            // larger, so more of it shows before it blurs and fades into the
+            // copy below; the stage clips what runs past its bottom edge.
             compact
-              ? "left-[11%] w-[78%] [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)]"
+              ? "bottom-auto top-[6.5%] left-[1.5%] w-[97%]"
               : // The head should line up with the top of the copy. On short,
                 // wide screens 72% of the scene leaves the head well below it,
                 // so the bust grows with the stage's height (its head starts
@@ -408,7 +410,7 @@ const BLUR_STEPS = [1, 2, 4, 8, 12];
  */
 function BottomBlur() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[34%]" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[22%]" aria-hidden="true">
       {BLUR_STEPS.map((px, i) => {
         const start = (i / BLUR_STEPS.length) * 100;
         const mask = `linear-gradient(to bottom, transparent ${start}%, black ${start + 100 / BLUR_STEPS.length}%)`;
@@ -420,7 +422,7 @@ function BottomBlur() {
           />
         );
       })}
-      <div className="absolute inset-0 bg-linear-to-b from-transparent from-15% to-background to-70%" />
+      <div className="absolute inset-0 bg-linear-to-b from-transparent to-background to-70%" />
     </div>
   );
 }
