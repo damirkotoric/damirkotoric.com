@@ -24,8 +24,7 @@ interface HighlighterProps {
   strokeWidth?: number
   animationDuration?: number
   iterations?: number
-  /** Same shapes rough-notation accepts: all sides, [vertical, horizontal], or [top, right, bottom, left]. */
-  padding?: number | [number, number] | [number, number, number, number]
+  padding?: number
   multiline?: boolean
   isView?: boolean
   delay?: number
@@ -41,9 +40,7 @@ export function Highlighter({
   strokeWidth = 1.5,
   animationDuration = 600,
   iterations = 2,
-  // The hand-drawn stroke wobbles at its ends; the extra horizontal room keeps
-  // it from stopping short of the last letter.
-  padding = [2, 8],
+  padding = 2,
   multiline = true,
   isView = false,
   delay = 0,
@@ -119,8 +116,14 @@ export function Highlighter({
     delay,
   ])
 
+  // rough-notation draws a highlight across the element's box only (it
+  // ignores padding for this type), and its rough strokes can stop short of
+  // either end. Widening the box, without moving the text, keeps the first
+  // and last letters covered.
+  const widen = action === "highlight" ? " -mx-[0.3em] px-[0.3em]" : ""
+
   return (
-    <Component ref={elementRef} className={`${className ?? "relative inline-block bg-transparent"}${isActive && activeClassName ? ` ${activeClassName}` : ""}`}>
+    <Component ref={elementRef} className={`${className ?? "relative inline-block bg-transparent"}${widen}${isActive && activeClassName ? ` ${activeClassName}` : ""}`}>
       {children}
     </Component>
   )

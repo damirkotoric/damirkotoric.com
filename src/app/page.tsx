@@ -110,33 +110,36 @@ export default function HomePage() {
               <ScrollSection id="intro">
                 <div className="pb-12 pt-2 lg:py-24">
                   {/* On small screens the portrait leads and the copy follows. */}
-                  <HeroStage variant="mobile" className="mb-2 lg:hidden" />
-                  <HeroContent>
-                    <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
-                      €35M uplift at Booking.com
-                    </span>
-                    <h1 className="mb-3 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">
-                      {FULL_NAME}
-                    </h1>
-                    <p className="relative mb-3 text-2xl font-semibold text-muted-foreground sm:text-[28px]">
-                      <Highlighter color="var(--highlight)" delay={400} isView className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
-                    </p>
-                    <p className="mb-6 leading-relaxed text-pretty">
-                      I partner with funded startups and product teams on the{" "}
-                      <span className="whitespace-nowrap">end-to-end</span> design and
-                      development of{" "}
-                      <span className="whitespace-nowrap">AI-powered</span> web, iOS and
-                      Android products.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4">
-                      <ContactFormTrigger className="w-full sm:w-auto" />
-                      <AnimateIn delay={0.3}>
-                        <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                          <Link href="/portfolio">View portfolio</Link>
-                        </Button>
-                      </AnimateIn>
-                    </div>
-                  </HeroContent>
+                  <HeroStage variant="mobile" className="-mb-[140px] lg:hidden" />
+                  {/* Above the stage, whose faded bottom it overlaps on small screens. */}
+                  <div className="relative z-40">
+                    <HeroContent>
+                      <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
+                        €35M uplift at Booking.com
+                      </span>
+                      <h1 className="mb-3 text-[45px] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">
+                        {FULL_NAME}
+                      </h1>
+                      <p className="relative mb-3 text-[23px] font-semibold text-muted-foreground sm:text-[28px]">
+                        <Highlighter color="var(--highlight)" delay={400} isView className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
+                      </p>
+                      <p className="mb-6 leading-relaxed text-pretty">
+                        I partner with funded startups and product teams on the{" "}
+                        <span className="whitespace-nowrap">end-to-end</span> design and
+                        development of{" "}
+                        <span className="whitespace-nowrap">AI-powered</span> web, iOS and
+                        Android products.
+                      </p>
+                      <div className="flex flex-col sm:flex-row gap-4">
+                        <ContactFormTrigger className="w-full sm:w-auto" />
+                        <AnimateIn delay={0.3}>
+                          <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+                            <Link href="/portfolio">View portfolio</Link>
+                          </Button>
+                        </AnimateIn>
+                      </div>
+                    </HeroContent>
+                  </div>
                 </div>
               </ScrollSection>
             </ScrollLinkedContent>

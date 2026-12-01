@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import Image from "next/image";
 import {
@@ -8,6 +8,8 @@ import {
   useInView,
   useMotionValue,
   useReducedMotion,
+  useMotionValueEvent,
+  useScroll,
   useSpring,
   useTransform,
   type MotionValue,
@@ -130,7 +132,9 @@ const PIECES: Piece[] = [
 
 // The layered shadow is sized for big panels; small screens get a tighter one.
 const SHADOW = "shadow-lg lg:shadow-layered";
-const FRAME = cn("overflow-hidden border border-border bg-card", SHADOW);
+// On dark the default border nearly vanishes into the page, so the frames
+// get a stronger edge there.
+const FRAME = cn("overflow-hidden border border-border bg-card dark:border-muted-foreground/35", SHADOW);
 
 /** "lofi": the bare wireframe. "wire": the wireframe laid over the product, mid-build. */
 type BuildStage = "lofi" | "wire";
@@ -313,7 +317,13 @@ type HeroStageProps = {
  */
 export function HeroStage({ className, variant = "large", stills, sceneClassName, portraitClassName }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const playing = useInView(stageRef, { margin: "20% 0px" });
+  const inView = useInView(stageRef, { margin: "20% 0px" });
+  // On small screens the frosted panel covers the scene once it is solid; the
+  // loops stop then, as they do off screen, and pick up where they were.
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
+  const [covered, setCovered] = useState(false);
+  useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.5));
+  const playing = inView && !covered;
   const prefersReducedMotion = useReducedMotion();
   // The server can't know the visitor's motion preference, so the first
   // render must match its markup; reduced motion applies once hydrated.
@@ -345,7 +355,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // Isolated, so the pieces' stacking stays inside the stage.
         "relative isolate",
         // On small screens the scene runs edge to edge, past the page padding.
-        compact ? "-mx-6 aspect-[6/5] w-[calc(100%+3rem)]" : "h-full w-full",
+        // The small stage runs 220px past its scene: the bust carries on into
+        // that room, which is where it blurs and fades out and the copy starts.
+        compact ? "-mx-6 h-[calc(100vw*5/6+220px)] w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
         className
       )}
       style={{ containerType: "size" }}
@@ -355,7 +367,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
           // has; the small one is the stage itself.
-          compact ? "inset-0" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
+          compact ? "inset-x-0 top-0 aspect-[6/5]" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
           sceneClassName
         )}
       >
@@ -374,12 +386,16 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           />
         ))}
         <LivePortrait
+          paused={!playing}
+          extend={compact}
           className={cn(
             "absolute bottom-0 z-10",
             // On a large screen the bust stands on the hero's bottom edge. On
-            // a small one the copy follows it, so it fades out instead.
+            // a small one the head stays where it was but the bust is drawn
+            // larger, so more of it shows before it blurs and fades into the
+            // copy below; the stage clips what runs past its bottom edge.
             compact
-              ? "left-[11%] w-[78%] [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)]"
+              ? "bottom-auto top-[6.5%] left-[1.5%] w-[97%]"
               : // The head should line up with the top of the copy. On short,
                 // wide screens 72% of the scene leaves the head well below it,
                 // so the bust grows with the stage's height (its head starts
@@ -389,6 +405,58 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           )}
         />
       </div>
+      {compact && <BottomBlur stageRef={stageRef} animated={animated} />}
     </div>
+  );
+}
+
+// The frosted panel's top edge, in px: it starts as 70% of the page colour
+// over the blur, so the copy on it reads against anything behind, then eases
+// (sine, as in larsenwork.com/easing-gradients) to solid over this distance.
+const FADE_PX = 120;
+const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, i) => {
+  const t = i / 12;
+  const opacity = 0.7 + 0.3 * ((1 - Math.cos(Math.PI * t)) / 2);
+  return `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${Math.round(t * FADE_PX)}px`;
+}).join(", ")})`;
+
+// Each layer blurs what is behind it and comes in a little lower than the one
+// before, so the blur deepens down the panel's edge.
+const BLUR_STEPS = [2, 4, 8, 12];
+
+// Where the panel starts: the bottom of the portrait square (top 6.5% of a
+// 5:6 scene, 97% wide), where the extended bust begins.
+const PANEL_TOP_VW = 6.5 * (5 / 6) + 97;
+
+/**
+ * The small-screen scene ends in a frosted panel that the copy sits on. As
+ * the page scrolls it slides up over the scene, faster than the page, and
+ * turns solid, so the hero hands over to the page beneath it.
+ */
+function BottomBlur({ stageRef, animated }: { stageRef: RefObject<HTMLDivElement | null>; animated: boolean }) {
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, (p) => `${(animated ? 1 - p : 1) * PANEL_TOP_VW}vw`);
+  const solid = useTransform(scrollYProgress, [0, 0.45], [0, animated ? 1 : 0]);
+  const step = FADE_PX / BLUR_STEPS.length;
+
+  return (
+    <motion.div
+      className="pointer-events-none absolute inset-x-0 top-0 z-30 h-full will-change-transform"
+      style={{ y }}
+      aria-hidden="true"
+    >
+      {BLUR_STEPS.map((px, i) => {
+        const mask = `linear-gradient(to bottom, transparent ${Math.round(i * step)}px, black ${Math.round((i + 1) * step)}px)`;
+        return (
+          <div
+            key={px}
+            className="absolute inset-0"
+            style={{ backdropFilter: `blur(${px}px)`, WebkitBackdropFilter: `blur(${px}px)`, maskImage: mask, WebkitMaskImage: mask }}
+          />
+        );
+      })}
+      <div className="absolute inset-0" style={{ backgroundImage: EASED_FADE }} />
+      <motion.div className="absolute inset-0 bg-background" style={{ opacity: solid }} />
+    </motion.div>
   );
 }

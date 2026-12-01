@@ -21,8 +21,8 @@ export default function OgImagePage() {
         <h1 className="w-min text-[96px] font-bold leading-[1.0] text-foreground">
           {FULL_NAME}
         </h1>
-        <p className="relative text-[28px] font-semibold text-muted-foreground mt-3 tracking-tight">
-          <Highlighter color="var(--highlight)" delay={0} padding={[4, 16]} className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
+        <p className="relative text-[28px] font-semibold text-muted-foreground mt-6 tracking-tight">
+          <Highlighter color="var(--highlight)" delay={0} className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
         </p>
       </div>
 

@@ -12,6 +12,15 @@ import { cn } from "@/lib/utils";
 // the dark versions are trimmed a few pixels tighter.
 const STILL = { light: "/images/damir.avif", dark: "/images/damir-dark.avif" };
 
+// The still's bottom edge carried further down (scripts/build-portrait-base.mjs),
+// for layouts that blur and fade the bust out below the frame.
+const BASE = {
+  light: "/images/damir-base.avif",
+  dark: "/images/damir-dark-base.avif",
+  width: 1478,
+  height: 591,
+};
+
 // Both files carry an alpha channel so the portrait sits on whatever is
 // behind it. Safari only decodes alpha from HEVC; everything else takes it
 // from VP9.
@@ -34,7 +43,17 @@ const pickCodec = () =>
  *
  * It is a square; size and place it with `className`.
  */
-export function LivePortrait({ className }: { className?: string }) {
+export function LivePortrait({
+  className,
+  extend = false,
+  paused = false,
+}: {
+  className?: string;
+  /** Hold the loop even while on screen, e.g. while something covers it. */
+  paused?: boolean;
+  /** Carry the bust on below the square, for a layout that fades it out there. */
+  extend?: boolean;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -53,13 +72,13 @@ export function LivePortrait({ className }: { className?: string }) {
     const video = videoRef.current;
     if (!video) return;
     const sync = () => {
-      if (inView && !document.hidden) video.play().catch(() => {});
+      if (inView && !paused && !document.hidden) video.play().catch(() => {});
       else video.pause();
     };
     sync();
     document.addEventListener("visibilitychange", sync);
     return () => document.removeEventListener("visibilitychange", sync);
-  }, [inView, src]);
+  }, [inView, paused, src]);
 
   const live = !prefersReducedMotion && src;
 
@@ -94,6 +113,12 @@ export function LivePortrait({ className }: { className?: string }) {
           onPlaying={() => setPlaying(true)}
           className="absolute inset-0 h-full w-full object-cover"
         />
+      )}
+      {extend && (
+        <div className="absolute inset-x-0 top-full" aria-hidden="true">
+          <Image src={BASE.light} alt="" width={BASE.width} height={BASE.height} sizes="100vw" className="block h-auto w-full dark:hidden" />
+          <Image src={BASE.dark} alt="" width={BASE.width} height={BASE.height} sizes="100vw" className="hidden h-auto w-full dark:block" />
+        </div>
       )}
     </div>
   );
