@@ -117,10 +117,10 @@ export default function HomePage() {
                       <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                         €35M uplift at Booking.com
                       </span>
-                      <h1 className="mb-3 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">
+                      <h1 className="mb-3 text-[45px] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">
                         {FULL_NAME}
                       </h1>
-                      <p className="relative mb-3 text-2xl font-semibold text-muted-foreground sm:text-[28px]">
+                      <p className="relative mb-3 text-[23px] font-semibold text-muted-foreground sm:text-[28px]">
                         <Highlighter color="var(--highlight)" delay={400} isView className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
                       </p>
                       <p className="mb-6 leading-relaxed text-pretty">
