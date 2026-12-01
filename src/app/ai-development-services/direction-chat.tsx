@@ -270,89 +270,113 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
 
 /**
  * A carousel that does not look like one. Four covers sized to fit the
- * container exactly is a reasonable thing to build and reads as a grid:
- * nothing on screen says there is more to the right.
+ * column exactly is a reasonable thing to build and reads as a grid: nothing
+ * on screen says there is more to the right. The note then breaks the row
+ * out of the column it was sitting in, and it scrolls.
  */
 function Carousel({ after, polished, note, pinned }: Phase) {
-  const covers = after ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3];
+  const covers = after ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3];
   return (
     <div className="relative w-full">
-      <motion.div
-        className={`${panel} overflow-hidden`}
-        animate={{
-          paddingLeft: polished ? 0 : 12,
-          paddingRight: polished ? 0 : 12,
-          paddingTop: 12,
-          paddingBottom: 12,
-        }}
-        transition={change}
-      >
-        <div className="flex gap-2">
-          {covers.map((cover) => (
-            <motion.div
-              key={cover}
-              className="aspect-[2/3] shrink-0 overflow-hidden rounded-md bg-muted-foreground/15"
-              initial={false}
-              animate={{ width: after ? "21%" : "23.3%" }}
-              transition={change}
-            />
-          ))}
+      <div className={`${panel} overflow-hidden py-4`}>
+        <div className="flex flex-col gap-2 px-5">
+          <span className="h-2.5 w-24 rounded-full bg-foreground" />
+          <span className={`${line} h-1.5 w-2/3`} />
         </div>
-      </motion.div>
-      <CommentPin text={note} side="left" className="top-1/2 right-3" {...pin(pinned)} />
+
+        {/* The column the row lives in. Widening it past the text is what
+            edge to edge means, so it is what the note changes. */}
+        <div className="px-5">
+          <motion.div
+            className="my-3.5 overflow-hidden"
+            animate={{ marginLeft: polished ? -20 : 0, marginRight: polished ? -20 : 0 }}
+            transition={change}
+          >
+            <motion.div
+              className="flex gap-2"
+              animate={{ x: polished ? "-32%" : "0%" }}
+              transition={polished ? { delay: 1.4, duration: 0.9, ease } : change}
+            >
+              {covers.map((cover) => (
+                <motion.div
+                  key={cover}
+                  className="aspect-[2/3] shrink-0 rounded-md bg-muted-foreground/15"
+                  initial={false}
+                  animate={{ width: after ? "19.5%" : "calc((100% - 24px) / 4)" }}
+                  transition={change}
+                />
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+
+        <div className="flex flex-col gap-2 px-5">
+          <span className={`${line} h-1.5 w-full`} />
+          <span className={`${line} h-1.5 w-1/2`} />
+        </div>
+      </div>
+      <CommentPin text={note} side="left" className="top-1/2 right-4" {...pin(pinned)} />
     </div>
   );
 }
 
-/** The same screen on two platforms, built from the same design, drifted apart. */
+/**
+ * The same screen on two platforms, built from the same design, drifted
+ * apart. In outlines, because side by side they have to read as a browser
+ * and a phone rather than two panels.
+ */
 function Drift({ after, polished, note, pinned }: Phase) {
   const rows = [0, 1, 2];
+  const Rows = ({ phone }: { phone: boolean }) => (
+    <motion.div
+      className="relative flex flex-col px-1.5 py-1"
+      animate={{ rowGap: polished || !phone ? "12px" : "2px" }}
+      transition={change}
+    >
+      {rows.map((row) => (
+        <motion.div
+          key={row}
+          className="relative flex items-center gap-2"
+          animate={{ height: after || !phone ? 18 : 13 }}
+          transition={change}
+        >
+          <motion.span
+            className="shrink-0 bg-muted-foreground/25"
+            animate={{
+              width: 12,
+              height: 12,
+              borderRadius: after || !phone ? 6 : 1,
+            }}
+            transition={change}
+          />
+          <span className={`${line} h-1.5 flex-1`} />
+          {phone && row === 1 && (
+            <CommentPin text={note} side="left" className="top-1/2 right-full" {...pin(pinned)} />
+          )}
+        </motion.div>
+      ))}
+    </motion.div>
+  );
+
   return (
     <div className="relative flex w-full items-start gap-3">
-      {[0, 1].map((platform) => {
-        const phone = platform === 1;
-        return (
-          <motion.div
-            key={platform}
-            className={`${panel} ${phone ? "w-[38%]" : "flex-1"} p-2.5`}
-            animate={{ rowGap: 0 }}
-          >
-            <motion.div
-              className="flex flex-col"
-              animate={{ rowGap: polished || !phone ? "12px" : "2px" }}
-              transition={change}
-            >
-              {rows.map((row) => (
-                <motion.div
-                  key={row}
-                  className="relative flex items-center justify-between gap-2"
-                  animate={{ height: after || !phone ? 18 : 14 }}
-                  transition={change}
-                >
-                  <span className={`${line} h-1.5 flex-1`} />
-                  <motion.span
-                    className="shrink-0 border border-border"
-                    animate={{
-                      width: 16,
-                      height: 9,
-                      borderRadius: after || !phone ? 999 : 2,
-                    }}
-                    transition={change}
-                  />
-                  {phone && row === 1 && (
-                    <CommentPin
-                      text={note}
-                      side="left"
-                      className="top-1/2 right-full"
-                      {...pin(pinned)}
-                    />
-                  )}
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-        );
-      })}
+      {/* Browser */}
+      <div className="flex-1 overflow-hidden rounded-lg border border-border bg-background">
+        <div className="flex items-center gap-1 border-b border-border px-2 py-1.5">
+          {[0, 1, 2].map((light) => (
+            <span key={light} className="size-1 rounded-full bg-muted-foreground/30" />
+          ))}
+        </div>
+        <div className="p-1.5">
+          <Rows phone={false} />
+        </div>
+      </div>
+
+      {/* Phone */}
+      <div className="w-[36%] shrink-0 rounded-[14px] border-2 border-border bg-background p-1.5">
+        <span className="mx-auto mb-1.5 block h-1 w-6 rounded-full bg-muted-foreground/30" />
+        <Rows phone />
+      </div>
     </div>
   );
 }
@@ -441,12 +465,14 @@ const exchanges: {
     theirs: "Added the shelf. Four covers across, sized to fit the container exactly.",
     mine: "It is a carousel but nothing says so. Four fitting exactly reads as a grid. Let the next one bleed off the edge.",
     note: "Run it edge to edge",
+    // Holds long enough for the row to break out and then scroll.
+    extra: 2600,
     Screen: Carousel,
   },
   {
     id: "drift",
     theirs: "Shipped the iOS settings screen.",
-    mine: "It drifted from web. Different spacing scale, different switch shape. Same tokens on both, or it is two apps that look similar.",
+    mine: "It drifted from web. Different spacing scale, different corner radius on the icons. Same tokens on both, or it is two apps that look similar.",
     note: "Match the row gaps too",
     Screen: Drift,
   },
