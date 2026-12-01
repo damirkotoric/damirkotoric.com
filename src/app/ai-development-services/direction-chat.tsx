@@ -248,60 +248,38 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
   );
 }
 
-/** Everything on the page at once, against something you move through. */
+/**
+ * A carousel that does not look like one. Four covers sized to fit the
+ * container exactly is a reasonable thing to build and reads as a grid:
+ * nothing on screen says there is more to the right.
+ */
 function Carousel({ after, polished, note, pinned }: Phase) {
+  const covers = after ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3];
   return (
     <div className="relative w-full">
       <motion.div
-        className="flex flex-col gap-2"
-        animate={{ opacity: after ? 0 : 1 }}
+        className={`${panel} overflow-hidden`}
+        animate={{
+          paddingLeft: polished ? 0 : 12,
+          paddingRight: polished ? 0 : 12,
+          paddingTop: 12,
+          paddingBottom: 12,
+        }}
         transition={change}
       >
-        {[0, 1, 2].map((card) => (
-          <div key={card} className={`${panel} flex flex-col gap-1.5 p-2.5`}>
-            <span className={`${line} h-1.5 w-full`} />
-            <span className={`${line} h-1.5 w-2/3`} />
-          </div>
-        ))}
-      </motion.div>
-
-      <motion.div
-        className="absolute inset-0 flex flex-col items-center justify-center gap-3"
-        animate={{ opacity: after ? 1 : 0 }}
-        transition={change}
-      >
-        <div className="flex w-full items-stretch gap-2 overflow-hidden">
-          <motion.div
-            className={`${panel} flex shrink-0 flex-col justify-center gap-2 p-3`}
-            animate={{ width: polished ? "82%" : "100%" }}
-            transition={change}
-          >
-            <span className={`${line} h-1.5 w-5/6`} />
-            <span className={`${line} h-1.5 w-2/3`} />
-            <span className={`${line} h-1.5 w-1/2`} />
-          </motion.div>
-          <motion.div
-            className={`${panel} relative shrink-0`}
-            animate={{ width: polished ? "16%" : "0%", opacity: polished ? 1 : 0 }}
-            transition={change}
-          >
-            <CommentPin
-              text={note}
-              side="left"
-              className="top-1/2 right-full"
-              {...pin(pinned)}
-            />
-          </motion.div>
-        </div>
-        <div className="flex items-center gap-1.5">
-          {[0, 1, 2].map((dot) => (
-            <span
-              key={dot}
-              className={`size-1.5 rounded-full ${dot === 0 ? "bg-foreground" : "bg-muted-foreground/35"}`}
+        <div className="flex gap-2">
+          {covers.map((cover) => (
+            <motion.div
+              key={cover}
+              className="aspect-[2/3] shrink-0 overflow-hidden rounded-md bg-muted-foreground/15"
+              initial={false}
+              animate={{ width: after ? "21%" : "23.3%" }}
+              transition={change}
             />
           ))}
         </div>
       </motion.div>
+      <CommentPin text={note} side="left" className="top-1/2 right-3" {...pin(pinned)} />
     </div>
   );
 }
@@ -321,14 +299,14 @@ function Drift({ after, polished, note, pinned }: Phase) {
           >
             <motion.div
               className="flex flex-col"
-              animate={{ rowGap: after || !phone ? "10px" : "3px" }}
+              animate={{ rowGap: polished || !phone ? "12px" : "2px" }}
               transition={change}
             >
               {rows.map((row) => (
                 <motion.div
                   key={row}
                   className="relative flex items-center justify-between gap-2"
-                  animate={{ height: polished ? 18 : phone ? 14 : 18 }}
+                  animate={{ height: after || !phone ? 18 : 14 }}
                   transition={change}
                 >
                   <span className={`${line} h-1.5 flex-1`} />
@@ -441,16 +419,16 @@ const exchanges: {
   },
   {
     id: "carousel",
-    theirs: "All eleven testimonials are stacked down the page.",
-    mine: "Make this an interactive carousel.",
-    note: "Peek the next one",
+    theirs: "Added the shelf. Four covers across, sized to fit the container exactly.",
+    mine: "It is a carousel but nothing says so. Four fitting exactly reads as a grid. Let the next one bleed off the edge.",
+    note: "Run it edge to edge",
     Screen: Carousel,
   },
   {
     id: "drift",
     theirs: "Shipped the iOS settings screen.",
     mine: "It drifted from web. Different spacing scale, different switch shape. Same tokens on both, or it is two apps that look similar.",
-    note: "Match the row heights too",
+    note: "Match the row gaps too",
     Screen: Drift,
   },
   {
