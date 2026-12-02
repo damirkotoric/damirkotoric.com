@@ -253,8 +253,11 @@ function FloatingPiece({
   animated,
   playing,
   still,
+  drift,
 }: {
   piece: Piece;
+  /** Scroll parallax: how far the piece has sunk, so it scrolls slower than the page. */
+  drift?: MotionValue<string>;
   /** Position and width in this scene, as shares of it. */
   place: { left: number; top: number; size: number };
   /** The small-screen scene: pieces are larger against it, so their chrome is too. */
@@ -271,6 +274,7 @@ function FloatingPiece({
       className={cn("absolute", compact ? "text-[2.1cqw]" : "text-[1.5cqw]", piece.front ? "z-20" : "z-0")}
       style={{ left: `${place.left}%`, top: `${place.top}%`, width: `${place.size}%`, x, y }}
     >
+      <motion.div style={drift ? { y: drift } : undefined}>
       <motion.div
         initial={animated ? { opacity: 0, scale: 0.9, y: 20 } : false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -291,6 +295,7 @@ function FloatingPiece({
         >
           <PieceFrame piece={piece} animated={animated} playing={playing} still={still} delay={0.5 + index * 0.45} />
         </motion.div>
+      </motion.div>
       </motion.div>
     </motion.div>
   );
@@ -323,7 +328,6 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
   const [covered, setCovered] = useState(false);
   useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.5));
-  const sceneY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
   const playing = inView && !covered;
   const prefersReducedMotion = useReducedMotion();
   // The server can't know the visitor's motion preference, so the first
@@ -335,6 +339,13 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const pointerX = useSpring(targetX, { stiffness: 50, damping: 18 });
   const pointerY = useSpring(targetY, { stiffness: 50, damping: 18 });
   const parallax = animated && variant === "large";
+  // Small-screen scroll parallax, in three depths: the copy scrolls at page
+  // speed, the portrait sinks a little (~80% speed), the pieces behind it
+  // sink more (~55%), and the ones in front of it sit between.
+  const depth = variant === "mobile" && animated;
+  const backDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "60vw"]);
+  const frontDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "20vw"]);
+  const portraitDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "30vw"]);
 
   useEffect(() => {
     if (!parallax || !window.matchMedia("(hover: hover)").matches) return;
@@ -363,10 +374,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
       )}
       style={{ containerType: "size" }}
     >
-      <motion.div
-        // On small screens the scene scrolls at a fraction of the page's
-        // speed, so the copy and its frosted panel pass over it.
-        style={compact && animated ? { y: sceneY } : undefined}
+      <div
         className={cn(
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
@@ -387,13 +395,15 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             animated={animated}
             playing={playing}
             still={stills?.[piece.id]}
+            drift={depth ? (piece.front ? frontDrift : backDrift) : undefined}
           />
         ))}
+        <motion.div className="absolute inset-0 z-10" style={depth ? { y: portraitDrift } : undefined}>
         <LivePortrait
           paused={!playing}
           extend={compact}
           className={cn(
-            "absolute bottom-0 z-10",
+            "absolute bottom-0",
             // On a large screen the bust stands on the hero's bottom edge. On
             // a small one the head stays where it was but the bust is drawn
             // larger, so more of it shows before it blurs and fades into the
@@ -408,7 +418,8 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             portraitClassName
           )}
         />
-      </motion.div>
+        </motion.div>
+      </div>
       {compact && <BottomBlur />}
     </div>
   );
