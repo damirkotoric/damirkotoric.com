@@ -36,7 +36,7 @@ const toolCategories: ToolCategory[] = [
     ],
   },
   {
-    name: "Dev & Deployment",
+    name: "Apps & Frontend",
     tools: [
       { name: "Xcode (iOS)", icon: "/images/tools/tool-xcode.svg", darkInvert: true },
       { name: "Android Studio", icon: "/images/tools/tool-android-studio.svg", darkInvert: true },
@@ -47,6 +47,12 @@ const toolCategories: ToolCategory[] = [
       { name: "shadcn/ui", slug: "shadcnui", darkColor: "ffffff" },
       { name: "Vite", slug: "vite" },
       { name: "Storybook", slug: "storybook" },
+      { name: "Unity", slug: "unity", color: "000000", darkColor: "ffffff" },
+    ],
+  },
+  {
+    name: "Backend name: "Backend & Deployment", Infra",
+    tools: [
       { name: "VS Code", icon: "/images/tools/tool-vscode.svg" },
       { name: "GitHub", slug: "github", darkColor: "ffffff" },
       { name: "Vercel", slug: "vercel", darkColor: "ffffff" },
@@ -54,7 +60,6 @@ const toolCategories: ToolCategory[] = [
       { name: "Stripe", slug: "stripe" },
       { name: "Sanity CMS", slug: "sanity", darkColor: "ffffff" },
       { name: "Bunny.net", icon: "/images/tools/tool-bunny.svg" },
-      { name: "Unity", slug: "unity", color: "000000", darkColor: "ffffff" },
     ],
   },
   {
@@ -136,7 +141,7 @@ export function Toolbelt() {
 
       <div
         ref={ref}
-        className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5"
+        className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-6"
       >
         {toolCategories.map((category) => {
           const headingIndex = globalIndex++;
