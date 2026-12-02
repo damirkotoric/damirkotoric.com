@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import Image from "next/image";
 import {
@@ -323,6 +323,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
   const [covered, setCovered] = useState(false);
   useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.5));
+  const sceneY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
   const playing = inView && !covered;
   const prefersReducedMotion = useReducedMotion();
   // The server can't know the visitor's motion preference, so the first
@@ -362,7 +363,10 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
       )}
       style={{ containerType: "size" }}
     >
-      <div
+      <motion.div
+        // On small screens the scene scrolls at a fraction of the page's
+        // speed, so the copy and its frosted panel pass over it.
+        style={compact && animated ? { y: sceneY } : undefined}
         className={cn(
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
@@ -404,8 +408,8 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             portraitClassName
           )}
         />
-      </div>
-      {compact && <BottomBlur stageRef={stageRef} animated={animated} />}
+      </motion.div>
+      {compact && <BottomBlur />}
     </div>
   );
 }
@@ -429,20 +433,16 @@ const BLUR_STEPS = [2, 4, 8, 12];
 const PANEL_TOP_VW = 6.5 * (5 / 6) + 97;
 
 /**
- * The small-screen scene ends in a frosted panel that the copy sits on. As
- * the page scrolls it slides up over the scene, faster than the page, and
- * turns solid, so the hero hands over to the page beneath it.
+ * The small-screen scene ends in a frosted panel that the copy sits on. It
+ * scrolls with the copy, over the slower scene behind it.
  */
-function BottomBlur({ stageRef, animated }: { stageRef: RefObject<HTMLDivElement | null>; animated: boolean }) {
-  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, (p) => `${(animated ? 1 - p : 1) * PANEL_TOP_VW}vw`);
-  const solid = useTransform(scrollYProgress, [0, 0.45], [0, animated ? 1 : 0]);
+function BottomBlur() {
   const step = FADE_PX / BLUR_STEPS.length;
 
   return (
-    <motion.div
-      className="pointer-events-none absolute inset-x-0 top-0 z-30 h-full will-change-transform"
-      style={{ y }}
+    <div
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30"
+      style={{ top: `${PANEL_TOP_VW}vw` }}
       aria-hidden="true"
     >
       {BLUR_STEPS.map((px, i) => {
@@ -456,7 +456,6 @@ function BottomBlur({ stageRef, animated }: { stageRef: RefObject<HTMLDivElement
         );
       })}
       <div className="absolute inset-0" style={{ backgroundImage: EASED_FADE }} />
-      <motion.div className="absolute inset-0 bg-background" style={{ opacity: solid }} />
-    </motion.div>
+    </div>
   );
 }
