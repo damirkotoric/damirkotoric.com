@@ -340,11 +340,11 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const pointerY = useSpring(targetY, { stiffness: 50, damping: 18 });
   const parallax = animated && variant === "large";
   // Small-screen scroll parallax, in three depths: the copy scrolls at page
-  // speed, the portrait sinks a little (~80% speed), the pieces behind it
-  // sink more (~55%), and the ones in front of it sit between.
+  // speed, the portrait sinks a little (~80% speed) and the pieces sink more
+  // (~55-65%), so they read as further back.
   const depth = variant === "mobile" && animated;
   const backDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "60vw"]);
-  const frontDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "20vw"]);
+  const frontDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "50vw"]);
   const portraitDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "30vw"]);
 
   useEffect(() => {
