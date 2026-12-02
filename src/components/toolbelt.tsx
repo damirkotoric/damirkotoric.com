@@ -51,7 +51,7 @@ const toolCategories: ToolCategory[] = [
     ],
   },
   {
-    name: "Backend name: "Backend & Deployment", Infra",
+    name: "Backend & Infra",
     tools: [
       { name: "VS Code", icon: "/images/tools/tool-vscode.svg" },
       { name: "GitHub", slug: "github", darkColor: "ffffff" },
