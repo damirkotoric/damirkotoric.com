@@ -186,13 +186,14 @@ export default function AiDevelopmentServicesPage() {
             <HeroContent>
               <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
                 <Link href="/" className="flex items-center gap-2 font-medium transition hover:text-foreground">
-                  <Avatar size="sm">
+                  <Avatar size="sm" className="border border-border">
                     <AvatarImage
                       src="/images/damir-contact.jpg"
                       alt=""
                       className="object-cover"
                     />
-                    <AvatarFallback>DK</AvatarFallback>
+                    {/* A plain surface until the photo loads, rather than initials. */}
+                    <AvatarFallback />
                   </Avatar>
                   {FULL_NAME}
                 </Link>
