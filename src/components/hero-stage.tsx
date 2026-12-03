@@ -326,8 +326,14 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   // On small screens the frosted panel covers the scene once it is solid; the
   // loops stop then, as they do off screen, and pick up where they were.
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
+  // On small screens the scene fades out as the frosted panel's top edge
+  // reaches the top of the viewport: from 60px below it to flush with it.
+  // Once gone, the loops stop, as they do off screen, and pick up where they were.
+  const panelRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: handover } = useScroll({ target: panelRef, offset: ["start 60px", "start start"] });
+  const sceneOpacity = useTransform(handover, [0, 1], [1, 0]);
   const [covered, setCovered] = useState(false);
-  useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.5));
+  useMotionValueEvent(handover, "change", (p) => setCovered(variant === "mobile" && p >= 1));
   const playing = inView && !covered;
   const prefersReducedMotion = useReducedMotion();
   // The server can't know the visitor's motion preference, so the first
@@ -374,7 +380,8 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
       )}
       style={{ containerType: "size" }}
     >
-      <div
+      <motion.div
+        style={variant === "mobile" ? { opacity: sceneOpacity } : undefined}
         className={cn(
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
@@ -419,8 +426,11 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           )}
         />
         </motion.div>
-      </div>
+      </motion.div>
       {compact && <BottomBlur />}
+      {/* Marks the panel's top edge, for the scroll fade (rendered on large
+          screens too, where it is unused, so the scroll target always exists). */}
+      <div ref={panelRef} className="pointer-events-none absolute inset-x-0 h-0" style={{ top: `${PANEL_TOP_VW}vw` }} aria-hidden="true" />
     </div>
   );
 }
