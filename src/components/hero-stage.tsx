@@ -232,7 +232,9 @@ function PieceFrame({ piece, ...state }: { piece: Piece } & PieceState) {
       // white, so the bezel takes the muted grey instead.
       <div
         className={cn(
-          "overflow-hidden rounded-[1.6em] border-[0.3em] border-foreground bg-foreground dark:border-muted dark:bg-muted",
+          // The bezel is the border; the screen shows the page colour until
+          // the loop or still has loaded over it.
+          "overflow-hidden rounded-[1.6em] border-[0.3em] border-foreground bg-background dark:border-muted",
           SHADOW
         )}
       >
