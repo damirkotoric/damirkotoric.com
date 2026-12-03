@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
 import { Testimonial } from "@/components/testimonial";
 import { getTestimonialByName } from "@/data/testimonials";
-import { HeroContent, AnimateIn } from "@/components/hero-content";
+import { HeroContent } from "@/components/hero-content";
 import { DeviceSilhouettes } from "./device-silhouettes";
 import { LogoMark, logos } from "@/components/logo-mark";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
@@ -198,18 +198,18 @@ export default function MvpDevelopmentPage() {
               </p>
               <div className="flex flex-col gap-4 sm:flex-row">
                 <ContactFormTrigger className="w-full sm:w-auto" />
-                <AnimateIn delay={0.3}>
+                <div>
                   <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
                     <Link href="#why">Why {PRICE_FLOOR}?</Link>
                   </Button>
-                </AnimateIn>
+                </div>
               </div>
             </HeroContent>
           </div>
 
-          <AnimateIn delay={0.6} fadeOnly className="lg:justify-self-end lg:w-full lg:max-w-[880px]">
+          <div className="lg:justify-self-end lg:w-full lg:max-w-[880px]">
             <ProcessMontage />
-          </AnimateIn>
+          </div>
         </section>
 
         {/* Why $15K: the cost comparison */}

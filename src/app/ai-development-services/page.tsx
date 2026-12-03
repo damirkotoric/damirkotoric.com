@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
 import { Testimonial } from "@/components/testimonial";
 import { getTestimonialByName } from "@/data/testimonials";
-import { HeroContent, AnimateIn } from "@/components/hero-content";
+import { HeroContent } from "@/components/hero-content";
 import { HeroShowreel } from "@/components/hero-showreel";
 import { DirectionChat } from "./direction-chat";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
@@ -207,11 +207,11 @@ export default function AiDevelopmentServicesPage() {
               </p>
               <div className="flex flex-col gap-4 sm:flex-row">
                 <ContactFormTrigger className="w-full sm:w-auto" />
-                <AnimateIn delay={0.3}>
+                <div>
                   <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
                     <Link href="#hard-part">The hard part</Link>
                   </Button>
-                </AnimateIn>
+                </div>
               </div>
               <HeroShowreel variant="mobile" delay={0.5} className="mt-16 lg:hidden" />
             </HeroContent>
