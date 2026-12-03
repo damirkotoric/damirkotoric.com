@@ -253,11 +253,8 @@ function FloatingPiece({
   animated,
   playing,
   still,
-  drift,
 }: {
   piece: Piece;
-  /** Scroll parallax: how far the piece has sunk, so it scrolls slower than the page. */
-  drift?: MotionValue<string>;
   /** Position and width in this scene, as shares of it. */
   place: { left: number; top: number; size: number };
   /** The small-screen scene: pieces are larger against it, so their chrome is too. */
@@ -274,7 +271,8 @@ function FloatingPiece({
       className={cn("absolute", compact ? "text-[2.1cqw]" : "text-[1.5cqw]", piece.front ? "z-20" : "z-0")}
       style={{ left: `${place.left}%`, top: `${place.top}%`, width: `${place.size}%`, x, y }}
     >
-      <motion.div style={drift ? { y: drift } : undefined}>
+      {/* Small screens: sinks on scroll, so it scrolls slower than the page (globals.css). */}
+      <div className={compact ? (piece.front ? "hero-depth-front" : "hero-depth-back") : undefined}>
       <motion.div
         initial={animated ? { opacity: 0, scale: 0.9, y: 20 } : false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -282,13 +280,15 @@ function FloatingPiece({
       >
         <motion.div
           initial={{ rotate: piece.rotate }}
+          // The slow bob runs on large screens only; small ones have the
+          // scroll parallax, and fewer things moving at once scroll smoother.
           animate={
-            animated
+            animated && !compact
               ? { y: ["0%", "-3%", "0%"], rotate: [piece.rotate, piece.rotate + 1, piece.rotate] }
               : { rotate: piece.rotate }
           }
           transition={
-            animated
+            animated && !compact
               ? { duration: piece.drift, ease: "easeInOut", repeat: Infinity, delay: index * 0.6 }
               : { duration: 0 }
           }
@@ -296,7 +296,7 @@ function FloatingPiece({
           <PieceFrame piece={piece} animated={animated} playing={playing} still={still} delay={0.5 + index * 0.45} />
         </motion.div>
       </motion.div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -326,10 +326,8 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   // On small screens the frosted panel covers the scene once it is solid; the
   // loops stop then, as they do off screen, and pick up where they were.
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
-  // On small screens the scene holds for the first ~80px of scroll, then fades
-  // quickly, gone by the time the frosted panel is about 180px from the top. Once gone, the loops stop, as they do off
-  // screen, and pick up where they were.
-  const sceneOpacity = useTransform(scrollYProgress, [0.15, 0.4], [1, 0]);
+  // The small-screen scene fades out between 15% and 40% of the stage's
+  // scroll (globals.css); once it is gone, the loops stop.
   const [covered, setCovered] = useState(false);
   useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.4));
   const playing = inView && !covered;
@@ -343,13 +341,6 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const pointerX = useSpring(targetX, { stiffness: 50, damping: 18 });
   const pointerY = useSpring(targetY, { stiffness: 50, damping: 18 });
   const parallax = animated && variant === "large";
-  // Small-screen scroll parallax, in three depths: the copy scrolls at page
-  // speed, the portrait sinks a little (~80% speed) and the pieces sink more
-  // (~55-65%), so they read as further back.
-  const depth = variant === "mobile" && animated;
-  const backDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "60vw"]);
-  const frontDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "50vw"]);
-  const portraitDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "30vw"]);
 
   useEffect(() => {
     if (!parallax || !window.matchMedia("(hover: hover)").matches) return;
@@ -373,15 +364,15 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // On small screens the scene runs edge to edge, past the page padding.
         // The small stage runs 220px past its scene: the bust carries on into
         // that room, which is where it blurs and fades out and the copy starts.
-        compact ? "-mx-6 h-[calc(100vw*5/6+220px)] w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
+        compact ? "-mx-6 h-(--hero-stage-h) w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
         className
       )}
       style={{ containerType: "size" }}
     >
-      <motion.div
-        style={variant === "mobile" ? { opacity: sceneOpacity } : undefined}
+      <div
         className={cn(
           "@container absolute",
+          compact && "hero-fade",
           // The large scene keeps its shape inside whatever room the column
           // has; the small one is the stage itself.
           compact ? "inset-x-0 top-0 aspect-[6/5]" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
@@ -400,10 +391,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             animated={animated}
             playing={playing}
             still={stills?.[piece.id]}
-            drift={depth ? (piece.front ? frontDrift : backDrift) : undefined}
           />
         ))}
-        <motion.div className="absolute inset-0 z-10" style={depth ? { y: portraitDrift } : undefined}>
+        <div className={cn("absolute inset-0 z-10", compact && "hero-depth-portrait")}>
         <LivePortrait
           paused={!playing}
           extend={compact}
@@ -423,8 +413,8 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             portraitClassName
           )}
         />
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
       {compact && <BottomBlur />}
     </div>
   );
@@ -442,7 +432,7 @@ const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, 
 
 // Each layer blurs what is behind it and comes in a little lower than the one
 // before, so the blur deepens down the panel's edge.
-const BLUR_STEPS = [2, 4, 8, 12];
+const BLUR_STEPS = [4, 12];
 
 // Where the panel starts: the bottom of the portrait square (top 6.5% of a
 // 5:6 scene, 97% wide), where the extended bust begins.
