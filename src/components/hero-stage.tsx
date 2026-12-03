@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import Image from "next/image";
 import {
@@ -253,8 +253,11 @@ function FloatingPiece({
   animated,
   playing,
   still,
+  drift,
 }: {
   piece: Piece;
+  /** Scroll parallax: how far the piece has sunk, so it scrolls slower than the page. */
+  drift?: MotionValue<string>;
   /** Position and width in this scene, as shares of it. */
   place: { left: number; top: number; size: number };
   /** The small-screen scene: pieces are larger against it, so their chrome is too. */
@@ -271,6 +274,7 @@ function FloatingPiece({
       className={cn("absolute", compact ? "text-[2.1cqw]" : "text-[1.5cqw]", piece.front ? "z-20" : "z-0")}
       style={{ left: `${place.left}%`, top: `${place.top}%`, width: `${place.size}%`, x, y }}
     >
+      <motion.div style={drift ? { y: drift } : undefined}>
       <motion.div
         initial={animated ? { opacity: 0, scale: 0.9, y: 20 } : false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -291,6 +295,7 @@ function FloatingPiece({
         >
           <PieceFrame piece={piece} animated={animated} playing={playing} still={still} delay={0.5 + index * 0.45} />
         </motion.div>
+      </motion.div>
       </motion.div>
     </motion.div>
   );
@@ -321,8 +326,14 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   // On small screens the frosted panel covers the scene once it is solid; the
   // loops stop then, as they do off screen, and pick up where they were.
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
+  // On small screens the scene fades out as the frosted panel's top edge
+  // reaches the top of the viewport: from 60px below it to flush with it.
+  // Once gone, the loops stop, as they do off screen, and pick up where they were.
+  const panelRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: handover } = useScroll({ target: panelRef, offset: ["start 60px", "start start"] });
+  const sceneOpacity = useTransform(handover, [0, 1], [1, 0]);
   const [covered, setCovered] = useState(false);
-  useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.5));
+  useMotionValueEvent(handover, "change", (p) => setCovered(variant === "mobile" && p >= 1));
   const playing = inView && !covered;
   const prefersReducedMotion = useReducedMotion();
   // The server can't know the visitor's motion preference, so the first
@@ -334,6 +345,13 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const pointerX = useSpring(targetX, { stiffness: 50, damping: 18 });
   const pointerY = useSpring(targetY, { stiffness: 50, damping: 18 });
   const parallax = animated && variant === "large";
+  // Small-screen scroll parallax, in three depths: the copy scrolls at page
+  // speed, the portrait sinks a little (~80% speed) and the pieces sink more
+  // (~55-65%), so they read as further back.
+  const depth = variant === "mobile" && animated;
+  const backDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "60vw"]);
+  const frontDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "50vw"]);
+  const portraitDrift = useTransform(scrollYProgress, [0, 1], ["0vw", "30vw"]);
 
   useEffect(() => {
     if (!parallax || !window.matchMedia("(hover: hover)").matches) return;
@@ -362,7 +380,8 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
       )}
       style={{ containerType: "size" }}
     >
-      <div
+      <motion.div
+        style={variant === "mobile" ? { opacity: sceneOpacity } : undefined}
         className={cn(
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
@@ -383,13 +402,15 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             animated={animated}
             playing={playing}
             still={stills?.[piece.id]}
+            drift={depth ? (piece.front ? frontDrift : backDrift) : undefined}
           />
         ))}
+        <motion.div className="absolute inset-0 z-10" style={depth ? { y: portraitDrift } : undefined}>
         <LivePortrait
           paused={!playing}
           extend={compact}
           className={cn(
-            "absolute bottom-0 z-10",
+            "absolute bottom-0",
             // On a large screen the bust stands on the hero's bottom edge. On
             // a small one the head stays where it was but the bust is drawn
             // larger, so more of it shows before it blurs and fades into the
@@ -404,8 +425,12 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             portraitClassName
           )}
         />
-      </div>
-      {compact && <BottomBlur stageRef={stageRef} animated={animated} />}
+        </motion.div>
+      </motion.div>
+      {compact && <BottomBlur />}
+      {/* Marks the panel's top edge, for the scroll fade (rendered on large
+          screens too, where it is unused, so the scroll target always exists). */}
+      <div ref={panelRef} className="pointer-events-none absolute inset-x-0 h-0" style={{ top: `${PANEL_TOP_VW}vw` }} aria-hidden="true" />
     </div>
   );
 }
@@ -429,20 +454,16 @@ const BLUR_STEPS = [2, 4, 8, 12];
 const PANEL_TOP_VW = 6.5 * (5 / 6) + 97;
 
 /**
- * The small-screen scene ends in a frosted panel that the copy sits on. As
- * the page scrolls it slides up over the scene, faster than the page, and
- * turns solid, so the hero hands over to the page beneath it.
+ * The small-screen scene ends in a frosted panel that the copy sits on. It
+ * scrolls with the copy, over the slower scene behind it.
  */
-function BottomBlur({ stageRef, animated }: { stageRef: RefObject<HTMLDivElement | null>; animated: boolean }) {
-  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, (p) => `${(animated ? 1 - p : 1) * PANEL_TOP_VW}vw`);
-  const solid = useTransform(scrollYProgress, [0, 0.45], [0, animated ? 1 : 0]);
+function BottomBlur() {
   const step = FADE_PX / BLUR_STEPS.length;
 
   return (
-    <motion.div
-      className="pointer-events-none absolute inset-x-0 top-0 z-30 h-full will-change-transform"
-      style={{ y }}
+    <div
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30"
+      style={{ top: `${PANEL_TOP_VW}vw` }}
       aria-hidden="true"
     >
       {BLUR_STEPS.map((px, i) => {
@@ -456,7 +477,6 @@ function BottomBlur({ stageRef, animated }: { stageRef: RefObject<HTMLDivElement
         );
       })}
       <div className="absolute inset-0" style={{ backgroundImage: EASED_FADE }} />
-      <motion.div className="absolute inset-0 bg-background" style={{ opacity: solid }} />
-    </motion.div>
+    </div>
   );
 }
