@@ -326,13 +326,12 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   // On small screens the frosted panel covers the scene once it is solid; the
   // loops stop then, as they do off screen, and pick up where they were.
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
-  // On small screens the scene starts fading as soon as the page scrolls and
-  // is gone by the time the frosted panel is about 120px from the top (half
-  // way through the stage's scroll). Once gone, the loops stop, as they do off
+  // On small screens the scene holds for the first ~80px of scroll, then fades
+  // quickly, gone by the time the frosted panel is about 180px from the top. Once gone, the loops stop, as they do off
   // screen, and pick up where they were.
-  const sceneOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const sceneOpacity = useTransform(scrollYProgress, [0.15, 0.4], [1, 0]);
   const [covered, setCovered] = useState(false);
-  useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.5));
+  useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.4));
   const playing = inView && !covered;
   const prefersReducedMotion = useReducedMotion();
   // The server can't know the visitor's motion preference, so the first
