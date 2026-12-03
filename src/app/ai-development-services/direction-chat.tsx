@@ -441,10 +441,12 @@ export function DirectionChat() {
 
       <div
         aria-hidden="true"
-        className="grid h-[380px] grid-cols-[minmax(0,2fr)_minmax(0,3fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered dark:bg-accent"
+        // Side by side from sm up. On a phone the columns would be too narrow
+        // for the messages, so the chat sits above the screen it changes.
+        className="grid h-[560px] grid-rows-[250px_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered sm:h-[380px] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-rows-1 dark:bg-accent"
       >
         {/* Left: the call about what the thing should be. */}
-        <div className="flex flex-col gap-3 overflow-hidden border-r border-border bg-muted/40 p-4 text-sm leading-relaxed">
+        <div className="flex flex-col gap-3 overflow-hidden border-b border-border bg-muted/40 p-4 text-sm leading-relaxed sm:border-r sm:border-b-0">
           <div className="rounded-2xl rounded-bl-sm bg-background px-3 py-2">
             {thinking ? (
               <span className="flex h-5 items-center gap-1">
