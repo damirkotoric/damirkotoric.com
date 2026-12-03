@@ -278,7 +278,13 @@ function FloatingPiece({
       <motion.div
         initial={animated ? { opacity: 0, scale: 0.9, y: 20 } : false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.7 + index * 0.12 }}
+        // Small screens: the portrait leads, the pieces follow shortly after,
+        // and both are in before the copy below (1.2s) arrives.
+        transition={
+          compact
+            ? { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.35 + index * 0.08 }
+            : { duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.7 + index * 0.12 }
+        }
       >
         <motion.div
           initial={{ rotate: piece.rotate }}
@@ -400,9 +406,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           paused={!playing}
           extend={compact}
           className={cn(
-            // Fades in a second after load, once the copy has slid in, rather
-            // than sitting there before it.
-            "absolute bottom-0 animate-in fade-in fill-mode-both delay-1000 duration-1000 ease-out motion-reduce:animate-none",
+            // Fades in on load. On large screens it waits a second for the
+            // copy beside it; on small ones it leads and the copy follows.
+            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out motion-reduce:animate-none lg:delay-1000",
             // On a large screen the bust stands on the hero's bottom edge. On
             // a small one the head stays where it was but the bust is drawn
             // larger, so more of it shows before it blurs and fades into the
