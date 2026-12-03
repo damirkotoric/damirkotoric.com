@@ -28,6 +28,8 @@ interface HighlighterProps {
   multiline?: boolean
   isView?: boolean
   delay?: number
+  /** Delay below the lg breakpoint, where the copy may come in later. Defaults to `delay`. */
+  smallScreenDelay?: number
   activeClassName?: string
 }
 
@@ -44,6 +46,7 @@ export function Highlighter({
   multiline = true,
   isView = false,
   delay = 0,
+  smallScreenDelay,
   activeClassName,
 }: HighlighterProps) {
   const [isActive, setIsActive] = useState(false)
@@ -90,8 +93,12 @@ export function Highlighter({
         resizeObserver.observe(element)
       }
 
-      if (delay > 0) {
-        timeoutId = setTimeout(show, delay)
+      const wait =
+        smallScreenDelay !== undefined && window.matchMedia("(width < 64rem)").matches
+          ? smallScreenDelay
+          : delay
+      if (wait > 0) {
+        timeoutId = setTimeout(show, wait)
       } else {
         show()
       }
@@ -114,6 +121,7 @@ export function Highlighter({
     padding,
     multiline,
     delay,
+    smallScreenDelay,
   ])
 
   // rough-notation draws a highlight across the element's box only (it

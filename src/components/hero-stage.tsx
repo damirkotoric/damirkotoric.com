@@ -400,9 +400,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           paused={!playing}
           extend={compact}
           className={cn(
-            // Fades in a second after load, once the copy has slid in, rather
-            // than sitting there before it.
-            "absolute bottom-0 animate-in fade-in fill-mode-both delay-1000 duration-1000 ease-out motion-reduce:animate-none",
+            // Fades in on load. On large screens it waits a second for the
+            // copy beside it; on small ones it leads and the copy follows.
+            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out motion-reduce:animate-none lg:delay-1000",
             // On a large screen the bust stands on the hero's bottom edge. On
             // a small one the head stays where it was but the bust is drawn
             // larger, so more of it shows before it blurs and fades into the

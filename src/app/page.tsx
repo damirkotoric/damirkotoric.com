@@ -111,8 +111,10 @@ export default function HomePage() {
                 <div className="pb-12 pt-2 lg:py-24">
                   {/* On small screens the portrait leads and the copy follows. */}
                   <HeroStage variant="mobile" className="-mb-[116px] lg:hidden" />
-                  {/* Above the stage, whose faded bottom it overlaps on small screens. */}
-                  <div className="relative z-40">
+                  {/* Above the stage, whose faded bottom it overlaps on small screens.
+                      There the copy also waits for the portrait and pieces to come
+                      in first, so the eye goes down the page once. */}
+                  <div className="relative z-40 max-lg:[--hero-copy-delay:1.2s] max-lg:[--hero-copy-from-opacity:0]">
                     <HeroContent>
                       <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                         €35M uplift at Booking.com
@@ -121,7 +123,7 @@ export default function HomePage() {
                         {FULL_NAME}
                       </h1>
                       <p className="relative mb-3 text-[23px] font-semibold text-muted-foreground sm:text-[28px]">
-                        <Highlighter color="var(--highlight)" delay={400} isView className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
+                        <Highlighter color="var(--highlight)" delay={400} smallScreenDelay={1700} isView className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
                       </p>
                       <p className="mb-6 leading-relaxed text-pretty">
                         I partner with funded startups and product teams on the{" "}
