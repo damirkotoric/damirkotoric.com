@@ -1,4 +1,4 @@
-import { Children, isValidElement, ReactNode } from "react";
+import { Children, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 // CSS-driven so the entrance starts on first paint instead of waiting for JavaScript.
@@ -23,12 +23,9 @@ export function HeroContent({
       {childArray.map((child, index) => (
         <div
           key={index}
-          // The headline slides but never fades, so it is readable on the first frame.
-          className={cn(
-            enter,
-            "slide-in-from-bottom-6",
-            !(isValidElement(child) && child.type === "h1") && "fade-in"
-          )}
+          // Slides in but never fades: half-transparent buttons and text
+          // over the dark theme read as a wireframe for a moment.
+          className={cn(enter, "slide-in-from-bottom-6")}
           style={{ animationDelay: `${baseDelay + index * staggerDelay}s` }}
         >
           {child}
@@ -48,7 +45,7 @@ interface AnimateInProps {
 export function AnimateIn({ children, delay = 0, className, fadeOnly = false }: AnimateInProps) {
   return (
     <div
-      className={cn(enter, "fade-in", !fadeOnly && "slide-in-from-bottom-6", className)}
+      className={cn(enter, fadeOnly ? "fade-in" : "slide-in-from-bottom-6", className)}
       style={{ animationDelay: `${delay}s` }}
     >
       {children}
