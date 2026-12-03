@@ -327,10 +327,11 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   // loops stop then, as they do off screen, and pick up where they were.
   const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
   // On small screens the scene fades out as the frosted panel's top edge
-  // reaches the top of the viewport: from 60px below it to flush with it.
+  // nears the top of the viewport: from 200px below it to 60px, so it is gone
+  // before the copy gets there.
   // Once gone, the loops stop, as they do off screen, and pick up where they were.
   const panelRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: handover } = useScroll({ target: panelRef, offset: ["start 60px", "start start"] });
+  const { scrollYProgress: handover } = useScroll({ target: panelRef, offset: ["start 200px", "start 60px"] });
   const sceneOpacity = useTransform(handover, [0, 1], [1, 0]);
   const [covered, setCovered] = useState(false);
   useMotionValueEvent(handover, "change", (p) => setCovered(variant === "mobile" && p >= 1));
