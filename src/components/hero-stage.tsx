@@ -278,7 +278,13 @@ function FloatingPiece({
       <motion.div
         initial={animated ? { opacity: 0, scale: 0.9, y: 20 } : false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.7 + index * 0.12 }}
+        // Small screens: the portrait leads, the pieces follow shortly after,
+        // and both are in before the copy below (1.2s) arrives.
+        transition={
+          compact
+            ? { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.35 + index * 0.08 }
+            : { duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.7 + index * 0.12 }
+        }
       >
         <motion.div
           initial={{ rotate: piece.rotate }}
