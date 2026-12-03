@@ -629,10 +629,12 @@ export function DirectionChat() {
 
       <div
         aria-hidden="true"
-        className="grid h-[380px] grid-cols-[minmax(0,2fr)_minmax(0,3fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered dark:bg-accent"
+        // Side by side from sm up. On a phone the columns would be too narrow
+        // for the messages, so the chat sits above the screen it changes.
+        className="grid h-[560px] grid-rows-[250px_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered sm:h-[380px] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-rows-1 dark:bg-accent"
       >
         {/* Left: the call about what the thing should be. */}
-        <div className="flex flex-col gap-3 overflow-hidden border-r border-border bg-muted/40 p-4 text-sm leading-relaxed">
+        <div className="flex flex-col gap-3 overflow-hidden border-b border-border bg-muted/40 p-4 text-sm leading-relaxed sm:border-r sm:border-b-0">
           <div className="flex items-end gap-2">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-background">
               <img src={CLAUDE_MARK} alt="" width={28} height={28} className="size-3.5 dark:hidden" />
@@ -696,7 +698,7 @@ export function DirectionChat() {
         </div>
       </div>
 
-      <div className="mt-5 flex items-center gap-3">
+      <div className="mt-5 flex flex-wrap items-center gap-3">
         <div className="flex items-center rounded-full bg-background px-3 py-1.5">
           {exchanges.map(({ id, theirs: said }, position) => (
             <button
@@ -729,7 +731,8 @@ export function DirectionChat() {
         >
           {paused ? <Play weight="fill" /> : <Pause weight="fill" />}
         </Button>
-        <figcaption className="ml-auto text-xs text-muted-foreground">
+        {/* On its own line on phones, beside the controls from sm up. */}
+        <figcaption className="basis-full text-xs text-muted-foreground sm:ml-auto sm:basis-auto">
           Recreated from real build sessions
         </figcaption>
       </div>

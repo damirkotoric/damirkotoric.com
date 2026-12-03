@@ -32,7 +32,7 @@ export function CommentPin({
         alt=""
         width={192}
         height={192}
-        className={`size-7 shrink-0 rounded-full border border-background shadow-layered ${left ? "rounded-br-none" : "rounded-bl-none"}`}
+        className={`size-7 shrink-0 rounded-full border border-background shadow-layered dark:border-muted-foreground/60 ${left ? "rounded-br-none" : "rounded-bl-none"}`}
       />
       {/* On a dark wireframe a background-coloured comment disappears into it, so it takes the highlight colour there. */}
       <span className="rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shadow-layered dark:border-transparent dark:bg-highlight dark:text-highlight-foreground">
