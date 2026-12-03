@@ -224,3 +224,43 @@ svg.rough-annotation {
     animation: none;
   }
 }
+
+/*
+ * Small-screen hero (HeroStage, mobile variant): scroll parallax in depths and
+ * a fade-out, driven by the scroll position itself (scroll-driven animations),
+ * so they run off the main thread and keep pace with native scrolling. Where
+ * that is unsupported, or motion is reduced, the scene simply scrolls.
+ */
+:root {
+  /* The small stage: its 6:5 scene plus 220px of bust that blurs into the copy. */
+  --hero-stage-h: calc(100vw * 5 / 6 + 220px);
+}
+
+@keyframes hero-sink-back { to { translate: 0 60vw; } }
+@keyframes hero-sink-front { to { translate: 0 50vw; } }
+@keyframes hero-sink-portrait { to { translate: 0 30vw; } }
+@keyframes hero-fade-out { to { opacity: 0; } }
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-depth-back,
+    .hero-depth-front,
+    .hero-depth-portrait,
+    .hero-fade {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--hero-stage-h);
+      will-change: translate, opacity;
+    }
+    .hero-depth-back { animation-name: hero-sink-back; }
+    .hero-depth-front { animation-name: hero-sink-front; }
+    .hero-depth-portrait { animation-name: hero-sink-portrait; }
+    .hero-fade {
+      animation-name: hero-fade-out;
+      animation-range: calc(var(--hero-stage-h) * 0.15) calc(var(--hero-stage-h) * 0.4);
+    }
+  }
+}
+
