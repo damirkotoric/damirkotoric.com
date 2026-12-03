@@ -6,7 +6,7 @@ import { Testimonial } from "@/components/testimonial";
 import { testimonials } from "@/data/testimonials";
 import { HeroShowreel } from "@/components/hero-showreel";
 import { HeroStage } from "@/components/hero-stage";
-import { HeroContent } from "@/components/hero-content";
+import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { LogoReel } from "@/components/logo-reel";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
@@ -132,11 +132,11 @@ export default function HomePage() {
                       </p>
                       <div className="flex flex-col sm:flex-row gap-4">
                         <ContactFormTrigger className="w-full sm:w-auto" />
-                        <div>
+                        <AnimateIn delay={0.3}>
                           <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
                             <Link href="/portfolio">View portfolio</Link>
                           </Button>
-                        </div>
+                        </AnimateIn>
                       </div>
                     </HeroContent>
                   </div>
