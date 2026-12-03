@@ -20,6 +20,8 @@ import { dottedCanvas } from "@/lib/utils";
  */
 
 const AVATAR = "/images/mvp-montage/damir-avatar.webp";
+// Same source the toolbelt uses for the Claude mark, so there is one of them.
+const CLAUDE_MARK = "https://cdn.simpleicons.org/claude";
 
 const THINK_MS = 900;
 const AI_MS_PER_CHAR = 12;
@@ -53,97 +55,107 @@ const pin = (pinned: boolean) => ({
   transition: { duration: 0.32, ease },
 });
 
-/** Three tiers because every product has three, against the one thing on sale. */
-function Pricing({ after, polished, note, pinned }: Phase) {
-  return (
-    <div className="flex w-full items-stretch justify-center gap-3">
-      {[0, 1, 2].map((tier) => (
-        <motion.div
-          key={tier}
-          className={`${panel} relative flex flex-col items-center justify-center gap-2 p-3`}
-          animate={{
-            opacity: after && tier !== 1 ? 0 : 1,
-            width: after && tier !== 1 ? 0 : after ? 150 : 86,
-            height: after ? 112 : tier === 1 ? 108 : 88,
-          }}
-          transition={change}
-        >
-          <span className={`${line} h-1.5 w-10`} />
-          <motion.span
-            className="rounded-full bg-foreground"
-            animate={{ width: polished ? 104 : after ? 56 : 44, height: polished ? 28 : after ? 16 : 12 }}
-            transition={change}
-          />
-          <motion.span
-            className="rounded-full bg-foreground"
-            animate={{ width: after ? 80 : 40, height: 18, opacity: polished ? 1 : 0.85 }}
-            transition={change}
-          />
-          {tier === 1 && <CommentPin text={note} className="top-full left-0" {...pin(pinned)} />}
-        </motion.div>
-      ))}
-    </div>
-  );
-}
+// Larsen's easing-gradients approach: many stops, slow at the top, quick
+// through the middle, soft at the bottom, so neither end has a visible edge.
+const EASED = [
+  "rgba(0,0,0,1) 40%",
+  "rgba(0,0,0,0.97) 50%",
+  "rgba(0,0,0,0.88) 58%",
+  "rgba(0,0,0,0.74) 66%",
+  "rgba(0,0,0,0.55) 74%",
+  "rgba(0,0,0,0.35) 82%",
+  "rgba(0,0,0,0.18) 89%",
+  "rgba(0,0,0,0.06) 95%",
+  "rgba(0,0,0,0) 100%",
+].join(", ");
+// Two stops: a kink where the ramp starts, and still a quarter opaque at the
+// bottom, so the element's own edge shows through the fade meant to hide it.
+const LINEAR = "rgba(0,0,0,1) 58%, rgba(0,0,0,0.22) 100%";
 
 /**
- * An inverted palette, against a dark mode that was designed. Inverting does
- * not produce something broken, it produces something flat: every surface
- * lands on the same value, so the cards stop being cards and the hierarchy
- * the light theme had is gone.
+ * A dummy card, so the fade has content to act on. It sits on the opposite
+ * value to the canvas, or fading its background changes nothing you can see.
  */
-function DarkMode({ after, polished, note, pinned }: Phase) {
-  const flat = "rgba(255,255,255,0.04)";
-  const lifted = "rgba(255,255,255,0.10)";
-  const hairline = "inset 0 0 0 1px rgba(255,255,255,0.16)";
-  const none = "inset 0 0 0 0 rgba(255,255,255,0)";
+function FadedCard() {
+  const pale = "rgba(255,255,255,0.32)";
   return (
-    <div className="flex w-full flex-col gap-3 rounded-xl bg-foreground p-4 dark:bg-background">
-      <div className="flex items-center justify-between">
-        <motion.span
-          className="h-2.5 w-1/3 rounded-full"
-          animate={{ backgroundColor: after ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.3)" }}
-          transition={change}
-        />
-        <motion.span
-          className="h-5 w-14 rounded-full"
-          animate={{ backgroundColor: after ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.14)" }}
-          transition={change}
-        />
+    <div className="flex h-full flex-col gap-2.5 rounded-xl bg-foreground p-3.5">
+      <div className="flex items-center gap-2.5">
+        <span className="size-7 rounded-lg bg-background/90" />
+        <span className="h-2.5 w-28 rounded-full bg-background/90" />
       </div>
-      <div className="flex gap-2.5">
-        {[0, 1, 2].map((card) => (
-          <motion.div
-            key={card}
-            className="relative flex h-[72px] flex-1 flex-col justify-end gap-1.5 rounded-lg p-2"
-            animate={{
-              backgroundColor: after ? lifted : flat,
-              boxShadow: polished ? hairline : none,
-            }}
-            transition={change}
-          >
-            <motion.span
-              className="h-1.5 w-2/3 rounded-full"
-              animate={{ backgroundColor: after ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.16)" }}
-              transition={change}
-            />
-            <motion.span
-              className="h-1.5 w-1/2 rounded-full"
-              animate={{ backgroundColor: after ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.12)" }}
-              transition={change}
-            />
-            {card === 0 && <CommentPin text={note} className="top-full left-full" {...pin(pinned)} />}
-          </motion.div>
-        ))}
+      {["94%", "80%", "90%", "72%", "86%", "76%"].map((width) => (
+        <span key={width} className="h-1.5 rounded-full" style={{ width, background: pale }} />
+      ))}
+      <div className="mt-auto flex gap-2.5">
+        <span className="h-10 flex-1 rounded-lg" style={{ background: pale }} />
+        <span className="h-10 flex-1 rounded-lg" style={{ background: pale }} />
       </div>
     </div>
   );
 }
 
 /**
- * A shrug, against an empty state that gets someone started. The first pass
- * is not malformed, it is just a centred apology: an icon and a line saying
- * there is nothing here, which the person already knew.
+ * A fade that is technically right and optically wrong. Two stops is what
+ * you reach for and it reads as a band rather than a fade. Masks do not
+ * interpolate, so both states are stacked and crossfaded.
+ */
+function Fade({ after }: Phase) {
+  return (
+    <div className="relative h-44 w-full">
+      {[
+        { id: "linear", stops: LINEAR, on: !after },
+        { id: "eased", stops: EASED, on: after },
+      ].map(({ id, stops, on }) => {
+        const mask = `linear-gradient(to bottom, ${stops})`;
+        return (
+          <motion.div
+            key={id}
+            className="absolute inset-0"
+            animate={{ opacity: on ? 1 : 0 }}
+            transition={change}
+            style={{ maskImage: mask, WebkitMaskImage: mask }}
+          >
+            <FadedCard />
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Also from Beamy. The model picked a duration that feels considered and is
+ * just long enough to be a wait.
+ */
+function Timing({ after, polished, note, pinned }: Phase) {
+  const seconds = after ? 2 : 3;
+  return (
+    <div className="relative w-full">
+      <div className={`${panel} relative h-24 overflow-hidden`}>
+        <motion.div
+          key={`${seconds}-${polished}`}
+          className="absolute inset-y-3 left-3 w-[55%] rounded-lg border border-border bg-muted"
+          initial={{ x: "150%" }}
+          animate={{ x: polished ? ["150%", "0%", "0%"] : ["150%", "-7%", "0%"] }}
+          transition={{
+            duration: seconds,
+            times: polished ? [0, 0.75, 1] : [0, 0.7, 1],
+            ease: polished ? [0.22, 1, 0.36, 1] : "easeOut",
+            repeat: Infinity,
+            repeatDelay: 0.7,
+          }}
+        />
+      </div>
+      <CommentPin text={note} className="top-full left-[10%]" {...pin(pinned)} />
+    </div>
+  );
+}
+
+/**
+ * An empty state that states the obvious, against one that gets someone
+ * started. The first pass is not malformed, it just tells the person what
+ * they can already see.
  */
 function EmptyState({ after, polished, note, pinned }: Phase) {
   return (
@@ -173,7 +185,7 @@ function EmptyState({ after, polished, note, pinned }: Phase) {
           }}
           transition={change}
         />
-        <CommentPin text={note} className="top-full left-[22%]" {...pin(pinned)} />
+        <CommentPin text={note} className="top-[64%] left-[22%]" {...pin(pinned)} />
       </motion.div>
     </div>
   );
@@ -202,10 +214,10 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
       >
         <motion.div
           className="relative flex flex-col"
-          animate={{ gap: polished ? 8 : 22 }}
+          animate={{ rowGap: polished ? "14px" : "30px" }}
           transition={change}
         >
-          <CommentPin text={note} className="top-full left-[8%]" {...pin(pinned)} />
+          <CommentPin text={note} className="top-1/2 left-[26%]" {...pin(pinned)} />
           {[0, 1, 2].map((row) => {
             const running = stage === row;
             const ticked = stage > row;
@@ -251,12 +263,159 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
             );
           })}
         </motion.div>
-        <motion.span
-          className="block h-5 w-16 rounded-full border border-border"
-          animate={{ opacity: after ? 1 : 0, marginTop: polished ? 10 : 20 }}
-          transition={change}
-        />
       </motion.div>
+    </div>
+  );
+}
+
+/**
+ * A carousel that does not look like one. Four covers sized to fit the
+ * column exactly is a reasonable thing to build and reads as a grid: nothing
+ * on screen says there is more to the right. The note then breaks the row
+ * out of the column it was sitting in, and it scrolls.
+ */
+function Carousel({ after, polished, note, pinned }: Phase) {
+  const covers = after ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3];
+  return (
+    <div className="relative w-full">
+      <div className={`${panel} overflow-hidden py-4`}>
+        <div className="flex flex-col gap-2 px-5">
+          <span className="h-2.5 w-24 rounded-full bg-foreground" />
+          <span className={`${line} h-1.5 w-2/3`} />
+        </div>
+
+        {/* The column the row lives in. Widening it past the text is what
+            edge to edge means, so it is what the note changes. */}
+        <div className="px-5">
+          <motion.div
+            className="my-3.5 overflow-hidden"
+            animate={{ marginLeft: polished ? -20 : 0, marginRight: polished ? -20 : 0 }}
+            transition={change}
+          >
+            <motion.div
+              className="flex gap-2"
+              animate={{ x: polished ? "-32%" : "0%" }}
+              transition={polished ? { delay: 1.4, duration: 0.9, ease } : change}
+            >
+              {covers.map((cover) => (
+                <motion.div
+                  key={cover}
+                  className="aspect-[2/3] shrink-0 rounded-md bg-muted-foreground/15"
+                  initial={false}
+                  animate={{ width: after ? "19.5%" : "calc((100% - 24px) / 4)" }}
+                  transition={change}
+                />
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+
+        <div className="flex flex-col gap-2 px-5">
+          <span className={`${line} h-1.5 w-full`} />
+          <span className={`${line} h-1.5 w-1/2`} />
+        </div>
+      </div>
+      <CommentPin text={note} side="left" className="top-1/2 right-4" {...pin(pinned)} />
+    </div>
+  );
+}
+
+/**
+ * The same screen on two platforms, built from the same design, drifted
+ * apart. In outlines, because side by side they have to read as a browser
+ * and a phone rather than two panels.
+ */
+function Drift({ after, polished, note, pinned }: Phase) {
+  const rows = [0, 1, 2];
+  const Rows = ({ phone }: { phone: boolean }) => (
+    <motion.div
+      className="relative flex flex-col px-1.5 py-1"
+      animate={{ rowGap: polished || !phone ? "12px" : "2px" }}
+      transition={change}
+    >
+      {rows.map((row) => (
+        <motion.div
+          key={row}
+          className="relative flex items-center gap-2"
+          animate={{ height: after || !phone ? 18 : 13 }}
+          transition={change}
+        >
+          <motion.span
+            className="shrink-0 bg-muted-foreground/25"
+            animate={{
+              width: 12,
+              height: 12,
+              borderRadius: after || !phone ? 6 : 1,
+            }}
+            transition={change}
+          />
+          <span className={`${line} h-1.5 flex-1`} />
+          {phone && row === 1 && (
+            <CommentPin text={note} side="left" className="top-1/2 right-full" {...pin(pinned)} />
+          )}
+        </motion.div>
+      ))}
+    </motion.div>
+  );
+
+  return (
+    <div className="relative flex w-full items-start gap-3">
+      {/* Browser */}
+      <div className="flex-1 overflow-hidden rounded-lg border border-border bg-background">
+        <div className="flex items-center gap-1 border-b border-border px-2 py-1.5">
+          {[0, 1, 2].map((light) => (
+            <span key={light} className="size-1 rounded-full bg-muted-foreground/30" />
+          ))}
+        </div>
+        <div className="p-1.5">
+          <Rows phone={false} />
+        </div>
+      </div>
+
+      {/* Phone */}
+      <div className="w-[36%] shrink-0 rounded-[14px] border-2 border-border bg-background p-1.5">
+        <span className="mx-auto mb-1.5 block h-1 w-6 rounded-full bg-muted-foreground/30" />
+        <Rows phone />
+      </div>
+    </div>
+  );
+}
+
+/** A desktop layout narrowed until it technically fits on a phone. */
+function Thumbs({ after, polished, note, pinned }: Phase) {
+  return (
+    <div className="relative flex w-full justify-center">
+      <div className={`${panel} w-[52%] p-2.5`}>
+        <motion.div
+          className="flex"
+          animate={{ flexDirection: after ? "column" : "row", gap: after ? "8px" : "4px" }}
+          transition={change}
+        >
+          {[0, 1, 2].map((item) => (
+            <motion.div
+              key={item}
+              className="flex flex-1 items-center gap-2 rounded-md border border-border p-1.5"
+              animate={{ flexDirection: after ? "row" : "column" }}
+              transition={change}
+            >
+              <motion.span
+                className="relative shrink-0 rounded-full bg-foreground"
+                animate={{ width: polished ? 26 : after ? 18 : 9, height: polished ? 26 : after ? 18 : 9 }}
+                transition={change}
+              >
+                {item === 0 && (
+                  <CommentPin text={note} className="top-1/2 left-full" {...pin(pinned)} />
+                )}
+              </motion.span>
+              <motion.span
+                className={`${line} h-1.5`}
+                animate={{ width: after ? "70%" : "80%" }}
+                transition={change}
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
     </div>
   );
 }
@@ -267,38 +426,62 @@ const exchanges: {
   id: string;
   theirs: string;
   mine: string;
-  note: string;
+  note?: string;
   extra?: number;
   Screen: (props: Phase) => ReactNode;
 }[] = [
   {
-    id: "pricing",
-    theirs: "Here is the pricing section. Three tiers, with the middle one marked most popular.",
-    mine: "We sell one thing. Three tiers because every product has three is not a reason.",
-    note: "Price should be bigger",
-    Screen: Pricing,
+    id: "fade",
+    theirs: "Added the fade at the bottom of the card.",
+    mine: "That is a linear fade, so you can see where it starts and where it stops. Ease it. Look up easing gradients, it needs a lot more stops than two.",
+    Screen: Fade,
   },
   {
-    id: "dark",
-    theirs: "Dark mode is in. I inverted the palette and adjusted the greys.",
-    mine: "That is a filter, not dark mode. Every colour needs its own dark value from the first commit.",
-    note: "Cards need a hairline",
-    Screen: DarkMode,
+    id: "timing",
+    theirs: "Added the transition between steps. Three seconds, ease out.",
+    mine: "3 seconds is a wait, not a transition. Make it 2.",
+    note: "Lose the bounce at the end",
+    // The difference is only legible over a few cycles, so this one holds longer.
+    extra: 4200,
+    Screen: Timing,
   },
   {
     id: "empty",
     theirs: "Added the empty state for the library.",
-    mine: "No items yet is a shrug. Say what goes here and give them the button that makes the first one.",
-    note: "More room above this",
+    mine: "No items yet tells users nothing. Say what goes here, and put the button that makes the first one right there.",
+    note: "Bigger gap here",
     Screen: EmptyState,
   },
   {
     id: "loading",
     theirs: "Added a loading spinner while the analysis runs.",
-    mine: "Eleven seconds of spinner reads as broken. Show a granular list of the actions it is working through, and let them cancel.",
+    mine: "Eleven seconds of spinner reads as broken. Show a granular list of the actions it is working through.",
     note: "Tighten these gaps",
     extra: 3200,
     Screen: Loading,
+  },
+  {
+    id: "carousel",
+    theirs: "Added the shelf. Four covers across, sized to fit the container exactly.",
+    mine: "It is a carousel but nothing says so. Four fitting exactly reads as a grid. Let the next one bleed off the edge.",
+    note: "Run it edge to edge",
+    // Holds long enough for the row to break out and then scroll.
+    extra: 2600,
+    Screen: Carousel,
+  },
+  {
+    id: "drift",
+    theirs: "Shipped the iOS settings screen.",
+    mine: "It drifted from web. Different spacing scale, different corner radius on the icons. Same tokens on both, or it is two apps that look similar.",
+    note: "Match the row gaps too",
+    Screen: Drift,
+  },
+  {
+    id: "thumbs",
+    theirs: "Mobile layout is in. The columns narrow down at 390.",
+    mine: "That is the desktop squeezed. Nobody is hitting a target that size with a thumb.",
+    note: "44 minimum on the tap targets",
+    Screen: Thumbs,
   },
 ];
 
@@ -360,13 +543,14 @@ export function DirectionChat() {
 
   const timings = useMemo(
     () =>
-      exchanges.map(({ theirs, mine, extra = 0 }) => {
+      exchanges.map(({ theirs, mine, note, extra = 0 }) => {
         const streamEnd = THINK_MS + theirs.length * AI_MS_PER_CHAR;
         const typeStart = streamEnd + GAP_MS;
         const typed = cadence(mine);
         const workStart = typeStart + typed.total;
         const changeAt = workStart + WORK_MS;
         const noteAt = changeAt + NOTE_MS;
+        const polishAt = noteAt + POLISH_MS;
         return {
           streamEnd,
           typeStart,
@@ -374,8 +558,8 @@ export function DirectionChat() {
           workStart,
           changeAt,
           noteAt,
-          polishAt: noteAt + POLISH_MS,
-          total: noteAt + POLISH_MS + HOLD_MS + extra,
+          polishAt,
+          total: (note ? polishAt : changeAt) + HOLD_MS + extra,
         };
       }),
     [],
@@ -424,13 +608,17 @@ export function DirectionChat() {
   const caret = typing && Math.floor(elapsed / 500) % 2 === 0;
   const working = !done && elapsed >= step.workStart && elapsed < step.changeAt;
   const after = done || elapsed >= step.changeAt;
-  const note = done || elapsed >= step.noteAt;
+  // The note clears a couple of seconds before the slide ends, the way a
+  // resolved comment does once it has been actioned. Paused, it stays up so
+  // it can be read.
+  const note =
+    Boolean(exchange.note) && (done || (elapsed >= step.noteAt && elapsed < step.total - 2000));
   const polished = done || elapsed >= step.polishAt;
   const progress = done ? 1 : Math.min(1, elapsed / step.total);
   const { Screen } = exchange;
 
   return (
-    <figure className="lg:sticky lg:top-1/2 lg:-translate-y-1/2">
+    <figure className="w-full">
       <ul className="sr-only">
         {exchanges.map(({ id, theirs: said, mine: replied, note: pinned }) => (
           <li key={id}>
@@ -445,19 +633,31 @@ export function DirectionChat() {
       >
         {/* Left: the call about what the thing should be. */}
         <div className="flex flex-col gap-3 overflow-hidden border-r border-border bg-muted/40 p-4 text-sm leading-relaxed">
-          <div className="rounded-2xl rounded-bl-sm bg-background px-3 py-2">
-            {thinking ? (
-              <span className="flex h-5 items-center gap-1">
-                {[0, 1, 2].map((dot) => (
-                  <span
-                    key={dot}
-                    className={`size-1.5 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
-                  />
-                ))}
-              </span>
-            ) : (
-              theirs
-            )}
+          <div className="flex items-end gap-2">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-background">
+              <img src={CLAUDE_MARK} alt="" width={28} height={28} className="size-3.5 dark:hidden" />
+              <img
+                src={`${CLAUDE_MARK}/ffffff`}
+                alt=""
+                width={28}
+                height={28}
+                className="hidden size-3.5 dark:block"
+              />
+            </span>
+            <div className="rounded-2xl rounded-bl-sm bg-background px-3 py-2">
+              {thinking ? (
+                <span className="flex h-5 items-center gap-1">
+                  {[0, 1, 2].map((dot) => (
+                    <span
+                      key={dot}
+                      className={`size-1.5 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
+                    />
+                  ))}
+                </span>
+              ) : (
+                theirs
+              )}
+            </div>
           </div>
 
           {(mine.length > 0 || done) && (
@@ -490,7 +690,7 @@ export function DirectionChat() {
             after={after}
             polished={polished}
             since={elapsed - step.changeAt}
-            note={exchange.note}
+            note={exchange.note ?? ""}
             pinned={note}
           />
         </div>

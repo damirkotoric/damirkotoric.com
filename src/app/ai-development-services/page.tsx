@@ -50,7 +50,7 @@ const shortfalls = [
   },
   {
     heading: "AI never says no",
-    body: "Ask for a bad idea and you get a well-built bad idea. Saying so is the part clients mention most.",
+    body: "Ask for a bad idea and you get a well-built bad idea. I will tell you it is a bad idea before we build it.",
   },
 ];
 
@@ -245,7 +245,12 @@ export default function AiDevelopmentServicesPage() {
                 ))}
               </div>
             </div>
-            <DirectionChat />
+            {/* A sticky box the height of the viewport, so the window rides down
+                beside the points it illustrates and stays centred while it does.
+                Capped under the column's height so the section cannot grow for it. */}
+            <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:max-h-[42rem] lg:items-center">
+              <DirectionChat />
+            </div>
           </div>
         </section>
 
