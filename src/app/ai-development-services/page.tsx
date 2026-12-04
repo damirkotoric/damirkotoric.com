@@ -226,31 +226,34 @@ export default function AiDevelopmentServicesPage() {
         {/* The argument */}
         <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
           <h2 className={sectionLabel}>The hard part</h2>
-          <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-20">
+          {/* On phones the replay comes straight after the intro, so the
+              points are not a wall of text with no picture. On large screens
+              it spans both rows beside them. */}
+          <div className="grid grid-cols-1 items-start gap-y-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-x-20">
             <div className="max-w-[560px]">
-            <p className="font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
-              The model is the easy part.
-            </p>
-            <p className="mt-6 text-lg leading-relaxed text-pretty">
-              Everyone has the same models now, and most of what comes out
-              looks like it. What is scarce is the judgment around them.
-            </p>
-              <div className="mt-14 flex flex-col gap-10">
-                {shortfalls.map((item) => (
-                  <div key={item.heading}>
-                    <h3 className="mb-2 text-xl font-bold tracking-tight">{item.heading}</h3>
-                    <p className="leading-relaxed text-pretty text-muted-foreground">
-                      {item.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <p className="font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
+                The model is the easy part.
+              </p>
+              <p className="mt-6 text-lg leading-relaxed text-pretty">
+                Everyone has the same models now, and most of what comes out
+                looks like it. What is scarce is the judgment around them.
+              </p>
             </div>
             {/* A sticky box the height of the viewport, so the window rides down
                 beside the points it illustrates and stays centred while it does.
                 Capped under the column's height so the section cannot grow for it. */}
-            <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:max-h-[42rem] lg:items-center">
+            <div className="lg:sticky lg:top-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:h-screen lg:max-h-[42rem] lg:items-center">
               <DirectionChat />
+            </div>
+            <div className="flex max-w-[560px] flex-col gap-10">
+              {shortfalls.map((item) => (
+                <div key={item.heading}>
+                  <h3 className="mb-2 text-xl font-bold tracking-tight">{item.heading}</h3>
+                  <p className="leading-relaxed text-pretty text-muted-foreground">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
