@@ -20,11 +20,12 @@ export function CommentPin({
 }: { text: string; className: string; side?: "right" | "left" } & MotionProps) {
   const left = side === "left";
   return (
-    // `className` places the centre of the avatar pin, not the corner of the
-    // comment. Anchors near the right edge take side="left" and are positioned
+    // `className` places the avatar's square corner, the point of the pin, on
+    // the thing the note is about. The pin sits above that point and grows out
+    // of it. Anchors near the right edge take side="left" and are positioned
     // with `right-*`, so the note runs back into the picture instead of off it.
     <motion.div
-      className={`absolute z-10 flex -translate-y-3.5 items-start gap-1.5 ${left ? "translate-x-3.5 flex-row-reverse" : "-translate-x-3.5"} ${className}`}
+      className={`absolute z-10 flex -translate-y-7 items-start gap-1.5 ${left ? "origin-bottom-right flex-row-reverse" : "origin-bottom-left"} ${className}`}
       {...motionProps}
     >
       <Image

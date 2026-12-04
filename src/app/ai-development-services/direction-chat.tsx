@@ -176,6 +176,15 @@ function EmptyState({ after, polished, note, pinned }: Phase) {
           animate={{ width: after ? 150 : 0, opacity: after ? 1 : 0, marginTop: 7 }}
           transition={change}
         />
+        {/* Anchors the pin to the middle of the gap it is about, at the line's
+            left end, so it lands there whatever size the panel is. */}
+        <motion.span
+          className="relative h-0 w-[150px]"
+          animate={{ y: (polished ? 20 : after ? 10 : 0) / 2 }}
+          transition={change}
+        >
+          <CommentPin text={note} className="top-0 left-0" {...pin(pinned)} />
+        </motion.span>
         <motion.span
           className="rounded-full bg-foreground"
           animate={{
@@ -185,7 +194,6 @@ function EmptyState({ after, polished, note, pinned }: Phase) {
           }}
           transition={change}
         />
-        <CommentPin text={note} className="top-[64%] left-[22%]" {...pin(pinned)} />
       </motion.div>
     </div>
   );
@@ -217,7 +225,15 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
           animate={{ rowGap: polished ? "14px" : "30px" }}
           transition={change}
         >
-          <CommentPin text={note} className="top-1/2 left-[26%]" {...pin(pinned)} />
+          {/* On the gap between the first two rows (each 16px tall), which
+              moves as the gaps tighten. */}
+          <motion.span
+            className="absolute top-0 left-[26%]"
+            animate={{ y: 16 + (polished ? 14 : 30) / 2 }}
+            transition={change}
+          >
+            <CommentPin text={note} className="top-0 left-0" {...pin(pinned)} />
+          </motion.span>
           {[0, 1, 2].map((row) => {
             const running = stage === row;
             const ticked = stage > row;
@@ -275,7 +291,7 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
  * out of the column it was sitting in, and it scrolls.
  */
 function Carousel({ after, polished, note, pinned }: Phase) {
-  const covers = after ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3];
+  const covers = after ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [0, 1, 2, 3];
   return (
     <div className="relative w-full">
       <div className={`${panel} overflow-hidden py-4`}>
@@ -292,10 +308,23 @@ function Carousel({ after, polished, note, pinned }: Phase) {
             animate={{ marginLeft: polished ? -20 : 0, marginRight: polished ? -20 : 0 }}
             transition={change}
           >
+            {/* The row's own inset keeps the first cover on the text edge, so
+                only the right bleeds until it scrolls. */}
             <motion.div
               className="flex gap-2"
-              animate={{ x: polished ? "-32%" : "0%" }}
-              transition={polished ? { delay: 1.4, duration: 0.9, ease } : change}
+              animate={{
+                x: polished ? ["0%", "-38%", "-38%", "-76%", "-76%", "-38%"] : "0%",
+                paddingLeft: polished ? 20 : 0,
+              }}
+              // Swiped like someone browsing it: forward, forward, then back one.
+              transition={
+                polished
+                  ? {
+                      x: { delay: 1.2, duration: 5.4, times: [0, 0.17, 0.37, 0.54, 0.78, 0.95], ease },
+                      paddingLeft: change,
+                    }
+                  : change
+              }
             >
               {covers.map((cover) => (
                 <motion.div
@@ -325,15 +354,18 @@ function Carousel({ after, polished, note, pinned }: Phase) {
  * apart. In outlines, because side by side they have to read as a browser
  * and a phone rather than two panels.
  */
-function Drift({ after, polished, note, pinned }: Phase) {
-  const rows = [0, 1, 2];
-  const Rows = ({ phone }: { phone: boolean }) => (
+/**
+ * One platform's list. Declared at module level: defined inside Drift it was
+ * a new component every frame, remounted, and never finished animating.
+ */
+function DriftRows({ phone, after, polished, note, pinned }: Phase & { phone: boolean }) {
+  return (
     <motion.div
       className="relative flex flex-col px-1.5 py-1"
       animate={{ rowGap: polished || !phone ? "12px" : "2px" }}
       transition={change}
     >
-      {rows.map((row) => (
+      {[0, 1, 2].map((row) => (
         <motion.div
           key={row}
           className="relative flex items-center gap-2"
@@ -357,7 +389,9 @@ function Drift({ after, polished, note, pinned }: Phase) {
       ))}
     </motion.div>
   );
+}
 
+function Drift(props: Phase) {
   return (
     <div className="relative flex w-full items-start gap-3">
       {/* Browser */}
@@ -368,14 +402,14 @@ function Drift({ after, polished, note, pinned }: Phase) {
           ))}
         </div>
         <div className="p-1.5">
-          <Rows phone={false} />
+          <DriftRows {...props} phone={false} />
         </div>
       </div>
 
       {/* Phone */}
       <div className="w-[36%] shrink-0 rounded-[14px] border-2 border-border bg-background p-1.5">
         <span className="mx-auto mb-1.5 block h-1 w-6 rounded-full bg-muted-foreground/30" />
-        <Rows phone />
+        <DriftRows {...props} phone />
       </div>
     </div>
   );
@@ -404,7 +438,7 @@ function Thumbs({ after, polished, note, pinned }: Phase) {
                 transition={change}
               >
                 {item === 0 && (
-                  <CommentPin text={note} className="top-1/2 left-full" {...pin(pinned)} />
+                  <CommentPin text={note} className="top-1/2 left-1/2" {...pin(pinned)} />
                 )}
               </motion.span>
               <motion.span
@@ -448,14 +482,14 @@ const exchanges: {
   {
     id: "empty",
     theirs: "Added the empty state for the library.",
-    mine: "No items yet tells users nothing. Say what goes here, and put the button that makes the first one right there.",
+    mine: "“No items yet” tells users nothing. Say what goes here, and put the button that makes the first one right there.",
     note: "Bigger gap here",
     Screen: EmptyState,
   },
   {
     id: "loading",
     theirs: "Added a loading spinner while the analysis runs.",
-    mine: "Eleven seconds of spinner reads as broken. Show a granular list of the actions it is working through.",
+    mine: "Fifteen seconds of spinner reads as broken. Show a granular list of the actions it is working through.",
     note: "Tighten these gaps",
     extra: 3200,
     Screen: Loading,
@@ -465,8 +499,8 @@ const exchanges: {
     theirs: "Added the shelf. Four covers across, sized to fit the container exactly.",
     mine: "It is a carousel but nothing says so. Four fitting exactly reads as a grid. Let the next one bleed off the edge.",
     note: "Run it edge to edge",
-    // Holds long enough for the row to break out and then scroll.
-    extra: 2600,
+    // Holds long enough for the row to break out and then be swiped through.
+    extra: 5200,
     Screen: Carousel,
   },
   {
@@ -480,7 +514,7 @@ const exchanges: {
     id: "thumbs",
     theirs: "Mobile layout is in. The columns narrow down at 390.",
     mine: "That is the desktop squeezed. Nobody is hitting a target that size with a thumb.",
-    note: "44 minimum on the tap targets",
+    note: "44pt tap targets",
     Screen: Thumbs,
   },
 ];
@@ -631,10 +665,10 @@ export function DirectionChat() {
         aria-hidden="true"
         // Side by side from sm up. On a phone the columns would be too narrow
         // for the messages, so the chat sits above the screen it changes.
-        className="grid h-[560px] grid-rows-[250px_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered sm:h-[380px] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-rows-1 dark:bg-accent"
+        className="grid h-[560px] grid-cols-1 grid-rows-[250px_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered sm:h-[380px] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-rows-1 dark:bg-accent"
       >
         {/* Left: the call about what the thing should be. */}
-        <div className="flex flex-col gap-3 overflow-hidden border-b border-border bg-muted/40 p-4 text-sm leading-relaxed sm:border-r sm:border-b-0">
+        <div className="flex flex-col gap-3 overflow-hidden border-b border-border bg-muted/40 p-4 text-sm leading-relaxed max-sm:justify-end max-sm:[mask-image:linear-gradient(to_bottom,transparent,black_1rem)] sm:border-r sm:border-b-0">
           <div className="flex items-end gap-2">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-background">
               <img src={CLAUDE_MARK} alt="" width={28} height={28} className="size-3.5 dark:hidden" />
