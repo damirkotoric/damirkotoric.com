@@ -292,10 +292,12 @@ function Carousel({ after, polished, note, pinned }: Phase) {
             animate={{ marginLeft: polished ? -20 : 0, marginRight: polished ? -20 : 0 }}
             transition={change}
           >
+            {/* The row's own inset keeps the first cover on the text edge, so
+                only the right bleeds until it scrolls. */}
             <motion.div
               className="flex gap-2"
-              animate={{ x: polished ? "-32%" : "0%" }}
-              transition={polished ? { delay: 1.4, duration: 0.9, ease } : change}
+              animate={{ x: polished ? "-32%" : "0%", paddingLeft: polished ? 20 : 0 }}
+              transition={polished ? { x: { delay: 1.4, duration: 0.9, ease }, paddingLeft: change } : change}
             >
               {covers.map((cover) => (
                 <motion.div
