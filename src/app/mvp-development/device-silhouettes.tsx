@@ -39,7 +39,7 @@ function Block({ order, className }: { order: number; className: string }) {
         initial={animated ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
         transition={{ delay: at + FILL_AFTER_S, duration: 0.5 }}
-        className="absolute inset-0 rounded-[inherit] bg-muted-foreground/25 blur-[2px]"
+        className="absolute inset-0 rounded-[inherit] bg-muted-foreground/25"
       />
     </motion.div>
   );
