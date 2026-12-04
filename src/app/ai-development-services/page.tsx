@@ -239,10 +239,10 @@ export default function AiDevelopmentServicesPage() {
                 looks like it. What is scarce is the judgment around them.
               </p>
             </div>
-            {/* A sticky box the height of the viewport, so the window rides down
-                beside the points it illustrates and stays centred while it does.
-                Capped under the column's height so the section cannot grow for it. */}
-            <div className="lg:sticky lg:top-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:h-screen lg:max-h-[42rem] lg:items-center">
+            {/* Rides down beside the points, held about the middle of the
+                viewport (the replay is about 28rem tall), and stops with its
+                bottom on the bottom of the last point. */}
+            <div className="lg:sticky lg:top-[max(1.5rem,calc(50vh-14rem))] lg:col-start-2 lg:row-span-2 lg:row-start-1">
               <DirectionChat />
             </div>
             <div className="flex max-w-[560px] flex-col gap-10">
