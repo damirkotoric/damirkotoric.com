@@ -103,7 +103,7 @@ const faqs: {
   {
     question: "What if we need the whole product built, not just the AI part?",
     answer:
-      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and takes longer, so it has its own page.",
+      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and usually takes longer, so it has its own page.",
     action: { href: "/mvp-development", label: "See MVP development" },
   },
   {
@@ -279,8 +279,7 @@ export default function AiDevelopmentServicesPage() {
           <p className="mt-12 max-w-[640px] text-lg leading-relaxed text-pretty">
             I was designing text-to-image and text-to-design tools in Berlin in
             2016, years before the category existed. Since then I have shipped
-            AI products on my own, which means I have paid for my own token
-            bills and fixed my own hallucinations.
+            AI products of my own, from first prompt to production.
           </p>
         </section>
 
