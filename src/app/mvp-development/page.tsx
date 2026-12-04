@@ -41,11 +41,12 @@ export const metadata: Metadata = pageMetadata({
 // Bar widths are a share of the largest figure on the chart ($50K).
 const costRows = [
   {
-    label: "A senior engineer plus a product designer, 5 weeks",
+    label: "A product designer plus a senior engineer, 5 weeks",
     total: "$34K",
+    // Designer first: that is the order they work in on a build.
     bars: [
-      { width: "40%", label: "Engineer $20K", className: "bg-foreground text-background" },
-      { width: "28.8%", label: "Designer $14K", className: "bg-muted-foreground text-background" },
+      { width: "28.8%", label: "Designer $14K", className: "bg-foreground text-background" },
+      { width: "40%", label: "Engineer $20K", className: "bg-muted-foreground text-background" },
     ],
   },
   {
