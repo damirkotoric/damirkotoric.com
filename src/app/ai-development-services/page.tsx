@@ -45,8 +45,8 @@ const shortfalls = [
     body: "It takes the brief literally. I can usually tell you which part of yours is the problem before it gets built.",
   },
   {
-    heading: "AI cannot see the whole product",
-    body: "It works on the file in front of it. It does not know this screen contradicts last week's, or that iOS drifted from web.",
+    heading: "AI cannot see the whole business",
+    body: "It sees the code you give it. It does not know your customers, your margins, or what sales promised last week.",
   },
   {
     heading: "AI never says no",
@@ -103,7 +103,7 @@ const faqs: {
   {
     question: "What if we need the whole product built, not just the AI part?",
     answer:
-      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and usually takes longer, so it has its own page.",
+      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and usually takes longer, so it is a separate service.",
     action: { href: "/mvp-development", label: "See MVP development" },
   },
   {
@@ -118,7 +118,7 @@ const faqs: {
   {
     question: "What if the feature turns out not to be worth building?",
     answer:
-      "The sprint is designed to find that out in a week for four thousand dollars rather than in three months for sixty. I will tell you if I think the answer is no.",
+      "The sprint is designed to find that out in a week for four thousand dollars rather than in three months for sixty. I will also warn you if I do not believe the idea is worth building.",
   },
 ];
 
@@ -239,10 +239,10 @@ export default function AiDevelopmentServicesPage() {
                 looks like it. What is scarce is the judgment around them.
               </p>
             </div>
-            {/* A sticky box the height of the viewport, so the window rides down
-                beside the points it illustrates and stays centred while it does.
-                Capped under the column's height so the section cannot grow for it. */}
-            <div className="lg:sticky lg:top-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:h-screen lg:max-h-[42rem] lg:items-center">
+            {/* Rides down beside the points, held about the middle of the
+                viewport (the replay is about 28rem tall), and stops with its
+                bottom on the bottom of the last point. */}
+            <div className="lg:sticky lg:top-[max(1.5rem,calc(50vh-14rem))] lg:col-start-2 lg:row-span-2 lg:row-start-1">
               <DirectionChat />
             </div>
             <div className="flex max-w-[560px] flex-col gap-10">
@@ -311,7 +311,7 @@ export default function AiDevelopmentServicesPage() {
           <p className="mt-12 max-w-[560px] leading-relaxed text-pretty">
             Building a new product rather than adding to one?{" "}
             <Link href="/mvp-development" className="underline transition-colors hover:text-muted-foreground">
-              Start on the MVP page
+              That is MVP development
             </Link>
             .
           </p>
