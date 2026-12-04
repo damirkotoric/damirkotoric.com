@@ -418,7 +418,7 @@ const flow = [
   {
     name: "Search",
     prompt: "Results as a list, filters on top.",
-    left: "36%",
+    left: "37%",
     top: "8%",
     bars: [
       "h-3 w-full",
@@ -430,7 +430,7 @@ const flow = [
   {
     name: "Details",
     prompt: "Details: photos, then Book.",
-    left: "68%",
+    left: "70%",
     top: "22%",
     bars: [
       "h-12 w-full rounded-sm",
@@ -447,8 +447,8 @@ const DRAW_S = 0.7;
 // Frame edges on the canvas's 100 by 100 grid, for the connectors: Home and
 // Details sit lower than Search, so each line steps up, then down.
 const connectors = [
-  "M32 53 C34 53, 34 39, 36 39",
-  "M64 39 C66 39, 66 53, 68 53",
+  "M30 53 C33.5 53, 33.5 39, 37 39",
+  "M63 39 C66.5 39, 66.5 53, 70 53",
 ];
 
 function WireframeFlow() {
@@ -456,7 +456,7 @@ function WireframeFlow() {
   return (
     <div className={`${card} grid aspect-[16/10] w-[94%] grid-cols-[36%_1fr]`}>
       {/* My prompts */}
-      <div className="flex flex-col justify-end gap-1.5 border-r border-border bg-muted/50 p-2 sm:gap-2 sm:p-3">
+      <div className="flex flex-col gap-1.5 border-r border-border bg-muted/50 p-2 sm:gap-2 sm:p-3">
         {flow.map(({ prompt }, step) => (
           <motion.div
             key={prompt}
@@ -492,10 +492,13 @@ function WireframeFlow() {
               d={d}
               fill="none"
               strokeWidth="1.5"
+              strokeDasharray="3 3"
               vectorEffect="non-scaling-stroke"
               className="stroke-muted-foreground"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
+              // Faded in rather than drawn: pathLength dashes break with a
+              // non-scaling stroke on a stretched viewBox.
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={timing(still, {
                 delay: PROMPT_AT + (step + 1) * FRAME_S + DRAW_S - 0.2,
                 duration: 0.4,
@@ -510,7 +513,7 @@ function WireframeFlow() {
               key={name}
               {...appear(still, at, 0.25)}
               style={{ left, top }}
-              className="absolute flex h-[62%] w-[28%] flex-col gap-1.5 rounded-lg border border-foreground bg-background p-2"
+              className="absolute flex h-[62%] w-[26%] flex-col gap-1.5 rounded-lg border border-foreground bg-background p-2"
             >
               {bars.map((shape, line) => (
                 <motion.span
@@ -532,7 +535,7 @@ function WireframeFlow() {
         })}
         <Pointer
           name="Claude"
-          left={["18%", "18%", "22%", "50%", "54%", "74%", "76%"]}
+          left={["18%", "18%", "22%", "50%", "54%", "68%", "70%"]}
           top={["45%", "40%", "70%", "25%", "55%", "40%", "70%"]}
           times={[0, 0.12, 0.28, 0.45, 0.6, 0.78, 0.95]}
           duration={flow.length * FRAME_S}
