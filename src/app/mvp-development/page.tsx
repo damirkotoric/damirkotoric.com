@@ -19,7 +19,10 @@ import { ProcessMontage } from "./process-montage";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 
 const PATH = "/mvp-development";
+// The search term stays in the tab title and structured data; the page itself
+// leads with what the founder gets.
 const HEADLINE = "AI MVP development for funded startups";
+const H1 = "Your AI MVP, in front of users in weeks";
 const PRICE_FLOOR = "$15K";
 const PRICE_FLOOR_USD = 15000;
 const PRICE_RANGE = "Most MVPs land between $15K and $30K.";
@@ -41,16 +44,17 @@ export const metadata: Metadata = pageMetadata({
 // Bar widths are a share of the largest figure on the chart ($50K).
 const costRows = [
   {
-    label: "A senior engineer plus a product designer, 5 weeks",
+    label: "A product designer plus a senior engineer, 5 weeks",
     total: "$34K",
+    // Designer first: that is the order they work in on a build.
     bars: [
-      { width: "40%", label: "Engineer $20K", className: "bg-foreground text-background" },
-      { width: "28.8%", label: "Designer $14K", className: "bg-muted-foreground text-background" },
+      { width: "28.8%", label: "Designer $14K", className: "bg-foreground text-background" },
+      { width: "40%", label: "Engineer $20K", className: "bg-muted-foreground text-background" },
     ],
   },
   {
-    label: "A cheap AI build, then the professional rebuild",
-    total: "+ $5K to $50K",
+    label: "A DIY or cheap AI build, then the professional rebuild",
+    total: "$5K to $50K extra",
     bars: [
       { width: "6%", label: "", className: "bg-foreground" },
       { width: "94%", label: "Rebuild: $5K to $50K", className: "border border-dashed border-muted-foreground text-muted-foreground" },
@@ -86,10 +90,10 @@ const sources = [
 ];
 
 const outcomes = [
-  { number: "€35M", label: "a year in extra bookings at", name: "Booking.com", href: "/portfolio/booking-com" },
+  { number: "€35M", label: "annual conversion boost at", name: "Booking.com", href: "/portfolio/booking-com" },
   { number: "$2M", label: "seed round raised on an MVP I designed for", name: "Nametag", href: "/portfolio/nametag" },
   { number: "14K", label: "signups in the first year of", name: "Resell Calendar", href: "/portfolio/resell-calendar" },
-  { number: "70%", label: "acquisition after my redesign of", name: "BrokerEngine", href: "/portfolio/brokerengine" },
+  { number: "70%", label: "stake bought by AFG after my redesign of", name: "BrokerEngine", href: "/portfolio/brokerengine" },
 ];
 
 const steps = [
@@ -120,6 +124,11 @@ const faqs = [
     question: "Do you build with AI?",
     answer:
       "Yes. I build with Claude Code every day. That is why one person can ship in weeks. The design decisions, the architecture and the review of every line are mine.",
+  },
+  {
+    question: "Why not build it myself with Claude?",
+    answer:
+      "You can build a demo that way, and plenty of founders do. Getting from a demo to something users trust and pay for is the hard part: the design calls, the edge cases, and a review of every line before it ships.",
   },
   {
     question: "What if I don't know exactly what to build yet?",
@@ -188,7 +197,7 @@ export default function MvpDevelopmentPage() {
                 <span className="opacity-50">/</span>
               </nav>
               <h1 className="mb-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
-                {HEADLINE}
+                {H1}
               </h1>
               <p className="mb-8 max-w-[520px] text-lg leading-relaxed text-pretty">
                 I design and build your first version{" "}
@@ -200,7 +209,7 @@ export default function MvpDevelopmentPage() {
                 <ContactFormTrigger className="w-full sm:w-auto" />
                 <AnimateIn delay={0.3}>
                   <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                    <Link href="#why">Why {PRICE_FLOOR}?</Link>
+                    <Link href="#why">What it costs</Link>
                   </Button>
                 </AnimateIn>
               </div>
@@ -212,9 +221,9 @@ export default function MvpDevelopmentPage() {
           </AnimateIn>
         </section>
 
-        {/* Why $15K: the cost comparison */}
+        {/* What it costs: the cost comparison */}
         <section id="why" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
-          <h2 className={sectionLabel}>Why {PRICE_FLOOR}</h2>
+          <h2 className={sectionLabel}>What it costs</h2>
           <div className="mb-16 max-w-[640px] lg:mb-24">
             <p className="text-lg font-semibold text-muted-foreground sm:text-xl">
               Projects from
@@ -245,7 +254,7 @@ export default function MvpDevelopmentPage() {
                   You would otherwise hire at least two people
                 </h3>
                 <p className="leading-relaxed text-pretty">
-                  A senior engineer and a product designer for the same five
+                  A product designer and a senior engineer for the same five
                   weeks cost about $34K at published contractor rates. Many
                   teams hire five specialists. You get all of it in one
                   person, so the design and the code never drift apart.
@@ -261,6 +270,23 @@ export default function MvpDevelopmentPage() {
                   these builds has become an industry: agencies now sell
                   rebuilds at published prices from $5K to $50K. Build it
                   properly the first time and you skip that bill.
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-3 text-2xl font-bold leading-tight tracking-tight lg:text-3xl">
+                  You could build it yourself with Claude
+                </h3>
+                <p className="leading-relaxed text-pretty">
+                  You could, and I build with Claude too. It gets you a demo.
+                  It does not tell you which screens to cut, where users will
+                  get stuck, or when the brief itself is the problem.{" "}
+                  <Link
+                    href="/ai-development-services#hard-part"
+                    className="underline transition-colors hover:text-muted-foreground"
+                  >
+                    That judgment
+                  </Link>{" "}
+                  is what you are paying for.
                 </p>
               </div>
             </div>
@@ -319,7 +345,7 @@ export default function MvpDevelopmentPage() {
 
         {/* Proof */}
         <section className={`${gutter} py-24 lg:py-40`}>
-          <h2 className={sectionLabel}>Proof it works on real money</h2>
+          <h2 className={sectionLabel}>Track record</h2>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             {outcomes.map((outcome) => (
               <div key={outcome.number}>
@@ -339,13 +365,14 @@ export default function MvpDevelopmentPage() {
 
         {/* Design quality */}
         <section className={`${gutter} pt-8 lg:pt-16`}>
-          <div className="max-w-[640px]">
-            <h2 className="mb-4 font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
-              Your MVP looks like a funded company&apos;s product
+          <div>
+            <h2 className="mb-4 max-w-[960px] font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
+              An MVP your users trust and investors back
             </h2>
-            <p className="text-lg leading-relaxed text-pretty">
+            <p className="max-w-[640px] text-lg leading-relaxed text-pretty">
               Seventeen years of product design go into every screen. Investors
-              and first customers see something finished, not a template.
+              and first customers see a polished product, not a template or AI
+              slop.
             </p>
           </div>
           <h3 className={`${sectionLabel} mt-16 lg:mt-24`}>
@@ -373,7 +400,7 @@ export default function MvpDevelopmentPage() {
               </p>
               <p className="max-w-[720px] text-2xl font-bold leading-tight tracking-tight text-balance lg:text-3xl">
                 A website, an iOS app and an Android app for a European travel
-                company. One design system across all three. Live soon.
+                company. One design system across all three.
               </p>
             </div>
             <DeviceSilhouettes />
@@ -408,7 +435,7 @@ export default function MvpDevelopmentPage() {
               href="/ai-development-services"
               className="underline transition-colors hover:text-muted-foreground"
             >
-              That work lives here
+              That is AI integration
             </Link>
             .
           </p>

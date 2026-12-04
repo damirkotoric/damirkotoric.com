@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { ScoreGauge } from "@/components/score-gauge";
 import { ThemedImage } from "@/components/themed-image";
 import { CommentPin } from "@/components/comment-pin";
+import { MyMessage, WorkingStatus } from "@/components/build-chat";
 import { dottedCanvas } from "@/lib/utils";
 
 // How a project runs, as ten short animated slides. Slides 1 to 7 are drawn in code and
@@ -381,7 +382,7 @@ function AnalysisBoard() {
       >
         <span className="flex items-center gap-1">
           <span className="size-2.5 rounded-sm bg-foreground" />
-          Problem
+          Fix or avoid
         </span>
         <span className="flex items-center gap-1">
           <span className="size-2.5 rounded-sm border border-border bg-background" />
@@ -400,13 +401,13 @@ function AnalysisBoard() {
   );
 }
 
-/* 3. Lightning fast wireframes: Claude draws the flow, I steer it */
+/* 3. Lightning fast wireframes: one prompt on the left, the flow drawn on the right */
 
 const flow = [
   {
     name: "Home",
-    left: "2%",
-    top: "26%",
+    left: "4%",
+    top: "22%",
     bars: [
       "h-8 w-full rounded-sm",
       "h-1.5 w-3/4",
@@ -416,8 +417,8 @@ const flow = [
   },
   {
     name: "Search",
-    left: "27%",
-    top: "6%",
+    left: "37%",
+    top: "8%",
     bars: [
       "h-3 w-full",
       "h-5 w-full rounded-sm",
@@ -427,8 +428,8 @@ const flow = [
   },
   {
     name: "Details",
-    left: "52%",
-    top: "26%",
+    left: "70%",
+    top: "22%",
     bars: [
       "h-12 w-full rounded-sm",
       "h-1.5 w-2/3",
@@ -436,88 +437,94 @@ const flow = [
       "h-1.5 w-1/2",
     ],
   },
-  {
-    name: "Checkout",
-    left: "77%",
-    top: "6%",
-    bars: [
-      "h-1.5 w-1/2",
-      "h-4 w-full rounded-sm",
-      "h-4 w-full rounded-sm",
-      "h-5 w-full",
-    ],
-  },
 ];
-const FRAME_S = 1.3;
+const PROMPT =
+  "Wireframe the booking flow. Home leads with search. Results as a list, filters on top. Details opens on photos, with a sticky Book button.";
+const PROMPT_AT = 0.3;
+const WORKING_AT = 1.1;
+// The screens follow one another FRAME_S apart, starting DRAW_S after the prompt.
+const FRAME_S = 1.6;
+const DRAW_S = 1.2;
+// Frame edges on the canvas's 100 by 100 grid, for the connectors: Home and
+// Details sit lower than Search, so each line steps up, then down.
+const connectors = [
+  "M30 53 C33.5 53, 33.5 39, 37 39",
+  "M63 39 C66.5 39, 66.5 53, 70 53",
+];
 
 function WireframeFlow() {
   const still = useStill();
   return (
-    <div className="relative aspect-[16/10] w-[94%]">
-      <svg
-        viewBox="0 0 100 62.5"
-        className="absolute inset-0 size-full"
-        aria-hidden="true"
-      >
-        {flow.slice(1).map(({ name }, position) => {
-          const up = position % 2 === 0;
-          const x = 23 + position * 25;
-          return (
+    // On a phone the prompt is too long for a side column, so it sits above the canvas.
+    <div
+      className={`${card} grid aspect-square w-[94%] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] sm:aspect-[16/10] sm:grid-cols-[36%_1fr] sm:grid-rows-[minmax(0,1fr)]`}
+    >
+      {/* One prompt from me, then Claude at work on it */}
+      <div className="flex flex-col gap-2 border-b border-border bg-muted/50 p-3 text-xs leading-snug sm:gap-3 sm:border-r sm:border-b-0">
+        <motion.div {...pop(still, PROMPT_AT)} style={{ originX: 1, originY: 1 }} className="flex flex-col">
+          <MyMessage>{PROMPT}</MyMessage>
+        </motion.div>
+        <motion.div {...appear(still, WORKING_AT)}>
+          <WorkingStatus>Drawing the flow</WorkingStatus>
+        </motion.div>
+      </div>
+
+      {/* The flow being drawn */}
+      <div className="relative">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full"
+          aria-hidden="true"
+        >
+          {connectors.map((d, step) => (
             <motion.path
-              key={name}
-              d={`M ${x} ${up ? 34 : 24} C ${x + 2} ${up ? 34 : 24}, ${x + 2} ${up ? 24 : 34}, ${x + 4} ${up ? 24 : 34}`}
+              key={d}
+              d={d}
               fill="none"
-              strokeWidth="0.4"
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+              vectorEffect="non-scaling-stroke"
               className="stroke-muted-foreground"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
+              // Faded in rather than drawn: pathLength dashes break with a
+              // non-scaling stroke on a stretched viewBox.
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={timing(still, {
-                delay: (position + 1) * FRAME_S - 0.2,
+                delay: PROMPT_AT + (step + 1) * FRAME_S + DRAW_S - 0.2,
                 duration: 0.4,
               })}
             />
+          ))}
+        </svg>
+        {flow.map(({ name, left, top, bars }, step) => {
+          const at = PROMPT_AT + step * FRAME_S + DRAW_S;
+          return (
+            <motion.div
+              key={name}
+              {...appear(still, at, 0.25)}
+              style={{ left, top }}
+              className="absolute flex h-[62%] w-[26%] flex-col gap-1.5 rounded-lg border border-foreground bg-background p-2"
+            >
+              {bars.map((shape, line) => (
+                <motion.span
+                  key={shape + line}
+                  className={`${bar} ${shape} origin-left`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={timing(still, {
+                    delay: at + 0.15 + line * 0.18,
+                    duration: 0.25,
+                  })}
+                />
+              ))}
+              <span className="mt-auto text-center text-[10px] font-semibold text-muted-foreground">
+                {name}
+              </span>
+            </motion.div>
           );
         })}
-      </svg>
-      {flow.map(({ name, left, top, bars }, position) => (
-        <motion.div
-          key={name}
-          {...appear(still, position * FRAME_S + 0.2, 0.25)}
-          style={{ left, top }}
-          className="absolute flex h-[62%] w-[21%] flex-col gap-1.5 rounded-lg border border-foreground bg-background p-2"
-        >
-          {bars.map((shape, line) => (
-            <motion.span
-              key={shape + line}
-              className={`${bar} ${shape} origin-left`}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={timing(still, {
-                delay: position * FRAME_S + 0.35 + line * 0.18,
-                duration: 0.25,
-              })}
-            />
-          ))}
-          <span className="mt-auto text-center text-[10px] font-semibold text-muted-foreground">
-            {name}
-          </span>
-        </motion.div>
-      ))}
-      <Pointer
-        name="Claude"
-        left={["8%", "12%", "33%", "37%", "58%", "62%", "83%", "87%"]}
-        top={["40%", "70%", "20%", "50%", "40%", "70%", "20%", "50%"]}
-        duration={flow.length * FRAME_S}
-        delay={0.2}
-      />
-      <Pointer
-        name="Damir"
-        solid
-        left={["40%", "14%", "38%", "64%", "88%"]}
-        top={["88%", "84%", "66%", "84%", "66%"]}
-        duration={flow.length * FRAME_S}
-        delay={0.9}
-      />
+      </div>
     </div>
   );
 }

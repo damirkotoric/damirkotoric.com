@@ -63,13 +63,13 @@ const outcomes = [
   },
   {
     number: "€35M",
-    label: "a year in extra bookings at",
+    label: "annual conversion boost at",
     name: "Booking.com",
     href: "/portfolio/booking-com",
   },
   {
     number: "70%",
-    label: "acquisition after my redesign of",
+    label: "stake bought by AFG after my redesign of",
     name: "BrokerEngine",
     href: "/portfolio/brokerengine",
   },

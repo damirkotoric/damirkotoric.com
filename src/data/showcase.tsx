@@ -19,7 +19,7 @@ export const selectedWork = [
     id: "brokerengine",
     title: "BrokerEngine",
     description:
-      "Redesigned the product over 3 years, leading to a 70% acquisition by a major corporation.",
+      "Redesigned the product over 3 years, leading to AFG buying a 70% stake.",
     href: "/portfolio/brokerengine",
     customBg: <BrokerEngineBg />,
   },
@@ -55,7 +55,7 @@ export const products = [
     name: "Rankdat",
     description:
       "Global country rankings on everything from healthcare to corruption.",
-    href: "https://rankdat.io",
+    href: "https://rankdat-io.vercel.app",
     customBg: <RankdatBg />,
   },
   {

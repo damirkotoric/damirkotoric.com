@@ -189,8 +189,8 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "BrokerEngine",
     seoTitle: "BrokerEngine SaaS redesign case study",
     description:
-      "Redesigned the product over 3 years, leading to a 70% acquisition by a major corporation.",
-    descriptionRich: <>Redesigned the product over 3 years, leading to a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% acquisition</a> by a major corporation.</>,
+      "Redesigned the product over 3 years, leading to AFG buying a 70% stake.",
+    descriptionRich: <>Redesigned the product over 3 years, leading to AFG buying a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% stake</a>.</>,
     role: "Lead Product Designer",
     year: "2021–2024",
     client: "BrokerEngine",
@@ -370,7 +370,7 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "Outcome",
-        description: <>BrokerEngine was acquired by Australian Finance Group (AFG), one of the country's largest finance broking groups, during my tenure. The <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% acquisition</a> validated the product direction and the design investment — three years of deep, systematic product work.</>,
+        description: <>Australian Finance Group (AFG), one of the country's largest finance broking groups, bought a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% stake</a> in BrokerEngine during my tenure. The deal validated the product direction and the design investment — three years of deep, systematic product work.</>,
         imageBlocks: [],
       },
     ],
@@ -588,7 +588,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     slug: "booking-com",
     title: "Booking.com",
-    seoTitle: "Booking.com payment UX: €35M conversion uplift",
+    seoTitle: "Booking.com payment UX: €35M conversion boost",
     description:
       "Led design across mobile payment, accessibility and performance teams, contributing to a €35M annual conversion boost.",
     role: "Product Designer",
@@ -665,7 +665,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Conversion Optimisation",
         description:
-          "I was the lead designer on two teams simultaneously — Accessibility and Mobile Payments — each consisting of 6–8 people across development, analytics, UX writing, research, and management. Every design change was A/B tested with roughly a month of data collection before we reviewed metrics and decided whether to ship. We measured direct conversion impact alongside secondary metrics like support ticket volume and abandonment rates. Due to confidentiality I can't share specifics of each test.",
+          "I was the lead designer on three teams simultaneously — Mobile Payments, Accessibility and Performance — each consisting of 6–8 people across development, analytics, UX writing, research, and management. Every design change was A/B tested with roughly a month of data collection before we reviewed metrics and decided whether to ship. We measured direct conversion impact alongside secondary metrics like support ticket volume and abandonment rates. Due to confidentiality I can't share specifics of each test.",
         imageBlocks: [
           {
             layout: "full",
@@ -694,7 +694,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Outcome",
         description:
-          "The combined impact of my A/B tested conversion optimisation work across both teams was calculated at €35 million per year for the company. In terms of direct commercial impact, this remains the most successful outcome of my career. Every pixel was backed by data — a discipline I've carried into every engagement since.",
+          "The combined impact of my A/B tested conversion optimisation work across all three teams was calculated at €35 million per year for the company. In terms of direct commercial impact, this remains the most successful outcome of my career. Every pixel was backed by data — a discipline I've carried into every engagement since.",
         imageBlocks: [],
       },
     ],

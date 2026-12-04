@@ -19,8 +19,7 @@ const SCREEN_MS = 4400;
 // Outlines go down one after another, then each one fills in, the way a wireframe gets built.
 const OUTLINE_STEP_S = 0.09;
 const FILL_AFTER_S = 0.9;
-const deviceFrame =
-  "absolute top-0 border border-muted-foreground bg-background";
+const deviceFrame = "border border-dashed border-muted-foreground bg-background";
 
 /** When a device starts building, and whether it animates at all. */
 const Build = createContext({ delay: 0, animated: true });
@@ -40,7 +39,7 @@ function Block({ order, className }: { order: number; className: string }) {
         initial={animated ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
         transition={{ delay: at + FILL_AFTER_S, duration: 0.5 }}
-        className="absolute inset-0 rounded-[inherit] bg-muted-foreground/25 blur-[2px]"
+        className="absolute inset-0 rounded-[inherit] bg-muted-foreground/25"
       />
     </motion.div>
   );
@@ -110,13 +109,13 @@ const phoneScreens: ReactNode[] = [
 
 const phones = [
   {
-    position: "right-[19%] top-8",
+    position: "mt-8",
     radius: "rounded-[26px]",
     camera: "h-3 w-10 rounded-full",
     delay: 0.3,
   },
   {
-    position: "right-0 top-14",
+    position: "mt-14",
     radius: "rounded-[18px]",
     camera: "size-2.5 rounded-full",
     delay: 0.6,
@@ -171,14 +170,17 @@ export function DeviceSilhouettes() {
     return () => clearInterval(timer);
   }, [inView, reduced]);
 
+  // Laid out in a row with a real gap, so the phones never run into the
+  // browser or each other. On a phone the browser keeps its width and the
+  // last phone runs off the edge, rather than everything being squeezed.
   return (
     <div
       ref={ref}
       aria-hidden="true"
-      className="relative mx-8 h-52 [mask-image:linear-gradient(to_bottom,black_35%,transparent)] lg:mx-12 lg:mt-12 lg:h-auto lg:min-h-64"
+      className="relative mx-8 flex h-52 items-start gap-3 [mask-image:linear-gradient(to_bottom,black_35%,transparent)] lg:mx-12 lg:mt-12 lg:h-64 lg:gap-4"
     >
-      <div className={`${deviceFrame} left-0 h-80 w-[62%] rounded-xl`}>
-        <div className="flex items-center gap-1.5 border-b border-muted-foreground px-3 py-2.5">
+      <div className={`${deviceFrame} h-80 min-w-[58%] flex-[62_1_0%] rounded-xl sm:min-w-0`}>
+        <div className="flex items-center gap-1.5 border-b border-dashed border-muted-foreground px-3 py-2.5">
           <span className="size-2 rounded-full bg-muted-foreground/40" />
           <span className="size-2 rounded-full bg-muted-foreground/40" />
           <span className="size-2 rounded-full bg-muted-foreground/40" />
@@ -195,7 +197,7 @@ export function DeviceSilhouettes() {
       {phones.map(({ position, radius, camera, delay }) => (
         <div
           key={position}
-          className={`${deviceFrame} ${position} ${radius} h-80 w-[17%] min-w-24 p-2.5`}
+          className={`${deviceFrame} ${position} ${radius} h-80 min-w-20 flex-[17_0_0%] p-2.5`}
         >
           <div className={`mx-auto mb-3 bg-muted-foreground/40 ${camera}`} />
           <Screen
