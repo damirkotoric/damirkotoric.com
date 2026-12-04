@@ -438,7 +438,8 @@ const flow = [
     ],
   },
 ];
-const PROMPT = "Wireframe home, search and details.";
+const PROMPT =
+  "Wireframe the booking flow. Home leads with search. Results as a list, filters on top. Details opens on photos, with a sticky Book button.";
 const PROMPT_AT = 0.3;
 const WORKING_AT = 1.1;
 // The screens follow one another FRAME_S apart, starting DRAW_S after the prompt.
@@ -454,9 +455,12 @@ const connectors = [
 function WireframeFlow() {
   const still = useStill();
   return (
-    <div className={`${card} grid aspect-[16/10] w-[94%] grid-cols-[44%_1fr] sm:grid-cols-[36%_1fr]`}>
+    // On a phone the prompt is too long for a side column, so it sits above the canvas.
+    <div
+      className={`${card} grid aspect-square w-[94%] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] sm:aspect-[16/10] sm:grid-cols-[36%_1fr] sm:grid-rows-[minmax(0,1fr)]`}
+    >
       {/* One prompt from me, then Claude at work on it */}
-      <div className="flex flex-col gap-2 border-r border-border bg-muted/50 p-2 text-[10px] leading-snug sm:gap-3 sm:p-3 sm:text-xs">
+      <div className="flex flex-col gap-2 border-b border-border bg-muted/50 p-3 text-xs leading-snug sm:gap-3 sm:border-r sm:border-b-0">
         <motion.div {...pop(still, PROMPT_AT)} style={{ originX: 1, originY: 1 }} className="flex flex-col">
           <MyMessage>{PROMPT}</MyMessage>
         </motion.div>
@@ -520,14 +524,6 @@ function WireframeFlow() {
             </motion.div>
           );
         })}
-        <Pointer
-          name="Claude"
-          left={["18%", "18%", "22%", "50%", "54%", "64%", "66%"]}
-          top={["45%", "40%", "70%", "25%", "55%", "40%", "70%"]}
-          times={[0, 0.12, 0.28, 0.45, 0.6, 0.78, 0.95]}
-          duration={flow.length * FRAME_S}
-          delay={PROMPT_AT + DRAW_S}
-        />
       </div>
     </div>
   );
