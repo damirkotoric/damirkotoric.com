@@ -53,7 +53,7 @@ const costRows = [
     ],
   },
   {
-    label: "A cheap AI build, then the professional rebuild",
+    label: "A DIY or cheap AI build, then the professional rebuild",
     total: "$5K to $50K extra",
     bars: [
       { width: "6%", label: "", className: "bg-foreground" },
@@ -90,10 +90,10 @@ const sources = [
 ];
 
 const outcomes = [
-  { number: "€35M", label: "a year in extra bookings at", name: "Booking.com", href: "/portfolio/booking-com" },
+  { number: "€35M", label: "annual conversion boost at", name: "Booking.com", href: "/portfolio/booking-com" },
   { number: "$2M", label: "seed round raised on an MVP I designed for", name: "Nametag", href: "/portfolio/nametag" },
   { number: "14K", label: "signups in the first year of", name: "Resell Calendar", href: "/portfolio/resell-calendar" },
-  { number: "70%", label: "acquisition after my redesign of", name: "BrokerEngine", href: "/portfolio/brokerengine" },
+  { number: "70%", label: "stake bought by AFG after my redesign of", name: "BrokerEngine", href: "/portfolio/brokerengine" },
 ];
 
 const steps = [
@@ -124,6 +124,11 @@ const faqs = [
     question: "Do you build with AI?",
     answer:
       "Yes. I build with Claude Code every day. That is why one person can ship in weeks. The design decisions, the architecture and the review of every line are mine.",
+  },
+  {
+    question: "Why not build it myself with Claude?",
+    answer:
+      "You can build a demo that way, and plenty of founders do. Getting from a demo to something users trust and pay for is the hard part: the design calls, the edge cases, and a review of every line before it ships.",
   },
   {
     question: "What if I don't know exactly what to build yet?",
@@ -265,6 +270,23 @@ export default function MvpDevelopmentPage() {
                   these builds has become an industry: agencies now sell
                   rebuilds at published prices from $5K to $50K. Build it
                   properly the first time and you skip that bill.
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-3 text-2xl font-bold leading-tight tracking-tight lg:text-3xl">
+                  You could build it yourself with Claude
+                </h3>
+                <p className="leading-relaxed text-pretty">
+                  You could, and I build with Claude too. It gets you a demo.
+                  It does not tell you which screens to cut, where users will
+                  get stuck, or when the brief itself is the problem.{" "}
+                  <Link
+                    href="/ai-development-services#hard-part"
+                    className="underline transition-colors hover:text-muted-foreground"
+                  >
+                    That judgment
+                  </Link>{" "}
+                  is what you are paying for.
                 </p>
               </div>
             </div>

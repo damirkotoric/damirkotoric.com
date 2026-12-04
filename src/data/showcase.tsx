@@ -19,7 +19,7 @@ export const selectedWork = [
     id: "brokerengine",
     title: "BrokerEngine",
     description:
-      "Redesigned the product over 3 years, leading to a 70% acquisition by a major corporation.",
+      "Redesigned the product over 3 years, leading to AFG buying a 70% stake.",
     href: "/portfolio/brokerengine",
     customBg: <BrokerEngineBg />,
   },

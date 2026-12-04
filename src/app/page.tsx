@@ -89,8 +89,8 @@ const aboutReel = {
 };
 
 const outcomes = [
-  { number: "€35M", label: "Conversion uplift at", name: "Booking.com", href: "/portfolio/booking-com" },
-  { number: "70%", label: "Acquisition secured for", name: "BrokerEngine", href: "/portfolio/brokerengine" },
+  { number: "€35M", label: "Conversion boost at", name: "Booking.com", href: "/portfolio/booking-com" },
+  { number: "70%", label: "stake bought by AFG in", name: "BrokerEngine", href: "/portfolio/brokerengine" },
   { number: "$2M", label: "Seed round raised for", name: "Nametag", href: "/portfolio/nametag" },
 ];
 
@@ -117,7 +117,7 @@ export default function HomePage() {
                   <div className="relative z-40 max-lg:[--hero-copy-delay:1.2s] max-lg:[--hero-copy-from-opacity:0]">
                     <HeroContent>
                       <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
-                        €35M uplift at Booking.com
+                        €35M conversion boost at Booking.com
                       </span>
                       <h1 className="mb-3 text-[45px] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">
                         {FULL_NAME}
