@@ -118,7 +118,7 @@ const faqs: {
   {
     question: "What if the feature turns out not to be worth building?",
     answer:
-      "The sprint is designed to find that out in a week for four thousand dollars rather than in three months for sixty. I will tell you if I think the answer is no.",
+      "The sprint is designed to find that out in a week for four thousand dollars rather than in three months for sixty. I will also warn you if I do not believe the idea is worth building.",
   },
 ];
 
