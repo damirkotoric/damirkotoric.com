@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { ScoreGauge } from "@/components/score-gauge";
 import { ThemedImage } from "@/components/themed-image";
 import { CommentPin } from "@/components/comment-pin";
+import { MyMessage, WorkingStatus } from "@/components/build-chat";
 import { dottedCanvas } from "@/lib/utils";
 
 // How a project runs, as ten short animated slides. Slides 1 to 7 are drawn in code and
@@ -400,12 +401,11 @@ function AnalysisBoard() {
   );
 }
 
-/* 3. Lightning fast wireframes: I prompt on the left, the flow gets drawn on the right */
+/* 3. Lightning fast wireframes: one prompt on the left, the flow drawn on the right */
 
 const flow = [
   {
     name: "Home",
-    prompt: "Home: search first, trips below.",
     left: "4%",
     top: "22%",
     bars: [
@@ -417,7 +417,6 @@ const flow = [
   },
   {
     name: "Search",
-    prompt: "Results as a list, filters on top.",
     left: "37%",
     top: "8%",
     bars: [
@@ -429,7 +428,6 @@ const flow = [
   },
   {
     name: "Details",
-    prompt: "Details: photos, then Book.",
     left: "70%",
     top: "22%",
     bars: [
@@ -440,10 +438,12 @@ const flow = [
     ],
   },
 ];
-// One prompt every FRAME_S seconds; its screen starts drawing DRAW_S after it lands.
-const FRAME_S = 2;
+const PROMPT = "Wireframe home, search and details.";
 const PROMPT_AT = 0.3;
-const DRAW_S = 0.7;
+const WORKING_AT = 1.1;
+// The screens follow one another FRAME_S apart, starting DRAW_S after the prompt.
+const FRAME_S = 1.6;
+const DRAW_S = 1.2;
 // Frame edges on the canvas's 100 by 100 grid, for the connectors: Home and
 // Details sit lower than Search, so each line steps up, then down.
 const connectors = [
@@ -454,28 +454,15 @@ const connectors = [
 function WireframeFlow() {
   const still = useStill();
   return (
-    <div className={`${card} grid aspect-[16/10] w-[94%] grid-cols-[36%_1fr]`}>
-      {/* My prompts */}
-      <div className="flex flex-col gap-1.5 border-r border-border bg-muted/50 p-2 sm:gap-2 sm:p-3">
-        {flow.map(({ prompt }, step) => (
-          <motion.div
-            key={prompt}
-            {...pop(still, PROMPT_AT + step * FRAME_S)}
-            style={{ originX: 1, originY: 1 }}
-            className="flex items-end justify-end gap-1.5"
-          >
-            <p className="rounded-xl rounded-br-sm bg-foreground px-2 py-1.5 text-[9px] leading-snug text-background sm:px-2.5 sm:text-xs">
-              {prompt}
-            </p>
-            <Image
-              src={`${DIR}/damir-avatar.webp`}
-              alt=""
-              width={192}
-              height={192}
-              className="hidden size-6 shrink-0 rounded-full sm:block"
-            />
-          </motion.div>
-        ))}
+    <div className={`${card} grid aspect-[16/10] w-[94%] grid-cols-[44%_1fr] sm:grid-cols-[36%_1fr]`}>
+      {/* One prompt from me, then Claude at work on it */}
+      <div className="flex flex-col gap-2 border-r border-border bg-muted/50 p-2 text-[10px] leading-snug sm:gap-3 sm:p-3 sm:text-xs">
+        <motion.div {...pop(still, PROMPT_AT)} style={{ originX: 1, originY: 1 }} className="flex flex-col">
+          <MyMessage>{PROMPT}</MyMessage>
+        </motion.div>
+        <motion.div {...appear(still, WORKING_AT)}>
+          <WorkingStatus>Drawing the flow</WorkingStatus>
+        </motion.div>
       </div>
 
       {/* The flow being drawn */}
@@ -535,7 +522,7 @@ function WireframeFlow() {
         })}
         <Pointer
           name="Claude"
-          left={["18%", "18%", "22%", "50%", "54%", "68%", "70%"]}
+          left={["18%", "18%", "22%", "50%", "54%", "64%", "66%"]}
           top={["45%", "40%", "70%", "25%", "55%", "40%", "70%"]}
           times={[0, 0.12, 0.28, 0.45, 0.6, 0.78, 0.95]}
           duration={flow.length * FRAME_S}

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import Image from "next/image";
 import { Pause, Play } from "@phosphor-icons/react/dist/ssr";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { CommentPin } from "@/components/comment-pin";
+import { ClaudeMessage, MyMessage, WorkingStatus } from "@/components/build-chat";
 import { dottedCanvas } from "@/lib/utils";
 
 /**
@@ -19,9 +19,6 @@ import { dottedCanvas } from "@/lib/utils";
  * the text and pausing freezes the lot.
  */
 
-const AVATAR = "/images/mvp-montage/damir-avatar.webp";
-// Same source the toolbelt uses for the Claude mark, so there is one of them.
-const CLAUDE_MARK = "https://cdn.simpleicons.org/claude";
 
 const THINK_MS = 900;
 const AI_MS_PER_CHAR = 12;
@@ -669,55 +666,31 @@ export function DirectionChat() {
       >
         {/* Left: the call about what the thing should be. */}
         <div className="flex flex-col gap-3 overflow-hidden border-b border-border bg-muted/40 p-4 text-sm leading-relaxed max-sm:justify-end max-sm:[mask-image:linear-gradient(to_bottom,transparent,black_1rem)] sm:border-r sm:border-b-0">
-          <div className="flex items-end gap-2">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-background">
-              <img src={CLAUDE_MARK} alt="" width={28} height={28} className="size-3.5 dark:hidden" />
-              <img
-                src={`${CLAUDE_MARK}/ffffff`}
-                alt=""
-                width={28}
-                height={28}
-                className="hidden size-3.5 dark:block"
-              />
-            </span>
-            <div className="rounded-2xl rounded-bl-sm bg-background px-3 py-2">
-              {thinking ? (
-                <span className="flex h-5 items-center gap-1">
-                  {[0, 1, 2].map((dot) => (
-                    <span
-                      key={dot}
-                      className={`size-1.5 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
-                    />
-                  ))}
-                </span>
-              ) : (
-                theirs
-              )}
-            </div>
-          </div>
+          <ClaudeMessage>
+            {thinking ? (
+              <span className="flex h-5 items-center gap-1">
+                {[0, 1, 2].map((dot) => (
+                  <span
+                    key={dot}
+                    className={`size-1.5 rounded-full transition-colors duration-200 ${Math.floor(elapsed / 220) % 3 === dot ? "bg-foreground" : "bg-muted-foreground/30"}`}
+                  />
+                ))}
+              </span>
+            ) : (
+              theirs
+            )}
+          </ClaudeMessage>
 
           {(mine.length > 0 || done) && (
-            <div className="flex items-end gap-2 self-end">
-              <p className="rounded-2xl rounded-br-sm bg-foreground px-3 py-2 text-background">
-                {mine}
-                <span
-                  className={`ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.15em] bg-background ${caret ? "opacity-100" : "opacity-0"}`}
-                />
-              </p>
-              <Image src={AVATAR} alt="" width={192} height={192} className="size-6 shrink-0 rounded-full" />
-            </div>
+            <MyMessage>
+              {mine}
+              <span
+                className={`ml-0.5 inline-block h-[1.05em] w-px translate-y-[0.15em] bg-background ${caret ? "opacity-100" : "opacity-0"}`}
+              />
+            </MyMessage>
           )}
 
-          {working && (
-            <span className="flex items-center gap-2 text-muted-foreground">
-              <motion.span
-                className="size-1.5 rounded-full bg-foreground"
-                animate={{ opacity: [1, 0.25, 1] }}
-                transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
-              />
-              Making the change
-            </span>
-          )}
+          {working && <WorkingStatus>Making the change</WorkingStatus>}
         </div>
 
         {/* Right: the screen it changes, and the note pinned onto it. */}
