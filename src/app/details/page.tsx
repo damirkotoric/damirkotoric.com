@@ -116,7 +116,7 @@ function SitemapGraphs() {
   return (
     <div className="grid w-full grid-cols-1 gap-10 p-6 sm:grid-cols-2 lg:p-10">
       <SitemapGraph pages={21} listed={2} caption="Before: Google was told about 2 of 21 pages" />
-      <SitemapGraph pages={22} listed={22} caption="Now: all 22 pages" />
+      <SitemapGraph pages={22} listed={22} caption="Now: every page" />
     </div>
   );
 }

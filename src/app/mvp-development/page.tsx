@@ -216,9 +216,9 @@ export default function MvpDevelopmentPage() {
           </AnimateIn>
         </section>
 
-        {/* Why $15K: the cost comparison */}
+        {/* What it costs: the cost comparison */}
         <section id="why" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
-          <h2 className={sectionLabel}>Why {PRICE_FLOOR}</h2>
+          <h2 className={sectionLabel}>What it costs</h2>
           <div className="mb-16 max-w-[640px] lg:mb-24">
             <p className="text-lg font-semibold text-muted-foreground sm:text-xl">
               Projects from
@@ -323,7 +323,7 @@ export default function MvpDevelopmentPage() {
 
         {/* Proof */}
         <section className={`${gutter} py-24 lg:py-40`}>
-          <h2 className={sectionLabel}>Proof it works on real money</h2>
+          <h2 className={sectionLabel}>Track record</h2>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             {outcomes.map((outcome) => (
               <div key={outcome.number}>

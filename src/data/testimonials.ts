@@ -201,7 +201,7 @@ export const testimonials: TestimonialData[] = [
     quote:
       "Damir is a game-changer. He drove major product decisions, and his suggestions all paid off. I was happy with designers in the past — but after working with Damir once, my view of what a great designer was completely changed.",
     name: "Robert C.",
-    title: "Founder at Krakatoa",
+    title: "Founder at Krakatoa and Resell Calendar",
     image: "/images/testimonials/robert.avif",
     hidden: true,
   },

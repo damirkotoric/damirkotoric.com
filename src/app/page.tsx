@@ -248,7 +248,7 @@ export default function HomePage() {
               Meet Damir
             </h2>
             <p className="mb-6 leading-relaxed">
-              I&apos;ve been <strong>designing since 2009</strong>, and <strong>remote since 2018</strong>, working remotely with teams
+              I&apos;ve been <strong>designing since 2009</strong>, and <strong>remote since 2018</strong>, working with teams
               across time zones. I care about craft, clear communication, and
               shipping work that actually moves the needle.
             </p>
