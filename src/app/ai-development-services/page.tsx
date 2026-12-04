@@ -103,7 +103,7 @@ const faqs: {
   {
     question: "What if we need the whole product built, not just the AI part?",
     answer:
-      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and usually takes longer, so it has its own page.",
+      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and usually takes longer, so it is a separate service.",
     action: { href: "/mvp-development", label: "See MVP development" },
   },
   {
@@ -311,7 +311,7 @@ export default function AiDevelopmentServicesPage() {
           <p className="mt-12 max-w-[560px] leading-relaxed text-pretty">
             Building a new product rather than adding to one?{" "}
             <Link href="/mvp-development" className="underline transition-colors hover:text-muted-foreground">
-              Start on the MVP page
+              That is MVP development
             </Link>
             .
           </p>
