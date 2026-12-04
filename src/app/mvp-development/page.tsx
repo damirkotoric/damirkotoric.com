@@ -246,7 +246,7 @@ export default function MvpDevelopmentPage() {
                   You would otherwise hire at least two people
                 </h3>
                 <p className="leading-relaxed text-pretty">
-                  A senior engineer and a product designer for the same five
+                  A product designer and a senior engineer for the same five
                   weeks cost about $34K at published contractor rates. Many
                   teams hire five specialists. You get all of it in one
                   person, so the design and the code never drift apart.
