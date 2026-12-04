@@ -103,7 +103,7 @@ const faqs: {
   {
     question: "What if we need the whole product built, not just the AI part?",
     answer:
-      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and takes longer, so it has its own page.",
+      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and usually takes longer, so it has its own page.",
     action: { href: "/mvp-development", label: "See MVP development" },
   },
   {
