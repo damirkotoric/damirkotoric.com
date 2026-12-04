@@ -201,7 +201,7 @@ export default function MvpDevelopmentPage() {
                 <ContactFormTrigger className="w-full sm:w-auto" />
                 <AnimateIn delay={0.3}>
                   <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                    <Link href="#why">Why {PRICE_FLOOR}?</Link>
+                    <Link href="#why">What it costs</Link>
                   </Button>
                 </AnimateIn>
               </div>
