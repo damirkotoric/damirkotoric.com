@@ -381,7 +381,7 @@ function AnalysisBoard() {
       >
         <span className="flex items-center gap-1">
           <span className="size-2.5 rounded-sm bg-foreground" />
-          Problem
+          Fix or avoid
         </span>
         <span className="flex items-center gap-1">
           <span className="size-2.5 rounded-sm border border-border bg-background" />
@@ -400,13 +400,14 @@ function AnalysisBoard() {
   );
 }
 
-/* 3. Lightning fast wireframes: Claude draws the flow, I steer it */
+/* 3. Lightning fast wireframes: I prompt on the left, the flow gets drawn on the right */
 
 const flow = [
   {
     name: "Home",
-    left: "2%",
-    top: "26%",
+    prompt: "Home: search first, trips below.",
+    left: "4%",
+    top: "22%",
     bars: [
       "h-8 w-full rounded-sm",
       "h-1.5 w-3/4",
@@ -416,8 +417,9 @@ const flow = [
   },
   {
     name: "Search",
-    left: "27%",
-    top: "6%",
+    prompt: "Results as a list, filters on top.",
+    left: "36%",
+    top: "8%",
     bars: [
       "h-3 w-full",
       "h-5 w-full rounded-sm",
@@ -427,8 +429,9 @@ const flow = [
   },
   {
     name: "Details",
-    left: "52%",
-    top: "26%",
+    prompt: "Details: photos, then Book.",
+    left: "68%",
+    top: "22%",
     bars: [
       "h-12 w-full rounded-sm",
       "h-1.5 w-2/3",
@@ -436,88 +439,106 @@ const flow = [
       "h-1.5 w-1/2",
     ],
   },
-  {
-    name: "Checkout",
-    left: "77%",
-    top: "6%",
-    bars: [
-      "h-1.5 w-1/2",
-      "h-4 w-full rounded-sm",
-      "h-4 w-full rounded-sm",
-      "h-5 w-full",
-    ],
-  },
 ];
-const FRAME_S = 1.3;
+// One prompt every FRAME_S seconds; its screen starts drawing DRAW_S after it lands.
+const FRAME_S = 2;
+const PROMPT_AT = 0.3;
+const DRAW_S = 0.7;
+// Frame edges on the canvas's 100 by 100 grid, for the connectors: Home and
+// Details sit lower than Search, so each line steps up, then down.
+const connectors = [
+  "M32 53 C34 53, 34 39, 36 39",
+  "M64 39 C66 39, 66 53, 68 53",
+];
 
 function WireframeFlow() {
   const still = useStill();
   return (
-    <div className="relative aspect-[16/10] w-[94%]">
-      <svg
-        viewBox="0 0 100 62.5"
-        className="absolute inset-0 size-full"
-        aria-hidden="true"
-      >
-        {flow.slice(1).map(({ name }, position) => {
-          const up = position % 2 === 0;
-          const x = 23 + position * 25;
-          return (
+    <div className={`${card} grid aspect-[16/10] w-[94%] grid-cols-[36%_1fr]`}>
+      {/* My prompts */}
+      <div className="flex flex-col justify-end gap-1.5 border-r border-border bg-muted/50 p-2 sm:gap-2 sm:p-3">
+        {flow.map(({ prompt }, step) => (
+          <motion.div
+            key={prompt}
+            {...pop(still, PROMPT_AT + step * FRAME_S)}
+            style={{ originX: 1, originY: 1 }}
+            className="flex items-end justify-end gap-1.5"
+          >
+            <p className="rounded-xl rounded-br-sm bg-foreground px-2 py-1.5 text-[9px] leading-snug text-background sm:px-2.5 sm:text-xs">
+              {prompt}
+            </p>
+            <Image
+              src={`${DIR}/damir-avatar.webp`}
+              alt=""
+              width={192}
+              height={192}
+              className="hidden size-6 shrink-0 rounded-full sm:block"
+            />
+          </motion.div>
+        ))}
+      </div>
+
+      {/* The flow being drawn */}
+      <div className="relative">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full"
+          aria-hidden="true"
+        >
+          {connectors.map((d, step) => (
             <motion.path
-              key={name}
-              d={`M ${x} ${up ? 34 : 24} C ${x + 2} ${up ? 34 : 24}, ${x + 2} ${up ? 24 : 34}, ${x + 4} ${up ? 24 : 34}`}
+              key={d}
+              d={d}
               fill="none"
-              strokeWidth="0.4"
+              strokeWidth="1.5"
+              vectorEffect="non-scaling-stroke"
               className="stroke-muted-foreground"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={timing(still, {
-                delay: (position + 1) * FRAME_S - 0.2,
+                delay: PROMPT_AT + (step + 1) * FRAME_S + DRAW_S - 0.2,
                 duration: 0.4,
               })}
             />
+          ))}
+        </svg>
+        {flow.map(({ name, left, top, bars }, step) => {
+          const at = PROMPT_AT + step * FRAME_S + DRAW_S;
+          return (
+            <motion.div
+              key={name}
+              {...appear(still, at, 0.25)}
+              style={{ left, top }}
+              className="absolute flex h-[62%] w-[28%] flex-col gap-1.5 rounded-lg border border-foreground bg-background p-2"
+            >
+              {bars.map((shape, line) => (
+                <motion.span
+                  key={shape + line}
+                  className={`${bar} ${shape} origin-left`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={timing(still, {
+                    delay: at + 0.15 + line * 0.18,
+                    duration: 0.25,
+                  })}
+                />
+              ))}
+              <span className="mt-auto text-center text-[10px] font-semibold text-muted-foreground">
+                {name}
+              </span>
+            </motion.div>
           );
         })}
-      </svg>
-      {flow.map(({ name, left, top, bars }, position) => (
-        <motion.div
-          key={name}
-          {...appear(still, position * FRAME_S + 0.2, 0.25)}
-          style={{ left, top }}
-          className="absolute flex h-[62%] w-[21%] flex-col gap-1.5 rounded-lg border border-foreground bg-background p-2"
-        >
-          {bars.map((shape, line) => (
-            <motion.span
-              key={shape + line}
-              className={`${bar} ${shape} origin-left`}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={timing(still, {
-                delay: position * FRAME_S + 0.35 + line * 0.18,
-                duration: 0.25,
-              })}
-            />
-          ))}
-          <span className="mt-auto text-center text-[10px] font-semibold text-muted-foreground">
-            {name}
-          </span>
-        </motion.div>
-      ))}
-      <Pointer
-        name="Claude"
-        left={["8%", "12%", "33%", "37%", "58%", "62%", "83%", "87%"]}
-        top={["40%", "70%", "20%", "50%", "40%", "70%", "20%", "50%"]}
-        duration={flow.length * FRAME_S}
-        delay={0.2}
-      />
-      <Pointer
-        name="Damir"
-        solid
-        left={["40%", "14%", "38%", "64%", "88%"]}
-        top={["88%", "84%", "66%", "84%", "66%"]}
-        duration={flow.length * FRAME_S}
-        delay={0.9}
-      />
+        <Pointer
+          name="Claude"
+          left={["18%", "18%", "22%", "50%", "54%", "74%", "76%"]}
+          top={["45%", "40%", "70%", "25%", "55%", "40%", "70%"]}
+          times={[0, 0.12, 0.28, 0.45, 0.6, 0.78, 0.95]}
+          duration={flow.length * FRAME_S}
+          delay={PROMPT_AT + DRAW_S}
+        />
+      </div>
     </div>
   );
 }

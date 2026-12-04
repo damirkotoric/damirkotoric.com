@@ -51,7 +51,7 @@ const costRows = [
   },
   {
     label: "A cheap AI build, then the professional rebuild",
-    total: "+ $5K to $50K",
+    total: "$5K to $50K extra",
     bars: [
       { width: "6%", label: "", className: "bg-foreground" },
       { width: "94%", label: "Rebuild: $5K to $50K", className: "border border-dashed border-muted-foreground text-muted-foreground" },
@@ -346,7 +346,8 @@ export default function MvpDevelopmentPage() {
             </h2>
             <p className="text-lg leading-relaxed text-pretty">
               Seventeen years of product design go into every screen. Investors
-              and first customers see something finished, not a template.
+              and first customers see a polished product, not a template or AI
+              slop.
             </p>
           </div>
           <h3 className={`${sectionLabel} mt-16 lg:mt-24`}>
@@ -374,7 +375,7 @@ export default function MvpDevelopmentPage() {
               </p>
               <p className="max-w-[720px] text-2xl font-bold leading-tight tracking-tight text-balance lg:text-3xl">
                 A website, an iOS app and an Android app for a European travel
-                company. One design system across all three. Live soon.
+                company. One design system across all three.
               </p>
             </div>
             <DeviceSilhouettes />
@@ -409,7 +410,7 @@ export default function MvpDevelopmentPage() {
               href="/ai-development-services"
               className="underline transition-colors hover:text-muted-foreground"
             >
-              That work lives here
+              That is AI integration
             </Link>
             .
           </p>
