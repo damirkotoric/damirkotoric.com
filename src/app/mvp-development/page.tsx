@@ -340,11 +340,11 @@ export default function MvpDevelopmentPage() {
 
         {/* Design quality */}
         <section className={`${gutter} pt-8 lg:pt-16`}>
-          <div className="max-w-[640px]">
-            <h2 className="mb-4 font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
+          <div>
+            <h2 className="mb-4 max-w-[960px] font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
               Your MVP looks like a funded company&apos;s product
             </h2>
-            <p className="text-lg leading-relaxed text-pretty">
+            <p className="max-w-[640px] text-lg leading-relaxed text-pretty">
               Seventeen years of product design go into every screen. Investors
               and first customers see a polished product, not a template or AI
               slop.
