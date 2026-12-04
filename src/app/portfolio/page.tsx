@@ -42,7 +42,7 @@ const personalProjects = [
   {
     title: "Rankdat",
     description: "Global country rankings platform covering healthcare, corruption, and more.",
-    href: "https://rankdat.io",
+    href: "https://rankdat-io.vercel.app",
     video: "/images/portfolio/rankdat/rankdat.mp4",
     poster: "/images/portfolio/rankdat/rankdat-poster.avif",
   },

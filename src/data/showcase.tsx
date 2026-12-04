@@ -55,7 +55,7 @@ export const products = [
     name: "Rankdat",
     description:
       "Global country rankings on everything from healthcare to corruption.",
-    href: "https://rankdat.io",
+    href: "https://rankdat-io.vercel.app",
     customBg: <RankdatBg />,
   },
   {
