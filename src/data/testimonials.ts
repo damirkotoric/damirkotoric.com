@@ -190,6 +190,7 @@ export const testimonials: TestimonialData[] = [
       "Built our dashboard from scratch. We're thrilled with the result and eager to work with him again.",
     quote:
       "Damir built our new dashboard from scratch, delivering a balanced design. We're thrilled with the result and eager to work with him again.",
+    highlight: "We're thrilled with the result",
     name: "Patrick O'Flaherty",
     title: "Co-Founder and CEO at BeyondWords",
     image: "/images/testimonials/patrick.avif",
