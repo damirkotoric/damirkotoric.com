@@ -225,7 +225,15 @@ function Loading({ after, polished, since, note, pinned }: Phase) {
           animate={{ rowGap: polished ? "14px" : "30px" }}
           transition={change}
         >
-          <CommentPin text={note} className="top-1/2 left-[26%]" {...pin(pinned)} />
+          {/* On the gap between the first two rows (each 16px tall), which
+              moves as the gaps tighten. */}
+          <motion.span
+            className="absolute top-0 left-[26%]"
+            animate={{ y: 16 + (polished ? 14 : 30) / 2 }}
+            transition={change}
+          >
+            <CommentPin text={note} className="top-0 left-0" {...pin(pinned)} />
+          </motion.span>
           {[0, 1, 2].map((row) => {
             const running = stage === row;
             const ticked = stage > row;
@@ -430,7 +438,7 @@ function Thumbs({ after, polished, note, pinned }: Phase) {
                 transition={change}
               >
                 {item === 0 && (
-                  <CommentPin text={note} className="top-1/2 left-full" {...pin(pinned)} />
+                  <CommentPin text={note} className="top-1/2 left-1/2" {...pin(pinned)} />
                 )}
               </motion.span>
               <motion.span
@@ -506,7 +514,7 @@ const exchanges: {
     id: "thumbs",
     theirs: "Mobile layout is in. The columns narrow down at 390.",
     mine: "That is the desktop squeezed. Nobody is hitting a target that size with a thumb.",
-    note: "44pt minimum on the tap targets",
+    note: "44pt tap targets",
     Screen: Thumbs,
   },
 ];
@@ -657,10 +665,10 @@ export function DirectionChat() {
         aria-hidden="true"
         // Side by side from sm up. On a phone the columns would be too narrow
         // for the messages, so the chat sits above the screen it changes.
-        className="grid h-[560px] grid-rows-[250px_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered sm:h-[380px] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-rows-1 dark:bg-accent"
+        className="grid h-[560px] grid-cols-1 grid-rows-[250px_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-card shadow-layered sm:h-[380px] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:grid-rows-1 dark:bg-accent"
       >
         {/* Left: the call about what the thing should be. */}
-        <div className="flex flex-col gap-3 overflow-hidden border-b border-border bg-muted/40 p-4 text-sm leading-relaxed sm:border-r sm:border-b-0">
+        <div className="flex flex-col gap-3 overflow-hidden border-b border-border bg-muted/40 p-4 text-sm leading-relaxed max-sm:justify-end max-sm:[mask-image:linear-gradient(to_bottom,transparent,black_1rem)] sm:border-r sm:border-b-0">
           <div className="flex items-end gap-2">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-background">
               <img src={CLAUDE_MARK} alt="" width={28} height={28} className="size-3.5 dark:hidden" />
