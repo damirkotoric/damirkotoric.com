@@ -455,7 +455,7 @@ const exchanges: {
   {
     id: "loading",
     theirs: "Added a loading spinner while the analysis runs.",
-    mine: "Eleven seconds of spinner reads as broken. Show a granular list of the actions it is working through.",
+    mine: "Fifteen seconds of spinner reads as broken. Show a granular list of the actions it is working through.",
     note: "Tighten these gaps",
     extra: 3200,
     Screen: Loading,
