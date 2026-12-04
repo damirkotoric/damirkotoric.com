@@ -19,7 +19,10 @@ import { ProcessMontage } from "./process-montage";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 
 const PATH = "/mvp-development";
+// The search term stays in the tab title and structured data; the page itself
+// leads with what the founder gets.
 const HEADLINE = "AI MVP development for funded startups";
+const H1 = "Your AI MVP, in front of users in weeks";
 const PRICE_FLOOR = "$15K";
 const PRICE_FLOOR_USD = 15000;
 const PRICE_RANGE = "Most MVPs land between $15K and $30K.";
@@ -189,7 +192,7 @@ export default function MvpDevelopmentPage() {
                 <span className="opacity-50">/</span>
               </nav>
               <h1 className="mb-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
-                {HEADLINE}
+                {H1}
               </h1>
               <p className="mb-8 max-w-[520px] text-lg leading-relaxed text-pretty">
                 I design and build your first version{" "}
