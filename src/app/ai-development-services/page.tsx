@@ -45,8 +45,8 @@ const shortfalls = [
     body: "It takes the brief literally. I can usually tell you which part of yours is the problem before it gets built.",
   },
   {
-    heading: "AI cannot see the whole product",
-    body: "It works on the file in front of it. It does not know this screen contradicts last week's, or that iOS drifted from web.",
+    heading: "AI cannot see the whole business",
+    body: "It sees the code you give it. It does not know your customers, your margins, or what sales promised last week.",
   },
   {
     heading: "AI never says no",
