@@ -171,14 +171,15 @@ export function DeviceSilhouettes() {
   }, [inView, reduced]);
 
   // Laid out in a row with a real gap, so the phones never run into the
-  // browser or each other however narrow the column gets.
+  // browser or each other. On a phone the browser keeps its width and the
+  // last phone runs off the edge, rather than everything being squeezed.
   return (
     <div
       ref={ref}
       aria-hidden="true"
       className="relative mx-8 flex h-52 items-start gap-3 [mask-image:linear-gradient(to_bottom,black_35%,transparent)] lg:mx-12 lg:mt-12 lg:h-64 lg:gap-4"
     >
-      <div className={`${deviceFrame} h-80 min-w-0 flex-[62_1_0%] rounded-xl`}>
+      <div className={`${deviceFrame} h-80 min-w-[58%] flex-[62_1_0%] rounded-xl sm:min-w-0`}>
         <div className="flex items-center gap-1.5 border-b border-dashed border-muted-foreground px-3 py-2.5">
           <span className="size-2 rounded-full bg-muted-foreground/40" />
           <span className="size-2 rounded-full bg-muted-foreground/40" />
@@ -196,7 +197,7 @@ export function DeviceSilhouettes() {
       {phones.map(({ position, radius, camera, delay }) => (
         <div
           key={position}
-          className={`${deviceFrame} ${position} ${radius} h-80 min-w-20 flex-[17_1_0%] p-2.5`}
+          className={`${deviceFrame} ${position} ${radius} h-80 min-w-20 flex-[17_0_0%] p-2.5`}
         >
           <div className={`mx-auto mb-3 bg-muted-foreground/40 ${camera}`} />
           <Screen
