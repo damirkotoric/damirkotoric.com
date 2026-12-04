@@ -448,7 +448,7 @@ const exchanges: {
   {
     id: "empty",
     theirs: "Added the empty state for the library.",
-    mine: "No items yet tells users nothing. Say what goes here, and put the button that makes the first one right there.",
+    mine: "“No items yet” tells users nothing. Say what goes here, and put the button that makes the first one right there.",
     note: "Bigger gap here",
     Screen: EmptyState,
   },
