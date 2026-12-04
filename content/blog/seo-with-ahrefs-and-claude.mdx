@@ -1,28 +1,59 @@
 ---
 title: "How I do SEO with Ahrefs and Claude"
-description: "The workflow I use on DoNotStay and my own site: Ahrefs for the numbers, Claude for the legwork, analytics to check it worked."
-date: "2026-11-24"
-draft: true
+description: "I audited my own site and found two real backlinks, zero clicks and a broken share card on the page that matters most. Here is the workflow, and what it found."
+date: "2026-12-05"
 ---
 
-Draft. A starting point for you to rewrite. This is the one you said deserves its own post.
+I build products for other people and I had never properly looked at my own site in search. So I did, with Ahrefs for the numbers and Claude for the legwork, and the first thing it told me was that twelve months of work had produced zero clicks.
 
-## Why most small sites get this wrong
+Not "low". Zero. Fourteen impressions, all of them for a phrase I do not sell.
 
-Your observation: clients miss meta tags, OG images and sitemaps on half their pages.
+Here is the workflow, and what it turned up, because the findings are more useful than the method.
 
-## The audit
+## Ahrefs tells you the size of the prize. It does not tell you whether to go for it.
 
-What you ask Claude to check, and what Ahrefs shows. Your own site is a ready example: the sitemap listed 2 of 21 pages, and 96 of the top 100 linking domains were spam.
+Everyone uses Ahrefs the same way. Type in a keyword, sort by volume, filter by difficulty, pick the green ones. That is how you end up targeting a term you cannot win, or one that brings you readers who will never buy.
 
-## Picking keywords with real numbers
+Volume and difficulty are two of the three numbers that matter. The third is not in the tool: does this search want what you are selling?
 
-How you decide what to write. Volume, difficulty, and why you skip the big terms.
+The only way to answer that is to look at the page of results. Not the metrics about the page of results. The page itself. I open the top ten and ask what kind of thing is ranking. If the answer is not "a page like the one I would write", the number next to the keyword is irrelevant.
 
-## What I did on DoNotStay
+Three traps come up again and again.
 
-The before and after from your analytics. Real charts.
+**The vendor-owned result.** The whole first page belongs to companies selling a product, and the intent behind the search is "which tool should I buy". You can write the best article in the world and you are still the wrong kind of page.
 
-## The checklist
+**The tool, not the service.** I nearly committed to a keyword that looked perfect on volume and difficulty. Then I read the results: every one of them was a piece of software. The searcher wanted to download something, not hire anyone.
 
-What every page gets before it ships.
+**The gallery, not the prose.** Some searches want to look at things. If the top ten are all image grids and you turn up with a thousand words, you lose, however good the words are.
+
+I now treat intent as a gate rather than a tiebreaker. The keyword does not get picked until the results page says yes.
+
+## What the audit found
+
+**Two real backlinks.** Ahrefs counted 795. Seven hundred and ninety three were spam, the usual scraper directories that point at everything. The two that were real I had made myself, on profile pages. Twelve years in this industry and I had never asked anyone for a link.
+
+**Nothing targeted a buyer.** Every page was about me. My name, my portfolio, my projects. None of them answered a question somebody types when they are looking to pay somebody. There is a real difference between a site that is about you and a site that is findable by the people who need you, and mine was entirely the first kind.
+
+**The share card on the money page was broken.** My main service page had no og:image. In Next.js, a child route's openGraph config replaces the parent's rather than merging with it, so setting it once at the root does nothing for the pages that override it. Every time anyone had posted that page in Slack or on LinkedIn, it had shared as a blank rectangle. That is the sort of thing you only find by looking, and it had been live for months.
+
+## Where Claude earns its keep
+
+The audit itself is judgment. Reading a results page and deciding whether you belong on it is not something I would hand over.
+
+The work after the decision is where an agent is worth having. Once I knew what was broken, Claude read the whole repo, found every page that overrode its metadata, wrote a single helper so the share card can never go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt file. That is a day of careful, boring, easy-to-get-wrong work, done properly, while I was deciding what to write.
+
+The split that works: I decide what is worth doing and whether the result is any good. It does the part where the answer is already known and the risk is a typo.
+
+It is also the part where you have to pay attention. At one point I nearly shipped a page under a name that read, to anyone searching it, as building software with AI tooling rather than what I actually do. The volume was good. The difficulty was low. The results page was full of Reddit threads, IBM explainers and Copilot tutorials. Nobody on that page was for hire. It was the exact trap I had written down an hour earlier, and I walked into it anyway.
+
+## What changed
+
+Two service pages that answer a question someone with a budget actually types. Structured data so the pages describe themselves properly. A sitemap that is generated rather than maintained, so it cannot drift. An llms.txt, because a growing share of the people looking for someone like me are asking a model rather than a search engine. And the share card, fixed everywhere, once.
+
+## What has not changed yet
+
+Nothing, as far as I can tell. The pages went up days ago and search does not move that fast. I am writing this at the start rather than at the end, which means I cannot show you a graph going up and to the right, and I would not trust one if I could, not this soon.
+
+The honest position is: the technical foundation was weaker than I would have guessed, the strategy was missing rather than wrong, and the backlinks are the part I still have no answer for. Two real links is not a position you content-market your way out of quickly.
+
+I will write the follow-up when there are numbers worth showing. If there are not, I will write that instead.

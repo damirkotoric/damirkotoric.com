@@ -22,6 +22,9 @@ export function Footer() {
           <Link href="/testimonials" className="hover:text-foreground">
             Testimonials
           </Link>
+          <Link href="/blog" className="hover:text-foreground">
+            Blog
+          </Link>
           <a
             href={socials.linkedIn}
             target="_blank"
