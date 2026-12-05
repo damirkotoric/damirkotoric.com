@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
+import { Clip, Compare, Shot } from "@/components/blog-media";
 
 function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   const className = "underline transition-colors hover:text-muted-foreground";
@@ -39,4 +40,7 @@ export const mdxComponents = {
   ),
   hr: () => <hr className="my-12 border-border" />,
   a: Anchor,
+  Shot,
+  Clip,
+  Compare,
 };
