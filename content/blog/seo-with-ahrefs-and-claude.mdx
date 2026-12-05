@@ -9,9 +9,11 @@ I build products for other people and had never properly looked at my own site i
 
 Twelve months of work, zero clicks.
 
-{/_ SHOT 1 — GSC Performance, last 3 months. The flat line at zero, and the
-query table showing 14 impressions for "resell calendar". Crop to the
-chart plus the first two query rows. Light and dark if easy. _/}
+<Slot as="Shot">
+  GSC Performance, last 3 months. The flat line at zero, and the query table
+  showing 14 impressions for "resell calendar". Crop to the chart plus the first
+  two query rows. Light and dark if easy.
+</Slot>
 
 Not "low". Zero. Fourteen impressions, all for a phrase I do not sell.
 
@@ -19,17 +21,21 @@ Not "low". Zero. Fourteen impressions, all for a phrase I do not sell.
 
 Volume and difficulty are in the tool. The third one is not: does this search want what you are selling?
 
-{/_ SHOT 2 — Ahrefs Keywords Explorer, the matching-terms table for "mvp
-development". Show volume and KD columns on the rows we picked. This is
-the shot that makes the next paragraph land. _/}
+<Slot as="Shot">
+  Ahrefs Keywords Explorer, the matching-terms table for "mvp development". Show
+  volume and KD columns on the rows we picked. This is the shot that makes the
+  next paragraph land.
+</Slot>
 
 The only way to answer it is to open the top ten results and look. Not the metrics about them. Them. If what ranks is not the kind of page I would write, the volume next to the keyword is irrelevant.
 
 Three ways that goes wrong.
 
-{/_ SHOT 3 — Compare, three panels or one wide: a vendor-owned SERP, a
-tool-shaped SERP, an image-grid SERP. Real screenshots, same crop, the
-pattern visible at a glance. These carry the whole section. _/}
+<Slot as="Shot">
+  Compare, three panels or one wide: a vendor-owned SERP, a tool-shaped SERP, an
+  image-grid SERP. Real screenshots, same crop, the pattern visible at a glance.
+  These carry the whole section.
+</Slot>
 
 **Vendor-owned.** The whole first page belongs to companies selling a product. The search means "which tool should I buy". You can write the best article alive and still be the wrong kind of page.
 
@@ -41,9 +47,11 @@ Intent is a gate, not a tiebreaker.
 
 ## What the audit found
 
-{/_ SHOT 4 — Ahrefs backlink profile. The 795 total next to the referring
-domains list, scrolled to where the scraper directories are obvious.
-The two real ones visible if possible. _/}
+<Slot as="Shot">
+  Ahrefs backlink profile. The 795 total next to the referring domains list,
+  scrolled to where the scraper directories are obvious. The two real ones
+  visible if possible.
+</Slot>
 
 **Two real backlinks.** Ahrefs counted 795. Seven hundred and ninety three were scraper directories that point at everything. The two real ones I had made myself, on profile pages. Twelve years in, I had never asked anyone for a link.
 
@@ -51,10 +59,12 @@ The two real ones visible if possible. _/}
 
 **The share card on the money page was broken.**
 
-{/_ COMPARE 5 — The share card before and after. Before: paste the URL into
-Slack on a build with no og:image, screenshot the blank rectangle.
-After: the same paste today. This one is worth getting exactly right,
-it is the most satisfying image in the post. _/}
+<Slot as="Compare">
+  The share card before and after. Before: paste the URL into Slack on a build
+  with no og:image, screenshot the blank rectangle. After: the same paste today.
+  This one is worth getting exactly right, it is the most satisfying image in
+  the post.
+</Slot>
 
 In Next.js a child route's `openGraph` replaces the parent's instead of merging with it, so setting it once at the root does nothing for any page that overrides it. Every time that page had been posted anywhere, it had shared as a blank rectangle. For months.
 
@@ -62,10 +72,12 @@ In Next.js a child route's `openGraph` replaces the parent's instead of merging 
 
 Reading a results page and deciding whether you belong on it is judgment. I would not hand that over.
 
-{/_ CLIP 6 — Screencast, 40 to 60 seconds, controls on. The repo-wide fix
-happening: find every page overriding its metadata, write the helper,
-the diff, the share card rendering correctly. Real terminal, real
-cursor. This is the post's centrepiece. _/}
+<Slot as="Clip">
+  Screencast, 40 to 60 seconds, controls on. The repo-wide fix happening: find
+  every page overriding its metadata, write the helper, the diff, the share card
+  rendering correctly. Real terminal, real cursor. This is the post's
+  centrepiece.
+</Slot>
 
 The work after the decision is different. Once I knew what was broken it read the whole repo, found every page overriding its metadata, wrote one helper so the card cannot go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt. A day of careful, boring, easy-to-get-wrong work, done while I decided what to write.
 
@@ -73,8 +85,10 @@ I decide what is worth doing and whether the result is any good. It does the par
 
 It is also where you have to pay attention. I nearly shipped a page under a name that reads, to anyone searching it, as building software with AI rather than what I actually do.
 
-{/_ SHOT 7 — That SERP. Reddit, IBM, a Copilot tutorial, a course. Nobody on
-the page for hire. Caption names the trap it is. _/}
+<Slot as="Shot">
+  That SERP. Reddit, IBM, a Copilot tutorial, a course. Nobody on the page for
+  hire. Caption names the trap it is.
+</Slot>
 
 Good volume. Low difficulty. Nobody on that page was for hire. The exact trap I had written down an hour earlier.
 

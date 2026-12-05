@@ -11,12 +11,17 @@ import { cn } from "@/lib/utils";
  * space to its right, so a screenshot is read as a screenshot rather than a
  * thumbnail.
  */
-const BLEED = "w-full lg:w-[min(1040px,calc(100vw-8rem))] 2xl:w-[min(1040px,calc(100vw-20rem))]";
+const BLEED =
+  "w-full lg:w-[min(1040px,calc(100vw-8rem))] 2xl:w-[min(1040px,calc(100vw-20rem))]";
 const FRAME = "overflow-hidden rounded-xl border border-border bg-muted";
 
 function Caption({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
-  return <figcaption className="mt-3 max-w-[680px] text-sm text-muted-foreground">{children}</figcaption>;
+  return (
+    <figcaption className="mt-3 max-w-[680px] text-sm text-muted-foreground">
+      {children}
+    </figcaption>
+  );
 }
 
 type ShotProps = {
@@ -32,17 +37,44 @@ type ShotProps = {
 };
 
 /** A screenshot. Pass light and dark when the shot is of a themed interface. */
-export function Shot({ src, light, dark, alt, width, height, caption, bare }: ShotProps) {
+export function Shot({
+  src,
+  light,
+  dark,
+  alt,
+  width,
+  height,
+  caption,
+  bare,
+}: ShotProps) {
   const frame = cn(bare ? "overflow-hidden rounded-xl" : FRAME, "w-full");
   return (
     <figure className={cn("my-10", BLEED)}>
       {light && dark ? (
         <>
-          <Image src={light} alt={alt} width={width} height={height} className={cn(frame, "dark:hidden")} />
-          <Image src={dark} alt={alt} width={width} height={height} className={cn(frame, "hidden dark:block")} />
+          <Image
+            src={light}
+            alt={alt}
+            width={width}
+            height={height}
+            className={cn(frame, "dark:hidden")}
+          />
+          <Image
+            src={dark}
+            alt={alt}
+            width={width}
+            height={height}
+            className={cn(frame, "hidden dark:block")}
+          />
         </>
       ) : (
-        <Image src={src ?? ""} alt={alt} width={width} height={height} className={frame} />
+        <Image
+          src={src ?? ""}
+          alt={alt}
+          width={width}
+          height={height}
+          className={frame}
+        />
       )}
       <Caption>{caption}</Caption>
     </figure>
@@ -91,6 +123,33 @@ export function Compare({
         {children}
       </div>
       <Caption>{caption}</Caption>
+    </figure>
+  );
+}
+
+type SlotProps = {
+  /** Which component will stand here once the asset exists. */
+  as: "Shot" | "Clip" | "Compare";
+  /** What to capture, and how to crop it. */
+  children: React.ReactNode;
+};
+
+/**
+ * A visual that is specified but not captured yet. Drafts only: a post with a
+ * Slot left in it is not finished, and the dashed box is there to make that
+ * obvious while reading rather than hidden in a comment.
+ */
+export function Slot({ as, children }: SlotProps) {
+  return (
+    <figure className={cn("my-10", BLEED)}>
+      <div className="rounded-xl border-2 border-dashed border-border p-6">
+        <span className="font-display text-xs font-bold tracking-wide uppercase text-muted-foreground">
+          {as}
+        </span>
+        <p className="mt-2 max-w-[680px] text-sm text-muted-foreground">
+          {children}
+        </p>
+      </div>
     </figure>
   );
 }
