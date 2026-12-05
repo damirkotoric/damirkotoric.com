@@ -97,12 +97,24 @@ Twelve years in, I had never asked anyone for a link.
 
 **The share card on the money page was broken.**
 
-<Slot as="Compare">
-  The share card before and after. Before: paste the URL into Slack on a build
-  with no og:image, screenshot the blank rectangle. After: the same paste today.
-  This one is worth getting exactly right, it is the most satisfying image in
-  the post.
-</Slot>
+<Compare caption="Both rendered from the live tags by opengraph.xyz. The left one is the same page on a build with the fix reverted, which is why the hostname is a preview URL.">
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/share-card-before.webp"
+    alt="A link preview with no image: just a hostname and the page title on a grey card"
+    width={1060}
+    height={200}
+    bare
+    caption="Before. No image, so there is no card."
+  />
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/share-card-after.webp"
+    alt="A link preview with the full share card: name, Product Engineer, and screenshots of shipped work"
+    width={1060}
+    height={700}
+    bare
+    caption="After."
+  />
+</Compare>
 
 In Next.js a child route's `openGraph` replaces the parent's instead of merging with it, so setting it once at the root does nothing for any page that overrides it. Every time that page had been posted anywhere, it had shared as a blank rectangle. For months.
 
