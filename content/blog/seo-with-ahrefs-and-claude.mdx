@@ -2,58 +2,86 @@
 title: "How I do SEO with Ahrefs and Claude"
 description: "I audited my own site and found two real backlinks, zero clicks and a broken share card on the page that matters most. Here is the workflow, and what it found."
 date: "2026-12-05"
+draft: true
 ---
 
-I build products for other people and I had never properly looked at my own site in search. So I did, with Ahrefs for the numbers and Claude for the legwork, and the first thing it told me was that twelve months of work had produced zero clicks.
+I build products for other people and had never properly looked at my own site in search. So I did. Ahrefs for the numbers, Claude for the legwork.
 
-Not "low". Zero. Fourteen impressions, all of them for a phrase I do not sell.
+Twelve months of work, zero clicks.
 
-Here is the workflow, and what it turned up, because the findings are more useful than the method.
+{/_ SHOT 1 — GSC Performance, last 3 months. The flat line at zero, and the
+query table showing 14 impressions for "resell calendar". Crop to the
+chart plus the first two query rows. Light and dark if easy. _/}
 
-## Ahrefs tells you the size of the prize. It does not tell you whether to go for it.
+Not "low". Zero. Fourteen impressions, all for a phrase I do not sell.
 
-Everyone uses Ahrefs the same way. Type in a keyword, sort by volume, filter by difficulty, pick the green ones. That is how you end up targeting a term you cannot win, or one that brings you readers who will never buy.
+## Ahrefs gives you two of the three numbers
 
-Volume and difficulty are two of the three numbers that matter. The third is not in the tool: does this search want what you are selling?
+Volume and difficulty are in the tool. The third one is not: does this search want what you are selling?
 
-The only way to answer that is to look at the page of results. Not the metrics about the page of results. The page itself. I open the top ten and ask what kind of thing is ranking. If the answer is not "a page like the one I would write", the number next to the keyword is irrelevant.
+{/_ SHOT 2 — Ahrefs Keywords Explorer, the matching-terms table for "mvp
+development". Show volume and KD columns on the rows we picked. This is
+the shot that makes the next paragraph land. _/}
 
-Three traps come up again and again.
+The only way to answer it is to open the top ten results and look. Not the metrics about them. Them. If what ranks is not the kind of page I would write, the volume next to the keyword is irrelevant.
 
-**The vendor-owned result.** The whole first page belongs to companies selling a product, and the intent behind the search is "which tool should I buy". You can write the best article in the world and you are still the wrong kind of page.
+Three ways that goes wrong.
 
-**The tool, not the service.** I nearly committed to a keyword that looked perfect on volume and difficulty. Then I read the results: every one of them was a piece of software. The searcher wanted to download something, not hire anyone.
+{/_ SHOT 3 — Compare, three panels or one wide: a vendor-owned SERP, a
+tool-shaped SERP, an image-grid SERP. Real screenshots, same crop, the
+pattern visible at a glance. These carry the whole section. _/}
 
-**The gallery, not the prose.** Some searches want to look at things. If the top ten are all image grids and you turn up with a thousand words, you lose, however good the words are.
+**Vendor-owned.** The whole first page belongs to companies selling a product. The search means "which tool should I buy". You can write the best article alive and still be the wrong kind of page.
 
-I now treat intent as a gate rather than a tiebreaker. The keyword does not get picked until the results page says yes.
+**Tool, not service.** I nearly committed to a term that looked perfect on both numbers. Then I read the results: every one was a piece of software. The searcher wanted a download, not a person.
+
+**Gallery, not prose.** Some searches want to look at things. Turn up with a thousand words against ten image grids and you lose.
+
+Intent is a gate, not a tiebreaker.
 
 ## What the audit found
 
-**Two real backlinks.** Ahrefs counted 795. Seven hundred and ninety three were spam, the usual scraper directories that point at everything. The two that were real I had made myself, on profile pages. Twelve years in this industry and I had never asked anyone for a link.
+{/_ SHOT 4 — Ahrefs backlink profile. The 795 total next to the referring
+domains list, scrolled to where the scraper directories are obvious.
+The two real ones visible if possible. _/}
 
-**Nothing targeted a buyer.** Every page was about me. My name, my portfolio, my projects. None of them answered a question somebody types when they are looking to pay somebody. There is a real difference between a site that is about you and a site that is findable by the people who need you, and mine was entirely the first kind.
+**Two real backlinks.** Ahrefs counted 795. Seven hundred and ninety three were scraper directories that point at everything. The two real ones I had made myself, on profile pages. Twelve years in, I had never asked anyone for a link.
 
-**The share card on the money page was broken.** My main service page had no og:image. In Next.js, a child route's openGraph config replaces the parent's rather than merging with it, so setting it once at the root does nothing for the pages that override it. Every time anyone had posted that page in Slack or on LinkedIn, it had shared as a blank rectangle. That is the sort of thing you only find by looking, and it had been live for months.
+**Nothing aimed at a buyer.** Every page was about me. None answered a question somebody types when they are looking to pay someone.
 
-## Where Claude earns its keep
+**The share card on the money page was broken.**
 
-The audit itself is judgment. Reading a results page and deciding whether you belong on it is not something I would hand over.
+{/_ COMPARE 5 — The share card before and after. Before: paste the URL into
+Slack on a build with no og:image, screenshot the blank rectangle.
+After: the same paste today. This one is worth getting exactly right,
+it is the most satisfying image in the post. _/}
 
-The work after the decision is where an agent is worth having. Once I knew what was broken, Claude read the whole repo, found every page that overrode its metadata, wrote a single helper so the share card can never go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt file. That is a day of careful, boring, easy-to-get-wrong work, done properly, while I was deciding what to write.
+In Next.js a child route's `openGraph` replaces the parent's instead of merging with it, so setting it once at the root does nothing for any page that overrides it. Every time that page had been posted anywhere, it had shared as a blank rectangle. For months.
 
-The split that works: I decide what is worth doing and whether the result is any good. It does the part where the answer is already known and the risk is a typo.
+## Where the agent earns its keep
 
-It is also the part where you have to pay attention. At one point I nearly shipped a page under a name that read, to anyone searching it, as building software with AI tooling rather than what I actually do. The volume was good. The difficulty was low. The results page was full of Reddit threads, IBM explainers and Copilot tutorials. Nobody on that page was for hire. It was the exact trap I had written down an hour earlier, and I walked into it anyway.
+Reading a results page and deciding whether you belong on it is judgment. I would not hand that over.
 
-## What changed
+{/_ CLIP 6 — Screencast, 40 to 60 seconds, controls on. The repo-wide fix
+happening: find every page overriding its metadata, write the helper,
+the diff, the share card rendering correctly. Real terminal, real
+cursor. This is the post's centrepiece. _/}
 
-Two service pages that answer a question someone with a budget actually types. Structured data so the pages describe themselves properly. A sitemap that is generated rather than maintained, so it cannot drift. An llms.txt, because a growing share of the people looking for someone like me are asking a model rather than a search engine. And the share card, fixed everywhere, once.
+The work after the decision is different. Once I knew what was broken it read the whole repo, found every page overriding its metadata, wrote one helper so the card cannot go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt. A day of careful, boring, easy-to-get-wrong work, done while I decided what to write.
 
-## What has not changed yet
+I decide what is worth doing and whether the result is any good. It does the part where the answer is known and the risk is a typo.
 
-Nothing, as far as I can tell. The pages went up days ago and search does not move that fast. I am writing this at the start rather than at the end, which means I cannot show you a graph going up and to the right, and I would not trust one if I could, not this soon.
+It is also where you have to pay attention. I nearly shipped a page under a name that reads, to anyone searching it, as building software with AI rather than what I actually do.
 
-The honest position is: the technical foundation was weaker than I would have guessed, the strategy was missing rather than wrong, and the backlinks are the part I still have no answer for. Two real links is not a position you content-market your way out of quickly.
+{/_ SHOT 7 — That SERP. Reddit, IBM, a Copilot tutorial, a course. Nobody on
+the page for hire. Caption names the trap it is. _/}
+
+Good volume. Low difficulty. Nobody on that page was for hire. The exact trap I had written down an hour earlier.
+
+## What has not changed
+
+Nothing yet. The pages went up days ago and search does not move that fast. I am writing this at the start rather than the end, so there is no graph going up and to the right, and I would not trust one this soon.
+
+The foundation was weaker than I would have guessed, the strategy was missing rather than wrong, and two real backlinks is not a position you content-market your way out of quickly.
 
 I will write the follow-up when there are numbers worth showing. If there are not, I will write that instead.
