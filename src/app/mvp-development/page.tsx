@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
@@ -35,11 +34,14 @@ const DESCRIPTION =
 
 const title = `${HEADLINE} • ${FULL_NAME}`;
 
-export const metadata: Metadata = pageMetadata({
+// Temporary: the pre-fix metadata, restored so the broken share card can be
+// photographed for a blog post. Do not merge.
+export const metadata: Metadata = {
   title,
   description: DESCRIPTION,
-  path: PATH,
-});
+  alternates: { canonical: PATH },
+  openGraph: { title, description: DESCRIPTION, url: PATH },
+};
 
 // Bar widths are a share of the largest figure on the chart ($50K).
 const costRows = [
