@@ -9,23 +9,24 @@ I had looked at my own site in search plenty of times. What I did not have was e
 
 What came out of it is [my MVP page](/mvp-development): one page on building MVPs for funded startups, with the prices and the timelines on it, written for the one search I think I can win. The rest of this is how I got there.
 
-The first thing I found was that there was nothing to find. Search Console had never been connected, so the site has no history in it at all. Here is everything Google has on me since I verified it ten days ago.
+The first thing I found was that there was nothing to find. Search Console had never been connected, so the site has no history in it at all. Here is everything Google has on me since I verified it two weeks ago.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/gsc-performance.webp"
-  alt="Google Search Console: 1 total click, 117 total impressions, 0.9% average CTR, average position 9.1"
-  width={1313}
-  height={398}
-  caption="Search Console, holding everything Google has on my site: ten days, 117 impressions, one click. The site is years old. I only connected Search Console in November."
+  alt="Google Search Console: 1 total click, 123 total impressions, 0.8% average CTR, average position 9.2"
+  width={1260}
+  height={830}
+  caption="Search Console, holding everything Google has on my site: two weeks, 123 impressions, one click. The site is years old. I only connected Search Console in November."
 />
 
-A hundred and seventeen impressions. One click. Average position 9.1, which sounds survivable until you look at what I am ranking for.
+A hundred and twenty-three impressions. One click. Average position 9.2, which sounds survivable until you look at what I am ranking for.
 
-<DataTable
-  meta="Search Console · top queries · last 16 months"
-  cols="Query,Clicks,Impressions"
-  rows='[["resell calendar", "0", "51"], ["kotorić", "0", "4"], ["resellcalendar", "0", "3"], ["brokerengine", "0", "1"], ["resell calender", "0", "1"]]'
-  caption="Every search that has ever shown my site. Two product names, my surname, and two misspellings of a product name. Nobody looking to hire anyone has turned up."
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/gsc-queries.webp"
+  alt="Search Console top queries: resell calendar 53 impressions, kotorić 4, resellcalendar 3, brokerengine 1, resell calender 1, all with zero clicks"
+  width={1368}
+  height={796}
+  caption="Every search that has ever shown my site, all five of them: two product names, my surname, and two misspellings. Zero clicks on every row. Nobody looking to hire anyone has turned up."
 />
 
 ## Ahrefs gives you two of the three numbers
@@ -36,11 +37,12 @@ Every keyword decision comes down to three questions. Ahrefs answers two of them
 - **Difficulty.** How hard it is to outrank whoever already ranks. Ahrefs has it.
 - **Intent.** Does this search want what I am selling? Ahrefs does not have it. Nothing does.
 
-<DataTable
-  meta="Ahrefs · matching terms for “mvp development” · 1,452 keywords"
-  cols="Keyword,Difficulty,Volume"
-  rows='[["mvp development services", "7", "1,900"], ["mvp development company", "6", "1,800"], ["mvp development", "33", "1,200"], ["mvp software development company", "2", "1,100"], ["mvp development agency", "0", "900"], ["what is mvp in software development", "13", "700"], ["startup mvp development company", "0", "700"]]'
-  caption="The head term is difficulty 33. The phrase with more volume than it is difficulty 7. On these two numbers it is an easy call."
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-matching-terms.webp"
+  alt="Ahrefs matching terms for mvp development: 1,452 keywords, with difficulty and volume for each"
+  width={1384}
+  height={804}
+  caption="Ahrefs on “mvp development”: 1,452 related searches, each with a difficulty score (KD) and a monthly volume (SV). The head term is difficulty 33. The phrase above it has more volume and a difficulty of 7. On these two numbers it is an easy call."
 />
 
 On the first two the decision looks obvious. `mvp development services` has more volume than the head term and a fifth of the difficulty. Done, surely.
@@ -85,11 +87,12 @@ If the intent is wrong, the other two numbers do not matter.
 
 **Two real backlinks.** Ahrefs counts 800 referring domains. Two of them are real, and I made both myself on profile pages. The rest look like this.
 
-<DataTable
-  meta="Ahrefs · referring domains · 800 total"
-  cols="Domain,Domain rating"
-  rows='[["co.com", "91"], ["contra.com", "84"], ["indiehackers.com", "82"], ["geocities.ws", "77"], [{"text": "factmags.com", "tag": "spam"}, "73"], ["sermitsiaq.ag", "70"], [{"text": "linkrankpro.shop", "tag": "spam"}, "54"], [{"text": "rankboostly.shop", "tag": "spam"}, "53"], [{"text": "thebacklinks.shop", "tag": "spam"}, "49"], [{"text": "agile-footer-link-system-link-baron.store", "tag": "spam"}, "49"], [{"text": "exclusive-keyword-team-seoexpress.store", "tag": "spam"}, "49"], [{"text": "seohighranking.shop", "tag": "spam"}, "49"]]'
-  caption="The top of my backlink profile, sorted by domain rating. contra.com and indiehackers.com are profile pages I made myself. Then it turns into this, for another 790 rows."
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-referring-domains.webp"
+  alt="Ahrefs referring domains for damirkotoric.com: 800 domains, several flagged SPAM"
+  width={1452}
+  height={888}
+  caption="The top of my backlink profile in Ahrefs, sorted by domain rating. contra.com and indiehackers.com are profile pages I made myself. Everything else is parked domains and link farms Ahrefs flags as spam, for another 790 rows."
 />
 
 I had never once asked anyone for a link. I still haven't.
