@@ -5,121 +5,133 @@ date: "2026-12-05"
 draft: true
 ---
 
-I have Googled my own name and my own site plenty of times. What I never had was enough SEO knowledge to understand what I was looking at. That has changed now with AI. [Ahrefs](https://ahrefs.com) gives me the numbers, Claude advises me what they mean and what to do about them.
+I have Googled myself plenty of times. I never understood what I was looking at.
 
-What came out of it is [my MVP page](/mvp-development): one page on building MVPs for funded startups, with the prices and the timelines on it, written for the one search I think I can win. The rest of this is how I got there.
+That changed this month. [Ahrefs](https://ahrefs.com) gives me the numbers. Claude tells me what they mean and what to do about them. Between them I finally audited my own site, and it was worse than I thought.
 
-The first thing I found was that there was nothing to find. Google Search Console had never been connected, so the site has no history in it at all. Here is everything Google has on me since I verified it two weeks ago.
+What came out of it is [my MVP page](/mvp-development): what I build, what it costs, how long it takes. One page aimed at one search I think I can win. The rest of this is how I picked that search, and the four things that were broken before I could.
+
+First problem: no data. Google Search Console had never been connected. The site is years old and Google had no history on it, because I had never asked for any.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/gsc-performance.webp"
   alt="Google Search Console: 1 total click, 123 total impressions, 0.8% average CTR, average position 9.2"
   width="1260"
   height="830"
-  caption="Google Search Console, holding everything Google has on my site: two weeks, 123 impressions, one click. The site is years old. I only connected it in November 2026."
+  caption="Everything Google has on my site: two weeks, 123 impressions, one click. The site is years old. I only connected Search Console in November 2026."
 />
 
-A hundred and twenty-three impressions. One click. Average position 9.2, which reads almost respectable until you look at what I am ranking for.
+A hundred and twenty-three impressions. One click. Then I looked at what those impressions were for.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/gsc-queries.webp"
   alt="Google Search Console top queries: resell calendar 53 impressions, kotorić 4, resellcalendar 3, brokerengine 1, resell calender 1, all with zero clicks"
   width="1368"
   height="796"
-  caption="Every Google search that has ever shown my site, all five of them: two product names, my surname, and two misspellings. Zero clicks on every row. Nobody looking to hire anyone has turned up."
+  caption="Every Google search that has ever shown my site, all five of them: two product names, my surname, and two misspellings of a product name. Zero clicks on every row."
 />
 
-A hundred impressions is not a sample to analyse, it is a blank page. Five queries, all of them a product name or my own surname, not one from somebody looking to hire. If your own Search Console looks like this, there is nothing to optimise yet. There is something to build.
+Five searches. Two product names, my surname, and two typos. Nobody looking for a developer has ever seen me.
 
-## Ahrefs gives you two of the three numbers
+A hundred impressions is not data you analyse. It is a blank page. If yours looks like this, there is nothing to optimise. There is something to build.
 
-Every keyword decision comes down to three questions. Ahrefs answers two of them.
+## Three numbers decide a keyword. Tools give you two.
 
-- **Volume.** How many people search this a month. Ahrefs has it.
-- **Difficulty.** How hard it is to outrank whoever already ranks. Ahrefs has it.
-- **Intent.** Does this search want what I am selling? Ahrefs does not have it. Nothing does.
+Every keyword comes down to three questions:
+
+- **Volume.** How many people search it each month. Ahrefs knows.
+- **Difficulty.** How hard it would be to outrank the current top ten. Ahrefs knows.
+- **Intent.** Do those people want to buy what you sell? Nobody knows. You have to go and look.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-matching-terms.webp"
   alt="Ahrefs matching terms for mvp development: 1,452 keywords, with difficulty and volume for each"
   width="1384"
   height="804"
-  caption="Ahrefs on “mvp development”: 1,452 related searches, each scored for difficulty (KD, 0 to 100) and monthly volume (SV). The head term scores 33, which Ahrefs reckons takes around 41 sites linking to you to crack the top ten. The phrase above it has more volume and scores 7."
+  caption="Ahrefs on “mvp development”: 1,452 related searches, each with a difficulty score (KD) and a monthly volume (SV). The head term scores 33. The phrase above it has more volume and scores 7."
 />
 
-That difficulty score is not a vibe, and it is worth knowing exactly what it measures. Ahrefs builds it from one input: how many other sites link to the pages currently in the top ten. They [publish the conversion](https://ahrefs.com/keyword-difficulty).
+Difficulty is the one people misread, so it is worth knowing what it counts: how many other websites link to the pages already ranking. That is the whole thing. Not how good those pages are. Ahrefs [publishes the conversion](https://ahrefs.com/keyword-difficulty).
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-kd-scale.webp"
   alt="Ahrefs' published Keyword Difficulty scale: KD 10 needs 10 referring domains, KD 40 needs 56, KD 70 needs 202, KD 90 needs 756"
   width="1476"
   height="955"
-  caption="Ahrefs' own Keyword Difficulty scale, from their free KD checker. The score is built from how many sites link to the current top ten, plotted on a logarithmic curve, so each ten points costs far more than the ten before it."
+  caption="Ahrefs’ own difficulty scale, from their free KD checker. Each score maps to the number of linking sites a page needs to reach the top ten."
 />
 
-KD 33, then, is about 41 linking sites. KD 70 is 202. KD 90 is 756. Two things follow from that curve. The first is that difficulty is a link budget, not a measure of how good your page is. The second is that for a site with two backlinks, nearly everything above KD 10 is theory.
+Read it as a price list. KD 10 costs you ten links. KD 40 costs 56. KD 70 costs 202. The curve gets steep fast.
 
-On the first two the decision looks obvious. [`mvp development services`](https://www.google.com/search?q=mvp+development+services) has more volume than the head term and a fifth of the difficulty. Done, surely.
+I have two links. Anything above about KD 10 is not a plan, it is a wish.
 
-The only way to answer the third one is to open the top ten results and look. Not the metrics about them. The actual search results in Google. If what ranks is not the kind of page I would write, the volume next to the keyword is irrelevant.
+On volume and difficulty, [`mvp development services`](https://www.google.com/search?q=mvp+development+services) looked great: more searches than the head term, a fifth of the difficulty. Easy, surely.
 
-So I opened the top ten for each term on my shortlist. Three of them failed, each in a different way.
+Then I opened it.
 
-**Vendor-owned.** [`mvp development company`](https://www.google.com/search?q=mvp+development+company), which returns much the same page as [`mvp development services`](https://www.google.com/search?q=mvp+development+services), is the most literal description of what I sell, and the numbers are good. Then I opened it. Before a single result loads, Google answers the question itself: an AI Overview quoting agency pricing from $15,000 to $150,000, then a list of providers by name. The first organic result sells MVP builds from $299 a month. I am a supplier, so in principle I belong on this page. What I do not have is the shape it rewards, which is a firm: a provider listing, a pricing tier, a procurement story. Ranking here means beating agencies at being an agency, and that is the one contest where being one person is a straight disadvantage.
+## Three ways a keyword looks perfect and is wrong
+
+**Vendor-owned.** [`mvp development company`](https://www.google.com/search?q=mvp+development+company) describes exactly what I sell, and it returns much the same page. Good numbers too. Then I looked at the page.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-vendor-owned.webp"
   alt="Google results for mvp development company: an AI Overview quoting agency pricing, then an agency as the first organic result"
   width="1416"
   height="1216"
-  caption="Searching “mvp development company”: Google’s own summary quotes agency pricing and names providers before a single result loads, and the first result sells MVP builds from $299 a month. This page is a supplier directory, and it is shaped like one."
+  caption="Google answers the question before a single result loads: agency pricing, then a list of providers by name. The first result sells MVP builds from $299 a month."
 />
 
-**Tool, not service.** [`mvp builder`](https://www.google.com/search?q=mvp+builder) scored well on volume and difficulty too, the same two numbers, and it reads like what a founder types when they want an MVP built. Every result is software: Figma, Softr, UX Pilot, Kimi. The person searching it wants a tool that does the work instead of paying someone. That is the opposite of my pitch.
+I am a supplier, so in theory I belong here. But look at what wins: companies. Team pages, pricing tiers, a sales process. To rank I would have to beat agencies at being an agency. One person, no chance.
+
+**Tool, not service.** [`mvp builder`](https://www.google.com/search?q=mvp+builder) has good numbers too, and it sounds like a founder who wants an MVP built.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-tool-not-service.webp"
   alt="Google results for mvp builder: the top result is RapidNative, a tool that turns an idea into an app"
   width="1400"
   height="884"
-  caption="Searching “mvp builder”: the top result is an app that generates your MVP from a prompt. Everything that ranks is software you use instead of hiring someone."
+  caption="Searching “mvp builder”: the top result is an app that generates your MVP from a prompt. Everything here is software, not people."
 />
 
-**Gallery, not prose.** I design as well as build, so design keywords seemed worth going after. Then I looked at [`dashboard design`](https://www.google.com/search?q=dashboard+design): Dribbble, a Figma template pack, and then rows of thumbnails. People searching this want to look at dashboards. My case studies have pictures in them, but each one is a long read, and a long read is not what this page is for.
+Every result is software. These people do not want to hire anyone. They want a tool so they do not have to. That is not a weak match, it is the opposite of what I sell.
+
+**Gallery, not prose.** I design as well as build, so design keywords looked fair game.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-gallery.webp"
   alt="Google results for dashboard design: Dribbble, Figma templates and a block of image results"
   width="1416"
   height="1426"
-  caption="Searching “dashboard design”: Dribbble first, then a Figma template pack, then the image grid. Three results in and the page has already turned into a wall of thumbnails. Nobody here has come to read anything."
+  caption="Searching “dashboard design”: Dribbble, a Figma template pack, then rows of thumbnails. Three results in and the page is a wall of pictures."
 />
 
-Everybody on that page is a designer hunting for inspiration or a free template. Not one of them is a founder with a budget looking to pay someone to design their product. Same for the other two: one wants an agency, one wants a tool, and this one wants pictures.
+[`dashboard design`](https://www.google.com/search?q=dashboard+design) is Dribbble, templates and thumbnails. Everyone here came to look at dashboards, not read about them. My case studies have plenty of pictures, but each one is a long read. Wrong format, wrong room.
 
-If the intent is wrong, the other two numbers do not matter.
+Three keywords, three different reasons. Volume and difficulty said yes to all of them. Intent said no.
 
-## What my Claude-assisted audit found
+**If the intent is wrong, the other two numbers do not matter.**
 
-**Two real backlinks.** Ahrefs counts 800 referring domains. Two of them are real, and I made both myself on profile pages. The rest look like this.
+## What the audit found
+
+**1. Two real backlinks.** Ahrefs says 800 referring domains. Impressive, until you look at them.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-referring-domains.webp"
   alt="Ahrefs referring domains for damirkotoric.com: 800 domains, several flagged SPAM"
   width="1452"
   height="888"
-  caption="The top of my backlink profile in Ahrefs, sorted by domain rating. contra.com and indiehackers.com are profile pages I made myself. Everything else is parked domains and link farms Ahrefs flags as spam, for another 790 rows."
+  caption="My backlink profile, sorted by domain rating. contra.com and indiehackers.com are profile pages I made myself. The rest is parked domains and link farms, for another 790 rows."
 />
 
-I had never once asked anyone for a link. I still haven't.
+Two of the 800 are real, and I made both: a Contra profile and an Indie Hackers profile. The rest is parked domains and link farms scraping each other. Yours will look like this too.
 
-Eight hundred referring domains reads like authority. It is noise, and it will be noise on your site too: most of that number is parked domains and link farms scraping each other. On the number that counts I am at two, and I made both of those myself.
+Do not bother disavowing them. Google already ignores them. The useful part is what two links rules out: anything needing forty sites to link to you is off the table, and that is most of what you would want. What is left is the handful nobody else has links for either, plus the slow way in, which is writing things people link to. Starting with this.
 
-The fix is not disavowing the junk, because Google already ignores it. The fix is accepting what a number that low rules out. Any term that needs forty sites linking to you before you see page one is off the table, however good its volume looks, and that is most of the terms worth having. What is left is the handful nobody else has links for either, and the slow way in: publish things that earn a link. This post is me starting that.
+**2. Nothing aimed at a buyer.** The site was a portfolio. Home, case studies, testimonials, contact. All good pages, all about me.
 
-**Nothing aimed at a buyer.** The site was a portfolio: home, case studies, testimonials, contact. All good pages, all about me. A founder deciding who to hire types what it costs, how long it takes, one person or an agency. I had nothing that answered any of it. So I wrote two pages that do, with the prices and the timelines on them: [MVP development](/mvp-development) and [AI development](/ai-development-services).
+Somebody deciding whether to hire you wants three things: what it costs, how long it takes, and whether you are a person or an agency. I answered none of them. So I built two pages that do, with the prices and the timelines on them: [MVP development](/mvp-development) and [AI development](/ai-development-services).
 
-**The share card on the money page was broken.**
+**3. The share card was broken on the page that matters most.**
 
 <Compare caption="Both rendered from the live tags by opengraph.xyz. The left one is the same page on a build with the fix reverted, which is why the hostname is a preview URL.">
   <Shot
@@ -127,7 +139,7 @@ The fix is not disavowing the junk, because Google already ignores it. The fix i
     alt="A link preview with no image: just a hostname and the page title on a grey card"
     width="1180"
     height="792"
-    caption="Before: my MVP page shared with no picture at all, because the page replaced the site's Open Graph tags and never put an image back."
+    caption="Before: my MVP page shared with no picture at all."
   />
   <Shot
     src="/images/blog/seo-with-ahrefs-and-claude/share-card-after.webp"
@@ -138,32 +150,38 @@ The fix is not disavowing the junk, because Google already ignores it. The fix i
   />
 </Compare>
 
-It had only been live two days when I caught it, but nothing would ever have told me. The page looks right, the build passes, and the card is missing in the one place you never see your own site: somebody else's feed.
+It had been live two days and nothing would ever have told me. The page looks fine. The build passes. It is broken only in somebody else's feed, which is the one place you never see your own site. Checking takes ten seconds: paste your URL into [opengraph.xyz](https://www.opengraph.xyz).
 
-## Most of the work is saying no
+## The hard part is saying no
 
-Claude's audit came back as a list of recommendations. Most of them were right. Some were confidently wrong in a way only I could catch. One told me to write a post about how I integrate Figma MCP into my workflow. I do not do that. Nothing in my repo or my work says I do. Claude had read the shape of what I do, spotted a plausible-looking gap, and filled it with something that would have been a lie published on my own site.
+Claude's audit came back as a list. Most of it was right.
 
-That is the job, and it is not the typing. It is going down a list and separating what is true about you from what merely sounds like you. An agent will hand you thirty suggestions in a minute, and the cost of a wrong one is not a wasted minute. It is a page that misrepresents what you sell, under your name, indexed.
+One item told me to write a post about how I integrate Figma MCP into my workflow. I do not. Nothing in my repo says I do. Claude had read the shape of my work, spotted a gap and filled it with something plausible that happened to be false.
 
-The same list nearly put the trap on the page itself. I do both of these things: I write code with AI, and I build AI into other people’s products, and that page was only ever meant to sell the second one. The recommendation was to headline it “AI software development”. On the numbers it had a case.
+That is the job, and it is not the typing. It is reading a list and separating what is true about you from what merely sounds like you. An agent hands you thirty suggestions in a minute. A wrong one does not cost you a minute. It costs you a page on your own site that lies about what you sell.
+
+It nearly got me on the page that matters. I do two things: I write code with AI, and I put AI into other people's products. That page sells the second one. The recommendation was to headline it "AI software development", and on the numbers it had a case.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-ai-software-development.webp"
   alt="Google results for ai software development: an IBM explainer followed by images from Coursera, AWS and McKinsey"
   width="1402"
   height="877"
-  caption="Searching “ai software development”, the headline I nearly used: IBM explaining the tools, then course material from Coursera and AWS. Nobody on this page is for hire."
+  caption="Searching “ai software development”, the headline I nearly used: IBM explaining the tools, then course material from Coursera and AWS. Nobody here is for hire."
 />
 
-Good volume. Low difficulty. Entirely the wrong audience: to anyone typing that phrase into Google it means the first thing, not the second. Two good numbers and a wrong intent, the same mismatch that had just ruled out three other terms, handed straight back to me as a recommendation.
+Good volume, low difficulty, completely the wrong room. To anyone typing that phrase it means the first thing, not the second. The same trap that had just ruled out three keywords, handed back to me as advice.
 
-So I split the two. The URL and the page title keep the phrase people actually type, because that is where the volume is. The headline on the page says AI integration, which is what I mean: putting AI into a product that already exists. Google gets the term it understands, and the person who lands gets a sentence that tells them what they are looking at.
+So I split it. The URL and the page title keep the phrase people type, because that is where the searches are. The headline says AI integration, which is what I actually do. Google gets the term it understands, the visitor gets a straight answer.
 
-Once a decision survives that, the execution is quick. The sitemap, the structured data, the llms.txt, the metadata on every page: all of it correct and consistent in an afternoon, none of it needing me. That is the half worth handing over.
+Then the boring half, which AI is genuinely good at: sitemap, structured data, llms.txt, metadata on every page. Correct and consistent in an afternoon. None of it needed me.
 
-## What has not changed
+## What has changed so far
 
-Nothing yet. The pages went up days ago and search does not move that fast. I am writing this at the start rather than the end, so there is no graph going up and to the right, and I would not trust one this soon.
+Nothing. The pages went up days ago, search does not move that fast, and I would not trust a graph this soon anyway.
 
-The foundation was weaker than I would have guessed, the strategy was missing rather than wrong, and two real backlinks is not a position you content-market your way out of quickly. If you have never looked at your own site this way, the odds are good that at least one of these four is sitting in it. I will write the follow-up when there are numbers worth showing. If there are not, I will write that instead.
+What I do know: the foundation was weaker than I would have guessed, the strategy was not wrong so much as absent, and two backlinks is not something you write your way out of in a month.
+
+If you have never looked at your own site this way, you probably have at least one of these four sitting in it. Search Console is free and the check takes five minutes.
+
+I will post the follow-up when there are numbers worth showing. If there are not, I will post that.
