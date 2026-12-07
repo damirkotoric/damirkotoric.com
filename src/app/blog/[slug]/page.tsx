@@ -66,7 +66,7 @@ export default async function BlogPostPage({ params }: Props) {
         <article className="max-w-[680px]">
           <nav className="mb-2 flex items-center gap-1.5 text-sm text-muted-foreground">
             <Link href="/" className="transition hover:text-foreground">
-              Home
+              {FULL_NAME}
             </Link>
             <span className="opacity-50">/</span>
             <Link href="/blog" className="transition hover:text-foreground">
