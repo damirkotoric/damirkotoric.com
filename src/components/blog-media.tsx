@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 const BLEED =
   "w-full lg:w-[min(1040px,calc(100vw-8rem))] 2xl:w-[min(1040px,calc(100vw-20rem))]";
 const FRAME = "overflow-hidden rounded-xl border border-border bg-muted";
+/** Screenshots are cropped tight, so the frame gives them room to breathe. */
+const MAT = "rounded-xl border border-border bg-muted p-3 sm:p-6";
 
 function Caption({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
@@ -47,35 +49,37 @@ export function Shot({
   caption,
   bare,
 }: ShotProps) {
-  const frame = cn(bare ? "overflow-hidden rounded-xl" : FRAME, "w-full");
+  const frame = "w-full overflow-hidden rounded-lg";
   return (
     <figure className={cn("my-10", BLEED)}>
-      {light && dark ? (
-        <>
+      <div className={bare ? undefined : MAT}>
+        {light && dark ? (
+          <>
+            <Image
+              src={light}
+              alt={alt}
+              width={width}
+              height={height}
+              className={cn(frame, "dark:hidden")}
+            />
+            <Image
+              src={dark}
+              alt={alt}
+              width={width}
+              height={height}
+              className={cn(frame, "hidden dark:block")}
+            />
+          </>
+        ) : (
           <Image
-            src={light}
+            src={src ?? ""}
             alt={alt}
             width={width}
             height={height}
-            className={cn(frame, "dark:hidden")}
+            className={frame}
           />
-          <Image
-            src={dark}
-            alt={alt}
-            width={width}
-            height={height}
-            className={cn(frame, "hidden dark:block")}
-          />
-        </>
-      ) : (
-        <Image
-          src={src ?? ""}
-          alt={alt}
-          width={width}
-          height={height}
-          className={frame}
-        />
-      )}
+        )}
+      </div>
       <Caption>{caption}</Caption>
     </figure>
   );
