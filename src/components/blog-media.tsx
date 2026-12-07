@@ -14,8 +14,6 @@ import { cn } from "@/lib/utils";
 const BLEED =
   "w-full lg:w-[min(1040px,calc(100vw-8rem))] 2xl:w-[min(1040px,calc(100vw-20rem))]";
 const FRAME = "overflow-hidden rounded-xl border border-border bg-muted";
-/** Screenshots are cropped tight, so the frame gives them room to breathe. */
-const MAT = "rounded-xl border border-border bg-muted p-3 sm:p-6";
 
 function Caption({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
@@ -49,37 +47,38 @@ export function Shot({
   caption,
   bare,
 }: ShotProps) {
-  const frame = "w-full overflow-hidden rounded-lg";
+  const frame = cn(
+    "w-full overflow-hidden rounded-xl",
+    !bare && "shadow-layered",
+  );
   return (
     <figure className={cn("my-10", BLEED)}>
-      <div className={bare ? undefined : MAT}>
-        {light && dark ? (
-          <>
-            <Image
-              src={light}
-              alt={alt}
-              width={width}
-              height={height}
-              className={cn(frame, "dark:hidden")}
-            />
-            <Image
-              src={dark}
-              alt={alt}
-              width={width}
-              height={height}
-              className={cn(frame, "hidden dark:block")}
-            />
-          </>
-        ) : (
+      {light && dark ? (
+        <>
           <Image
-            src={src ?? ""}
+            src={light}
             alt={alt}
             width={width}
             height={height}
-            className={frame}
+            className={cn(frame, "dark:hidden")}
           />
-        )}
-      </div>
+          <Image
+            src={dark}
+            alt={alt}
+            width={width}
+            height={height}
+            className={cn(frame, "hidden dark:block")}
+          />
+        </>
+      ) : (
+        <Image
+          src={src ?? ""}
+          alt={alt}
+          width={width}
+          height={height}
+          className={frame}
+        />
+      )}
       <Caption>{caption}</Caption>
     </figure>
   );
@@ -98,7 +97,7 @@ export function Clip({ src, poster, caption, controls }: ClipProps) {
   return (
     <figure className={cn("my-10", BLEED)}>
       <video
-        className={cn(FRAME, "w-full")}
+        className="w-full overflow-hidden rounded-xl shadow-layered"
         src={src}
         poster={poster}
         controls={controls}
