@@ -14,7 +14,7 @@ The first thing I found was that there was nothing to find. Search Console had n
   alt="Google Search Console performance: 1 total click, 91 total impressions, 1.1% average CTR, average position 8.6, over ten days"
   width={1568}
   height={588}
-  caption="Ten days of data. One click."
+  caption="Search Console, holding everything Google has on my site: ten days, 91 impressions, one click. The site is years old. I only connected Search Console in November."
 />
 
 Ninety-one impressions. One click. Position 8.6, which sounds fine until you look at what I am ranking for.
@@ -24,7 +24,7 @@ Ninety-one impressions. One click. Position 8.6, which sounds fine until you loo
   alt="Top queries in Search Console: resell calendar with 41 impressions and 0 clicks, kotorić with 4, resellcalendar with 3, brokerengine with 1, resell calender with 1"
   width={1568}
   height={459}
-  caption="Forty-one impressions for a phrase I do not sell, and my own surname."
+  caption="The searches those impressions came from. "resell calendar" is a product name and "kotorić" is my surname. Nobody looking to hire anyone has turned up."
 />
 
 Every query is either a product name or my surname. Not one of them is something a person types when they are looking to hire someone.
@@ -42,7 +42,7 @@ Every keyword decision comes down to three questions. Ahrefs answers two of them
   alt="Ahrefs matching terms for mvp development: mvp development services KD 7 volume 1.9K, mvp development company KD 6 volume 1.8K, mvp development KD 33 volume 1.2K, mvp software development company KD 2 volume 1.1K, mvp development agency KD 0 volume 900"
   width={1480}
   height={760}
-  caption="The head term is KD 33. The phrase with more volume than it is KD 7."
+  caption="Ahrefs on "mvp development". The head term is difficulty 33, while "mvp development services" has more volume at difficulty 7. On these two numbers it is an easy call."
 />
 
 On the first two the decision looks obvious. `mvp development services` has more volume than the head term and a fifth of the difficulty. Done, surely.
@@ -58,7 +58,7 @@ Three ways that went wrong for me.
   alt="Google results for mvp development company: two agency ads, an AI Overview citing two agencies, and a first organic result from an agency"
   width={1310}
   height={924}
-  caption="mvp development company. Ads, overview and first result are all agencies pitching."
+  caption="Searching "mvp development company": the ads, the AI summary and the first result are all agencies selling MVP builds. Google has decided this search wants suppliers."
 />
 
 **Tool, not service.** `mvp builder` looked perfect on both numbers, and it reads like what a founder types when they want an MVP built. Every result is software: Figma, Softr, UX Pilot, Kimi. The person searching it wants a tool that does the work instead of paying someone. That is the opposite of my pitch.
@@ -68,7 +68,7 @@ Three ways that went wrong for me.
   alt="Google results for mvp builder: Figma, mvpbuilders.app, UX Pilot and Kimi.ai, all software products"
   width={1512}
   height={794}
-  caption="mvp builder. Figma, Softr, UX Pilot, Kimi. Four products, no people."
+  caption="Searching "mvp builder": Figma, Softr, UX Pilot, Kimi. Everything that ranks is software you use instead of hiring someone."
 />
 
 **Gallery, not prose.** I design as well as build, so design terms look like mine to chase. `dashboard design` goes to Dribbble and then a wall of images. Nobody on that page is reading anything. My case studies are full of pictures, but they are pages of argument, and an argument loses to a grid every time.
@@ -78,7 +78,7 @@ Three ways that went wrong for me.
   alt="Google results for dashboard design: a Dribbble results page followed by a large grid of image results"
   width={1372}
   height={889}
-  caption="dashboard design. Dribbble, then pictures. Nobody is reading on this page."
+  caption="Searching "dashboard design": Dribbble, then a grid of pictures. Nobody on this page has come to read anything."
 />
 
 If the intent is wrong, the other two numbers do not matter.
@@ -92,12 +92,12 @@ If the intent is wrong, the other two numbers do not matter.
   alt="Ahrefs referring domains for damirkotoric.com: 802 domains, with contra.com and indiehackers.com at the top, followed by domains flagged SPAM"
   width={1568}
   height={723}
-  caption="Two profile pages I made, then scraper directories that link to everything."
+  caption="Ahrefs backlinks for my site: 802 referring domains. The top two are profile pages I set up myself. Almost everything under them is flagged SPAM."
 />
 
 Seventeen years in, I had never asked anyone for a link.
 
-**Nothing aimed at a buyer.** Every page was about me. None answered a question somebody types when they are looking to pay someone.
+**Nothing aimed at a buyer.** The site was a portfolio: home, case studies, testimonials, contact. All good pages, all about me. A founder deciding who to hire types what it costs, how long it takes, one person or an agency. I had nothing that answered any of it. So I wrote two pages that do, with the prices and the timelines on them: [MVP development](/mvp-development) and [AI development](/ai-development-services).
 
 **The share card on the money page was broken.**
 
@@ -108,7 +108,7 @@ Seventeen years in, I had never asked anyone for a link.
     width={1060}
     height={200}
     bare
-    caption="Before. No image, so there is no card."
+    caption="Before: my MVP page shared with no picture at all, because the page replaced the site's Open Graph tags and never put an image back."
   />
   <Shot
     src="/images/blog/seo-with-ahrefs-and-claude/share-card-after.webp"
@@ -116,24 +116,25 @@ Seventeen years in, I had never asked anyone for a link.
     width={1060}
     height={700}
     bare
-    caption="After."
+    caption="After: the same page, shared today."
   />
 </Compare>
 
-In Next.js a child route's `openGraph` replaces the parent's instead of merging with it, so setting it once at the root does nothing for any page that overrides it. Every time that page had been posted anywhere, it had shared as a blank rectangle. For months.
+In Next.js a child route's `openGraph` replaces the parent's instead of merging with it, so setting it once at the root does nothing for any page that overrides it. It had only been live two days when I caught it, but nothing would ever have told me. The page looks right, the build passes, and the card is missing only in the one place you never look at your own site: somebody else's feed.
 
 ## Where the agent earns its keep
 
 Reading a results page and deciding whether you belong on it is judgment. I would not hand that over.
 
-<Slot as="Clip">
-  Screencast, 40 to 60 seconds, controls on. The repo-wide fix happening: find
-  every page overriding its metadata, write the helper, the diff, the share card
-  rendering correctly. Real terminal, real cursor. This is the post's
-  centrepiece.
-</Slot>
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/og-helper-diff.webp"
+  alt="GitHub diff of a new 42-line page-metadata helper that builds every page's canonical URL, Open Graph and Twitter tags"
+  width={1568}
+  height={777}
+  caption="The fix: one helper that every page's metadata now goes through, so no page can ship without a share card again. Ten files changed in the same pass."
+/>
 
-The work after the decision is different. Once I knew what was broken it read the whole repo, found every page overriding its metadata, wrote one helper so the card cannot go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt. A day of careful, boring, easy-to-get-wrong work, done while I decided what to write.
+The work after the decision is different. Once I knew what was broken, Claude read the whole repo, found every page overriding its metadata, wrote one helper so the card cannot go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt. A day of careful, boring, easy-to-get-wrong work, done while I decided what to write.
 
 I decide what is worth doing and whether the result is any good. It does the part where the answer is known and the risk is a typo.
 
@@ -144,10 +145,12 @@ It is also where you have to pay attention. I nearly shipped a page headlined "A
   alt="Google results for ai software development: an AI Overview about code assistants citing IBM, a Reddit thread from r/ExperiencedDevs, and an IBM explainer"
   width={1505}
   height={812}
-  caption="Reddit, IBM, GitHub Copilot. Everyone on this page is explaining the tools. Nobody is for hire."
+  caption="Searching "ai software development", the headline I nearly used: an AI summary about code assistants, Reddit, IBM. Everyone here is explaining the tools. Nobody is for hire."
 />
 
 Good volume. Low difficulty. Entirely the wrong audience. The exact trap I had written down an hour earlier.
+
+So I split the two. The URL and the page title keep the phrase people actually type, because that is where the volume is. The headline on the page says AI integration, which is what I mean: putting AI into a product that already exists. Google gets the term it understands, and the person who lands gets a sentence that tells them what they are looking at.
 
 ## What has not changed
 
