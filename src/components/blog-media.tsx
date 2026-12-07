@@ -26,8 +26,13 @@ type ShotProps = {
   light?: string;
   dark?: string;
   alt: string;
-  width: number;
-  height: number;
+  /**
+   * Strings, because the MDX pipeline drops expression props on the way in
+   * and `width={1416}` arrives as undefined. Without them next/image reserves
+   * no space and the page jumps as each shot loads.
+   */
+  width: number | string;
+  height: number | string;
   caption?: React.ReactNode;
   /** A screenshot of a whole screen reads better without a frame around it. */
   bare?: boolean;
@@ -44,27 +49,29 @@ export function Shot({
   caption,
   bare,
 }: ShotProps) {
+  const w = Number(width);
+  const h = Number(height);
   const frame = cn(
     "w-full overflow-hidden rounded-xl",
     !bare && "shadow-media",
   );
   return (
     // Never shown larger than it was captured, or it goes soft.
-    <figure className={cn("my-10", BLEED)} style={{ maxWidth: width }}>
+    <figure className={cn("my-10", BLEED)} style={{ maxWidth: w }}>
       {light && dark ? (
         <>
           <Image
             src={light}
             alt={alt}
-            width={width}
-            height={height}
+            width={w}
+            height={h}
             className={cn(frame, "dark:hidden")}
           />
           <Image
             src={dark}
             alt={alt}
-            width={width}
-            height={height}
+            width={w}
+            height={h}
             className={cn(frame, "hidden dark:block")}
           />
         </>
@@ -72,8 +79,8 @@ export function Shot({
         <Image
           src={src ?? ""}
           alt={alt}
-          width={width}
-          height={height}
+          width={w}
+          height={h}
           className={frame}
         />
       )}
