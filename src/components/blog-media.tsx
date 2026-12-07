@@ -157,3 +157,78 @@ export function Slot({ as, children }: SlotProps) {
     </figure>
   );
 }
+
+type Cell = string | { text: string; tag?: string; dim?: boolean };
+
+type DataTableProps = {
+  /** Column headings. Any after the first are right-aligned, as figures. */
+  head: string[];
+  rows: Cell[][];
+  /** Shown above the table, where the tool's own summary bar would be. */
+  meta?: string;
+  caption?: React.ReactNode;
+};
+
+/**
+ * A table of real figures, typeset rather than screenshotted.
+ *
+ * Screenshots of dense dashboards are capped by whatever took them and go
+ * soft on a retina screen. When the numbers are the evidence and the tool's
+ * interface is not, this stays sharp at any size.
+ */
+export function DataTable({ head, rows, meta, caption }: DataTableProps) {
+  const cell = (c: Cell, i: number) => {
+    const v = typeof c === "string" ? { text: c } : c;
+    return (
+      <td
+        key={i}
+        className={cn(
+          "border-t border-border px-4 py-2.5 align-middle",
+          i === 0 ? "text-left" : "text-right tabular-nums",
+          v.dim && "text-muted-foreground",
+        )}
+      >
+        {v.text}
+        {v.tag ? (
+          <span className="ml-2 rounded bg-destructive/10 px-1.5 py-0.5 align-middle text-[0.625rem] font-semibold tracking-wide text-destructive uppercase">
+            {v.tag}
+          </span>
+        ) : null}
+      </td>
+    );
+  };
+  return (
+    <figure className={cn("my-10", BLEED)}>
+      <div className="overflow-hidden rounded-xl border border-border">
+        {meta ? (
+          <div className="border-b border-border bg-muted px-4 py-2.5 text-sm font-medium">
+            {meta}
+          </div>
+        ) : null}
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="text-muted-foreground">
+              {head.map((h, i) => (
+                <th
+                  key={h}
+                  className={cn(
+                    "px-4 py-2.5 font-medium",
+                    i === 0 ? "text-left" : "text-right",
+                  )}
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i}>{r.map(cell)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Caption>{caption}</Caption>
+    </figure>
+  );
+}
