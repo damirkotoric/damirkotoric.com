@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
-import { Clip, Compare, DataTable, Shot, Slot } from "@/components/blog-media";
+import { Clip, Code, Compare, Shot, Slot } from "@/components/blog-media";
 
 function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   const className = "underline transition-colors hover:text-muted-foreground";
@@ -63,7 +63,7 @@ export const mdxComponents = {
   a: Anchor,
   Shot,
   Slot,
-  DataTable,
+  Code,
   Clip,
   Compare,
 };

@@ -1,4 +1,5 @@
-"use client";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -157,82 +158,74 @@ export function Slot({ as, children }: SlotProps) {
   );
 }
 
-type Cell = string | { text: string; tag?: string };
-
-type DataTableProps = {
-  /** Comma-separated column headings. Any after the first are right-aligned. */
-  cols: string;
-  /** JSON array of rows: each row an array of strings or {"text","tag"}. */
-  rows: string;
-  /** Shown above the table, where the tool's own summary bar would be. */
-  meta?: string;
+type CodeProps = {
+  /** Path shown in the header row. */
+  file: string;
+  /** Hunk header from the diff, e.g. "@@ -0,0 +1,42 @@". */
+  hunk?: string;
+  /** File under content/snippets/ holding the lines to show. */
+  snippet: string;
+  /** Line number the first line sits at. */
+  start?: number;
   caption?: React.ReactNode;
 };
 
 /**
- * A table of real figures, typeset rather than screenshotted.
+ * A diff of added lines, set as real text rather than screenshotted.
  *
- * Screenshots of dense dashboards are capped by whatever took them and go
- * soft on a retina screen. When the numbers are the evidence and the tool's
- * interface is not, this stays sharp at any size.
+ * A screenshot of code is capped by whatever took it and goes soft on a
+ * retina screen. This stays sharp at any size and the reader can select it.
  *
- * cols and rows are strings because the MDX pipeline drops array and object
- * props on the way in, keeping only primitives.
+ * The lines are read from a file rather than passed in, because the MDX
+ * pipeline drops expression props on the way in, keeping only literals.
  */
-export function DataTable({ cols, rows, meta, caption }: DataTableProps) {
-  const head = cols.split(",").map((h) => h.trim());
-  const body: Cell[][] = JSON.parse(rows);
+export function Code({ file, hunk, snippet, start = 1, caption }: CodeProps) {
+  const code = readFileSync(
+    join(process.cwd(), "content/snippets", snippet),
+    "utf8",
+  );
+  const lines = code.replace(/^\n+|\n+$/g, "").split("\n");
+  const width = String(start + lines.length - 1).length;
   return (
-    <figure className={cn("my-10", BLEED)}>
-      <div className="overflow-hidden rounded-xl border border-border">
-        {meta ? (
-          <div className="border-b border-border bg-muted px-4 py-2.5 text-sm font-medium">
-            {meta}
-          </div>
-        ) : null}
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="text-muted-foreground">
-              {head.map((h, i) => (
-                <th
-                  key={h}
-                  className={cn(
-                    "px-4 py-2.5 font-medium",
-                    i === 0 ? "text-left" : "text-right",
-                  )}
-                >
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {body.map((r, ri) => (
-              <tr key={ri}>
-                {r.map((c, i) => {
-                  const v =
-                    typeof c === "string" ? { text: c, tag: undefined } : c;
-                  return (
-                    <td
-                      key={i}
-                      className={cn(
-                        "border-t border-border px-4 py-2.5 align-middle",
-                        i === 0 ? "text-left" : "text-right tabular-nums",
-                      )}
-                    >
-                      {v.text}
-                      {v.tag ? (
-                        <span className="ml-2 rounded bg-destructive/10 px-1.5 py-0.5 align-middle text-[0.625rem] font-semibold tracking-wide text-destructive uppercase">
-                          {v.tag}
-                        </span>
-                      ) : null}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <figure className={cn("my-10", BLEED)} style={{ maxWidth: 880 }}>
+      <div className="overflow-hidden rounded-xl border border-border shadow-media">
+        <div className="border-b border-border bg-muted px-4 py-2.5 font-mono text-sm">
+          {file}
+        </div>
+        <div className="bg-lighthouse-pass/8 py-3 font-mono text-[0.8125rem] leading-relaxed">
+          {hunk ? (
+            <div className="mb-1 flex gap-3 px-4 text-muted-foreground">
+              <span
+                className="shrink-0 text-right tabular-nums select-none"
+                style={{ width: `${width + 1}ch` }}
+                aria-hidden
+              >
+                &#8943;
+              </span>
+              <span>{hunk}</span>
+            </div>
+          ) : null}
+          {lines.map((line, i) => (
+            <div key={i} className="flex gap-3 px-4">
+              <span
+                className="shrink-0 text-right tabular-nums text-muted-foreground select-none"
+                style={{ width: `${width + 1}ch` }}
+                aria-hidden
+              >
+                {start + i}
+              </span>
+              <span
+                className="shrink-0 text-lighthouse-pass-foreground select-none"
+                aria-hidden
+              >
+                +
+              </span>
+              <span className="whitespace-pre-wrap break-words">
+                {line === "" ? "\u00a0" : line}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
       <Caption>{caption}</Caption>
     </figure>

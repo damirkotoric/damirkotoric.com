@@ -19,7 +19,7 @@ The first thing I found was that there was nothing to find. Search Console had n
   caption="Search Console, holding everything Google has on my site: two weeks, 123 impressions, one click. The site is years old. I only connected Search Console in November."
 />
 
-A hundred and twenty-three impressions. One click. Average position 9.2, which sounds survivable until you look at what I am ranking for.
+A hundred and twenty-three impressions. One click. Average position 9.2, which reads almost respectable until you look at what I am ranking for.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/gsc-queries.webp"
@@ -28,6 +28,8 @@ A hundred and twenty-three impressions. One click. Average position 9.2, which s
   height={796}
   caption="Every search that has ever shown my site, all five of them: two product names, my surname, and two misspellings. Zero clicks on every row. Nobody looking to hire anyone has turned up."
 />
+
+Nobody should draw conclusions from a hundred impressions. That is the point. This is not a sample I can analyse, it is a blank page, and a blank page tells you the one thing worth knowing: in two weeks Google has never once shown my site to somebody looking to hire. Five queries, all of them a product name or my own surname. There is nothing here to optimise. There is something to build.
 
 ## Ahrefs gives you two of the three numbers
 
@@ -42,7 +44,7 @@ Every keyword decision comes down to three questions. Ahrefs answers two of them
   alt="Ahrefs matching terms for mvp development: 1,452 keywords, with difficulty and volume for each"
   width={1384}
   height={804}
-  caption="Ahrefs on “mvp development”: 1,452 related searches, each with a difficulty score (KD) and a monthly volume (SV). The head term is difficulty 33. The phrase above it has more volume and a difficulty of 7. On these two numbers it is an easy call."
+  caption="Ahrefs on “mvp development”: 1,452 related searches, each scored for difficulty (KD, 0 to 100) and monthly volume (SV). The head term scores 33, which Ahrefs reckons takes around 41 sites linking to you to crack the top ten. The phrase above it has more volume and scores 7."
 />
 
 On the first two the decision looks obvious. `mvp development services` has more volume than the head term and a fifth of the difficulty. Done, surely.
@@ -76,9 +78,9 @@ Three ways that went wrong for me.
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-gallery.webp"
   alt="Google results for dashboard design: Dribbble, Figma templates and a block of image results"
-  width={1401}
-  height={846}
-  caption="Searching “dashboard design”: Dribbble, a Figma template pack, then a grid of pictures. Nobody on this page has come to read anything."
+  width={1416}
+  height={1426}
+  caption="Searching “dashboard design”: Dribbble first, then a Figma template pack, then the image grid. Three results in and the page has already turned into a wall of thumbnails. Nobody here has come to read anything."
 />
 
 If the intent is wrong, the other two numbers do not matter.
@@ -128,11 +130,10 @@ Reading a results page and deciding whether you belong on it is judgment. I woul
 
 The work after the decision is different. Once I knew what was broken, Claude read the whole repo, found every page overriding its metadata, wrote one helper so the card cannot go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt. Careful, boring, easy-to-get-wrong work, done while I decided what to write.
 
-<Shot
-  src="/images/blog/seo-with-ahrefs-and-claude/og-helper-diff.webp"
-  alt="GitHub diff of a new 42-line page-metadata helper that builds every page's canonical URL, Open Graph and Twitter tags"
-  width={898}
-  height={1236}
+<Code
+  file="src/lib/page-metadata.ts"
+  hunk="@@ -0,0 +1,42 @@"
+  snippet="page-metadata.ts.txt"
   caption="The fix: one helper that every page's metadata now goes through, so no page can ship without a share card again. Ten files changed in the same pass."
 />
 
