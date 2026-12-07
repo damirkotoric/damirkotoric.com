@@ -18,7 +18,7 @@ const FRAME = "overflow-hidden rounded-xl border border-border bg-muted";
 function Caption({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
   return (
-    <figcaption className="mt-5 max-w-[680px] text-sm text-foreground/70">
+    <figcaption className="mt-5 max-w-[680px] text-sm font-medium text-muted-foreground">
       {children}
     </figcaption>
   );
