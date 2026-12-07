@@ -122,22 +122,13 @@ I had never once asked anyone for a link. I still haven't.
 
 In Next.js a child route's `openGraph` replaces the parent's instead of merging with it, so setting it once at the root does nothing for any page that overrides it. It had only been live two days when I caught it, but nothing would ever have told me. The page looks right, the build passes, and the card is missing only in the one place you never look at your own site: somebody else's feed.
 
-## Where the agent earns its keep
+## Most of the work is saying no
 
-Reading a results page and deciding whether you belong on it is judgment. I would not hand that over.
+The audit came back as a list of recommendations. Most of it was right. Some of it was confidently wrong in a way only I could catch: it told me to write a post about how I integrate Figma MCP into my workflow. I do not do that. Nothing in my repo or my work says I do. It had read the shape of what I do, found a plausible-looking gap, and filled it with something that would have been a lie published on my own site.
 
-The work after the decision is different. Once I knew what was broken, Claude read the whole repo, found every page overriding its metadata, wrote one helper so the card cannot go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt. Careful, boring, easy-to-get-wrong work, done while I decided what to write.
+That is the job, and it is not the typing. It is going down a list and separating what is true about me from what merely sounds like me. An agent will hand you thirty suggestions in a minute, and the cost of a wrong one is not a wasted minute. It is a page that misrepresents what I sell, under my name, indexed.
 
-<Code
-  file="src/lib/page-metadata.ts"
-  hunk="@@ -0,0 +1,42 @@"
-  snippet="page-metadata.ts.txt"
-  caption="The fix: one helper that every page's metadata now goes through, so no page can ship without a share card again. Ten files changed in the same pass."
-/>
-
-I decide what is worth doing and whether the result is any good. It does the part where the answer is known and the risk is a typo.
-
-It is also where you have to pay attention. I do both of these things: I write code with AI, and I build AI into other people’s products. This page was only ever meant to sell the second one. I nearly headlined it “AI software development”, which to anyone typing it into Google means the first.
+The same list nearly put the trap on the page itself. I do both of these things: I write code with AI, and I build AI into other people’s products, and that page was only ever meant to sell the second one. The recommendation was to headline it “AI software development”. On the numbers it had a case.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-ai-software-development.webp"
@@ -147,9 +138,11 @@ It is also where you have to pay attention. I do both of these things: I write c
   caption="Searching “ai software development”, the headline I nearly used: IBM explaining the tools, then course material from Coursera and AWS. Nobody on this page is for hire."
 />
 
-Good volume. Low difficulty. Entirely the wrong audience. The exact trap I had written down an hour earlier.
+Good volume. Low difficulty. Entirely the wrong audience: to anyone typing that phrase into Google it means the first thing, not the second. The exact trap I had written down an hour earlier, handed straight back to me as a suggestion.
 
 So I split the two. The URL and the page title keep the phrase people actually type, because that is where the volume is. The headline on the page says AI integration, which is what I mean: putting AI into a product that already exists. Google gets the term it understands, and the person who lands gets a sentence that tells them what they are looking at.
+
+Once a decision survives that, the execution is where it earns its keep. Claude read the whole repo, found every page that was overriding its metadata, wrote one helper so the share card cannot go missing again, and shipped it across ten files. Same for the structured data, the sitemap, the llms.txt. Careful, boring, easy-to-get-wrong work that I would never have got around to by hand, and none of it needed me.
 
 ## What has not changed
 
