@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
  */
 const BLEED =
   "w-full lg:w-[min(1040px,calc(100vw-8rem))] 2xl:w-[min(1040px,calc(100vw-20rem))]";
-const FRAME = "overflow-hidden rounded-xl border border-border bg-muted";
 
 function Caption({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
@@ -158,12 +157,13 @@ export function Slot({ as, children }: SlotProps) {
   );
 }
 
-type Cell = string | { text: string; tag?: string; dim?: boolean };
+type Cell = string | { text: string; tag?: string };
 
 type DataTableProps = {
-  /** Column headings. Any after the first are right-aligned, as figures. */
-  head: string[];
-  rows: Cell[][];
+  /** Comma-separated column headings. Any after the first are right-aligned. */
+  cols: string;
+  /** JSON array of rows: each row an array of strings or {"text","tag"}. */
+  rows: string;
   /** Shown above the table, where the tool's own summary bar would be. */
   meta?: string;
   caption?: React.ReactNode;
@@ -175,28 +175,13 @@ type DataTableProps = {
  * Screenshots of dense dashboards are capped by whatever took them and go
  * soft on a retina screen. When the numbers are the evidence and the tool's
  * interface is not, this stays sharp at any size.
+ *
+ * cols and rows are strings because the MDX pipeline drops array and object
+ * props on the way in, keeping only primitives.
  */
-export function DataTable({ head, rows, meta, caption }: DataTableProps) {
-  const cell = (c: Cell, i: number) => {
-    const v = typeof c === "string" ? { text: c } : c;
-    return (
-      <td
-        key={i}
-        className={cn(
-          "border-t border-border px-4 py-2.5 align-middle",
-          i === 0 ? "text-left" : "text-right tabular-nums",
-          v.dim && "text-muted-foreground",
-        )}
-      >
-        {v.text}
-        {v.tag ? (
-          <span className="ml-2 rounded bg-destructive/10 px-1.5 py-0.5 align-middle text-[0.625rem] font-semibold tracking-wide text-destructive uppercase">
-            {v.tag}
-          </span>
-        ) : null}
-      </td>
-    );
-  };
+export function DataTable({ cols, rows, meta, caption }: DataTableProps) {
+  const head = cols.split(",").map((h) => h.trim());
+  const body: Cell[][] = JSON.parse(rows);
   return (
     <figure className={cn("my-10", BLEED)}>
       <div className="overflow-hidden rounded-xl border border-border">
@@ -222,8 +207,29 @@ export function DataTable({ head, rows, meta, caption }: DataTableProps) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((r, i) => (
-              <tr key={i}>{r.map(cell)}</tr>
+            {body.map((r, ri) => (
+              <tr key={ri}>
+                {r.map((c, i) => {
+                  const v =
+                    typeof c === "string" ? { text: c, tag: undefined } : c;
+                  return (
+                    <td
+                      key={i}
+                      className={cn(
+                        "border-t border-border px-4 py-2.5 align-middle",
+                        i === 0 ? "text-left" : "text-right tabular-nums",
+                      )}
+                    >
+                      {v.text}
+                      {v.tag ? (
+                        <span className="ml-2 rounded bg-destructive/10 px-1.5 py-0.5 align-middle text-[0.625rem] font-semibold tracking-wide text-destructive uppercase">
+                          {v.tag}
+                        </span>
+                      ) : null}
+                    </td>
+                  );
+                })}
+              </tr>
             ))}
           </tbody>
         </table>

@@ -23,14 +23,8 @@ A hundred and seventeen impressions. One click. Average position 9.1, which soun
 
 <DataTable
   meta="Search Console · top queries · last 16 months"
-  head={["Query", "Clicks", "Impressions"]}
-  rows={[
-    ["resell calendar", "0", "51"],
-    ["kotorić", "0", "4"],
-    ["resellcalendar", "0", "3"],
-    ["brokerengine", "0", "1"],
-    ["resell calender", "0", "1"],
-  ]}
+  cols="Query,Clicks,Impressions"
+  rows='[["resell calendar", "0", "51"], ["kotorić", "0", "4"], ["resellcalendar", "0", "3"], ["brokerengine", "0", "1"], ["resell calender", "0", "1"]]'
   caption="Every search that has ever shown my site. Two product names, my surname, and two misspellings of a product name. Nobody looking to hire anyone has turned up."
 />
 
@@ -44,16 +38,8 @@ Every keyword decision comes down to three questions. Ahrefs answers two of them
 
 <DataTable
   meta="Ahrefs · matching terms for “mvp development” · 1,452 keywords"
-  head={["Keyword", "Difficulty", "Volume"]}
-  rows={[
-    ["mvp development services", "7", "1,900"],
-    ["mvp development company", "6", "1,800"],
-    ["mvp development", "33", "1,200"],
-    ["mvp software development company", "2", "1,100"],
-    ["mvp development agency", "0", "900"],
-    ["what is mvp in software development", "13", "700"],
-    ["startup mvp development company", "0", "700"],
-  ]}
+  cols="Keyword,Difficulty,Volume"
+  rows='[["mvp development services", "7", "1,900"], ["mvp development company", "6", "1,800"], ["mvp development", "33", "1,200"], ["mvp software development company", "2", "1,100"], ["mvp development agency", "0", "900"], ["what is mvp in software development", "13", "700"], ["startup mvp development company", "0", "700"]]'
   caption="The head term is difficulty 33. The phrase with more volume than it is difficulty 7. On these two numbers it is an easy call."
 />
 
@@ -101,21 +87,8 @@ If the intent is wrong, the other two numbers do not matter.
 
 <DataTable
   meta="Ahrefs · referring domains · 800 total"
-  head={["Domain", "Domain rating"]}
-  rows={[
-    ["co.com", "91"],
-    ["contra.com", "84"],
-    ["indiehackers.com", "82"],
-    ["geocities.ws", "77"],
-    [{ text: "factmags.com", tag: "spam" }, "73"],
-    ["sermitsiaq.ag", "70"],
-    [{ text: "linkrankpro.shop", tag: "spam" }, "54"],
-    [{ text: "rankboostly.shop", tag: "spam" }, "53"],
-    [{ text: "thebacklinks.shop", tag: "spam" }, "49"],
-    [{ text: "agile-footer-link-system-link-baron.store", tag: "spam" }, "49"],
-    [{ text: "exclusive-keyword-team-seoexpress.store", tag: "spam" }, "49"],
-    [{ text: "seohighranking.shop", tag: "spam" }, "49"],
-  ]}
+  cols="Domain,Domain rating"
+  rows='[["co.com", "91"], ["contra.com", "84"], ["indiehackers.com", "82"], ["geocities.ws", "77"], [{"text": "factmags.com", "tag": "spam"}, "73"], ["sermitsiaq.ag", "70"], [{"text": "linkrankpro.shop", "tag": "spam"}, "54"], [{"text": "rankboostly.shop", "tag": "spam"}, "53"], [{"text": "thebacklinks.shop", "tag": "spam"}, "49"], [{"text": "agile-footer-link-system-link-baron.store", "tag": "spam"}, "49"], [{"text": "exclusive-keyword-team-seoexpress.store", "tag": "spam"}, "49"], [{"text": "seohighranking.shop", "tag": "spam"}, "49"]]'
   caption="The top of my backlink profile, sorted by domain rating. contra.com and indiehackers.com are profile pages I made myself. Then it turns into this, for another 790 rows."
 />
 
