@@ -5,7 +5,7 @@ date: "2026-12-05"
 draft: true
 ---
 
-I had looked at my own site in search plenty of times. What I did not have was enough SEO knowledge to understand what I was looking at. That is the part that changed: Ahrefs for the numbers, Claude to tell me what they mean and what to do about them.
+I had looked at my own site in search plenty of times. What I did not have was enough SEO knowledge to understand what I was looking at. That has changed now with AI. [Ahrefs](https://ahrefs.com) gives me the numbers, Claude advises me what they mean and what to do about them.
 
 What came out of it is [my MVP page](/mvp-development): one page on building MVPs for funded startups, with the prices and the timelines on it, written for the one search I think I can win. The rest of this is how I got there.
 
@@ -14,8 +14,8 @@ The first thing I found was that there was nothing to find. Search Console had n
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/gsc-performance.webp"
   alt="Google Search Console performance: 1 total click, 117 total impressions, 0.9% average CTR, average position 9.1, over ten days"
-  width={1568}
-  height={467}
+  width={1325}
+  height={470}
   caption="Search Console, holding everything Google has on my site: ten days, 117 impressions, one click. The site is years old. I only connected Search Console in November."
 />
 
@@ -24,8 +24,8 @@ A hundred and seventeen impressions. One click. Average position 9.1, which soun
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/gsc-queries.webp"
   alt="Top queries in Search Console: resell calendar with 51 impressions and 0 clicks, kotorić with 4, resellcalendar with 3, brokerengine with 1, resell calender with 1"
-  width={1568}
-  height={407}
+  width={1325}
+  height={320}
   caption="The searches those impressions came from. “resell calendar” is a product name and “kotorić” is my surname. Nobody looking to hire anyone has turned up."
 />
 
@@ -42,8 +42,8 @@ Every keyword decision comes down to three questions. Ahrefs answers two of them
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-matching-terms.webp"
   alt="Ahrefs matching terms for mvp development: mvp development services KD 7 volume 1.9K, mvp development company KD 6 volume 1.8K, mvp development KD 33 volume 1.2K, mvp software development company KD 2 volume 1.1K, mvp development agency KD 0 volume 900"
-  width={1568}
-  height={567}
+  width={785}
+  height={410}
   caption="Ahrefs on “mvp development”. The head term is difficulty 33, while “mvp development services” has more volume at difficulty 7. On these two numbers it is an easy call."
 />
 
@@ -58,8 +58,8 @@ Three ways that went wrong for me.
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-vendor-owned.webp"
   alt="Google results for mvp development company: two agency ads, an AI Overview citing two agencies, and a first organic result from an agency"
-  width={1179}
-  height={1008}
+  width={1140}
+  height={708}
   caption="Searching “mvp development company”: the ads, the AI summary and the first result are all agencies selling MVP builds. Google has decided this search wants suppliers."
 />
 
@@ -68,8 +68,8 @@ Three ways that went wrong for me.
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-tool-not-service.webp"
   alt="Google results for mvp builder: Figma, mvpbuilders.app, UX Pilot and Kimi.ai, all software products"
-  width={1316}
-  height={913}
+  width={730}
+  height={708}
   caption="Searching “mvp builder”: Figma, Softr, UX Pilot, Kimi. Everything that ranks is software you use instead of hiring someone."
 />
 
@@ -78,8 +78,8 @@ Three ways that went wrong for me.
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-gallery.webp"
   alt="Google results for dashboard design: a Dribbble results page followed by a large grid of image results"
-  width={1120}
-  height={1071}
+  width={605}
+  height={415}
   caption="Searching “dashboard design”: Dribbble, then a grid of pictures. Nobody on this page has come to read anything."
 />
 
@@ -92,12 +92,12 @@ If the intent is wrong, the other two numbers do not matter.
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-referring-domains.webp"
   alt="Ahrefs referring domains for damirkotoric.com: 800 domains, with contra.com and indiehackers.com at the top, followed by domains flagged SPAM"
-  width={1568}
-  height={661}
-  caption="Ahrefs backlinks for my site: 800 referring domains. The top two are profile pages I set up myself. Almost everything under them is flagged SPAM."
+  width={880}
+  height={565}
+  caption="Ahrefs backlinks for my site: 800 referring domains. contra.com and indiehackers.com are profile pages I made myself. Almost everything under them is flagged SPAM."
 />
 
-I had never once asked anyone for a link.
+I had never once asked anyone for a link. I still haven't.
 
 **Nothing aimed at a buyer.** The site was a portfolio: home, case studies, testimonials, contact. All good pages, all about me. A founder deciding who to hire types what it costs, how long it takes, one person or an agency. I had nothing that answered any of it. So I wrote two pages that do, with the prices and the timelines on them: [MVP development](/mvp-development) and [AI development](/ai-development-services).
 
@@ -108,7 +108,7 @@ I had never once asked anyone for a link.
     src="/images/blog/seo-with-ahrefs-and-claude/share-card-before.webp"
     alt="A link preview with no image: just a hostname and the page title on a grey card"
     width={1180}
-    height={292}
+    height={792}
     bare
     caption="Before: my MVP page shared with no picture at all, because the page replaced the site's Open Graph tags and never put an image back."
   />
@@ -128,25 +128,25 @@ In Next.js a child route's `openGraph` replaces the parent's instead of merging 
 
 Reading a results page and deciding whether you belong on it is judgment. I would not hand that over.
 
+The work after the decision is different. Once I knew what was broken, Claude read the whole repo, found every page overriding its metadata, wrote one helper so the card cannot go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt. Careful, boring, easy-to-get-wrong work, done while I decided what to write.
+
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/og-helper-diff.webp"
   alt="GitHub diff of a new 42-line page-metadata helper that builds every page's canonical URL, Open Graph and Twitter tags"
-  width={1514}
-  height={784}
+  width={578}
+  height={653}
   caption="The fix: one helper that every page's metadata now goes through, so no page can ship without a share card again. Ten files changed in the same pass."
 />
 
-The work after the decision is different. Once I knew what was broken, Claude read the whole repo, found every page overriding its metadata, wrote one helper so the card cannot go missing again, and shipped it. Same for the structured data, the sitemap, the llms.txt. A day of careful, boring, easy-to-get-wrong work, done while I decided what to write.
-
 I decide what is worth doing and whether the result is any good. It does the part where the answer is known and the risk is a typo.
 
-It is also where you have to pay attention. I nearly shipped a page headlined "AI software development", which reads to anyone searching it as writing code with AI, not as building AI into a product.
+It is also where you have to pay attention. I do both of these things: I write code with AI, and I build AI into other people’s products. This page was only ever meant to sell the second one. I nearly headlined it “AI software development”, which to anyone typing it into Google means the first.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/serp-ai-software-development.webp"
   alt="Google results for ai software development: an AI Overview about code assistants citing IBM, a Reddit thread from r/ExperiencedDevs, and an IBM explainer"
-  width={1138}
-  height={1064}
+  width={605}
+  height={567}
   caption="Searching “ai software development”, the headline I nearly used: an AI summary about code assistants, Reddit, IBM. Everyone here is explaining the tools. Nobody is for hire."
 />
 

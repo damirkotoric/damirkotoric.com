@@ -18,7 +18,7 @@ const FRAME = "overflow-hidden rounded-xl border border-border bg-muted";
 function Caption({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
   return (
-    <figcaption className="mt-3 max-w-[680px] text-sm text-muted-foreground">
+    <figcaption className="mt-5 max-w-[680px] text-sm text-foreground/70">
       {children}
     </figcaption>
   );
@@ -49,10 +49,11 @@ export function Shot({
 }: ShotProps) {
   const frame = cn(
     "w-full overflow-hidden rounded-xl",
-    !bare && "shadow-layered",
+    !bare && "shadow-media",
   );
   return (
-    <figure className={cn("my-10", BLEED)}>
+    // Never shown larger than it was captured, or it goes soft.
+    <figure className={cn("my-10", BLEED)} style={{ maxWidth: width }}>
       {light && dark ? (
         <>
           <Image
@@ -97,7 +98,7 @@ export function Clip({ src, poster, caption, controls }: ClipProps) {
   return (
     <figure className={cn("my-10", BLEED)}>
       <video
-        className="w-full overflow-hidden rounded-xl shadow-layered"
+        className="w-full overflow-hidden rounded-xl shadow-media"
         src={src}
         poster={poster}
         controls={controls}
