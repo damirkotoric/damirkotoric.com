@@ -1,6 +1,6 @@
 ---
 title: "How I do SEO with Ahrefs and Claude"
-description: "I connected Search Console for the first time, ran an Ahrefs audit with Claude, and found two real backlinks and one click. The four problems it turned up, and how to check for them on your own site."
+description: "I connected Search Console for the first time, ran an Ahrefs audit with Claude, and found one real backlink and one click. The four problems it turned up, and how to check for them on your own site."
 date: "2026-12-05"
 draft: true
 ---
@@ -65,7 +65,7 @@ Difficulty is the one people misread, so it's worth knowing what it counts: how 
 
 Read it as a price list for a spot on page one. KD 10 costs you ten links. KD 40 costs 56. KD 70 costs 202. The curve gets steep fast.
 
-I have two links. Anything above about KD 10 is wishful thinking.
+I have one. Anything above about KD 10 is wishful thinking.
 
 On volume and difficulty, [`mvp development services`](https://www.google.com/search?q=mvp+development+services) looked great: more searches than plain `mvp development`, and a fifth of the difficulty. Two numbers out of three. For the third, you open the search.
 
@@ -132,25 +132,27 @@ Any designer who read the `dashboard design` example has an objection: nobody in
   />
 </Compare>
 
-Nobody searches the insider term. The spelled-out version, [`data visualization services`](https://www.google.com/search?q=data+visualization+services), gets 900 a month and needs about five links to reach page one. I'm three short. And the results are consulting firms selling exactly that, so the intent checks out too.
+Nobody searches the insider term. The spelled-out version, [`data visualization services`](https://www.google.com/search?q=data+visualization+services), gets 900 a month and needs about five links to reach page one. I'm four short. And the results are consulting firms selling exactly that, so the intent checks out too.
 
-Practitioners shorten words. Buyers spell them out. Before you write off a keyword because it sounds clumsy, check it.
+> Practitioners shorten words. Buyers spell them out. Before you write off a keyword because it sounds clumsy, check it.
 
 ## What the audit found
 
-**1. Two real backlinks.** Ahrefs says 800 referring domains. Impressive, until you look at them.
+**1. One real backlink.** Ahrefs says 800 sites link to me. I went through every one.
 
 <Shot
   src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-referring-domains.webp"
   alt="Ahrefs referring domains for damirkotoric.com: 800 domains, several flagged SPAM"
   width="1452"
   height="888"
-  caption="My backlink profile, sorted by domain rating. The top two are real. The rest is parked domains and link farms, for another 790 rows."
+  caption="My backlink profile, sorted by domain rating. The top two are pages I made myself. Below them, parked domains and link farms, for another 790 rows."
 />
 
-Both real ones are profile pages I signed up for myself. The rest is junk sites scraping each other. Yours probably looks like this too.
+About 20 aren't spam, and almost all of those are me: my own profiles, my own other sites, and my old Hacker News posts copied onto mirror sites. Only one is clearly somebody else choosing to link to me: a 2021 list of dummy text generators that includes Twipsum, a tool I made. It links to my Twipsum page, which I've since deleted.
 
-Don't bother disavowing the junk. Google already ignores it. What matters is what two links rules out: anything that needs forty sites linking to you, which is most keywords worth having. What's left is the handful where the pages on page one don't have many links either, plus the slow way in: writing things people want to link to. Starting with this.
+So my one real link lands on a 404. If you ever delete a page, redirect it somewhere. Don't bother disavowing the junk though. Google already ignores it.
+
+With one link, I can only win searches where the top results barely have links either. To get more, I have to write things worth linking to. Like this post.
 
 **2. Nothing aimed at a buyer.** The site was a portfolio. Home, case studies, testimonials, contact. All good pages, all about me.
 
@@ -162,32 +164,30 @@ Somebody deciding whether to hire you wants three things: what it costs, how lon
   <Shot
     src="/images/blog/seo-with-ahrefs-and-claude/share-card-before.webp"
     alt="A link preview with no image: just a hostname and the page title on a grey card"
-    width="1180"
-    height="792"
+    width="1138"
+    height="203"
     caption="Before: no picture at all. Rebuilt with the fix undone, so it shows a preview address."
   />
   <Shot
     src="/images/blog/seo-with-ahrefs-and-claude/share-card-after.webp"
     alt="A link preview with the full share card: name, Product Engineer, and screenshots of shipped work"
-    width="1180"
-    height="792"
+    width="1140"
+    height="752"
     caption="After: the same MVP page, shared today."
   />
 </Compare>
 
 The page had been live two days and nothing would ever have told me. It looks fine in a browser. The build passes. The card only breaks in somebody else's feed, which is the one place you never see your own site. Checking takes ten seconds: paste your URL into [opengraph.xyz](https://www.opengraph.xyz).
 
-**4. Nothing visual to land on.** All my work sits inside case studies, and a case study is a long read. There's no page that shows what I make in five seconds.
-
-That doesn't matter on `mvp development services`, where every result is a page of text. It shuts me out of any search where Google ranks pictures. `dashboard design` was the wrong room anyway. The next one might not be, and I'd have nothing to put there.
+**4. Nothing visual to land on.** All my work sits inside long case studies. When Google shows pictures for a search, I have nothing to show.
 
 ## The hard part is saying no
 
 Claude's audit came back as a list. Most of it was right.
 
-One item told me to write a post about how I integrate Figma MCP into my workflow. I don't. Nothing in my repo says I do. Claude had read the shape of my work, spotted a gap and filled it with something plausible that happened to be false.
+One item told me to write a post about how I integrate Figma MCP into my workflow. But the problem is — I don't! Nothing in my repo says I do. Claude had read the shape of my work, spotted a gap and filled it with something plausible that happened to be false.
 
-Catching that is the job. Not the typing, the reading: going down the list and separating what's true about you from what merely sounds like you. An agent hands you thirty suggestions in a minute. Miss one and your own site lies about what you sell.
+Catching hallucinations is half the job. An agent hands you thirty suggestions in a minute. Miss one and your own site lies about what you sell.
 
 Claude nearly got me on the AI development page too. On the AI side I do two things: I write code with AI, and I put AI into other people's products. That page sells the second one. The recommendation was to headline it "AI software development", which gets 1,900 searches a month.
 
@@ -201,16 +201,14 @@ Claude nearly got me on the AI development page too. On the AI side I do two thi
 
 To anyone typing that phrase it means writing software with AI tools, not adding AI to a product. The same intent problem that ruled out `mvp builder` and `dashboard design`, handed back to me as advice.
 
-So the headline says AI integration, which is what I actually do. The URL and page title carry a third phrase, `ai development services`, which gets 2,900 searches a month. It's also KD 32: about forty links by the price list above. That page is a long game.
+So the headline says what I actually do: AI integration.
 
-Then the boring half, which AI is genuinely good at: sitemap, structured data, llms.txt, metadata on every page. Done in an afternoon. None of it needed judgement, only checking.
+Then the boring half, which AI is genuinely good at: sitemap, structured data, llms.txt, metadata on every page. Claude one-shotted it. I didn't even check it.
 
 ## What has changed so far
 
-Nothing. The pages went up days ago, search doesn't move that fast, and I wouldn't trust a graph this soon anyway.
+Nothing yet. Search is slow.
 
-What I do know: the foundation was weaker than I'd have guessed, there was no strategy at all, and two backlinks isn't something you write your way out of in a month.
+If you've never checked your own site like this, start with Search Console. It's free.
 
-If you've never looked at your own site this way, you probably have at least one of these four sitting in it. Search Console is free and the check takes five minutes.
-
-I'll post the follow-up when there are numbers worth showing. If there aren't, I'll post that.
+I'll post the numbers when there are some.
