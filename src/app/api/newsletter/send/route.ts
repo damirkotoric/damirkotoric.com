@@ -8,9 +8,8 @@ import {
   broadcastName,
   getBroadcastNames,
   getNewsletterSegmentId,
-  postUrl,
-  renderPostEmail,
 } from "@/lib/newsletter";
+import { postUrl, renderPostEmail } from "@/lib/newsletter-email";
 
 // Reads Resend on every call, so it can never be cached.
 export const dynamic = "force-dynamic";
@@ -27,8 +26,8 @@ type SendablePost = Post & { id: string };
  * - it is dated within the send window,
  * - Resend has no broadcast filed under that id.
  *
- * One post per call, oldest first. Add `?dry` to see what would go out
- * without sending anything.
+ * One post per call, oldest first. Add `?dry` to see which post would go out
+ * without sending anything; /api/newsletter/preview/<slug> shows the email.
  */
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -55,7 +54,7 @@ export async function GET(request: Request) {
     const post = recent.find((p) => !alreadySent.has(broadcastName(p.id)));
     if (!post) return NextResponse.json({ sent: null });
 
-    const { html, text } = renderPostEmail(post);
+    const { html, text } = await renderPostEmail(post);
     if (dryRun) {
       return NextResponse.json({
         wouldSend: { id: post.id, subject: post.title, url: postUrl(post.slug), text },

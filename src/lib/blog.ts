@@ -3,6 +3,7 @@ import path from "node:path";
 import type { ReactNode } from "react";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/components/mdx-components";
+import { DEFAULT_OG_IMAGE } from "@/lib/page-metadata";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
@@ -17,6 +18,12 @@ type Frontmatter = {
    * without one is never emailed.
    */
   id?: string;
+  /**
+   * The post's own share image, 1200 by 630, as a path under /public. Shown
+   * when the post is shared and at the top of its email. A post can't go
+   * public without one.
+   */
+  ogImage?: string;
 };
 
 export type Post = Frontmatter & {
@@ -27,6 +34,23 @@ export type Post = Frontmatter & {
 // be reviewed on a real URL, and hidden on the production site.
 const showDrafts =
   process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview";
+
+/** Stops the build if a public post has no share image of its own. */
+function assertShareImage(slug: string, ogImage: string | undefined) {
+  if (!ogImage) {
+    throw new Error(
+      `Blog post "${slug}" can't be published without its own share image. Add ogImage to its frontmatter.`
+    );
+  }
+  if (ogImage === DEFAULT_OG_IMAGE) {
+    throw new Error(
+      `Blog post "${slug}" uses the site-wide share image. It needs one of its own.`
+    );
+  }
+  if (!fs.existsSync(path.join(process.cwd(), "public", ogImage))) {
+    throw new Error(`Blog post "${slug}" points at a share image that doesn't exist: ${ogImage}`);
+  }
+}
 
 async function readPost(slug: string): Promise<Post | null> {
   const file = path.join(BLOG_DIR, `${slug}.mdx`);
@@ -42,6 +66,7 @@ async function readPost(slug: string): Promise<Post | null> {
     throw new Error(`Blog post "${slug}" needs title, description and date.`);
   }
   if (frontmatter.draft && !showDrafts) return null;
+  if (!frontmatter.draft) assertShareImage(slug, frontmatter.ogImage);
 
   return { ...frontmatter, slug, content };
 }
@@ -60,9 +85,15 @@ export async function getAllPosts(): Promise<Post[]> {
 
   const posts = await Promise.all(slugs.map(readPost));
 
-  return posts
-    .filter((post): post is Post => post !== null)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const visible = posts.filter((post): post is Post => post !== null);
+
+  const images = visible.flatMap((post) => (post.ogImage ? [post.ogImage] : []));
+  const reused = images.find((image, index) => images.indexOf(image) !== index);
+  if (reused) {
+    throw new Error(`Two blog posts share the image ${reused}. Each needs its own.`);
+  }
+
+  return visible.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function formatPostDate(date: string) {

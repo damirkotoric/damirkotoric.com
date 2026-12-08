@@ -28,6 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: post.description,
     path: `/blog/${post.slug}`,
+    image: post.ogImage
+      ? { url: post.ogImage, width: 1200, height: 630, alt: post.title }
+      : undefined,
   });
 
   return {

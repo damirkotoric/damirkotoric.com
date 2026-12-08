@@ -1,10 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The newsletter cron reads the posts at request time, so the files have to
-  // ship with that function. Pages don't need this: they are built ahead.
+  // The newsletter routes read the posts at request time, and check each
+  // post's share image exists, so those files have to ship with the functions.
+  // Pages don't need this: they are built ahead.
   outputFileTracingIncludes: {
-    "/api/newsletter/send": ["./content/blog/**/*"],
+    "/api/newsletter/send": ["./content/blog/**/*", "./public/images/blog/**/og.jpg"],
+    "/api/newsletter/preview/[slug]": ["./content/blog/**/*", "./public/images/blog/**/og.jpg"],
   },
   images: {
     formats: ["image/avif", "image/webp"],
