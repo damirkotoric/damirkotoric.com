@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { Footer } from "@/components/footer";
 import { CtaSection } from "@/components/cta-section";
 import { Testimonial } from "@/components/testimonial";
@@ -8,7 +9,6 @@ import { PortfolioCover } from "@/components/portfolio-cover";
 import { ZoomableImage } from "@/components/zoomable-image";
 import type { PortfolioProject, ImageBlock } from "@/lib/portfolio-data";
 import { getImageDimensions } from "@/lib/image-dimensions";
-import { FULL_NAME } from "@/data/socials";
 
 type PortfolioDetailProps = {
   project: PortfolioProject;
@@ -25,16 +25,7 @@ export function PortfolioDetail({ project, nextProject }: PortfolioDetailProps) 
       <main>
         {/* Breadcrumb + Header */}
         <header className="px-6 pt-16 lg:px-16 lg:pt-20 2xl:px-40 3xl:px-80">
-          <nav className="mb-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Link href="/" className="transition hover:text-foreground">
-              {FULL_NAME}
-            </Link>
-            <span className="opacity-50">/</span>
-            <Link href="/portfolio" className="transition hover:text-foreground">
-              Portfolio
-            </Link>
-            <span className="opacity-50">/</span>
-          </nav>
+          <Breadcrumb trail={[{ label: "Portfolio", href: "/portfolio" }]} />
           <h1 className="mb-2 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
             {project.title}
           </h1>

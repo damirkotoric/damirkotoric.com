@@ -70,23 +70,23 @@ const EASED = [
 const LINEAR = "rgba(0,0,0,1) 58%, rgba(0,0,0,0.22) 100%";
 
 /**
- * A dummy card, so the fade has content to act on. It sits on the opposite
- * value to the canvas, or fading its background changes nothing you can see.
+ * A dummy card, so the fade has content to act on. A mid grey in both themes:
+ * dark enough against the canvas that the fade reads, without being a black
+ * slab on a light page.
  */
 function FadedCard() {
-  const pale = "rgba(255,255,255,0.32)";
   return (
-    <div className="flex h-full flex-col gap-2.5 rounded-xl bg-foreground p-3.5">
+    <div className="flex h-full flex-col gap-2.5 rounded-xl bg-muted-foreground/35 p-3.5">
       <div className="flex items-center gap-2.5">
-        <span className="size-7 rounded-lg bg-background/90" />
-        <span className="h-2.5 w-28 rounded-full bg-background/90" />
+        <span className="size-7 rounded-lg bg-background" />
+        <span className="h-2.5 w-28 rounded-full bg-background" />
       </div>
       {["94%", "80%", "90%", "72%", "86%", "76%"].map((width) => (
-        <span key={width} className="h-1.5 rounded-full" style={{ width, background: pale }} />
+        <span key={width} className="h-1.5 rounded-full bg-background/60" style={{ width }} />
       ))}
       <div className="mt-auto flex gap-2.5">
-        <span className="h-10 flex-1 rounded-lg" style={{ background: pale }} />
-        <span className="h-10 flex-1 rounded-lg" style={{ background: pale }} />
+        <span className="h-10 flex-1 rounded-lg bg-background/60" />
+        <span className="h-10 flex-1 rounded-lg bg-background/60" />
       </div>
     </div>
   );
