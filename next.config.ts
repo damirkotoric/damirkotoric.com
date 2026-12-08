@@ -20,6 +20,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/portfolio/twipsum",
+        destination: "/portfolio",
+        permanent: true,
+      },
+      {
+        source: "/contact",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/mobile-app-design",
+        destination: "/mvp-development",
+        permanent: true,
+      },
+      {
         source: "/mvp",
         destination: "/mvp-development",
         permanent: true,
