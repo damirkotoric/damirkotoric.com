@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
-import Link from "next/link";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { notFound } from "next/navigation";
 import { CtaSection } from "@/components/cta-section";
 import { Footer } from "@/components/footer";
@@ -64,16 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
       />
       <main className="px-6 pt-16 pb-24 lg:px-16 lg:pt-20 lg:pb-32 2xl:px-40 3xl:px-80">
         <article className="max-w-[680px]">
-          <nav className="mb-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Link href="/" className="transition hover:text-foreground">
-              Home
-            </Link>
-            <span className="opacity-50">/</span>
-            <Link href="/blog" className="transition hover:text-foreground">
-              Blog
-            </Link>
-            <span className="opacity-50">/</span>
-          </nav>
+          <Breadcrumb trail={[{ label: "Blog", href: "/blog" }]} />
           <h1 className="mb-4 text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {post.title}
           </h1>

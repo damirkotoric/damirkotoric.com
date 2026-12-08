@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { CtaSection } from "@/components/cta-section";
 import { Footer } from "@/components/footer";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
@@ -240,12 +240,7 @@ export default function DetailsPage() {
     <>
       <main>
         <header className={`${gutter} pt-16 pb-16 lg:pt-24 lg:pb-24`}>
-          <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Link href="/" className="transition hover:text-foreground">
-              {FULL_NAME}
-            </Link>
-            <span className="opacity-50">/</span>
-          </nav>
+          <Breadcrumb className="mb-6" />
           <h1 className="mb-5 max-w-[900px] text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
             {TITLE}
           </h1>
