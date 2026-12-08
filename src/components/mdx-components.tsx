@@ -33,6 +33,7 @@ function Highlight({ children }: { children: React.ReactNode }) {
     <Highlighter
       color="var(--highlight)"
       isView
+      tight
       // Inline, so a sentence that runs over two lines is marked on both.
       className="relative bg-transparent"
       activeClassName="text-highlight-foreground transition-colors"

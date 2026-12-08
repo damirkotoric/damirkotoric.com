@@ -31,6 +31,11 @@ interface HighlighterProps {
   /** Delay below the lg breakpoint, where the copy may come in later. Defaults to `delay`. */
   smallScreenDelay?: number
   activeClassName?: string
+  /**
+   * For a highlight inside running text. The usual widening would cover the
+   * full stop of the sentence before it, so this keeps it within the space.
+   */
+  tight?: boolean
 }
 
 export function Highlighter({
@@ -48,6 +53,7 @@ export function Highlighter({
   delay = 0,
   smallScreenDelay,
   activeClassName,
+  tight = false,
 }: HighlighterProps) {
   const [isActive, setIsActive] = useState(false)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -128,7 +134,8 @@ export function Highlighter({
   // ignores padding for this type), and its rough strokes can stop short of
   // either end. Widening the box, without moving the text, keeps the first
   // and last letters covered.
-  const widen = action === "highlight" ? " -mx-[0.3em] px-[0.3em]" : ""
+  const widen =
+    action !== "highlight" ? "" : tight ? " -mx-[0.1em] px-[0.1em]" : " -mx-[0.3em] px-[0.3em]"
 
   return (
     <Component ref={elementRef} className={`${className ?? "relative inline-block bg-transparent"}${widen}${isActive && activeClassName ? ` ${activeClassName}` : ""}`}>
