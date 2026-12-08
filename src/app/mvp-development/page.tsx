@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
@@ -42,33 +43,38 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
 });
 
-// Bar widths are a share of $50K, the full width of the chart.
+// Every bar is drawn to one scale: its figure, in thousands of dollars, as a
+// share of the largest figure on the chart. A solid bar is a cost you pay. A
+// dashed bar is how much further a published range runs.
+const CHART_MAX_K = 150;
+const solid = "bg-muted-foreground text-background";
+const range = "border border-dashed border-muted-foreground text-muted-foreground";
+
 const costRows = [
   {
-    label: "A product designer plus a senior engineer, 5 weeks",
+    label: "A product designer ($14K) plus a senior engineer ($20K), 5 weeks",
     total: "$34K",
     // Designer first: that is the order they work in on a build.
     bars: [
-      { width: "28.8%", label: "Designer $14K", className: "bg-foreground text-background" },
-      { width: "40%", label: "Engineer $20K", className: "bg-muted-foreground text-background" },
+      { k: 14, label: "", className: "bg-foreground" },
+      { k: 20, label: "", className: solid },
     ],
   },
   {
     label: "A development agency",
     total: "$30K to $150K+",
-    // The range runs to three times the width of the chart, so the dashed
-    // part only says where it goes.
     bars: [
-      { width: "60%", label: "From $30K", className: "bg-muted-foreground text-background" },
-      { width: "40%", label: "to $150K and up", className: "border border-dashed border-muted-foreground text-muted-foreground" },
+      { k: 30, label: "From $30K", className: solid },
+      { k: 120, label: "to $150K and up", className: range },
     ],
   },
   {
     label: "A DIY or cheap AI build, then the professional rebuild",
     total: "$5K to $50K extra",
     bars: [
-      { width: "6%", label: "", className: "bg-foreground" },
-      { width: "94%", label: "Rebuild: $5K to $50K", className: "border border-dashed border-muted-foreground text-muted-foreground" },
+      // The cheap build itself: a sliver, whatever it cost.
+      { k: 3, label: "", className: "bg-foreground" },
+      { k: 50, label: "Rebuild: $5K to $50K", className: range },
     ],
   },
   {
@@ -76,7 +82,9 @@ const costRows = [
     total: `From ${PRICE_FLOOR}`,
     mine: true,
     bars: [
-      { width: "30%", label: "Design and build", className: "bg-highlight text-highlight-foreground" },
+      { k: PRICE_FLOOR_USD / 1000, label: "", className: "bg-highlight" },
+      // PRICE_RANGE: most land under $30K.
+      { k: 15, label: "", className: range },
     ],
   },
 ];
@@ -325,9 +333,13 @@ export default function MvpDevelopmentPage() {
                     <div className="flex h-14 gap-1 sm:h-16">
                       {row.bars.map((bar) => (
                         <div
-                          key={bar.width + bar.label}
-                          style={{ width: bar.width }}
-                          className={`flex items-center overflow-hidden rounded-md px-3 text-xs font-semibold whitespace-nowrap sm:text-sm ${bar.className}`}
+                          key={bar.k + bar.className}
+                          style={{ width: `${(bar.k / CHART_MAX_K) * 100}%` }}
+                          className={cn(
+                            "flex items-center overflow-hidden rounded-md text-xs font-semibold whitespace-nowrap sm:text-sm",
+                            bar.label && "px-3",
+                            bar.className
+                          )}
                         >
                           <span className="hidden sm:inline">{bar.label}</span>
                         </div>
@@ -352,8 +364,8 @@ export default function MvpDevelopmentPage() {
                     {index < sources.length - 1 ? "; " : ". "}
                   </span>
                 ))}
-                Freelance costs assume 200 hours each. The agency bar is cut
-                off at $50K. All figures in USD.
+                Freelance costs assume 200 hours each. A dashed bar shows how
+                far a published range runs. All figures in USD.
               </figcaption>
             </figure>
           </div>
