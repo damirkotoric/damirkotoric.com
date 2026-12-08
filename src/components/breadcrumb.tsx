@@ -20,7 +20,7 @@ export function Breadcrumb({
   return (
     <nav
       className={cn(
-        "mb-2 flex items-center gap-1.5 text-sm text-muted-foreground",
+        "mb-4 flex items-center gap-1.5 text-sm text-muted-foreground",
         className
       )}
     >

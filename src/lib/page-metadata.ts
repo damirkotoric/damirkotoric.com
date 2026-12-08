@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FULL_NAME, ROLE } from "@/data/socials";
 
-const DEFAULT_OG_IMAGE = "/images/og.jpg";
+export const DEFAULT_OG_IMAGE = "/images/og.jpg";
 
 type PageMetadataInput = {
   title: string;

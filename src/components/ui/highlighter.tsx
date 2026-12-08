@@ -31,6 +31,43 @@ interface HighlighterProps {
   /** Delay below the lg breakpoint, where the copy may come in later. Defaults to `delay`. */
   smallScreenDelay?: number
   activeClassName?: string
+  /**
+   * For a highlight inside running text, where the caller gives the letters
+   * their own fill. The stroke's ends wander by up to STROKE_WANDER either
+   * way, which is enough to cover the full stop before the highlight or the
+   * first letter after it. This starts and ends the stroke inside the text
+   * instead, so it can't reach them.
+   */
+  tight?: boolean
+}
+
+/** How far rough-notation can move either end of a highlight stroke, in pixels. */
+const STROKE_WANDER = 6
+/** How far a tight highlight may still stick out past its text, in pixels. */
+const TIGHT_OVERHANG = 2
+
+/**
+ * Makes rough-notation draw a shorter stroke than the element is wide, by
+ * reporting the start of the first line and the end of the last as further
+ * in than they are. Returns a function that puts the real measurement back.
+ */
+function pullInEnds(element: HTMLElement, by: number) {
+  const measure = element.getClientRects.bind(element)
+  element.getClientRects = () => {
+    const rects = Array.from(measure(), (r) => new DOMRect(r.x, r.y, r.width, r.height))
+    const first = rects[0]
+    const last = rects[rects.length - 1]
+    if (first && last) {
+      const start = Math.min(by, first.width / 2)
+      first.x += start
+      first.width -= start
+      last.width -= Math.min(by, last.width / 2)
+    }
+    return Object.assign(rects, { item: (index: number) => rects[index] ?? null })
+  }
+  return () => {
+    element.getClientRects = measure
+  }
 }
 
 export function Highlighter({
@@ -48,6 +85,7 @@ export function Highlighter({
   delay = 0,
   smallScreenDelay,
   activeClassName,
+  tight = false,
 }: HighlighterProps) {
   const [isActive, setIsActive] = useState(false)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -67,8 +105,11 @@ export function Highlighter({
     let resizeObserver: ResizeObserver | null = null
 
     let timeoutId: ReturnType<typeof setTimeout> | null = null
+    let restoreEnds: (() => void) | null = null
 
     if (shouldShow && element) {
+      if (tight) restoreEnds = pullInEnds(element, STROKE_WANDER - TIGHT_OVERHANG)
+
       const show = () => {
         const annotationConfig = {
           type: action,
@@ -107,6 +148,7 @@ export function Highlighter({
     return () => {
       if (timeoutId) clearTimeout(timeoutId)
       annotation?.remove()
+      restoreEnds?.()
       if (resizeObserver) {
         resizeObserver.disconnect()
       }
@@ -122,13 +164,14 @@ export function Highlighter({
     multiline,
     delay,
     smallScreenDelay,
+    tight,
   ])
 
   // rough-notation draws a highlight across the element's box only (it
   // ignores padding for this type), and its rough strokes can stop short of
   // either end. Widening the box, without moving the text, keeps the first
   // and last letters covered.
-  const widen = action === "highlight" ? " -mx-[0.3em] px-[0.3em]" : ""
+  const widen = action !== "highlight" || tight ? "" : " -mx-[0.3em] px-[0.3em]"
 
   return (
     <Component ref={elementRef} className={`${className ?? "relative inline-block bg-transparent"}${widen}${isActive && activeClassName ? ` ${activeClassName}` : ""}`}>
