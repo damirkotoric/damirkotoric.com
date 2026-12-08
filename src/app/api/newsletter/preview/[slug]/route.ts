@@ -18,12 +18,17 @@ export async function GET(request: Request, { params }: Props) {
   const post = await getPost(slug);
   if (!post) return NextResponse.json({ error: "No such post." }, { status: 404 });
 
-  const email = await renderPostEmail(post);
+  const { searchParams, origin } = new URL(request.url);
+  const sending = searchParams.has("send") && process.env.VERCEL_ENV === "preview";
+
+  // In the browser, images come from this deployment, so a draft shows in
+  // full. An inbox can't reach a preview deployment, so a sent test uses the
+  // live site, and shows only the images that are already public.
+  const email = await renderPostEmail(post, sending ? undefined : origin);
   // There is no subscriber here, so the unsubscribe link has nowhere to go.
   const html = email.html.replaceAll(UNSUBSCRIBE_PLACEHOLDER, postUrl(post.slug));
 
-  const wantsSend = new URL(request.url).searchParams.has("send");
-  if (wantsSend && process.env.VERCEL_ENV === "preview") {
+  if (sending) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: NEWSLETTER_FROM,

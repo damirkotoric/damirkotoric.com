@@ -22,10 +22,15 @@ function absolute(href: string) {
   return href.startsWith("/") ? `${SITE_URL}${href}` : href;
 }
 
-/** A site image at email size, served through the site's own image optimiser. */
-function emailImage(src: string) {
+/**
+ * Builds image addresses for one email. Images come from the live site, at
+ * email size, through its image optimiser. The browser preview passes its own
+ * deployment instead, so a draft's images show before they are live.
+ */
+function imageSource(origin: string) {
   const sharp = WIDTH * 2;
-  return `${SITE_URL}/_next/image?url=${encodeURIComponent(src)}&w=${sharp}&q=75`;
+  return (src: string) =>
+    `${origin}/_next/image?url=${encodeURIComponent(src)}&w=${sharp}&q=75`;
 }
 
 const text = { margin: "0 0 20px", lineHeight: 1.6 } as const;
@@ -37,23 +42,29 @@ const picture = {
   border: "1px solid",
 } as const;
 
-type ShotProps = { src?: string; light?: string; alt: string; caption?: ReactNode };
+type ShotProps = {
+  src?: string;
+  light?: string;
+  alt: string;
+  caption?: ReactNode;
+};
 
-function Shot({ src, light, alt, caption }: ShotProps) {
-  const file = src ?? light;
-  if (!file) return null;
-  return (
-    <div style={{ margin: "28px 0" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- email, not a page */}
-      <img src={emailImage(file)} alt={alt} width={WIDTH} style={picture} />
-      {caption ? (
-        <p style={{ margin: "10px 0 0", fontSize: 14, lineHeight: 1.5 }}>
-          <em>{caption}</em>
-        </p>
-      ) : null}
-    </div>
-  );
-}
+const shotFor = (emailImage: (src: string) => string) =>
+  function Shot({ src, light, alt, caption }: ShotProps) {
+    const file = src ?? light;
+    if (!file) return null;
+    return (
+      <div style={{ margin: "28px 0" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- email, not a page */}
+        <img src={emailImage(file)} alt={alt} width={WIDTH} style={picture} />
+        {caption ? (
+          <p style={{ margin: "10px 0 0", fontSize: 14, lineHeight: 1.5 }}>
+            <em>{caption}</em>
+          </p>
+        ) : null}
+      </div>
+    );
+  };
 
 /** A recording can't play in an email, so it becomes a link to the post. */
 function Clip({ caption }: { caption?: ReactNode }) {
@@ -66,10 +77,16 @@ function Clip({ caption }: { caption?: ReactNode }) {
 
 const emailComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
-    <h2 style={{ margin: "40px 0 12px", fontSize: 24, lineHeight: 1.25 }} {...props} />
+    <h2
+      style={{ margin: "40px 0 12px", fontSize: 24, lineHeight: 1.25 }}
+      {...props}
+    />
   ),
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
-    <h3 style={{ margin: "32px 0 10px", fontSize: 19, lineHeight: 1.3 }} {...props} />
+    <h3
+      style={{ margin: "32px 0 10px", fontSize: 19, lineHeight: 1.3 }}
+      {...props}
+    />
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => <p style={text} {...props} />,
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
@@ -83,18 +100,30 @@ const emailComponents = {
   ),
   blockquote: (props: ComponentPropsWithoutRef<"blockquote">) => (
     <blockquote
-      style={{ margin: "0 0 20px", paddingLeft: 16, borderLeft: "4px solid", fontSize: 18 }}
+      style={{
+        margin: "0 0 20px",
+        paddingLeft: 16,
+        borderLeft: "4px solid",
+        fontSize: 18,
+      }}
       {...props}
     />
   ),
   code: (props: ComponentPropsWithoutRef<"code">) => (
-    <code style={{ fontFamily: "ui-monospace, Menlo, Consolas, monospace", fontSize: "0.92em" }} {...props} />
+    <code
+      style={{
+        fontFamily: "ui-monospace, Menlo, Consolas, monospace",
+        fontSize: "0.92em",
+      }}
+      {...props}
+    />
   ),
-  hr: () => <hr style={{ margin: "32px 0", border: 0, borderTop: "1px solid" }} />,
+  hr: () => (
+    <hr style={{ margin: "32px 0", border: 0, borderTop: "1px solid" }} />
+  ),
   a: ({ href = "", ...props }: ComponentPropsWithoutRef<"a">) => (
     <a href={absolute(href)} {...props} />
   ),
-  Shot,
   Clip,
   // Side by side on the site, one under the other in a narrow email.
   Compare: ({ children }: { children: ReactNode }) => <>{children}</>,
@@ -106,14 +135,18 @@ export function postUrl(slug: string) {
   return `${SITE_URL}/blog/${slug}`;
 }
 
-export async function renderPostEmail(post: Post) {
+export async function renderPostEmail(
+  post: Post,
+  imageOrigin: string = SITE_URL,
+) {
+  const emailImage = imageSource(imageOrigin);
   const source = fs.readFileSync(
     path.join(process.cwd(), "content/blog", `${post.slug}.mdx`),
-    "utf8"
+    "utf8",
   );
   const { content } = await compileMDX({
     source,
-    components: emailComponents,
+    components: { ...emailComponents, Shot: shotFor(emailImage) },
     options: { parseFrontmatter: true },
   });
 
@@ -140,8 +173,12 @@ export async function renderPostEmail(post: Post) {
           />
         </a>
       ) : null}
-      <h1 style={{ margin: "0 0 8px", fontSize: 32, lineHeight: 1.15 }}>{post.title}</h1>
-      <p style={{ margin: "0 0 28px", fontSize: 14 }}>{formatPostDate(post.date)}</p>
+      <h1 style={{ margin: "0 0 8px", fontSize: 32, lineHeight: 1.15 }}>
+        {post.title}
+      </h1>
+      <p style={{ margin: "0 0 28px", fontSize: 14 }}>
+        {formatPostDate(post.date)}
+      </p>
 
       {content}
 
@@ -174,7 +211,10 @@ export async function renderPostEmail(post: Post) {
   const { renderToStaticMarkup } = await import("react-dom/server");
 
   // React adds a preload hint for every image, which means nothing in an email.
-  const html = renderToStaticMarkup(email).replace(/<link rel="preload"[^>]*>/g, "");
+  const html = renderToStaticMarkup(email).replace(
+    /<link rel="preload"[^>]*>/g,
+    "",
+  );
 
   return {
     html,
