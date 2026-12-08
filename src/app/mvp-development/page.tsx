@@ -21,7 +21,7 @@ import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 const PATH = "/mvp-development";
 // The search term stays in the tab title and structured data; the page itself
 // leads with what the founder gets.
-const HEADLINE = "AI MVP development for funded startups";
+const HEADLINE = "AI MVP development services for funded startups";
 const H1 = "Your AI MVP, in front of users in weeks";
 const PRICE_FLOOR = "$15K";
 const PRICE_FLOOR_USD = 15000;
@@ -31,7 +31,7 @@ const TIMELINE =
   "4 to 6 weeks on average. Some take far longer, a rare few are faster.";
 const SPRINT_PRICE = "$4K";
 const DESCRIPTION =
-  "I design and build AI-powered MVPs for funded startups: web, iOS and Android. 4 to 6 weeks on average. Fixed-price projects from $15K USD.";
+  "MVP development services for funded startups. I design and build AI-powered MVPs: web, iOS and Android. 4 to 6 weeks on average. Fixed price from $15K USD.";
 
 const title = `${HEADLINE} • ${FULL_NAME}`;
 
@@ -145,7 +145,7 @@ const structuredData = {
       "@type": "Service",
       "@id": `${SITE_URL}${PATH}#service`,
       name: HEADLINE,
-      serviceType: "MVP development",
+      serviceType: "MVP development services",
       description: DESCRIPTION,
       url: `${SITE_URL}${PATH}`,
       provider: { "@id": PERSON_ID },
