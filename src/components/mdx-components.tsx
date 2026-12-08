@@ -21,7 +21,7 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
 }
 
 /**
- * The marker-pen highlight from the home page, for a post's two or three
+ * The marker-pen highlight from the home page, for a post's two to four
  * takeaways: the lines worth remembering if nothing else is read.
  *
  * Always written around bold text, `**<Highlight>…</Highlight>**`, never on
@@ -35,8 +35,12 @@ function Highlight({ children }: { children: React.ReactNode }) {
       isView
       tight
       // Inline, so a sentence that runs over two lines is marked on both.
-      className="relative bg-transparent"
-      activeClassName="text-highlight-foreground transition-colors"
+      // The drawn stroke is rough and can stop short of a letter, which would
+      // leave dark text on a dark page. A solid fill under the letters
+      // themselves guarantees the contrast; the padding lets the stroke
+      // overhang that fill, so the edge still looks drawn.
+      className="relative bg-clip-content py-[0.12em]"
+      activeClassName="bg-highlight text-highlight-foreground transition-colors"
     >
       {children}
     </Highlighter>
