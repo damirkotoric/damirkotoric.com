@@ -43,9 +43,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // A range plot: one price axis, and each option drawn from its lowest
-// published price to its highest, in thousands of dollars.
-const CHART_MAX_K = 150;
-const AXIS_TICKS_K = [0, 50, 100, 150];
+// published price to its highest, in thousands of dollars. The axis stops at
+// $50K, where the differences between the options are; a range that goes
+// further runs off the edge.
+const CHART_MAX_K = 50;
+const AXIS_TICKS_K = [0, 10, 20, 30, 40, 50];
 const share = (k: number) => `${(k / CHART_MAX_K) * 100}%`;
 
 const priceRows = [
@@ -60,7 +62,8 @@ const priceRows = [
     total: "$30K to $150K+",
     fromK: 30,
     toK: CHART_MAX_K,
-    // The published range has no top, so the bar fades out at the edge.
+    // The published range goes to $150K and up, so the bar fades out at the
+    // edge of the axis.
     openEnded: true,
   },
   {
@@ -354,7 +357,8 @@ export default function MvpDevelopmentPage() {
                   </span>
                 ))}
                 Freelance costs assume 200 hours each. My range is where most
-                of my MVPs land. All figures in USD.
+                of my MVPs land. The agency range continues past the edge of
+                the chart. All figures in USD.
               </figcaption>
             </figure>
           </div>
