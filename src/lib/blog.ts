@@ -11,6 +11,12 @@ type Frontmatter = {
   description: string;
   date: string;
   draft?: boolean;
+  /**
+   * A permanent name for the post, set once and never changed. The newsletter
+   * files its send under this, so a renamed URL is never emailed twice. A post
+   * without one is never emailed.
+   */
+  id?: string;
 };
 
 export type Post = Frontmatter & {
