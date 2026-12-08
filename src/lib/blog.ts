@@ -11,15 +11,22 @@ type Frontmatter = {
   description: string;
   date: string;
   draft?: boolean;
+  /**
+   * A permanent name for the post, set once and never changed. The newsletter
+   * files its send under this, so a renamed URL is never emailed twice. A post
+   * without one is never emailed.
+   */
+  id?: string;
 };
 
 export type Post = Frontmatter & {
   slug: string;
   content: ReactNode;
 };
-
-// Drafts render in development so they can be read while writing, never in production.
-const showDrafts = process.env.NODE_ENV !== "production";
+// Drafts are visible locally and on Vercel preview deployments, so a post can
+// be reviewed on a real URL, and hidden on the production site.
+const showDrafts =
+  process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview";
 
 async function readPost(slug: string): Promise<Post | null> {
   const file = path.join(BLOG_DIR, `${slug}.mdx`);

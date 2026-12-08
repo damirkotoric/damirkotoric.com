@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useContactForm } from "../contact-form-provider";
 import { track } from "@/lib/analytics";
+import { EMAIL_REGEX } from "@/lib/email";
 
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function StepEmail() {
   const { email, setEmail, advanceStep } = useContactForm();
@@ -19,7 +19,7 @@ export function StepEmail() {
   }, []);
 
   function tryAdvance() {
-    if (emailRegex.test(email)) {
+    if (EMAIL_REGEX.test(email)) {
       setError("");
       track("step_2_completed");
       advanceStep();

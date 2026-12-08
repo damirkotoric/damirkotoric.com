@@ -1,28 +1,246 @@
 ---
 title: "How I do SEO with Ahrefs and Claude"
-description: "The workflow I use on DoNotStay and my own site: Ahrefs for the numbers, Claude for the legwork, analytics to check it worked."
-date: "2026-11-24"
-draft: true
+description: "I use AI for keyword research, and had it explain to me why I'm not getting the traffic I want."
+date: "2026-12-08"
+id: "seo-with-ahrefs-and-claude"
 ---
 
-Draft. A starting point for you to rewrite. This is the one you said deserves its own post.
+I'm unashamed to say that I've Googled myself plenty of times. I even managed to rank well on a few things, but never those that matter. **My site converts well once a good lead lands on it. But it never attracts the leads.** It only helps me further down in the sales funnel. And **that's a problem because it means I gotta hustle for leads myself**, instead of having my website do it for me — neither scalable, nor enjoyable.
 
-## Why most small sites get this wrong
+Until this year I had no way to work out how to get my website to bring me leads. **SEO was always a mystical alchemical wizardry to me.** **Then [Ahrefs](https://ahrefs.com) and AI came along.** Ahrefs gives me the numbers, Claude tells me what they mean and what to do about them. Between these two tools I audited my own site, and no wonder I never got any proper traffic — I didn't have the right landing pages on my website.
 
-Your observation: clients miss meta tags, OG images and sitemaps on half their pages.
+The main thing that came out of the SEO audit is two landing pages: [my MVP page](/mvp-development) and [my AI integration page](/ai-integration-services). Each says what I build, how much it costs and how long a project takes, and each is aimed at a search I think I can win. The rest of this is how I picked those searches, and what else the audit dug up.
 
-## The audit
+Before any of that, I needed data. Google Search Console had never been connected. The site is years old and I'd never once looked at how Google sees it.
 
-What you ask Claude to check, and what Ahrefs shows. Your own site is a ready example: the sitemap listed 2 of 21 pages, and 96 of the top 100 linking domains were spam.
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/gsc-performance.webp"
+  alt="Google Search Console: 1 total click, 123 total impressions, 0.8% average CTR, average position 9.2"
+  width="1260"
+  height="830"
+  caption="Two weeks of Google Search Console: 123 impressions, one click. The site is years old. I only connected it in November 2026."
+/>
 
-## Picking keywords with real numbers
+Barely a pulse. Then I looked at what those impressions were for.
 
-How you decide what to write. Volume, difficulty, and why you skip the big terms.
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/gsc-queries.webp"
+  alt="Google Search Console top queries: resell calendar 53 impressions, kotorić 4, resellcalendar 3, brokerengine 1, resell calender 1, all with zero clicks"
+  width="1368"
+  height="796"
+  caption="Every Google search that showed my site in those two weeks, all five of them: two product names, my surname, and two misspellings of a product name. Zero clicks on every row."
+/>
 
-## What I did on DoNotStay
+My own product names, my surname, and a couple of typos. Not one from somebody looking for a developer.
 
-The before and after from your analytics. Real charts.
+Not that I can't get traffic. [DoNotStay](https://donotstay.app), one of my own products, pulls over a thousand visitors a month ([proof](https://www.linkedin.com/posts/damirkotoric_just-goes-to-show-that-you-need-to-give-it-share-7529376476509462528-jtl-/)). I'd just never pointed any of that effort at my own site. This is the first time I have.
 
-## The checklist
+Traffic that thin is basically nothing. With data like this, there's nothing to tune yet. You need to build traffic with content first — but the right kind of content, to attract the right kind of visitor.
 
-What every page gets before it ships.
+## Tools measure volume and difficulty. Intent is on you.
+
+Every keyword comes down to this:
+
+- **Volume.** How many people search it each month. Ahrefs knows.
+- **Difficulty.** How hard it would be to reach the first page of Google for it. Ahrefs knows.
+- **Intent.** Do those people want to buy what you sell? Ahrefs guesses. You and Claude have to go and look.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-matching-terms.webp"
+  alt="Ahrefs matching terms for mvp development: 1,452 keywords, with difficulty and volume for each"
+  width="1384"
+  height="804"
+  caption="Ahrefs on “mvp development”, 7 December 2026: 1,452 related searches, each with a difficulty score (KD) and a monthly volume (SV). Plain “mvp development” gets 1,200 searches a month at KD 33. “mvp development services”, just above it, gets 1,900 at KD 7: about 60% more searches for a fifth of the difficulty."
+/>
+
+Difficulty is the one people misread, so it's worth knowing what it counts: how many other websites link to the pages already on page one. That's all. It says nothing about how good those pages are. Ahrefs [publishes the table](https://ahrefs.com/keyword-difficulty): for each difficulty score, how many other websites need to link to you before you reach page one of Google.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-kd-scale.webp"
+  alt="Ahrefs' published Keyword Difficulty scale: KD 10 needs 10 referring domains, KD 40 needs 56, KD 70 needs 202, KD 90 needs 756"
+  width="1476"
+  height="955"
+  caption="Ahrefs’ own difficulty scale, from their free KD checker. Each score maps to the number of linking sites a page needs to reach the first page of Google."
+/>
+
+Read it as a price list for a spot on page one. KD 10 costs you 10 links to reach Google's first page. KD 70 costs 202. The curve gets steep fast.
+
+With almost no sites linking to me, anything above KD 10 is wishful thinking.
+
+On volume and difficulty, [`mvp development services`](https://www.google.com/search?q=mvp+development+services) looked great: more searches than plain `mvp development`, at a fraction of the difficulty. So, it's a winner on volume and difficulty. That leaves intent. For that, you open the search.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/serp-mvp-development-services.webp"
+  alt="Google results for mvp development services: an AI Overview quoting US agency prices of $40,000 to $120,000, then organic results from S-PRO, ScienceSoft, Freshcode, Vention, Blackthorn Vision and SDSol"
+  width="1416"
+  height="3377"
+  caption="Searching “mvp development services”: Google opens with what US agencies charge, then every result is a firm."
+/>
+
+These are people ready to pay someone to build an MVP, which is what I sell. Right room. But every name in it is a firm, and that's who I'm up against.
+
+KD 7 says those firms don't have many links either, so a page from one person has a shot.
+
+What KD doesn't count is the site behind each page. Ahrefs scores whole sites too, out of 100, and calls it domain rating. Most of the sites on that page score between 33 and 96. Mine scores 14. One of them scores 2 and still made page one, so it can be done.
+
+If it gets in, it has to answer the question none of them can: why hire one person instead of a team. That's the argument my new [MVP landing page](/mvp-development) makes.
+
+## A keyword can look perfect but still be wrong for you
+
+[`mvp builder`](https://www.google.com/search?q=mvp+builder) is about as easy as keywords get, and it sounds like a founder who wants an MVP built.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/serp-tool-not-service.webp"
+  alt="Google results for mvp builder: the top result is RapidNative, a tool that turns an idea into an app"
+  width="1400"
+  height="884"
+  caption="Searching “mvp builder”: the top result is an app that generates your MVP from a prompt. Everything here is software, not people."
+/>
+
+**Tool, not service.** These people don't want to hire anyone. They want a tool so they don't have to hire. They want the opposite of what I sell. That's a no-go for me.
+
+I design as well as build, so I tried design keywords too. [`dashboard design`](https://www.google.com/search?q=dashboard+design) gets plenty of searches.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/serp-gallery.webp"
+  alt="Google results for dashboard design: Dribbble, Figma templates and a block of image results"
+  width="1416"
+  height="1426"
+  caption="Searching “dashboard design”: Dribbble, a Figma template pack, then rows of thumbnails. Scroll once and the page is a wall of pictures."
+/>
+
+**Gallery, not prose.** Everyone here came for inspiration, not to hire a designer. And even if they had, my case studies are long reads. I've got nothing in the right shape to put on this page.
+
+**If the intent is wrong, search volume and keyword difficulty don't matter.**
+
+## Nobody searches your jargon
+
+`dashboard design` was a dead end. It's also what outsiders call this work. Designers say datavis, short for data visualisation. So I checked that too, short and spelled out.
+
+<Compare>
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-datavis-design.webp"
+    alt="Ahrefs overview for datavis design: no data for this keyword, difficulty unknown, search volume 0 to 10"
+    width="1488"
+    height="868"
+    caption="“datavis design”, what designers call it: 0–10 searches a month."
+  />
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-datavis-services.webp"
+    alt="Ahrefs overview for data visualization services: KD 4, easy, about 5 referring domains to rank in the top 10, 900 searches a month"
+    width="1488"
+    height="868"
+    caption="“data visualization services”, what buyers type: 900 a month, KD 4."
+  />
+</Compare>
+
+Nobody searches the insider term. The spelled-out version, [`data visualization services`](https://www.google.com/search?q=data+visualization+services), gets real traffic and needs only a handful of links to reach page one. I don't have a page for it yet, so that's the next one I'll build. And the results are consulting firms selling exactly that, so the intent checks out too. Therefore for what I'm trying to achieve, `data visualization services` is a good keyword to optimise for.
+
+## What the audit found
+
+**Only one proper backlink (one I didn't make myself).** Ahrefs says 800 sites link to me. My AI went through every one.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-referring-domains.webp"
+  alt="Ahrefs referring domains for damirkotoric.com: 800 domains, several flagged SPAM"
+  width="1452"
+  height="888"
+  caption="My backlink profile, sorted by domain rating."
+/>
+
+A handful aren't spam, and almost all of those are me: my own profiles, my own other sites, and my old Hacker News posts copied onto mirror sites. Only one is clearly somebody else choosing to link to me: an old list of dummy text generators that includes Twipsum, a tool I made. It links to my Twipsum page, which I've since deleted.
+
+So my one real link landed on a 404. It redirects to my portfolio now. **If you ever delete a page, redirect it somewhere.** Don't bother disavowing the junk though. Google already ignores it.
+
+With one link, I can only win searches where the top results barely have links either. To get more, I have to write things worth linking to. Like this post (hopefully 🤞🏼).
+
+**Nothing aimed at a buyer.** My site was a portfolio. Home, case studies, testimonials, contact. All good pages, all about me and my work.
+
+None of them answered what a buyer asks: what you do, what it costs, how long it takes, and why you over an agency. So I built the pages that do: [MVP development](/mvp-development) and [AI integration](/ai-integration-services).
+
+**The share card was broken on the MVP page.**
+
+<Compare>
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/share-card-before.webp"
+    alt="A link preview with no image: just a hostname and the page title on a grey card"
+    width="1140"
+    height="752"
+    caption="Before: no picture at all. Rebuilt with the fix undone, so it shows a preview address."
+  />
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/share-card-after.webp"
+    alt="A link preview with the full share card: name, Product Engineer, and screenshots of shipped work"
+    width="1140"
+    height="752"
+    caption="After: the same MVP page, shared today."
+  />
+</Compare>
+
+Don't neglect your meta tags. They're often the first impression your site makes in search engines, AI chats and messaging apps. Check yours at [opengraph.xyz](https://www.opengraph.xyz).
+
+**Nothing visual to land on.** All my work sits inside long case studies. A buyer who lands on one has to read a long way before seeing what I made. The fix is a page that shows the work first, as pictures, with a line of text under each. I haven't built one yet. The data visualization page will be the first.
+
+## The hard part is context
+
+AI is great at solving tasks. But it's not great at understanding your business and seeing the forest through the trees. Claude's audit came back as a list. Most of it sounded right.
+
+One recommendation was wrong. Claude told me to write a post about how I integrate Figma MCP into my workflow. But the problem is — I don't! Claude hallucinated. It read the shape of my work, spotted a gap and filled it with something plausible that happened to be false, without even stopping to ask me if it's true.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/claude-figma-mcp.webp"
+  alt="A Claude conversation. Claude says to start with a post called Figma MCP and Claude Code: my actual workflow. The reply reads: I've never used Figma MCP. Claude answers that the draft is out, because a workflow post about a tool never used would be fake."
+  width="1374"
+  height="976"
+  caption="The actual exchange. Claude tells me to start with a post called “Figma MCP and Claude Code: my actual workflow”. But, I've never used Figma MCP."
+/>
+
+It does this ALL the time. Still. In December 2026, and running the latest AI models.
+
+Catching hallucinations is half the job.
+
+Once I'd caught it, we flipped the idea. I don't use Figma in my process at all, so that's the post I'll write: designing in code with Claude Code, no Figma.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/claude-no-figma.webp"
+  alt="Claude's reply listing two replacement posts: Checkout page design: what Booking.com's A/B tests taught me, and Designing in code with Claude Code, no Figma, described as my real workflow"
+  width="1432"
+  height="466"
+  caption="Same conversation, one message later. With the Figma MCP post out, Claude offers two replacements. The second is what I really do: designing in code, no Figma."
+/>
+
+Claude nearly got me on the AI integration page too. On the AI side I write code with AI, and I put AI into other people's products. That page sells the latter. The recommendation was to headline it "AI software development", which gets plenty of searches.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/serp-ai-software-development.webp"
+  alt="Google results for ai software development: an IBM explainer followed by images from Coursera, AWS and McKinsey"
+  width="1402"
+  height="877"
+  caption="Searching “ai software development”, the headline I nearly used: IBM explaining the tools, then course material from Coursera and AWS. Nobody here is for hire."
+/>
+
+To anyone typing that phrase it means writing software with AI tools, not adding AI to a product. Again, a wrong intent. So I checked the phrase for what I actually do. `ai integration services` gets about as many, with little competition, and the results are firms selling exactly that. [The page](/ai-integration-services) targets it now.
+
+The headline, the title and the URL all say AI integration now.
+
+## The boring stuff, done in one shot
+
+The boring stuff is what AI is genuinely good at: sitemap, structured data, llms.txt, metadata on every page, including the fix for that share card. Claude one-shotted it. I didn't even check it.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/llms-txt-vscode.webp"
+  alt="llms.txt open in Visual Studio Code: a heading with my name, a one-line summary, then Services and Work sections listing each page with its link and a sentence about it"
+  width="2560"
+  height="1666"
+  caption="My llms.txt, open in VS Code. A plain-text summary of the site, written for AI models: who I am, what I sell, and a link to every page with a sentence on what's there. The site builds this file from the same data as the pages, so the two never drift apart."
+/>
+
+## What has changed so far
+
+Nothing yet. Search is slow.
+
+If you've never checked your own site like this, add your site to Google Search Console — that's free. Then subscribe to the $29 per month Starter plan of Ahrefs, and give Claude access to both via its Chrome extension. Then tell Claude:
+
+> You're my SEO expert. Go and audit my website and check it in Google Search Console and Ahrefs, and give me a list of recommended keywords I should optimise my site for, and a content plan for how to get there.
+
+I've done this for my own site. I'll post the numbers when there are some.
