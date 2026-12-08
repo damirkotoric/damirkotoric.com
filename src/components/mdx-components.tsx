@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
 import { Clip, Compare, Shot, Slot } from "@/components/blog-media";
+import { Highlighter } from "@/components/ui/highlighter";
 
 function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   const className = "underline transition-colors hover:text-muted-foreground";
@@ -16,6 +17,28 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
       className={className}
       {...props}
     />
+  );
+}
+
+/**
+ * The marker-pen highlight from the home page, for a post's two or three
+ * takeaways: the lines worth remembering if nothing else is read.
+ *
+ * Always written around bold text, `**<Highlight>…</Highlight>**`, never on
+ * its own. Bold is for the point of a paragraph; a highlight is for the point
+ * of the post. scripts/check-posts.mjs enforces both the form and the count.
+ */
+function Highlight({ children }: { children: React.ReactNode }) {
+  return (
+    <Highlighter
+      color="var(--highlight)"
+      isView
+      // Inline, so a sentence that runs over two lines is marked on both.
+      className="relative bg-transparent"
+      activeClassName="text-highlight-foreground transition-colors"
+    >
+      {children}
+    </Highlighter>
   );
 }
 
@@ -65,4 +88,5 @@ export const mdxComponents = {
   Slot,
   Clip,
   Compare,
+  Highlight,
 };

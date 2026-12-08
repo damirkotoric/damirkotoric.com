@@ -37,7 +37,7 @@ const showDrafts =
 
 /**
  * Stops the build if a public post has no share image of its own. Whether the
- * file is really on disk is checked by scripts/check-share-images.mjs, which
+ * file is really on disk is checked by scripts/check-posts.mjs, which
  * runs before the build: reading /public from here would make Next pack the
  * whole folder into every function that reads posts.
  */

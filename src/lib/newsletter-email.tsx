@@ -125,6 +125,8 @@ const emailComponents = {
     <a href={absolute(href)} {...props} />
   ),
   Clip,
+  // The mail client's own marker style, since no colours are set here.
+  Highlight: ({ children }: { children: ReactNode }) => <mark>{children}</mark>,
   // Side by side on the site, one under the other in a narrow email.
   Compare: ({ children }: { children: ReactNode }) => <>{children}</>,
   // A placeholder for a visual that doesn't exist yet has no place in an email.
