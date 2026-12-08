@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
@@ -43,49 +42,33 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
 });
 
-// Every bar is drawn to one scale: its figure, in thousands of dollars, as a
-// share of the largest figure on the chart. A solid bar is a cost you pay. A
-// dashed bar is how much further a published range runs.
+// A range plot: one price axis, and each option drawn from its lowest
+// published price to its highest, in thousands of dollars.
 const CHART_MAX_K = 150;
-const solid = "bg-muted-foreground text-background";
-const range = "border border-dashed border-muted-foreground text-muted-foreground";
+const AXIS_TICKS_K = [0, 50, 100, 150];
+const share = (k: number) => `${(k / CHART_MAX_K) * 100}%`;
 
-const costRows = [
+const priceRows = [
   {
     label: "A product designer ($14K) plus a senior engineer ($20K), 5 weeks",
     total: "$34K",
-    // Designer first: that is the order they work in on a build.
-    bars: [
-      { k: 14, label: "", className: "bg-foreground" },
-      { k: 20, label: "", className: solid },
-    ],
+    fromK: 34,
+    toK: 34,
   },
   {
     label: "A development agency",
     total: "$30K to $150K+",
-    bars: [
-      { k: 30, label: "From $30K", className: solid },
-      { k: 120, label: "to $150K and up", className: range },
-    ],
-  },
-  {
-    label: "A DIY or cheap AI build, then the professional rebuild",
-    total: "$5K to $50K extra",
-    bars: [
-      // The cheap build itself: a sliver, whatever it cost.
-      { k: 3, label: "", className: "bg-foreground" },
-      { k: 50, label: "Rebuild: $5K to $50K", className: range },
-    ],
+    fromK: 30,
+    toK: CHART_MAX_K,
+    // The published range has no top, so the bar fades out at the edge.
+    openEnded: true,
   },
   {
     label: "Me, one product engineer who also designs",
-    total: `From ${PRICE_FLOOR}`,
+    total: `${PRICE_FLOOR} to $30K`,
+    fromK: PRICE_FLOOR_USD / 1000,
+    toK: 30,
     mine: true,
-    bars: [
-      { k: PRICE_FLOOR_USD / 1000, label: "", className: "bg-highlight" },
-      // PRICE_RANGE: most land under $30K.
-      { k: 15, label: "", className: range },
-    ],
   },
 ];
 
@@ -316,38 +299,44 @@ export default function MvpDevelopmentPage() {
 
             <figure className="self-center">
               <div className="flex flex-col gap-10">
-                {costRows.map((row) => (
-                  <Fragment key={row.label}>
-                    {row.mine && (
-                      <div className="flex items-center gap-4 text-sm font-semibold text-muted-foreground">
-                        <span className="h-px flex-1 border-t border-dashed border-muted-foreground" />
-                        versus
-                        <span className="h-px flex-1 border-t border-dashed border-muted-foreground" />
-                      </div>
-                    )}
-                  <div>
-                    <div className="mb-3 flex items-baseline justify-between gap-6">
+                {priceRows.map((row) => (
+                  <div key={row.label}>
+                    <div className="mb-4 flex items-baseline justify-between gap-6">
                       <span className="text-sm text-muted-foreground sm:text-base">{row.label}</span>
                       <span className="shrink-0 text-xl font-bold tracking-tight sm:text-2xl">{row.total}</span>
                     </div>
-                    <div className="flex h-14 gap-1 sm:h-16">
-                      {row.bars.map((bar) => (
-                        <div
-                          key={bar.k + bar.className}
-                          style={{ width: `${(bar.k / CHART_MAX_K) * 100}%` }}
-                          className={cn(
-                            "flex items-center overflow-hidden rounded-md text-xs font-semibold whitespace-nowrap sm:text-sm",
-                            bar.label && "px-3",
-                            bar.className
-                          )}
-                        >
-                          <span className="hidden sm:inline">{bar.label}</span>
-                        </div>
-                      ))}
+                    <div className="relative h-6">
+                      <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
+                      <div
+                        style={{ left: share(row.fromK), width: share(row.toK - row.fromK) }}
+                        className={cn(
+                          "absolute inset-y-0 min-w-6 rounded-full",
+                          row.mine ? "bg-highlight" : "bg-muted-foreground",
+                          // A single price is a dot, centred on its figure.
+                          row.fromK === row.toK && "-translate-x-1/2",
+                          row.openEnded &&
+                            "rounded-r-none [mask-image:linear-gradient(to_right,black_75%,transparent)]"
+                        )}
+                      />
                     </div>
                   </div>
-                  </Fragment>
                 ))}
+                <div className="relative h-4 text-xs text-muted-foreground" aria-hidden>
+                  {AXIS_TICKS_K.map((k, index) => (
+                    <span
+                      key={k}
+                      style={{ left: share(k) }}
+                      className={cn(
+                        "absolute top-0",
+                        index === AXIS_TICKS_K.length - 1
+                          ? "-translate-x-full"
+                          : index > 0 && "-translate-x-1/2"
+                      )}
+                    >
+                      {k === 0 ? "$0" : `$${k}K`}
+                    </span>
+                  ))}
+                </div>
               </div>
               <figcaption className="mt-8 max-w-[560px] text-xs leading-relaxed text-muted-foreground">
                 Sources:{" "}
@@ -364,8 +353,8 @@ export default function MvpDevelopmentPage() {
                     {index < sources.length - 1 ? "; " : ". "}
                   </span>
                 ))}
-                Freelance costs assume 200 hours each. A dashed bar shows how
-                far a published range runs. All figures in USD.
+                Freelance costs assume 200 hours each. My range is where most
+                of my MVPs land. All figures in USD.
               </figcaption>
             </figure>
           </div>
