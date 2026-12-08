@@ -24,6 +24,12 @@ type Frontmatter = {
    * public without one.
    */
   ogImage?: string;
+  /**
+   * An illustration shown beside the title, usually the one from the share
+   * image, so the page and its card look like the same thing. One file per
+   * colour scheme, with the size they were drawn at.
+   */
+  hero?: { light: string; dark: string; width: number; height: number };
 };
 
 export type Post = Frontmatter & {

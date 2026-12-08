@@ -1,7 +1,8 @@
 // Runs before every build. A public post that breaks one of these rules stops
 // the build here, so it can never go live that way:
 //
-// - It has its own share image, and the file is on disk.
+// - It has its own share image.
+// - Every image its frontmatter names is on disk.
 // - It has two or three highlights, each around bold text.
 //
 // This is a plain script rather than part of the app because the app can't
@@ -29,11 +30,14 @@ for (const file of posts) {
   const frontmatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
   if (field(frontmatter, "draft") === "true") continue;
 
-  const ogImage = field(frontmatter, "ogImage");
-  if (!ogImage) {
+  if (!field(frontmatter, "ogImage")) {
     problems.push(`${file} has no ogImage. A public post needs its own share image.`);
-  } else if (!fs.existsSync(path.join("public", ogImage))) {
-    problems.push(`${file} points at a share image that doesn't exist: ${ogImage}`);
+  }
+  // Every image the frontmatter names, share image and hero alike.
+  for (const [, image] of frontmatter.matchAll(/"(\/images\/[^"]+)"/g)) {
+    if (!fs.existsSync(path.join("public", image))) {
+      problems.push(`${file} points at an image that doesn't exist: ${image}`);
+    }
   }
 
   const highlights = source.match(/<Highlight>/g)?.length ?? 0;

@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { notFound } from "next/navigation";
 import { NewsletterSection } from "@/components/newsletter-section";
 import { Footer } from "@/components/footer";
+import { ThemedImage } from "@/components/themed-image";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/blog";
 
@@ -66,16 +67,33 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <main className="px-6 pt-16 pb-24 lg:px-16 lg:pt-20 lg:pb-32 2xl:px-40 3xl:px-80">
-        <article className="max-w-[680px]">
-          <Breadcrumb trail={[{ label: "Blog", href: "/blog" }]} />
-          <h1 className="mb-4 text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            {post.title}
-          </h1>
-          <p className="mb-12 text-sm text-muted-foreground">
-            {formatPostDate(post.date)}
-            {post.draft && " (draft, hidden in production)"}
-          </p>
-          <div className="text-lg">{post.content}</div>
+        {/* On a wide screen the hero sits in the empty space to the right of
+            the title. Below that it drops in between the date and the text. */}
+        <article className="xl:grid xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] xl:gap-x-16">
+          <header className="max-w-[680px]">
+            <Breadcrumb trail={[{ label: "Blog", href: "/blog" }]} />
+            <h1 className="mb-4 text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+              {post.title}
+            </h1>
+            <p className="mb-12 text-sm text-muted-foreground">
+              {formatPostDate(post.date)}
+              {post.draft && " (draft, hidden in production)"}
+            </p>
+          </header>
+          {post.hero && (
+            <div className="mb-12 max-w-[520px] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-8 xl:mb-0 xl:justify-self-end">
+              <ThemedImage
+                light={post.hero.light}
+                dark={post.hero.dark}
+                alt=""
+                width={post.hero.width}
+                height={post.hero.height}
+                priority
+                className="h-auto w-full"
+              />
+            </div>
+          )}
+          <div className="max-w-[680px] text-lg xl:col-start-1">{post.content}</div>
         </article>
       </main>
 
