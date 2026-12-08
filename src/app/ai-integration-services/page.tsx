@@ -16,17 +16,17 @@ import { CtaSection } from "@/components/cta-section";
 import { products } from "@/data/showcase";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 
-const PATH = "/ai-development-services";
+const PATH = "/ai-integration-services";
 const HEADLINE = "AI integration for product teams";
 const PRICE_FLOOR = "$15K";
 const PRICE_FLOOR_USD = 15000;
 const SPRINT_PRICE = "$4K";
 const DESCRIPTION =
-  "AI development services for products that already exist. I design and build the AI integration: web, iOS and Android. Fixed price from $15K USD.";
+  "AI integration services for products that already exist. I design and build the AI features: web, iOS and Android. Fixed price from $15K USD.";
 
-// The headline says it the way a person would. The title tag carries the
-// term people search for, which has far more volume behind it.
-const title = `AI development services for product teams • ${FULL_NAME}`;
+// The title tag carries the search term: "ai integration services" has
+// buyer intent and a low enough difficulty to win (Ahrefs, Dec 2026).
+const title = `AI integration services for product teams • ${FULL_NAME}`;
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -131,7 +131,7 @@ const structuredData = {
       "@type": "Service",
       "@id": `${SITE_URL}${PATH}#service`,
       name: HEADLINE,
-      serviceType: "AI development services",
+      serviceType: "AI integration services",
       alternateName: "AI integration services",
       description: DESCRIPTION,
       url: `${SITE_URL}${PATH}`,

@@ -281,7 +281,7 @@ export default function MvpDevelopmentPage() {
                   It does not tell you which screens to cut, where users will
                   get stuck, or when the brief itself is the problem.{" "}
                   <Link
-                    href="/ai-development-services#hard-part"
+                    href="/ai-integration-services#hard-part"
                     className="underline transition-colors hover:text-muted-foreground"
                   >
                     That judgment
@@ -432,7 +432,7 @@ export default function MvpDevelopmentPage() {
             Adding AI to a product you already have rather than building a new
             one?{" "}
             <Link
-              href="/ai-development-services"
+              href="/ai-integration-services"
               className="underline transition-colors hover:text-muted-foreground"
             >
               That is AI integration
