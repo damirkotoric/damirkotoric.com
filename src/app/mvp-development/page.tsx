@@ -42,7 +42,7 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
 });
 
-// Bar widths are a share of the largest figure on the chart ($50K).
+// Bar widths are a share of $50K, the full width of the chart.
 const costRows = [
   {
     label: "A product designer plus a senior engineer, 5 weeks",
@@ -51,6 +51,16 @@ const costRows = [
     bars: [
       { width: "28.8%", label: "Designer $14K", className: "bg-foreground text-background" },
       { width: "40%", label: "Engineer $20K", className: "bg-muted-foreground text-background" },
+    ],
+  },
+  {
+    label: "A development agency",
+    total: "$30K to $150K+",
+    // The range runs to three times the width of the chart, so the dashed
+    // part only says where it goes.
+    bars: [
+      { width: "60%", label: "From $30K", className: "bg-muted-foreground text-background" },
+      { width: "40%", label: "to $150K and up", className: "border border-dashed border-muted-foreground text-muted-foreground" },
     ],
   },
   {
@@ -79,6 +89,14 @@ const sources = [
   {
     label: "YunoJuno 2026 rates report, product designer at $72 an hour",
     href: "https://www.yunojuno.com/freelance-rates/design",
+  },
+  {
+    label: "Litslink, agency-built MVPs at $30K to $150K and up",
+    href: "https://litslink.com/blog/mvp-development-explained-process-cost-and-timeline",
+  },
+  {
+    label: "Appinventiv, agency-led MVPs from about $40K",
+    href: "https://appinventiv.com/blog/how-much-does-it-cost-to-build-an-mvp/",
   },
   {
     label: "HatchWorks, rebuilds at $5K to $30K",
@@ -251,9 +269,10 @@ export default function MvpDevelopmentPage() {
                 </h3>
                 <p className="leading-relaxed text-pretty">
                   A product designer and a senior engineer for the same five
-                  weeks cost about $34K at published contractor rates. Many
-                  teams hire five specialists. You get all of it in one
-                  person, so the design and the code never drift apart.
+                  weeks cost about $34K at published contractor rates.
+                  Agencies publish MVP prices from $30K to over $150K. You get
+                  all of it in one person, so the design and the code never
+                  drift apart.
                 </p>
               </div>
               <div>
@@ -333,7 +352,8 @@ export default function MvpDevelopmentPage() {
                     {index < sources.length - 1 ? "; " : ". "}
                   </span>
                 ))}
-                Freelance costs assume 200 hours each. All figures in USD.
+                Freelance costs assume 200 hours each. The agency bar is cut
+                off at $50K. All figures in USD.
               </figcaption>
             </figure>
           </div>
