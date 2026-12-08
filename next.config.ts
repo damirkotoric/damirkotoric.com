@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/portfolio/twipsum",
+        destination: "/portfolio",
+        permanent: true,
+      },
+      {
         source: "/mvp",
         destination: "/mvp-development",
         permanent: true,

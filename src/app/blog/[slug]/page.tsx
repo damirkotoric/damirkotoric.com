@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CtaSection } from "@/components/cta-section";
+import { NewsletterSection } from "@/components/newsletter-section";
 import { Footer } from "@/components/footer";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/blog";
@@ -85,7 +85,7 @@ export default async function BlogPostPage({ params }: Props) {
         </article>
       </main>
 
-      <CtaSection />
+      <NewsletterSection />
 
       <Footer />
     </>
