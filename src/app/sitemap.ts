@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/ai-development-services`,
+      url: `${SITE_URL}/ai-integration-services`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
