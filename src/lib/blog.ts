@@ -35,7 +35,12 @@ export type Post = Frontmatter & {
 const showDrafts =
   process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview";
 
-/** Stops the build if a public post has no share image of its own. */
+/**
+ * Stops the build if a public post has no share image of its own. Whether the
+ * file is really on disk is checked by scripts/check-share-images.mjs, which
+ * runs before the build: reading /public from here would make Next pack the
+ * whole folder into every function that reads posts.
+ */
 function assertShareImage(slug: string, ogImage: string | undefined) {
   if (!ogImage) {
     throw new Error(

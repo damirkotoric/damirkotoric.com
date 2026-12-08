@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npx tsx scripts/generate-image-dimensions.ts --watch & next dev",
     "prebuild": "npx tsx scripts/generate-image-dimensions.ts",
-    "build": "next build",
+    "build": "node scripts/check-share-images.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "gen:images": "npx tsx scripts/generate-image-dimensions.ts",

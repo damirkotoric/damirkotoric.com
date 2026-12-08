@@ -6,19 +6,13 @@ import { NewsletterSection } from "@/components/newsletter-section";
 import { Footer } from "@/components/footer";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/blog";
-import { assertShareImageExists } from "@/lib/blog-share-image";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-// Every post is built ahead. An unknown slug is a 404, never a page rendered
-// on demand.
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   const posts = await getAllPosts();
-  posts.forEach(assertShareImageExists);
   return posts.map((post) => ({ slug: post.slug }));
 }
 
