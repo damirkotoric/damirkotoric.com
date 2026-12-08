@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
@@ -42,55 +41,59 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
 });
 
-// A range plot: one price axis, and each option drawn from its lowest
-// published price to its highest, in thousands of dollars. The axis stops at
-// $50K, where the differences between the options are; a range that goes
-// further runs off the edge.
-const CHART_MAX_K = 50;
-const AXIS_TICKS_K = [0, 10, 20, 30, 40, 50];
-const share = (k: number) => `${(k / CHART_MAX_K) * 100}%`;
-
-const priceRows = [
-  {
-    label: "A product designer ($14K) plus a senior engineer ($20K), 5 weeks",
-    total: "$34K",
-    fromK: 34,
-    toK: 34,
-  },
-  {
-    label: "A development agency",
-    total: "$30K to $150K+",
-    fromK: 30,
-    toK: CHART_MAX_K,
-    // The published range goes to $150K and up, so the bar fades out at the
-    // edge of the axis.
-    openEnded: true,
-  },
-  {
-    label: "Me, one product engineer who also designs",
-    total: `${PRICE_FLOOR} to $30K`,
-    fromK: PRICE_FLOOR_USD / 1000,
-    toK: 30,
-    mine: true,
-  },
+// The argument for one person: every pair of people on a build is a line
+// of communication that has to be kept in sync, and the pairs grow much
+// faster than the headcount.
+const teams = [
+  // DECODE's published example of an MVP team: product manager, designer,
+  // solution architect, two engineers, QA.
+  { label: "An agency team of six", people: 6 },
+  { label: "A designer plus an engineer", people: 2 },
+  { label: "Me, doing both", people: 1, mine: true },
 ];
+
+/** Where each person sits in the diagram: alone in the middle, or on a ring. */
+function seats(people: number) {
+  if (people === 1) return [{ x: 60, y: 60 }];
+  return Array.from({ length: people }, (_, i) => {
+    const angle = (i / people) * 2 * Math.PI - (people === 2 ? 0 : Math.PI / 2);
+    return { x: 60 + 42 * Math.cos(angle), y: 60 + 42 * Math.sin(angle) };
+  });
+}
+
+function TeamDiagram({ people, mine }: { people: number; mine?: boolean }) {
+  const points = seats(people);
+  const pairs = points.flatMap((from, i) => points.slice(i + 1).map((to) => ({ from, to })));
+  return (
+    <svg viewBox="0 0 120 120" className="w-full max-w-[220px]" aria-hidden>
+      {pairs.map(({ from, to }) => (
+        <line
+          key={`${from.x},${from.y},${to.x},${to.y}`}
+          x1={from.x}
+          y1={from.y}
+          x2={to.x}
+          y2={to.y}
+          className="stroke-muted-foreground"
+          strokeWidth="1"
+        />
+      ))}
+      {points.map((point) => (
+        <circle
+          key={`${point.x},${point.y}`}
+          cx={point.x}
+          cy={point.y}
+          r={mine ? 12 : 8}
+          className={mine ? "fill-highlight" : "fill-foreground"}
+        />
+      ))}
+    </svg>
+  );
+}
 
 const sources = [
   {
-    label: "YunoJuno 2026 rates report, senior software engineer at $100 an hour",
-    href: "https://www.yunojuno.com/freelancer-rates-report/software-engineering-contractor-rates",
-  },
-  {
-    label: "YunoJuno 2026 rates report, product designer at $72 an hour",
-    href: "https://www.yunojuno.com/freelance-rates/design",
-  },
-  {
-    label: "Litslink, agency-built MVPs at $30K to $150K and up",
-    href: "https://litslink.com/blog/mvp-development-explained-process-cost-and-timeline",
-  },
-  {
-    label: "Appinventiv, agency-led MVPs from about $40K",
-    href: "https://appinventiv.com/blog/how-much-does-it-cost-to-build-an-mvp/",
+    label: "DECODE, an agency's own MVP team of six",
+    href: "https://decode.agency/article/mvp-development-team-guide",
   },
   {
     label: "HatchWorks, rebuilds at $5K to $30K",
@@ -262,11 +265,10 @@ export default function MvpDevelopmentPage() {
                   You would otherwise hire at least two people
                 </h3>
                 <p className="leading-relaxed text-pretty">
-                  A product designer and a senior engineer for the same five
-                  weeks cost about $34K at published contractor rates.
-                  Agencies publish MVP prices from $30K to over $150K. You get
-                  all of it in one person, so the design and the code never
-                  drift apart.
+                  A product designer and a senior engineer at the least. One
+                  agency&apos;s published MVP team is six people. Every decision
+                  has to travel between them. You get all of it in one person,
+                  so the design and the code never drift apart.
                 </p>
               </div>
               <div>
@@ -301,45 +303,19 @@ export default function MvpDevelopmentPage() {
             </div>
 
             <figure className="self-center">
-              <div className="flex flex-col gap-10">
-                {priceRows.map((row) => (
-                  <div key={row.label}>
-                    <div className="mb-4 flex items-baseline justify-between gap-6">
-                      <span className="text-sm text-muted-foreground sm:text-base">{row.label}</span>
-                      <span className="shrink-0 text-xl font-bold tracking-tight sm:text-2xl">{row.total}</span>
-                    </div>
-                    <div className="relative h-6">
-                      <div className="absolute inset-x-0 top-1/2 h-px bg-border" />
-                      <div
-                        style={{ left: share(row.fromK), width: share(row.toK - row.fromK) }}
-                        className={cn(
-                          "absolute inset-y-0 min-w-6 rounded-full",
-                          row.mine ? "bg-highlight" : "bg-muted-foreground",
-                          // A single price is a dot, centred on its figure.
-                          row.fromK === row.toK && "-translate-x-1/2",
-                          row.openEnded &&
-                            "rounded-r-none [mask-image:linear-gradient(to_right,black_75%,transparent)]"
-                        )}
-                      />
-                    </div>
+              <p className="mb-8 text-sm text-muted-foreground sm:text-base">
+                Lines of communication on a build
+              </p>
+              <div className="grid grid-cols-3 gap-6 sm:gap-10">
+                {teams.map((team) => (
+                  <div key={team.label}>
+                    <TeamDiagram people={team.people} mine={team.mine} />
+                    <p className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
+                      {(team.people * (team.people - 1)) / 2}
+                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground text-pretty">{team.label}</p>
                   </div>
                 ))}
-                <div className="relative h-4 text-xs text-muted-foreground" aria-hidden>
-                  {AXIS_TICKS_K.map((k, index) => (
-                    <span
-                      key={k}
-                      style={{ left: share(k) }}
-                      className={cn(
-                        "absolute top-0",
-                        index === AXIS_TICKS_K.length - 1
-                          ? "-translate-x-full"
-                          : index > 0 && "-translate-x-1/2"
-                      )}
-                    >
-                      {k === 0 ? "$0" : `$${k}K`}
-                    </span>
-                  ))}
-                </div>
               </div>
               <figcaption className="mt-8 max-w-[560px] text-xs leading-relaxed text-muted-foreground">
                 Sources:{" "}
@@ -356,9 +332,8 @@ export default function MvpDevelopmentPage() {
                     {index < sources.length - 1 ? "; " : ". "}
                   </span>
                 ))}
-                Freelance costs assume 200 hours each. My range is where most
-                of my MVPs land. The agency range continues past the edge of
-                the chart. All figures in USD.
+                A line is one pair of people who have to keep each other in
+                sync.
               </figcaption>
             </figure>
           </div>
