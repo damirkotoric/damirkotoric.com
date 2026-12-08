@@ -68,7 +68,7 @@ export function NewsletterSection() {
               }}
               placeholder="you@company.com"
               autoComplete="email"
-              className="h-12 w-full flex-1 rounded-md border border-input bg-background px-4 text-base outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
+              className="h-12 w-full flex-1 rounded-md border border-muted-foreground/50 bg-background px-4 text-base outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
             />
             <Button size="lg" type="submit" disabled={status === "loading"}>
               {status === "loading" ? "Subscribing…" : "Subscribe"}
