@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { pageMetadata } from "@/lib/page-metadata";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
 import { Testimonial } from "@/components/testimonial";
@@ -184,21 +184,7 @@ export default function AiDevelopmentServicesPage() {
         <section className={`${gutter} grid min-h-[88vh] grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 lg:py-24`}>
           <div className="max-w-[600px]">
             <HeroContent>
-              <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Link href="/" className="flex items-center gap-2 font-medium transition hover:text-foreground">
-                  <Avatar size="sm" className="border border-border dark:border-muted-foreground/60">
-                    <AvatarImage
-                      src="/images/damir-contact.jpg"
-                      alt=""
-                      className="object-cover"
-                    />
-                    {/* A plain surface until the photo loads, rather than initials. */}
-                    <AvatarFallback />
-                  </Avatar>
-                  {FULL_NAME}
-                </Link>
-                <span className="opacity-50">/</span>
-              </nav>
+              <Breadcrumb className="mb-6" />
               <h1 className="mb-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
                 {HEADLINE}
               </h1>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { FULL_NAME } from "@/data/socials";
 import Link from "next/link";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { Footer } from "@/components/footer";
 import { CtaSection } from "@/components/cta-section";
 import { ProjectCard } from "@/components/project-card";
@@ -62,12 +63,7 @@ export default function PortfolioPage() {
       <main>
         {/* Page header */}
         <header className="px-6 pt-16 pb-12 lg:px-16 lg:pt-20 lg:pb-16 2xl:px-40 3xl:px-80">
-          <nav className="mb-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Link href="/" className="transition hover:text-foreground">
-              Home
-            </Link>
-            <span className="opacity-50">/</span>
-          </nav>
+          <Breadcrumb />
           <h1 className="mb-2 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
             Selected Work
           </h1>
