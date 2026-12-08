@@ -34,15 +34,14 @@ export default async function BlogPage() {
         </header>
 
         <section className="px-6 pb-24 lg:px-16 lg:pb-32 2xl:px-40 3xl:px-80">
-          <ul className="max-w-4xl">
+          <ul className="max-w-4xl space-y-12 lg:space-y-16">
             {posts.map((post) => (
-              <li key={post.slug} className="border-t border-border py-8">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group block sm:flex sm:items-center sm:justify-between sm:gap-10"
-                >
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}`} className="group block sm:flex sm:items-start sm:gap-8">
                   {post.hero && (
-                    <div className="mb-6 max-w-[280px] sm:order-last sm:mb-0 sm:w-56 sm:shrink-0">
+                    // A square box whatever shape the illustration is, so every
+                    // post's text starts at the same place.
+                    <div className="mb-6 aspect-square w-full max-w-[280px] sm:mb-0 sm:w-48 sm:shrink-0">
                       <ThemedImage
                         light={post.hero.light}
                         dark={post.hero.dark}
@@ -50,7 +49,7 @@ export default async function BlogPage() {
                         width={post.hero.width}
                         height={post.hero.height}
                         sizes="280px"
-                        className="h-auto w-full"
+                        className="size-full object-contain object-top"
                       />
                     </div>
                   )}
