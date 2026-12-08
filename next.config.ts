@@ -1,12 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The newsletter routes read the posts at request time, and check each
-  // post's share image exists, so those files have to ship with the functions.
-  // Pages don't need this: they are built ahead.
+  // The newsletter routes read the posts at request time, so the files have to
+  // ship with those functions. Pages don't need this: they are built ahead.
   outputFileTracingIncludes: {
-    "/api/newsletter/send": ["./content/blog/**/*", "./public/images/blog/**/og.jpg"],
-    "/api/newsletter/preview/[slug]": ["./content/blog/**/*", "./public/images/blog/**/og.jpg"],
+    "/api/newsletter/**": ["./content/blog/**/*"],
   },
   images: {
     formats: ["image/avif", "image/webp"],

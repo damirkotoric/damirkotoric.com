@@ -47,9 +47,6 @@ function assertShareImage(slug: string, ogImage: string | undefined) {
       `Blog post "${slug}" uses the site-wide share image. It needs one of its own.`
     );
   }
-  if (!fs.existsSync(path.join(process.cwd(), "public", ogImage))) {
-    throw new Error(`Blog post "${slug}" points at a share image that doesn't exist: ${ogImage}`);
-  }
 }
 
 async function readPost(slug: string): Promise<Post | null> {
