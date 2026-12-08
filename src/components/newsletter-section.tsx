@@ -52,7 +52,7 @@ export function NewsletterSection() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col items-stretch gap-6 sm:flex-row sm:items-end"
+            className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
             noValidate
           >
             <label htmlFor="newsletter-email" className="sr-only">
@@ -68,7 +68,7 @@ export function NewsletterSection() {
               }}
               placeholder="you@company.com"
               autoComplete="email"
-              className="w-full flex-1 border-b-2 border-input bg-transparent pb-3 text-xl outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
+              className="h-12 w-full flex-1 rounded-md border border-input bg-background px-4 text-base outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
             />
             <Button size="lg" type="submit" disabled={status === "loading"}>
               {status === "loading" ? "Subscribing…" : "Subscribe"}
