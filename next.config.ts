@@ -15,13 +15,23 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/ai-development-services",
+        destination: "/ai-integration-services",
+        permanent: true,
+      },
+      {
         source: "/portfolio/twipsum",
         destination: "/portfolio",
         permanent: true,
       },
       {
-        source: "/ai-development-services",
-        destination: "/ai-integration-services",
+        source: "/contact",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/mobile-app-design",
+        destination: "/mvp-development",
         permanent: true,
       },
       {
