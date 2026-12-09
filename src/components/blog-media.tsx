@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { captionParts } from "@/lib/caption-links";
 import { cn } from "@/lib/utils";
 
 /**
@@ -16,7 +17,23 @@ function Caption({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
   return (
     <figcaption className="mt-5 max-w-[680px] text-sm font-medium text-muted-foreground">
-      {children}
+      {typeof children === "string"
+        ? captionParts(children).map((part, i) =>
+            typeof part === "string" ? (
+              part
+            ) : (
+              <a
+                key={i}
+                href={part.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline transition-colors hover:text-foreground"
+              >
+                {part.text}
+              </a>
+            ),
+          )
+        : children}
     </figcaption>
   );
 }
@@ -36,6 +53,11 @@ type ShotProps = {
   caption?: React.ReactNode;
   /** A screenshot of a whole screen reads better without a frame around it. */
   bare?: boolean;
+  /**
+   * Stay inside the text column. For a shot near the top of a post, where
+   * breaking out to the right would run into the hero.
+   */
+  column?: boolean;
 };
 
 /** A screenshot. Pass light and dark when the shot is of a themed interface. */
@@ -48,6 +70,7 @@ export function Shot({
   height,
   caption,
   bare,
+  column,
 }: ShotProps) {
   const w = Number(width);
   const h = Number(height);
@@ -57,7 +80,10 @@ export function Shot({
   );
   return (
     // Never shown larger than it was captured, or it goes soft.
-    <figure className={cn("my-10", BLEED)} style={{ maxWidth: w }}>
+    <figure
+      className={cn("my-10", column ? "w-full" : BLEED)}
+      style={{ maxWidth: w }}
+    >
       {light && dark ? (
         <>
           <Image

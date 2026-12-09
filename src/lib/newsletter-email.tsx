@@ -4,6 +4,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { SITE_URL } from "@/data/socials";
 import { formatPostDate, type Post } from "@/lib/blog";
+import { captionParts } from "@/lib/caption-links";
 
 /**
  * The email version of a post: its share image, the whole post, and a button
@@ -59,7 +60,19 @@ const shotFor = (emailImage: (src: string) => string) =>
         <img src={emailImage(file)} alt={alt} width={WIDTH} style={picture} />
         {caption ? (
           <p style={{ margin: "10px 0 0", fontSize: 14, lineHeight: 1.5 }}>
-            <em>{caption}</em>
+            <em>
+              {typeof caption === "string"
+                ? captionParts(caption).map((part, i) =>
+                    typeof part === "string" ? (
+                      part
+                    ) : (
+                      <a key={i} href={part.href}>
+                        {part.text}
+                      </a>
+                    ),
+                  )
+                : caption}
+            </em>
           </p>
         ) : null}
       </div>
