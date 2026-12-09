@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
-import { ThemedImage } from "@/components/themed-image";
+import { BlogHero } from "@/components/blog-hero";
 import { FULL_NAME } from "@/data/socials";
 import { formatPostDate, getAllPosts } from "@/lib/blog";
 
@@ -42,15 +42,7 @@ export default async function BlogPage() {
                     // A square box whatever shape the illustration is, so every
                     // post's text starts at the same place.
                     <div className="mb-6 aspect-square w-full max-w-[280px] sm:mb-0 sm:w-48 sm:shrink-0">
-                      <ThemedImage
-                        light={post.hero.light}
-                        dark={post.hero.dark}
-                        alt=""
-                        width={post.hero.width}
-                        height={post.hero.height}
-                        sizes="280px"
-                        className="size-full object-contain object-top"
-                      />
+                      <BlogHero hero={post.hero} sizes="280px" />
                     </div>
                   )}
                   <div>

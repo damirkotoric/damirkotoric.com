@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { notFound } from "next/navigation";
 import { NewsletterSection } from "@/components/newsletter-section";
 import { Footer } from "@/components/footer";
-import { ThemedImage } from "@/components/themed-image";
+import { BlogHero } from "@/components/blog-hero";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/blog";
 
@@ -82,15 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
           </header>
           {post.hero && (
             <div className="mb-12 max-w-[520px] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-8 xl:mb-0 xl:justify-self-end">
-              <ThemedImage
-                light={post.hero.light}
-                dark={post.hero.dark}
-                alt=""
-                width={post.hero.width}
-                height={post.hero.height}
-                priority
-                className="h-auto w-full"
-              />
+              <BlogHero hero={post.hero} priority />
             </div>
           )}
           <div className="max-w-[680px] text-lg xl:col-start-1">{post.content}</div>
