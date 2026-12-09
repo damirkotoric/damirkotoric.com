@@ -3,7 +3,7 @@
 //
 // - It has its own share image.
 // - Every image its frontmatter names is on disk.
-// - It has two to four highlights, each around bold text.
+// - It has two to five highlights, each around bold text.
 //
 // This is a plain script rather than part of the app because the app can't
 // look inside /public by a computed path without Next packing the whole
@@ -14,7 +14,7 @@ import path from "node:path";
 
 const BLOG_DIR = "content/blog";
 const MIN_HIGHLIGHTS = 2;
-const MAX_HIGHLIGHTS = 4;
+const MAX_HIGHLIGHTS = 5;
 
 /** The value of one `key: value` line in a post's frontmatter block. */
 function field(frontmatter, key) {
