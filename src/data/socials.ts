@@ -14,7 +14,12 @@ export const socials = {
   linkedIn: `https://www.linkedin.com/in/${HANDLE}/`,
   whatsApp: `https://wa.me/${HANDLE}`,
   telegram: `https://t.me/${HANDLE}`,
+  x: `https://x.com/${HANDLE}`,
+  gitHub: `https://github.com/${HANDLE}`,
 } as const;
+
+/** Public profiles, for schema sameAs, so search and AI tools tie them to this site. */
+export const PROFILES = [socials.linkedIn, socials.x, socials.gitHub];
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 
