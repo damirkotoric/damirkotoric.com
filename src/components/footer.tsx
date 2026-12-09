@@ -25,14 +25,20 @@ export function Footer() {
           <Link href="/blog" className="hover:text-foreground">
             Blog
           </Link>
-          <a
-            href={socials.linkedIn}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-foreground"
-          >
-            <span className="whitespace-nowrap">LinkedIn ↗</span>
-          </a>
+          {[
+            { href: socials.linkedIn, label: "LinkedIn" },
+            { href: socials.x, label: "X" },
+          ].map(({ href, label }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              <span className="whitespace-nowrap">{label} ↗</span>
+            </a>
+          ))}
         </div>
         <div className="flex items-center justify-between">
           <div>&copy; {new Date().getFullYear()} Damir Kotorić</div>
