@@ -26,10 +26,10 @@ import {
   EMAIL,
   FULL_NAME,
   PERSON_ID,
+  PROFILES,
   ROLE,
   SITE_DESCRIPTION,
   SITE_URL,
-  socials,
 } from "@/data/socials";
 
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ const structuredData = {
       description: SITE_DESCRIPTION,
       url: SITE_URL,
       image: `${SITE_URL}/images/og.jpg`,
-      sameAs: [socials.linkedIn],
+      sameAs: PROFILES,
     },
     {
       "@type": "WebSite",
@@ -67,7 +67,7 @@ const structuredData = {
       founder: { "@id": PERSON_ID },
       employee: { "@id": PERSON_ID },
       email: EMAIL,
-      sameAs: [socials.linkedIn],
+      sameAs: PROFILES,
       areaServed: "Worldwide",
       knowsAbout: [
         "Product design",
