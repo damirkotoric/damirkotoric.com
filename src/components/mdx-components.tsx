@@ -21,7 +21,7 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
 }
 
 /**
- * The marker-pen highlight from the home page, for a post's two to five
+ * The marker-pen highlight from the home page, for a post's two to six
  * takeaways: the lines worth remembering if nothing else is read.
  *
  * Always written around bold text, `**<Highlight>…</Highlight>**`, never on
