@@ -291,9 +291,10 @@ function FloatingPiece({
         }
       >
         <motion.div
-          // Rotated edges render jagged on iOS Safari unless the piece gets
-          // its own composited layer.
-          className="[backface-visibility:hidden] will-change-transform"
+          // iOS Safari doesn't smooth the edges of a tilted layer, so the
+          // layer gets a transparent 1px rim and the frame's edge sits inside
+          // it, where it is smoothed like any other drawn edge.
+          className="p-px [backface-visibility:hidden] will-change-transform"
           initial={{ rotate: piece.rotate }}
           // The slow bob runs on large screens only; small ones have the
           // scroll parallax, and fewer things moving at once scroll smoother.
@@ -453,17 +454,17 @@ const FADE_IN_PX = 40;
 const easeInOut = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 const fadeStop = (opacity: number, px: number) =>
   `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${Math.round(px)}px`;
-const EASED_FADE = `linear-gradient(to bottom, ${[
-  ...Array.from({ length: 6 }, (_, i) => fadeStop(0.7 * easeInOut(i / 6), (i / 6) * FADE_IN_PX)),
-  ...Array.from({ length: 13 }, (_, i) => fadeStop(0.7 + 0.3 * easeInOut(i / 12), FADE_IN_PX + (i / 12) * (FADE_PX - FADE_IN_PX))),
-].join(", ")})`;
-
-// In light mode a dark shirt under 70% white reads as a grey smudge, so a
-// second wash takes the panel close to solid by the end of the fade-in.
-const LIGHT_FADE = `linear-gradient(to bottom, ${[
-  ...Array.from({ length: 7 }, (_, i) => fadeStop(0.8 * easeInOut(i / 6), (i / 6) * FADE_IN_PX)),
-  fadeStop(1, FADE_PX),
-].join(", ")})`;
+const easedFade = (frost: number) =>
+  `linear-gradient(to bottom, ${[
+    ...Array.from({ length: 6 }, (_, i) => fadeStop(frost * easeInOut(i / 6), (i / 6) * FADE_IN_PX)),
+    ...Array.from({ length: 13 }, (_, i) =>
+      fadeStop(frost + (1 - frost) * easeInOut(i / 12), FADE_IN_PX + (i / 12) * (FADE_PX - FADE_IN_PX))
+    ),
+  ].join(", ")})`;
+// On light, a dark shirt under 70% of the page colour reads as a grey smudge,
+// so the light panel holds more of it; the blur still shows through.
+const DARK_FADE = easedFade(0.7);
+const LIGHT_FADE = easedFade(0.85);
 
 // Each layer blurs what is behind it and comes in a little lower than the one
 // before, so the blur deepens down the panel's edge. In px on a 390px stage;
@@ -495,8 +496,8 @@ function BottomBlur() {
           />
         );
       })}
-      <div className="absolute inset-0" style={{ backgroundImage: EASED_FADE }} />
       <div className="absolute inset-0 dark:hidden" style={{ backgroundImage: LIGHT_FADE }} />
+      <div className="absolute inset-0 hidden dark:block" style={{ backgroundImage: DARK_FADE }} />
     </div>
   );
 }
