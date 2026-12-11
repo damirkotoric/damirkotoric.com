@@ -235,6 +235,9 @@ function PieceFrame({ piece, ...state }: { piece: Piece } & PieceState) {
           // The bezel is the border; the screen shows the page colour until
           // the loop or still has loaded over it.
           "overflow-hidden rounded-[1.6em] border-[0.3em] border-foreground bg-background dark:border-muted",
+          // The grey bezel melts into the dark page, so it gets the same
+          // outer edge as the other frames.
+          "dark:outline dark:outline-1 dark:outline-muted-foreground/35",
           SHADOW
         )}
       >
@@ -288,6 +291,9 @@ function FloatingPiece({
         }
       >
         <motion.div
+          // Rotated edges render jagged on iOS Safari unless the piece gets
+          // its own composited layer.
+          className="[backface-visibility:hidden] will-change-transform"
           initial={{ rotate: piece.rotate }}
           // The slow bob runs on large screens only; small ones have the
           // scroll parallax, and fewer things moving at once scroll smoother.
@@ -452,6 +458,13 @@ const EASED_FADE = `linear-gradient(to bottom, ${[
   ...Array.from({ length: 13 }, (_, i) => fadeStop(0.7 + 0.3 * easeInOut(i / 12), FADE_IN_PX + (i / 12) * (FADE_PX - FADE_IN_PX))),
 ].join(", ")})`;
 
+// In light mode a dark shirt under 70% white reads as a grey smudge, so a
+// second wash takes the panel close to solid by the end of the fade-in.
+const LIGHT_FADE = `linear-gradient(to bottom, ${[
+  ...Array.from({ length: 7 }, (_, i) => fadeStop(0.8 * easeInOut(i / 6), (i / 6) * FADE_IN_PX)),
+  fadeStop(1, FADE_PX),
+].join(", ")})`;
+
 // Each layer blurs what is behind it and comes in a little lower than the one
 // before, so the blur deepens down the panel's edge. In px on a 390px stage;
 // a wider stage shows a larger bust, and the blur grows with it.
@@ -483,6 +496,7 @@ function BottomBlur() {
         );
       })}
       <div className="absolute inset-0" style={{ backgroundImage: EASED_FADE }} />
+      <div className="absolute inset-0 dark:hidden" style={{ backgroundImage: LIGHT_FADE }} />
     </div>
   );
 }

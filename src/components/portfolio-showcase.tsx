@@ -216,7 +216,9 @@ export function PortfolioShowcase({
   layout = "rows",
 }: PortfolioShowcaseProps) {
   return (
-    <section className={cn("overflow-x-clip pt-24 pb-24 lg:pb-32", className)}>
+    // Above the next section, so the last card's shadow falls over its
+    // background instead of being cut off by it.
+    <section className={cn("relative z-10 overflow-x-clip pt-24 pb-24 lg:pb-32", className)}>
       <div className="px-6 lg:px-16 2xl:px-40 3xl:px-80">
         {/* Section header */}
         <h2 className="mb-16 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
