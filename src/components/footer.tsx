@@ -1,6 +1,32 @@
 import Link from "next/link";
 import { ThemeSwitcher } from "./theme-switcher";
 import { socials } from "@/data/socials";
+import { cn } from "@/lib/utils";
+
+// LinkedIn and X sit at the end of the links on phones and desktops. On a
+// tablet (700px up to lg) the links fill the row and X would wrap on its own,
+// so there the pair moves to the copyright line. Below 700px the six links no
+// longer fit on one row themselves.
+function SocialLinks({ className }: { className?: string }) {
+  return (
+    <div className={cn("gap-6", className)}>
+      {[
+        { href: socials.linkedIn, label: "LinkedIn" },
+        { href: socials.x, label: "X" },
+      ].map(({ href, label }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="whitespace-nowrap hover:text-foreground"
+        >
+          {label} ↗
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export function Footer() {
   return (
@@ -25,28 +51,12 @@ export function Footer() {
           <Link href="/blog" className="hover:text-foreground">
             Blog
           </Link>
+          <SocialLinks className="flex min-[700px]:max-lg:hidden" />
         </div>
         <div className="flex items-center justify-between gap-6">
-          {/* The socials sit with the copyright line, where the two of them
-              stay together: on a narrow screen they drop below it as a pair. */}
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <div className="flex gap-6">
             <div>&copy; {new Date().getFullYear()} Damir Kotorić</div>
-            <div className="flex gap-6">
-              {[
-                { href: socials.linkedIn, label: "LinkedIn" },
-                { href: socials.x, label: "X" },
-              ].map(({ href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="whitespace-nowrap hover:text-foreground"
-                >
-                  {label} ↗
-                </a>
-              ))}
-            </div>
+            <SocialLinks className="hidden min-[700px]:max-lg:flex" />
           </div>
           <ThemeSwitcher />
         </div>
