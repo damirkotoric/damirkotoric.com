@@ -13,6 +13,7 @@ import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
 import { CtaSection } from "@/components/cta-section";
+import { ProcessSteps } from "@/components/process-steps";
 import { products } from "@/data/showcase";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 
@@ -210,7 +211,7 @@ export default function AiDevelopmentServicesPage() {
         </section>
 
         {/* The argument */}
-        <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
+        <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-32`}>
           <h2 className={sectionLabel}>The hard part</h2>
           {/* On phones the replay comes straight after the intro, so the
               points are not a wall of text with no picture. On large screens
@@ -245,7 +246,7 @@ export default function AiDevelopmentServicesPage() {
         </section>
 
         {/* Proof */}
-        <section className={`${gutter} py-24 lg:py-40`}>
+        <section className={`${gutter} py-24 lg:py-32`}>
           <h2 className={sectionLabel}>Track record</h2>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
             {outcomes.map((outcome) => (
@@ -274,37 +275,32 @@ export default function AiDevelopmentServicesPage() {
           title="AI products I designed and built"
           items={aiProducts}
           isPersonalProject
+          layout="grid"
           className="pb-24 lg:pb-32"
         />
 
         {/* How it runs */}
-        <section className={`${gutter} pb-24 lg:pb-40`}>
+        <section className={`${gutter} pb-24 lg:pb-32`}>
           <h2 className={sectionLabel}>How a project runs</h2>
-          <ol className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-            {steps.map((step) => (
-              <li key={step.name}>
-                <div className="mb-2 flex flex-wrap items-baseline gap-x-4">
-                  <h3 className="text-2xl font-bold tracking-tight">{step.name}</h3>
-                  <span className="text-2xl font-bold tracking-tight text-muted-foreground">
-                    {step.price}
-                  </span>
-                </div>
-                <p className="mb-3 text-sm font-semibold text-muted-foreground">{step.duration}</p>
-                <p className="max-w-[520px] leading-relaxed text-pretty">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-12 max-w-[560px] leading-relaxed text-pretty">
-            Building a new product rather than adding to one?{" "}
-            <Link href="/mvp-development" className="underline transition-colors hover:text-muted-foreground">
-              That is MVP development
-            </Link>
-            .
-          </p>
+          <ProcessSteps
+            steps={steps}
+            notes={[
+              <>
+                Building a new product rather than adding to one?{" "}
+                <Link
+                  href="/mvp-development"
+                  className="text-foreground underline transition-colors hover:text-muted-foreground"
+                >
+                  That is MVP development
+                </Link>
+                .
+              </>,
+            ]}
+          />
         </section>
 
         {/* Testimonials */}
-        <section className={`${gutter} pb-24 lg:pb-40`}>
+        <section className={`${gutter} pb-24 lg:pb-32`}>
           <h2 className={sectionLabel}>What people say</h2>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
             {pageTestimonials.map((t, i) => (
@@ -323,30 +319,32 @@ export default function AiDevelopmentServicesPage() {
         </section>
 
         {/* Questions */}
-        <section className={`${gutter} pb-24 lg:pb-40`}>
-          <h2 className={sectionLabel}>Questions</h2>
-          <dl className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-2">
-            {faqs.map((faq) => (
-              <div key={faq.question} className="max-w-[520px]">
-                <dt className="mb-2 text-xl font-bold tracking-tight">{faq.question}</dt>
-                <dd className="leading-relaxed text-pretty text-muted-foreground">
-                  {faq.answer}
-                  {faq.action && (
-                    <>
-                      {" "}
-                      <Link
-                        href={faq.action.href}
-                        className="text-foreground underline transition-colors hover:text-muted-foreground"
-                      >
-                        {faq.action.label}
-                      </Link>
-                      .
-                    </>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <section className={`${gutter} pb-24 lg:pb-32`}>
+          <div className="grid grid-cols-1 lg:grid-cols-[33%_2fr] lg:gap-8 2xl:gap-24 3xl:gap-32">
+            <h2 className={sectionLabel}>Questions</h2>
+            <dl className="grid grid-cols-1 gap-y-10">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="max-w-[640px]">
+                  <dt className="mb-2 text-xl font-bold tracking-tight">{faq.question}</dt>
+                  <dd className="leading-relaxed text-pretty text-muted-foreground">
+                    {faq.answer}
+                    {faq.action && (
+                      <>
+                        {" "}
+                        <Link
+                          href={faq.action.href}
+                          className="text-foreground underline transition-colors hover:text-muted-foreground"
+                        >
+                          {faq.action.label}
+                        </Link>
+                        .
+                      </>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
       </main>
 
