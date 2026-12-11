@@ -384,7 +384,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           compact && "hero-fade",
           // The large scene keeps its shape inside whatever room the column
           // has; the small one is the stage itself.
-          compact ? "inset-x-0 top-0 aspect-[6/5]" : "bottom-0 right-0 aspect-[5/4] w-[min(100cqw,125cqh)]",
+          compact ? "inset-x-0 top-0 aspect-[6/5]" : "hero-scene bottom-0 aspect-[5/4]",
           sceneClassName
         )}
       >
@@ -409,7 +409,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           className={cn(
             // Fades in on load. On large screens it waits a second for the
             // copy beside it; on small ones it leads and the copy follows.
-            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out motion-reduce:animate-none md:delay-1000",
+            // No transitions: the fade's duration and delay would otherwise also
+            // apply to its size, which then lags behind a resized window.
+            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none md:delay-1000",
             // On a large screen the bust stands on the hero's bottom edge. On
             // a small one the head stays where it was but the bust is drawn
             // larger, so more of it shows before it blurs and fades into the

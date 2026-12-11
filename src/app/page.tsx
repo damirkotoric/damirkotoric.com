@@ -105,7 +105,7 @@ export default function HomePage() {
       {/* Section 1: Hero + Logo Reel */}
       <section className="min-h-screen grid grid-rows-[1fr_auto]">
         <div className="h-full overflow-hidden">
-          <ScrollLinkedProvider className="h-full px-6 lg:px-16 2xl:px-40 3xl:px-80">
+          <ScrollLinkedProvider className="h-full px-(--hero-pad) [--hero-pad:--spacing(6)] lg:[--hero-pad:--spacing(16)] 2xl:[--hero-pad:--spacing(40)] 3xl:[--hero-pad:--spacing(80)]">
             <ScrollLinkedContent className="h-full justify-center max-w-(--hero-copy-max) max-md:mx-auto max-md:w-full md:max-lg:max-w-[440px]">
               <ScrollSection id="intro">
                 <div className="pb-12 pt-2 md:py-24">
@@ -183,7 +183,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 4: Testimonials */}
-      <section className="px-6 py-48 lg:py-64 lg:px-16 2xl:px-40 3xl:px-80">
+      <section className="px-6 py-24 lg:py-32 lg:px-16 2xl:px-40 3xl:px-80">
         <h2 className="mb-10 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Testimonials
         </h2>

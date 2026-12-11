@@ -241,7 +241,7 @@ svg.rough-annotation {
 :root {
   /* The hero copy's column. The small stage is that wide plus the page padding
      it runs past, so on a wide phone held sideways it stops growing with it. */
-  --hero-copy-max: 36.25rem;
+  --hero-copy-max: 580px;
   --hero-stage-w: min(100vw, calc(var(--hero-copy-max) + 3rem));
   /* Where the frosted panel under the small scene starts: the bottom of the
      portrait square (top 6.5% of a 5:6 scene, 97% wide), where the extended
@@ -255,6 +255,30 @@ svg.rough-annotation {
     calc(var(--hero-stage-w) * 5 / 6 + 220px),
     calc(var(--hero-panel-top) + 146px)
   );
+}
+
+/*
+ * Large hero (HeroStage): the scene of floating pieces fills the stage's
+ * column. The bust grows with the stage's height, so on a tall window with a
+ * narrow column it would outgrow the scene and cover the pieces around it.
+ * There the scene grows with it instead, into the page padding on its right
+ * (--hero-pad), stopping 3rem short of the window's edge.
+ */
+@layer components {
+  .hero-scene {
+    --scene-w: min(
+      125cqh,
+      max(
+        100cqw,
+        min(
+          calc(100cqw + max(0px, var(--hero-pad, 0px) - 3rem)),
+          calc((61cqh + 195px) / 0.92)
+        )
+      )
+    );
+    width: var(--scene-w);
+    right: min(0px, calc(100cqw - var(--scene-w)));
+  }
 }
 
 @keyframes hero-sink-back {

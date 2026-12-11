@@ -15,6 +15,7 @@ import { InlineHighlight } from "@/components/ui/highlighter";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
 import { CtaSection } from "@/components/cta-section";
+import { ProcessSteps } from "@/components/process-steps";
 import { products } from "@/data/showcase";
 import { ProcessMontage } from "./process-montage";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
@@ -218,7 +219,7 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* What it costs: the cost comparison */}
-        <section id="why" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-40`}>
+        <section id="why" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-32`}>
           <h2 className={sectionLabel}>What it costs</h2>
           <div className="mb-16 max-w-[640px] lg:mb-24">
             <p className="text-lg font-semibold text-muted-foreground sm:text-xl">
@@ -345,7 +346,7 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* Proof */}
-        <section className={`${gutter} py-24 lg:py-40`}>
+        <section className={`${gutter} py-24 lg:py-32`}>
           <h2 className={sectionLabel}>Track record</h2>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             {outcomes.map((outcome) => (
@@ -391,9 +392,10 @@ export default function MvpDevelopmentPage() {
           title="Products I designed and built"
           items={products}
           isPersonalProject
+          layout="grid"
           className="pb-24 lg:pb-32"
         />
-        <section className={`${gutter} pb-24 lg:pb-40`}>
+        <section className={`${gutter} pb-24 lg:pb-32`}>
           <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-dashed border-muted-foreground lg:grid-cols-2">
             <div className="p-8 lg:p-12">
               <p className="mb-3 text-sm font-semibold text-muted-foreground">
@@ -409,41 +411,29 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* How it runs */}
-        <section className={`${gutter} bg-muted py-24 lg:py-40`}>
+        <section className={`${gutter} bg-muted py-24 lg:py-32`}>
           <h2 className={sectionLabel}>How it runs</h2>
-          <ol className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-            {steps.map((step, index) => (
-              <li key={step.name} className="border-t-2 border-foreground pt-6">
-                <div className="mb-4 flex items-baseline justify-between gap-6">
-                  <h3 className="text-2xl font-bold tracking-tight lg:text-3xl">
-                    <span className="mr-3 text-muted-foreground">{index + 1}</span>
-                    {step.name}
-                  </h3>
-                  <span className="shrink-0 text-2xl font-bold tracking-tight lg:text-3xl">{step.price}</span>
-                </div>
-                <p className="mb-3 text-sm font-semibold text-muted-foreground">{step.duration}</p>
-                <p className="max-w-[520px] leading-relaxed text-pretty">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-12 max-w-[560px] leading-relaxed text-pretty">
-            {PRICE_TERMS} No hourly meter running in the background.
-          </p>
-          <p className="mt-4 max-w-[560px] leading-relaxed text-pretty">
-            Adding AI to a product you already have rather than building a new
-            one?{" "}
-            <Link
-              href="/ai-integration-services"
-              className="underline transition-colors hover:text-muted-foreground"
-            >
-              That is AI integration
-            </Link>
-            .
-          </p>
+          <ProcessSteps
+            steps={steps}
+            notes={[
+              `${PRICE_TERMS} No hourly meter running in the background.`,
+              <>
+                Adding AI to a product you already have rather than building a
+                new one?{" "}
+                <Link
+                  href="/ai-integration-services"
+                  className="text-foreground underline transition-colors hover:text-muted-foreground"
+                >
+                  That is AI integration
+                </Link>
+                .
+              </>,
+            ]}
+          />
         </section>
 
         {/* Founders */}
-        <section className={`${gutter} py-24 lg:py-40`}>
+        <section className={`${gutter} py-24 lg:py-32`}>
           <h2 className={sectionLabel}>What founders say</h2>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
             {pageTestimonials.map((t, i) => (
@@ -462,16 +452,18 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* Questions */}
-        <section className={`${gutter} pb-24 lg:pb-40`}>
-          <h2 className={sectionLabel}>Questions</h2>
-          <dl className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-2">
-            {faqs.map((faq) => (
-              <div key={faq.question} className="max-w-[520px]">
-                <dt className="mb-2 text-xl font-bold tracking-tight">{faq.question}</dt>
-                <dd className="leading-relaxed text-pretty text-muted-foreground">{faq.answer}</dd>
-              </div>
-            ))}
-          </dl>
+        <section className={`${gutter} pb-24 lg:pb-32`}>
+          <div className="grid grid-cols-1 lg:grid-cols-[33%_2fr] lg:gap-8 2xl:gap-24 3xl:gap-32">
+            <h2 className={sectionLabel}>Questions</h2>
+            <dl className="grid grid-cols-1 gap-y-10">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="max-w-[640px]">
+                  <dt className="mb-2 text-xl font-bold tracking-tight">{faq.question}</dt>
+                  <dd className="leading-relaxed text-pretty text-muted-foreground">{faq.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
       </main>
 

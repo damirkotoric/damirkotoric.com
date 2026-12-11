@@ -83,7 +83,38 @@ type PortfolioShowcaseProps = {
   items: PortfolioItem[];
   className?: string;
   isPersonalProject?: boolean;
+  /** Rows: one large cover per item. Grid: small covers side by side. */
+  layout?: "rows" | "grid";
 };
+
+const gridColumns: Record<number, string> = {
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
+};
+
+function PortfolioGridItem({ item, isPersonalProject }: { item: PortfolioItem; isPersonalProject?: boolean }) {
+  const itemTitle = item.title || item.name || "";
+
+  return (
+    <article>
+      <div className="mb-5 overflow-hidden rounded-lg border border-border shadow-lg">
+        {item.customBg}
+      </div>
+      <h3 className="mb-1 text-xl font-bold leading-tight tracking-tight">{itemTitle}</h3>
+      <p className="mb-3 text-pretty text-muted-foreground">{item.description}</p>
+      {isPersonalProject ? (
+        <Button variant="outline" size="sm" trailingIcon={<ArrowUpRight />} asChild>
+          <Link href={item.href} target="_blank" rel="noopener noreferrer">Visit site</Link>
+        </Button>
+      ) : (
+        <Button variant="outline" size="sm" asChild>
+          <Link href={item.href}>View project</Link>
+        </Button>
+      )}
+    </article>
+  );
+}
 
 function PortfolioShowcaseItem({ item, isPersonalProject }: { item: PortfolioItem; isPersonalProject?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -182,9 +213,10 @@ export function PortfolioShowcase({
   items,
   className,
   isPersonalProject,
+  layout = "rows",
 }: PortfolioShowcaseProps) {
   return (
-    <section className={cn("overflow-x-clip pt-24 pb-48 lg:pb-60", className)}>
+    <section className={cn("overflow-x-clip pt-24 pb-24 lg:pb-32", className)}>
       <div className="px-6 lg:px-16 2xl:px-40 3xl:px-80">
         {/* Section header */}
         <h2 className="mb-16 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
@@ -192,11 +224,19 @@ export function PortfolioShowcase({
         </h2>
 
         {/* Portfolio items */}
-        <div className="flex flex-col gap-32 lg:gap-48">
-          {items.map((item) => (
-            <PortfolioShowcaseItem key={item.id} item={item} isPersonalProject={isPersonalProject} />
-          ))}
-        </div>
+        {layout === "grid" ? (
+          <div className={cn("grid grid-cols-1 gap-x-8 gap-y-12", gridColumns[items.length])}>
+            {items.map((item) => (
+              <PortfolioGridItem key={item.id} item={item} isPersonalProject={isPersonalProject} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-32 lg:gap-48">
+            {items.map((item) => (
+              <PortfolioShowcaseItem key={item.id} item={item} isPersonalProject={isPersonalProject} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
