@@ -106,15 +106,15 @@ export default function HomePage() {
       <section className="min-h-screen grid grid-rows-[1fr_auto]">
         <div className="h-full overflow-hidden">
           <ScrollLinkedProvider className="h-full px-6 lg:px-16 2xl:px-40 3xl:px-80">
-            <ScrollLinkedContent className="h-full justify-center max-w-[580px]">
+            <ScrollLinkedContent className="h-full justify-center max-w-(--hero-copy-max) max-md:mx-auto max-md:w-full md:max-lg:max-w-[440px]">
               <ScrollSection id="intro">
-                <div className="pb-12 pt-2 lg:py-24">
+                <div className="pb-12 pt-2 md:py-24">
                   {/* On small screens the portrait leads and the copy follows. */}
-                  <HeroStage variant="mobile" className="-mb-[116px] lg:hidden" />
+                  <HeroStage variant="mobile" className="-mb-[116px] md:hidden" />
                   {/* Above the stage, whose faded bottom it overlaps on small screens.
                       There the copy also waits for the portrait and pieces to come
                       in first, so the eye goes down the page once. */}
-                  <div className="relative z-40 max-lg:[--hero-copy-delay:1.2s] max-lg:[--hero-copy-from-opacity:0]">
+                  <div className="relative z-40 max-md:[--hero-copy-delay:1.2s] max-md:[--hero-copy-from-opacity:0]">
                     <HeroContent>
                       <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                         €35M conversion boost at Booking.com
@@ -125,7 +125,7 @@ export default function HomePage() {
                       <p className="relative mb-3 text-[23px] font-semibold text-muted-foreground sm:text-[28px]">
                         <Highlighter color="var(--highlight)" delay={400} smallScreenDelay={1700} isView className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
                       </p>
-                      <p className="mb-6 leading-relaxed text-pretty">
+                      <p className="mb-6 leading-relaxed text-pretty lg:max-xl:max-w-[480px]">
                         I partner with funded startups and product teams on the{" "}
                         <span className="whitespace-nowrap">end-to-end</span> design and
                         development of{" "}
@@ -146,7 +146,7 @@ export default function HomePage() {
               </ScrollSection>
             </ScrollLinkedContent>
 
-            <ScrollLinkedMedia className="h-full hidden lg:flex items-center">
+            <ScrollLinkedMedia className="h-full hidden md:flex items-center">
               <ScrollMediaItem sectionId="intro" className="h-full w-full">
                 <HeroStage />
               </ScrollMediaItem>

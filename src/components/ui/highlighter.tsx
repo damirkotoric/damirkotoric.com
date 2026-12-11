@@ -28,7 +28,7 @@ interface HighlighterProps {
   multiline?: boolean
   isView?: boolean
   delay?: number
-  /** Delay below the lg breakpoint, where the copy may come in later. Defaults to `delay`. */
+  /** Delay below the md breakpoint, where the copy may come in later. Defaults to `delay`. */
   smallScreenDelay?: number
   activeClassName?: string
   /**
@@ -135,7 +135,7 @@ export function Highlighter({
       }
 
       const wait =
-        smallScreenDelay !== undefined && window.matchMedia("(width < 64rem)").matches
+        smallScreenDelay !== undefined && window.matchMedia("(width < 48rem)").matches
           ? smallScreenDelay
           : delay
       if (wait > 0) {

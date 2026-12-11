@@ -239,23 +239,37 @@ svg.rough-annotation {
  * that is unsupported, or motion is reduced, the scene simply scrolls.
  */
 :root {
-  /* The small stage: its 6:5 scene plus 220px of bust that blurs into the copy. */
-  --hero-stage-h: calc(100vw * 5 / 6 + 220px);
+  /* The hero copy's column. The small stage is that wide plus the page padding
+     it runs past, so on a wide phone held sideways it stops growing with it. */
+  --hero-copy-max: 36.25rem;
+  --hero-stage-w: min(100vw, calc(var(--hero-copy-max) + 3rem));
+  /* Where the frosted panel under the small scene starts: the bottom of the
+     portrait square (top 6.5% of a 5:6 scene, 97% wide), where the extended
+     bust begins. */
+  --hero-panel-top: calc(var(--hero-stage-w) * 1.0242);
+  /* The small stage: its 6:5 scene plus 220px of bust that blurs into the copy.
+     The copy overlaps the stage by a fixed amount, so on a wider stage, where
+     the bust reaches further down, the stage grows to keep 146px of panel
+     under the copy's first line. */
+  --hero-stage-h: max(
+    calc(var(--hero-stage-w) * 5 / 6 + 220px),
+    calc(var(--hero-panel-top) + 146px)
+  );
 }
 
 @keyframes hero-sink-back {
   to {
-    translate: 0 60vw;
+    translate: 0 calc(var(--hero-stage-w) * 0.6);
   }
 }
 @keyframes hero-sink-front {
   to {
-    translate: 0 50vw;
+    translate: 0 calc(var(--hero-stage-w) * 0.5);
   }
 }
 @keyframes hero-sink-portrait {
   to {
-    translate: 0 30vw;
+    translate: 0 calc(var(--hero-stage-w) * 0.3);
   }
 }
 @keyframes hero-fade-out {
