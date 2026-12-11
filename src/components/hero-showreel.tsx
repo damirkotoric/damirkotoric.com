@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useHydrated } from "@/hooks/use-hydrated";
 
@@ -34,8 +34,8 @@ type HeroShowreelProps = {
 
 /**
  * A contained, silent, endlessly looping reel — by default the montage of
- * shipped product UI. Pauses only when the tab is backgrounded; falls back
- * to the poster frame when the visitor prefers reduced motion.
+ * shipped product UI. Plays while it is on or near the screen; falls back to
+ * the poster frame when the visitor prefers reduced motion.
  */
 export function HeroShowreel({
   className,
@@ -49,31 +49,36 @@ export function HeroShowreel({
   const hydrated = useHydrated();
   const reduceMotion = useReducedMotion();
   const prefersReducedMotion = hydrated && reduceMotion;
+  const inView = useInView(containerRef, { margin: "25% 0px" });
 
-  // The reel loops for as long as the page is open. It pauses only when the
-  // tab is in the background — scrolling past it does not stop it, so it is
-  // always mid-loop when it comes back into view.
+  // The reel plays while it is on or near the screen and the tab is in front,
+  // and picks up where it paused. A page can hold many loops, and a phone or
+  // tablet will not run them all at once: a reel that asked to play once, on
+  // load, could be refused and then sit on its poster for good. Asking each
+  // time it comes into view, and again once it can play, gets it going.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || prefersReducedMotion) return;
 
     const sync = () => {
-      if (document.hidden) {
-        video.pause();
-      } else {
+      if (inView && !document.hidden) {
         video.play().catch(() => {});
+      } else {
+        video.pause();
       }
     };
 
     sync();
+    video.addEventListener("canplay", sync);
     // Some browsers drop out of a loop after a stall; nudge it back.
     video.addEventListener("ended", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
+      video.removeEventListener("canplay", sync);
       video.removeEventListener("ended", sync);
       document.removeEventListener("visibilitychange", sync);
     };
-  }, [prefersReducedMotion]);
+  }, [inView, prefersReducedMotion]);
 
   return (
     <motion.div
@@ -115,8 +120,7 @@ export function HeroShowreel({
             loop
             muted
             playsInline
-            autoPlay
-            preload="auto"
+            preload="metadata"
             poster={reel.poster}
             aria-label={reel.label}
             className="absolute inset-0 h-full w-full object-cover"

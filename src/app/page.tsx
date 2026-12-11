@@ -215,12 +215,14 @@ export default function HomePage() {
               </div>
               {/* Mobile: horizontal scroll-snap */}
               {/* Cards stop short of the edge so the next one peeks in and
-                  the row reads as a carousel rather than a single quote.
+                  the row reads as a carousel rather than a single quote. On a
+                  tablet that share of the screen is far too wide for a short
+                  quote, so a card stops at 380px.
                   scroll-pl-6 insets the snap position too, so every card
                   comes to rest at the same margin as the first. */}
               <div className="lg:hidden -mx-6 px-6 scroll-pl-6 flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
                 {homepageTestimonials.map((t, i) => (
-                  <div key={t.name} className="snap-start shrink-0 w-[85%]">
+                  <div key={t.name} className="snap-start shrink-0 w-[85%] max-w-[380px]">
                     <Testimonial
                       quote={t.summary}
                       highlight={t.highlight}
@@ -263,7 +265,7 @@ export default function HomePage() {
               we&apos;ll probably get along.
             </p>
           </div>
-          <div className="flex items-center justify-center pb-20 pt-10 lg:justify-end lg:py-0 3xl:pr-60">
+          <div className="flex items-center justify-start pb-20 pt-10 lg:justify-end lg:py-0 3xl:pr-60">
             <HeroShowreel variant="mobile" delay={0} reel={aboutReel} className="max-w-[560px]" />
           </div>
         </div>
