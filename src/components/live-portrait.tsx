@@ -34,6 +34,10 @@ const BASE_TOP = `${(1 - 3 / BASE_STILL_WIDTH) * 100}%`;
 const LOOP = "/videos/portrait-loop";
 const EXTENSION = { hevc: ".mov", vp9: ".webm" };
 
+// How often, and how far apart, the loop asks to play again after a refusal.
+const PLAY_RETRIES = 8;
+const PLAY_RETRY_MS = 500;
+
 // Which file this browser can show with its alpha intact. Read on the client
 // only; the server renders the still.
 const subscribeNever = () => () => {};
@@ -78,13 +82,33 @@ export function LivePortrait({
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    // Safari on a phone or tablet refuses to start a video it does not yet
+    // count as on screen, and this one has only just been added to the page
+    // when it is first asked. One refusal would leave the still up for good,
+    // so it asks again: when the file's details arrive, when it can play, and
+    // a few more times after a refusal.
+    let retry: number | undefined;
+    let refusals = 0;
     const sync = () => {
-      if (inView && !paused && !document.hidden) video.play().catch(() => {});
-      else video.pause();
+      window.clearTimeout(retry);
+      if (inView && !paused && !document.hidden) {
+        video.play().catch(() => {
+          if (refusals++ < PLAY_RETRIES) retry = window.setTimeout(sync, PLAY_RETRY_MS);
+        });
+      } else {
+        video.pause();
+      }
     };
     sync();
+    video.addEventListener("loadedmetadata", sync);
+    video.addEventListener("canplay", sync);
     document.addEventListener("visibilitychange", sync);
-    return () => document.removeEventListener("visibilitychange", sync);
+    return () => {
+      window.clearTimeout(retry);
+      video.removeEventListener("loadedmetadata", sync);
+      video.removeEventListener("canplay", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, [inView, paused, src]);
 
   const live = !prefersReducedMotion && src;
