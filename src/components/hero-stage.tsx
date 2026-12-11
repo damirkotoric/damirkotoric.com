@@ -131,7 +131,7 @@ const PIECES: Piece[] = [
 
 
 // The layered shadow is sized for big panels; small screens get a tighter one.
-const SHADOW = "shadow-lg lg:shadow-layered";
+const SHADOW = "shadow-lg md:shadow-layered";
 // On dark the default border nearly vanishes into the page, so the frames
 // get a stronger edge there.
 const FRAME = cn("overflow-hidden border border-border bg-card dark:border-muted-foreground/35", SHADOW);
@@ -206,7 +206,7 @@ function PieceMedia({ piece, animated, playing, delay, still }: { piece: Piece }
       width={piece.width}
       height={piece.height}
       alt={piece.alt}
-      sizes="(min-width: 1024px) 25vw, 40vw"
+      sizes="(min-width: 768px) 25vw, 40vw"
       className="block h-auto w-full"
     />
   );
@@ -373,7 +373,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // On small screens the scene runs edge to edge, past the page padding.
         // The small stage runs 220px past its scene: the bust carries on into
         // that room, which is where it blurs and fades out and the copy starts.
-        compact ? "-mx-6 h-(--hero-stage-h) w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
+        compact ? "-mx-6 h-(--hero-stage-h) w-[calc(100%+3rem)] overflow-y-clip" : "h-full w-full",
         className
       )}
       style={{ containerType: "size" }}
@@ -409,7 +409,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           className={cn(
             // Fades in on load. On large screens it waits a second for the
             // copy beside it; on small ones it leads and the copy follows.
-            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out motion-reduce:animate-none lg:delay-1000",
+            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out motion-reduce:animate-none md:delay-1000",
             // On a large screen the bust stands on the hero's bottom edge. On
             // a small one the head stays where it was but the bust is drawn
             // larger, so more of it shows before it blurs and fades into the
@@ -419,8 +419,10 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
               : // The head should line up with the top of the copy. On short,
                 // wide screens 72% of the scene leaves the head well below it,
                 // so the bust grows with the stage's height (its head starts
-                // 17.7% down the image), centred where it was.
-                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:max(72%,calc(61cqh+195px))]",
+                // 17.7% down the image), centred where it was. On a tall,
+                // narrow one that would push the face under the copy, so it
+                // stops at about twice the scene's width.
+                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)]",
             portraitClassName
           )}
         />
@@ -445,10 +447,6 @@ const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, 
 // before, so the blur deepens down the panel's edge.
 const BLUR_STEPS = [4, 12];
 
-// Where the panel starts: the bottom of the portrait square (top 6.5% of a
-// 5:6 scene, 97% wide), where the extended bust begins.
-const PANEL_TOP_VW = 6.5 * (5 / 6) + 97;
-
 /**
  * The small-screen scene ends in a frosted panel that the copy sits on. It
  * scrolls with the copy, over the slower scene behind it.
@@ -459,7 +457,7 @@ function BottomBlur() {
   return (
     <div
       className="pointer-events-none absolute inset-x-0 bottom-0 z-30"
-      style={{ top: `${PANEL_TOP_VW}vw` }}
+      style={{ top: "var(--hero-panel-top)" }}
       aria-hidden="true"
     >
       {BLUR_STEPS.map((px, i) => {

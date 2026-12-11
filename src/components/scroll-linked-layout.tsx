@@ -13,7 +13,7 @@ export function ScrollLinkedProvider({
   className,
 }: ScrollLinkedProviderProps) {
   return (
-    <div className={cn("grid grid-cols-1 lg:grid-cols-[auto_1fr] 2xl:gap32 overflow-visible", className)}>
+    <div className={cn("grid grid-cols-1 md:grid-cols-[auto_1fr] 2xl:gap32 overflow-visible", className)}>
       {children}
     </div>
   );
@@ -45,7 +45,7 @@ export function ScrollLinkedMedia({
   className,
 }: ScrollLinkedMediaProps) {
   return (
-    <div className={cn("hidden lg:block overflow-visible", className)}>
+    <div className={cn("hidden md:block overflow-visible", className)}>
       {children}
     </div>
   );

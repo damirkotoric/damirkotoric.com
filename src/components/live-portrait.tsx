@@ -90,14 +90,14 @@ export function LivePortrait({
         src={STILL.light}
         alt="Damir Kotorić"
         fill
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes="(min-width: 768px) 50vw, 100vw"
         className={cn("object-cover dark:hidden", live && playing && "opacity-0")}
       />
       <Image
         src={STILL.dark}
         alt=""
         fill
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes="(min-width: 768px) 50vw, 100vw"
         className={cn("hidden object-cover dark:block", live && playing && "opacity-0")}
       />
       {live && (
