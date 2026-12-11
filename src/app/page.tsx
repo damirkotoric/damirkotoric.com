@@ -103,9 +103,11 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {/* Section 1: Hero + Logo Reel */}
-      {/* As tall as the window, but on a tall window no taller than half its
-          width (and at least 900px), or the copy floats under a band of nothing. */}
-      <section className="grid min-h-[min(100vh,max(900px,50vw))] grid-rows-[1fr_auto]">
+      {/* As tall as the window up to 960px. A taller window gets 45% of the
+          extra height, so the copy doesn't float under a band of nothing and
+          the next section shows at the fold. Never taller than 70% of the
+          window's width (900px at least), for tall, narrow windows. */}
+      <section className="grid min-h-[min(100vh,calc(528px+45vh),max(900px,70vw))] grid-rows-[1fr_auto]">
         <div className="h-full overflow-hidden">
           <ScrollLinkedProvider className="h-full px-(--hero-pad) [--hero-pad:--spacing(6)] lg:[--hero-pad:--spacing(16)] 2xl:[--hero-pad:--spacing(40)] 3xl:[--hero-pad:--spacing(80)]">
             <ScrollLinkedContent className="h-full justify-center md:max-lg:max-w-[440px] lg:max-w-(--hero-copy-max)">
