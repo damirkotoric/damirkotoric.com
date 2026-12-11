@@ -13,13 +13,20 @@ import { cn } from "@/lib/utils";
 const STILL = { light: "/images/damir.avif", dark: "/images/damir-dark.avif" };
 
 // The still's bottom edge carried further down (scripts/build-portrait-base.mjs),
-// for layouts that blur and fade the bust out below the frame.
+// for layouts that blur and fade the bust out below the frame. The file is
+// wider than the still by `margin` on each side, where the shoulders run on.
 const BASE = {
-  light: "/images/damir-base-2.avif",
-  dark: "/images/damir-dark-base-2.avif",
-  width: 1478,
+  light: "/images/damir-base-3.avif",
+  dark: "/images/damir-dark-base-3.avif",
+  width: 1922,
   height: 591,
+  margin: 222,
 };
+const BASE_STILL_WIDTH = BASE.width - BASE.margin * 2;
+const BASE_OVERHANG = `${(-BASE.margin / BASE_STILL_WIDTH) * 100}%`;
+// It starts three of the still's rows up, over the photo's last rows, which
+// the encoder leaves lighter than the shirt and would show as a hairline.
+const BASE_TOP = `${(1 - 3 / BASE_STILL_WIDTH) * 100}%`;
 
 // Both files carry an alpha channel so the portrait sits on whatever is
 // behind it. Safari only decodes alpha from HEVC; everything else takes it
@@ -115,7 +122,7 @@ export function LivePortrait({
         />
       )}
       {extend && (
-        <div className="absolute inset-x-0 top-full" aria-hidden="true">
+        <div className="absolute" style={{ top: BASE_TOP, insetInline: BASE_OVERHANG }} aria-hidden="true">
           <Image src={BASE.light} alt="" width={BASE.width} height={BASE.height} sizes="100vw" className="block h-auto w-full dark:hidden" />
           <Image src={BASE.dark} alt="" width={BASE.width} height={BASE.height} sizes="100vw" className="hidden h-auto w-full dark:block" />
         </div>
