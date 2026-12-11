@@ -437,15 +437,20 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   );
 }
 
-// The frosted panel's top edge, in px: it starts as 70% of the page colour
-// over the blur, so the copy on it reads against anything behind, then eases
+// The frosted panel's top edge, in px: it reaches 70% of the page colour over
+// the blur, so the copy on it reads against anything behind, then eases
 // (sine, as in larsenwork.com/easing-gradients) to solid over this distance.
 const FADE_PX = 120;
-const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, i) => {
-  const t = i / 12;
-  const opacity = 0.7 + 0.3 * ((1 - Math.cos(Math.PI * t)) / 2);
-  return `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${Math.round(t * FADE_PX)}px`;
-}).join(", ")})`;
+// The first stretch brings the panel in from nothing, so the bust sinks into
+// it instead of stopping at a line. The copy starts just below that stretch.
+const FADE_IN_PX = 40;
+const easeInOut = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+const fadeStop = (opacity: number, px: number) =>
+  `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${Math.round(px)}px`;
+const EASED_FADE = `linear-gradient(to bottom, ${[
+  ...Array.from({ length: 6 }, (_, i) => fadeStop(0.7 * easeInOut(i / 6), (i / 6) * FADE_IN_PX)),
+  ...Array.from({ length: 13 }, (_, i) => fadeStop(0.7 + 0.3 * easeInOut(i / 12), FADE_IN_PX + (i / 12) * (FADE_PX - FADE_IN_PX))),
+].join(", ")})`;
 
 // Each layer blurs what is behind it and comes in a little lower than the one
 // before, so the blur deepens down the panel's edge. In px on a 390px stage;
