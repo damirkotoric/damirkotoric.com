@@ -13,7 +13,7 @@ export function ScrollLinkedProvider({
   className,
 }: ScrollLinkedProviderProps) {
   return (
-    <div className={cn("grid grid-cols-1 md:grid-cols-[auto_1fr] 2xl:gap32 overflow-visible", className)}>
+    <div className={cn("grid grid-cols-1 md:grid-cols-[auto_1fr] md:gap-x-8 2xl:gap-x-16 overflow-visible", className)}>
       {children}
     </div>
   );
