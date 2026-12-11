@@ -103,10 +103,12 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {/* Section 1: Hero + Logo Reel */}
-      <section className="min-h-screen grid grid-rows-[1fr_auto]">
+      {/* As tall as the window, but on a tall window no taller than half its
+          width (and at least 900px), or the copy floats under a band of nothing. */}
+      <section className="grid min-h-[min(100vh,max(900px,50vw))] grid-rows-[1fr_auto]">
         <div className="h-full overflow-hidden">
           <ScrollLinkedProvider className="h-full px-(--hero-pad) [--hero-pad:--spacing(6)] lg:[--hero-pad:--spacing(16)] 2xl:[--hero-pad:--spacing(40)] 3xl:[--hero-pad:--spacing(80)]">
-            <ScrollLinkedContent className="h-full justify-center max-w-(--hero-copy-max) max-md:mx-auto max-md:w-full md:max-lg:max-w-[440px]">
+            <ScrollLinkedContent className="h-full justify-center md:max-lg:max-w-[440px] lg:max-w-(--hero-copy-max)">
               <ScrollSection id="intro">
                 <div className="pb-12 pt-2 md:py-24">
                   {/* On small screens the portrait leads and the copy follows. */}
@@ -114,7 +116,7 @@ export default function HomePage() {
                   {/* Above the stage, whose faded bottom it overlaps on small screens.
                       There the copy also waits for the portrait and pieces to come
                       in first, so the eye goes down the page once. */}
-                  <div className="relative z-40 max-md:[--hero-copy-delay:1.2s] max-md:[--hero-copy-from-opacity:0]">
+                  <div className="relative z-40 max-md:max-w-(--hero-copy-max) max-md:[--hero-copy-delay:1.2s] max-md:[--hero-copy-from-opacity:0]">
                     <HeroContent>
                       <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                         €35M conversion boost at Booking.com

@@ -373,7 +373,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // On small screens the scene runs edge to edge, past the page padding.
         // The small stage runs 220px past its scene: the bust carries on into
         // that room, which is where it blurs and fades out and the copy starts.
-        compact ? "-mx-6 h-(--hero-stage-h) w-[calc(100%+3rem)] overflow-y-clip" : "h-full w-full",
+        compact ? "-mx-6 h-(--hero-stage-h) w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
         className
       )}
       style={{ containerType: "size" }}
@@ -423,8 +423,10 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
                 // so the bust grows with the stage's height (its head starts
                 // 17.7% down the image), centred where it was. On a tall,
                 // narrow one that would push the face under the copy, so it
-                // stops at about twice the scene's width.
-                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)]",
+                // stops at about twice the scene's width. On large screens,
+                // where the scene is sized from the bust (.hero-scene), it
+                // stays inside the scene, or it would cover the pieces.
+                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)] lg:[--pw:min(max(72%,calc(61cqh+195px)),92cqw)]",
             portraitClassName
           )}
         />
@@ -446,8 +448,10 @@ const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, 
 }).join(", ")})`;
 
 // Each layer blurs what is behind it and comes in a little lower than the one
-// before, so the blur deepens down the panel's edge.
+// before, so the blur deepens down the panel's edge. In px on a 390px stage;
+// a wider stage shows a larger bust, and the blur grows with it.
 const BLUR_STEPS = [4, 12];
+const BLUR_DESIGN_WIDTH = 390;
 
 /**
  * The small-screen scene ends in a frosted panel that the copy sits on. It
@@ -464,11 +468,12 @@ function BottomBlur() {
     >
       {BLUR_STEPS.map((px, i) => {
         const mask = `linear-gradient(to bottom, transparent ${Math.round(i * step)}px, black ${Math.round((i + 1) * step)}px)`;
+        const blur = `blur(max(${px}px, calc(var(--hero-stage-w) * ${px / BLUR_DESIGN_WIDTH})))`;
         return (
           <div
             key={px}
             className="absolute inset-0"
-            style={{ backdropFilter: `blur(${px}px)`, WebkitBackdropFilter: `blur(${px}px)`, maskImage: mask, WebkitMaskImage: mask }}
+            style={{ backdropFilter: blur, WebkitBackdropFilter: blur, maskImage: mask, WebkitMaskImage: mask }}
           />
         );
       })}

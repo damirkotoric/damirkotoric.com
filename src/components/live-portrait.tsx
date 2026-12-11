@@ -15,8 +15,8 @@ const STILL = { light: "/images/damir.avif", dark: "/images/damir-dark.avif" };
 // The still's bottom edge carried further down (scripts/build-portrait-base.mjs),
 // for layouts that blur and fade the bust out below the frame.
 const BASE = {
-  light: "/images/damir-base.avif",
-  dark: "/images/damir-dark-base.avif",
+  light: "/images/damir-base-2.avif",
+  dark: "/images/damir-dark-base-2.avif",
   width: 1478,
   height: 591,
 };
