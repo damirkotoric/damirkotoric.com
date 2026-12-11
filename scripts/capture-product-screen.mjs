@@ -15,7 +15,7 @@ const SCHEME = process.env.SCHEME ?? "light";
 const PORT = 9222 + Math.floor(Math.random() * 500);
 const OUT = "/tmp/bts";
 
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const chrome = spawn(CHROME, [

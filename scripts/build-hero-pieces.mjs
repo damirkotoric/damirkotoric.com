@@ -21,7 +21,7 @@ import sharp from "sharp";
 const IMAGES = "public/images/hero";
 const VIDEOS = "public/videos";
 const TMP = "/tmp/heroport";
-const FFMPEG = "/opt/homebrew/bin/ffmpeg";
+const FFMPEG = process.env.FFMPEG ?? "/opt/homebrew/bin/ffmpeg";
 const FPS = 24;
 mkdirSync(IMAGES, { recursive: true });
 
@@ -68,14 +68,24 @@ function cropScene(path, crop, width) {
 // The wireframe build-up for one piece, resolving into `photo` (the first
 // frame of its clip). `scale` thickens the linework for pieces shown much
 // smaller than they were captured.
-function buildUp(id, photo, scenePath, scale) {
+function buildUp(id, photo, scenePath, scale, dpr = 1) {
   const dir = `${TMP}/buildup/${id}`;
   const theme = id.endsWith("-dark") ? ["dark"] : [];
   execFileSync(process.execPath, [
     "scripts/build-bts-frames.mjs", id, photo, scenePath, dir, String(scale), ...theme,
-  ]);
+  ], { env: { ...process.env, PX_RATIO: String(dpr) } });
   return ["-framerate", "30", "-i", `${dir}/frame%04d.png`];
 }
+
+// A scene measured in CSS px, for a clip recorded at `k` times that.
+function scaleScene(path, k) {
+  const scene = JSON.parse(readFileSync(path, "utf8"));
+  const times = (box) => box.map((v) => (typeof v === "number" ? Math.round(v * k) : v));
+  return { container: times(scene.container), boxes: scene.boxes.map(times) };
+}
+
+// ONLY=beamy-phone builds just the pieces whose id starts with it.
+const want = (id) => !process.env.ONLY || id.startsWith(process.env.ONLY);
 
 // Build-up, then the clip, then all of it in reverse.
 async function assemble(id, buildUpInput, clipInput, width, crf) {
@@ -100,17 +110,23 @@ async function assemble(id, buildUpInput, clipInput, width, crf) {
 const recorded = [
   { id: "rankdat", width: 960, crf: 30, scale: 2 },
   { id: "stylespin", width: 960, crf: 30, scale: 2 },
-  { id: "beamy-phone", width: 390, crf: 28, scale: 1.8 },
+  // Recorded at 2x, so the thin outlines stay smooth on retina screens.
+  { id: "beamy-phone", width: 780, crf: 28, scale: 3.6, dpr: 2 },
 ];
-for (const r of recorded) {
+for (const r of recorded.filter((r) => want(r.id))) {
   // The layout is the same in both colour schemes, so one measured scene
   // serves both.
   for (const id of [r.id, `${r.id}-dark`]) {
     const first = `${TMP}/${id}-first.png`;
     await sharp(`${TMP}/rec/${id}/f0000.jpg`).png().toFile(first);
+    let scenePath = `/tmp/bts/hero-${r.id}.scene.json`;
+    if (r.dpr) {
+      writeFileSync(`${TMP}/${r.id}.scene.json`, JSON.stringify(scaleScene(scenePath, r.dpr)));
+      scenePath = `${TMP}/${r.id}.scene.json`;
+    }
     await assemble(
       id,
-      buildUp(id, first, `/tmp/bts/hero-${r.id}.scene.json`, r.scale),
+      buildUp(id, first, scenePath, r.scale, r.dpr),
       ["-f", "concat", "-safe", "0", "-i", `${TMP}/rec/${id}/list.txt`],
       r.width,
       r.crf
@@ -122,7 +138,7 @@ for (const r of recorded) {
 // own screenshot. There is no DOM to measure, so the layout is traced from
 // the image: the panel is set on a 1280x960 frame, which is what the tracer
 // reads, and the result is cropped back to the panel.
-{
+if (want("donotstay-panel")) {
   const id = "donotstay-panel";
   const SHOT = `${process.env.HOME}/src/donotstay/apps/web/public/2.jpg`;
   const panel = { x: 1604, y: 30, w: 920, h: 1344 };
@@ -164,7 +180,7 @@ for (const r of recorded) {
 for (const [id, capture] of [
   ["rankdat-insight", "/tmp/bts/rankdat.png"],
   ["rankdat-insight-dark", "/tmp/bts/rankdat-dark.png"],
-]) {
+].filter(([id]) => want(id))) {
   const card = { top: 752, width: 716, height: 728 };
   const lefts = [90, 1610];
   const stills = lefts.map((_, i) => `${TMP}/${id}-${i}.png`);

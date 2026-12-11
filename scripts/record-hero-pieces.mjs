@@ -28,17 +28,22 @@ const SHOTS = [
   // The landing page cycles its models by itself.
   { id: "stylespin", url: "https://stylespin.vercel.app", w: 1200, h: 800, ms: 5000 },
   // The page's own promo video plays inside it.
-  { id: "beamy-phone", url: "https://getbeamy.app", w: 390, h: 844, mobile: true, ms: 6000 },
+  // Recorded at 2x: the phone shows larger than 390px on a retina screen,
+  // and at 1x its thin pill outlines came out jagged.
+  { id: "beamy-phone", url: "https://getbeamy.app", w: 390, h: 844, dpr: 2, mobile: true, ms: 6000 },
 ];
 
 const PORT = 9222 + Math.floor(Math.random() * 500);
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const chrome = spawn(CHROME, [
   "--headless=new",
   `--remote-debugging-port=${PORT}`,
   "--hide-scrollbars",
+  // Headless screencasts ignore the emulated device scale, so a 2x take
+  // (ONLY=beamy-phone) needs the browser itself at 2x.
+  `--force-device-scale-factor=${process.env.DPR ?? 1}`,
   "--autoplay-policy=no-user-gesture-required",
   "--no-first-run",
   `--user-data-dir=/tmp/scrape/profile-${PORT}`,
@@ -89,7 +94,8 @@ const TAKES = SHOTS.flatMap((shot) => [
   { ...shot, id: `${shot.id}-dark`, scheme: "dark" },
 ]);
 
-for (const shot of TAKES) {
+// ONLY=beamy-phone records just that piece.
+for (const shot of TAKES.filter((s) => !process.env.ONLY || s.id.startsWith(process.env.ONLY))) {
   const dir = `${OUT}/${shot.id}`;
   await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
@@ -102,7 +108,7 @@ for (const shot of TAKES) {
   await S("Emulation.setDeviceMetricsOverride", {
     width: shot.w,
     height: shot.h,
-    deviceScaleFactor: 1,
+    deviceScaleFactor: shot.dpr ?? 1,
     mobile: !!shot.mobile,
   });
   await S("Emulation.setEmulatedMedia", {
@@ -116,7 +122,16 @@ for (const shot of TAKES) {
     frames.push({ data: params.data, t: params.metadata.timestamp });
     send("Page.screencastFrameAck", { sessionId: params.sessionId }, sid).catch(() => {});
   };
-  await S("Page.startScreencast", { format: "jpeg", quality: 90, everyNthFrame: 1 });
+  // Without a size cap the frames come out at CSS size, whatever the
+  // device scale.
+  const dpr = shot.dpr ?? 1;
+  await S("Page.startScreencast", {
+    format: "jpeg",
+    quality: 90,
+    everyNthFrame: 1,
+    maxWidth: shot.w * dpr,
+    maxHeight: shot.h * dpr,
+  });
   if (shot.run) await S("Runtime.evaluate", { expression: shot.run });
   await sleep(shot.ms);
   await S("Page.stopScreencast");
