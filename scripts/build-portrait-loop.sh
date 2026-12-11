@@ -92,7 +92,9 @@ const NOTCH = { x0: 715, x1: 780, y0: 505, y1: 615 };
 MATTE="[0:v]format=rgba[rgb];[1:v]format=gray[a];[rgb][a]alphamerge"
 
 # Encodes one loop: VP9 with alpha for Chrome, Firefox and Edge, and HEVC with
-# alpha for Safari, which decodes alpha from nothing else.
+# alpha for Safari, which decodes alpha from nothing else. The HEVC goes through
+# AVFoundation (scripts/encode-hevc-alpha.swift) by way of a ProRes 4444 master:
+# Safari refuses to decode what ffmpeg's hevc_videotoolbox writes.
 encode() {
   local name=$1 crf=$2; shift 2
   ffmpeg -loglevel error -y "$@" \
@@ -100,9 +102,10 @@ encode() {
     -c:v libvpx-vp9 -crf "$crf" -b:v 0 -row-mt 1 -deadline good -cpu-used 2 \
     "$OUT/$name.webm"
   ffmpeg -loglevel error -y "$@" \
-    -filter_complex "$MATTE,format=bgra[v]" -map "[v]" -frames:v "$FRAMES" -an \
-    -c:v hevc_videotoolbox -alpha_quality 0.8 -q:v 52 -tag:v hvc1 \
-    "$OUT/$name.mov"
+    -filter_complex "$MATTE,format=yuva444p10le[v]" -map "[v]" -frames:v "$FRAMES" -an \
+    -c:v prores_ks -profile:v 4444 \
+    "$TMP/$name-master.mov"
+  swift scripts/encode-hevc-alpha.swift "$TMP/$name-master.mov" "$OUT/$name.mov"
 }
 
 encode portrait-loop 30 -framerate "$FPS" -i "$TMP/frames/f%04d.png" -framerate "$FPS" -i "$TMP/masks/f%04d.png"
