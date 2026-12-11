@@ -119,7 +119,9 @@ function guideLayer(container, t) {
   if (a <= 0) return "";
   const [x, y, w, h] = container;
   const g = `stroke="${GUIDE}" stroke-width="${K}" opacity="${(a * 0.8).toFixed(3)}"`;
-  const label = `${Math.round(w)} × ${Math.round(h)}`;
+  // The label reads in CSS px, also for a clip recorded at 2x (PX_RATIO=2).
+  const ratio = Number(process.env.PX_RATIO ?? 1);
+  const label = `${Math.round(w / ratio)} × ${Math.round(h / ratio)}`;
   const lw = (label.length * 7.4 + 14) * K;
   const lx = Math.min(W - lw - 6 * K, x + w - lw);
   const ly = Math.min(H - 24 * K, y + h + 8 * K);
