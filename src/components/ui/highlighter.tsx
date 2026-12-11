@@ -179,3 +179,24 @@ export function Highlighter({
     </Component>
   )
 }
+
+/**
+ * A highlight inside running text: the stroke stays clear of the neighbouring
+ * words, and a solid fill under the letters keeps them readable wherever the
+ * rough stroke stops short. Inline, so a phrase that wraps is marked on every
+ * line; the padding lets the stroke overhang the fill, so the edge still
+ * looks drawn.
+ */
+export function InlineHighlight(
+  props: Omit<HighlighterProps, "action" | "color" | "tight" | "className" | "activeClassName">
+) {
+  return (
+    <Highlighter
+      {...props}
+      color="var(--highlight)"
+      tight
+      className="relative bg-clip-content py-[0.12em]"
+      activeClassName="bg-highlight text-highlight-foreground transition-colors"
+    />
+  )
+}

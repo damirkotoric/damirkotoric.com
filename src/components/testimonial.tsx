@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Highlighter } from "@/components/ui/highlighter";
+import { InlineHighlight } from "@/components/ui/highlighter";
 
 
 interface TestimonialProps {
@@ -54,15 +54,13 @@ export function Testimonial({
     return (
       <>
         {before}
-        <Highlighter
-          color="var(--highlight)"
+        <InlineHighlight
           delay={hasAnimated ? 0 : highlightDelay}
           isView={!hasAnimated}
           animationDuration={hasAnimated ? 0 : 600}
-          activeClassName="text-highlight-foreground transition-colors"
         >
           <span className="font-semibold">{highlight}</span>
-        </Highlighter>
+        </InlineHighlight>
         {after}
       </>
     );

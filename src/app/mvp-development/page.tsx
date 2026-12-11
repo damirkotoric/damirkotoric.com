@@ -11,7 +11,7 @@ import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { DeviceSilhouettes } from "./device-silhouettes";
 import { LogoMark, logos } from "@/components/logo-mark";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
-import { Highlighter } from "@/components/ui/highlighter";
+import { InlineHighlight } from "@/components/ui/highlighter";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
 import { CtaSection } from "@/components/cta-section";
@@ -228,15 +228,9 @@ export default function MvpDevelopmentPage() {
               <TextHoverEffect text={PRICE_FLOOR} />
             </div>
             <p className="max-w-[440px] leading-relaxed text-pretty">
-              <Highlighter
-                color="var(--highlight)"
-                delay={2200}
-                isView
-                className="relative inline-block bg-transparent"
-                activeClassName="text-highlight-foreground transition-colors"
-              >
+              <InlineHighlight delay={2200} isView>
                 <span className="font-semibold">{PRICE_RANGE}</span>
-              </Highlighter>{" "}
+              </InlineHighlight>{" "}
               {PRICE_TERMS}
             </p>
             <p className="mt-3 max-w-[440px] text-sm text-muted-foreground">
@@ -314,6 +308,17 @@ export default function MvpDevelopmentPage() {
                         </div>
                       ))}
                     </div>
+                    {/* On a phone the short bars are narrower than their labels, so the labels sit below as a key. */}
+                    <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-muted-foreground sm:hidden">
+                      {row.bars
+                        .filter((bar) => bar.label)
+                        .map((bar) => (
+                          <li key={bar.label} className="flex items-center gap-1.5">
+                            <span aria-hidden="true" className={`size-2.5 rounded-xs ${bar.className}`} />
+                            {bar.label}
+                          </li>
+                        ))}
+                    </ul>
                   </div>
                   </Fragment>
                 ))}

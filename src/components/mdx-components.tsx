@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
 import { Clip, Compare, Shot, Slot } from "@/components/blog-media";
-import { Highlighter } from "@/components/ui/highlighter";
+import { InlineHighlight } from "@/components/ui/highlighter";
 
 function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   const className = "underline transition-colors hover:text-muted-foreground";
@@ -30,20 +30,7 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
  */
 function Highlight({ children }: { children: React.ReactNode }) {
   return (
-    <Highlighter
-      color="var(--highlight)"
-      isView
-      tight
-      // Inline, so a sentence that runs over two lines is marked on both.
-      // The drawn stroke is rough and can stop short of a letter, which would
-      // leave dark text on a dark page. A solid fill under the letters
-      // themselves guarantees the contrast; the padding lets the stroke
-      // overhang that fill, so the edge still looks drawn.
-      className="relative bg-clip-content py-[0.12em]"
-      activeClassName="bg-highlight text-highlight-foreground transition-colors"
-    >
-      {children}
-    </Highlighter>
+    <InlineHighlight isView>{children}</InlineHighlight>
   );
 }
 
