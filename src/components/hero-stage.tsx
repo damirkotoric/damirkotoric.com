@@ -478,19 +478,19 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         />
         </div>
         {/* The hand-drawn marks, in the portrait's square: the brush at the
-            very back, behind the screens, and last in; the spark in front of
-            everything. Not on the share image, which places the portrait
+            very back, behind the screens, coming in with them; the spark in
+            front of everything, last in. Not on the share image, which places the portrait
             itself and is a still. */}
         {!portraitClassName && (
           <>
             <div className={cn("pointer-events-none absolute inset-0 -z-10", compact && "hero-depth-portrait")}>
               <div className={cn(portraitBox, "aspect-square")}>
-                <BrushMark delay={compact ? 1.6 : 3} />
+                <BrushMark delay={compact ? 0.35 : 1.4} duration={compact ? 0.8 : 1.1} />
               </div>
             </div>
             <div className={cn("pointer-events-none absolute inset-0 z-30", compact && "hero-depth-portrait")}>
               <div className={cn(portraitBox, "aspect-square")}>
-                <SparkMark delay={compact ? 1.2 : 2.5} />
+                <SparkMark delay={compact ? 1.5 : 3} />
               </div>
             </div>
           </>
