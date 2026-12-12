@@ -33,15 +33,20 @@ export function LogoReel({ animationDelay = 0 }: LogoReelProps) {
         gradient={false}
         autoFill
         play={playMarquee && inView}
+        // The strip slides on its own compositor layer, so nothing repaints as it moves.
+        className="[&_.rfm-marquee]:will-change-transform"
         style={{
           maskImage: "linear-gradient(to right, transparent, black 100px, black calc(100% - 100px), transparent)",
           WebkitMaskImage: "linear-gradient(to right, transparent, black 100px, black calc(100% - 100px), transparent)",
         }}
       >
         {logos.map((logo, index) => (
+          // Each slot keeps the logo's full size, so the spacing is as before,
+          // and holds the logo drawn smaller below 2xl.
           <div
             key={`${logo.name}-${index}`}
-            className="mx-2 2xl:mx-6 scale-[0.7] 2xl:scale-100 origin-center"
+            className="mx-2 flex items-center justify-center [--logo-scale:0.7] 2xl:mx-6 2xl:[--logo-scale:1]"
+            style={{ width: logo.width, height: logo.height || 32 }}
           >
             <LogoMark {...logo} />
           </div>
