@@ -97,7 +97,7 @@ const GROUPS = [
   ["donotstay-panel", "donotstay-claude", "reviews"],
 ];
 // How high a group rises off the board, in px, and its seconds per rise and fall.
-const FLOAT = 36;
+const FLOAT = 20;
 const FLOAT_S = [7, 8.5, 6.5];
 // How far each group trails the one before it while the board turns flat,
 // as a share of the turn: the first leads, the last arrives with the scroll.
@@ -372,7 +372,7 @@ export function AiCircuit() {
 
 // The angle the board is seen at in the hero, and how much bigger than its
 // slot it is drawn there, nudged right by a share of the slot's width.
-const TILT = 55;
+const TILT = 42;
 const TURN = -30;
 const HERO_SCALE = 1.1;
 const HERO_SHIFT = 0.14;
