@@ -228,8 +228,8 @@ export default function AiDevelopmentServicesPage() {
                 The model is the easy part.
               </p>
               <p className="mt-6 text-lg leading-relaxed text-pretty">
-                Everyone has the same models now, and most of what comes out
-                looks like it. What is scarce is the judgment around them.
+                Everyone has the same models now. What is scarce is the judgment
+                around them.
               </p>
             </div>
             {/* Rides down beside the points, held about the middle of the
