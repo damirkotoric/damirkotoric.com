@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import Image from "next/image";
 import {
@@ -339,13 +339,13 @@ type HeroStageProps = {
 export function HeroStage({ className, variant = "large", stills, sceneClassName, portraitClassName }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(stageRef, { margin: "20% 0px" });
-  // On small screens the frosted panel covers the scene once it is solid; the
-  // loops stop then, as they do off screen, and pick up where they were.
-  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start start", "end start"] });
-  // The small-screen scene fades out between 15% and 40% of the stage's
-  // scroll (globals.css); once it is gone, the loops stop.
+  // On small screens the glass slides up over the slower scene; once its top
+  // edge passes the top of the window, nothing of the scene shows, and the
+  // loops stop, as they do off screen, and pick up where they were.
+  const panelRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: handover } = useScroll({ target: panelRef, offset: ["start end", "start start"] });
   const [covered, setCovered] = useState(false);
-  useMotionValueEvent(scrollYProgress, "change", (p) => setCovered(variant === "mobile" && p >= 0.4));
+  useMotionValueEvent(handover, "change", (p) => setCovered(variant === "mobile" && p >= 1));
   const playing = inView && !covered;
   const prefersReducedMotion = useReducedMotion();
   // The server can't know the visitor's motion preference, so the first
@@ -388,7 +388,6 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
       <div
         className={cn(
           "@container absolute",
-          compact && "hero-fade",
           // The large scene keeps its shape inside whatever room the column
           // has; the small one is the stage itself.
           compact ? "inset-x-0 top-0 aspect-[6/5]" : "hero-scene bottom-0 aspect-[5/4]",
@@ -439,7 +438,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         />
         </div>
       </div>
-      {compact && <BottomBlur />}
+      {compact && <BottomBlur ref={panelRef} />}
     </div>
   );
 }
@@ -464,12 +463,13 @@ const BLUR = `blur(max(${BLUR_PX}px, calc(var(--hero-stage-w) * ${BLUR_PX / BLUR
 
 /**
  * The small-screen scene ends in a frosted panel that the copy sits on. It
- * scrolls with the copy, over the slower scene behind it.
+ * scrolls with the copy and slides up over the slower scene behind it.
  */
-function BottomBlur() {
+function BottomBlur({ ref }: { ref: RefObject<HTMLDivElement | null> }) {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 rounded-t-3xl"
+      ref={ref}
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 rounded-t-3xl border-t border-border"
       style={{
         top: "var(--hero-panel-top)",
         backdropFilter: BLUR,
@@ -477,10 +477,6 @@ function BottomBlur() {
         backgroundImage: EASED_FADE,
       }}
       aria-hidden="true"
-    >
-      {/* The edge goes with the scene: once nothing is behind the glass, it
-          would only draw a line across the page. */}
-      <div className="hero-fade absolute inset-0 rounded-t-3xl border-t border-border" />
-    </div>
+    />
   );
 }
