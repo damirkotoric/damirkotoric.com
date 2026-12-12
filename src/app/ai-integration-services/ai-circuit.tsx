@@ -109,7 +109,7 @@ type Turn = { fit: Fit | null; pan: MotionValue<number> };
 function useTurn(t: MotionValue<number>, { fit, pan }: Turn) {
   const x = useTransform(t, (v) => (fit ? fit.dx * (1 - v) : 0));
   const y = useTransform([t, pan], ([v, p]: number[]) => (fit ? fit.dy * (1 - v) - fit.overflow * p : 0));
-  const scale = useTransform(t, (v) => (fit ? fit.scale + (1 - fit.scale) * v : 1));
+  const scale = useTransform(t, (v) => (fit ? fit.scale + (fit.flat - fit.scale) * v : 1));
   const rotateX = useTransform(t, (v) => TILT * (1 - v));
   const rotateZ = useTransform(t, (v) => TURN * (1 - v));
   return { x, y, scale, rotateX, rotateZ };
@@ -381,23 +381,29 @@ const FLAT_MAX_W = 1100;
 const FLAT_PAD_X = 24;
 const FLAT_PAD_Y = 48;
 
-type Fit = { left: number; top: number; width: number; dx: number; dy: number; scale: number; overflow: number };
+type Fit = { left: number; top: number; width: number; dx: number; dy: number; scale: number; flat: number; overflow: number };
 
 /**
  * The flat board: as wide as the window allows (up to FLAT_MAX_W), its top
  * near the top of the window, running past the bottom by `overflow`, which
  * the story scrolls through. And the offset and scale that put it back
  * beside the copy, turned, with its top two rows over the slot.
+ *
+ * The board is laid out at whichever is bigger, its flat size or its size in
+ * the hero, and only ever scaled down from there (`scale` turned, `flat` flat),
+ * so it stays sharp at both ends of the turn.
  */
 function fitBoard(slot: HTMLElement, stage: HTMLElement): Fit {
   const s = slot.getBoundingClientRect();
   const st = stage.getBoundingClientRect();
-  const width = Math.min(st.width - FLAT_PAD_X * 2, FLAT_MAX_W);
+  const flatWidth = Math.min(st.width - FLAT_PAD_X * 2, FLAT_MAX_W);
+  const flatHeight = (flatWidth * H) / W;
+  const width = Math.max(flatWidth, s.width * HERO_SCALE);
   const height = (width * H) / W;
   const left = (st.width - width) / 2;
-  const top = FLAT_PAD_Y;
-  // Never past 1: drawn bigger than its flat size, the board would blur.
-  const scale = Math.min(1, (s.width * HERO_SCALE) / width);
+  // Scaled about its centre, the flat board's top lands at FLAT_PAD_Y.
+  const top = FLAT_PAD_Y + flatHeight / 2 - height / 2;
+  const scale = (s.width * HERO_SCALE) / width;
   // Where the hero part of the board sits relative to the board's centre,
   // once turned: rotateZ then rotateX, which foreshortens it, then scaled.
   const offset = ((HERO_H - H) / 2 / H) * height;
@@ -414,6 +420,7 @@ function fitBoard(slot: HTMLElement, stage: HTMLElement): Fit {
     dx: slotX - offsetX - (left + width / 2),
     dy: slotY - offsetY - (top + height / 2),
     scale,
-    overflow: Math.max(0, top + height + FLAT_PAD_Y - st.height),
+    flat: flatWidth / width,
+    overflow: Math.max(0, FLAT_PAD_Y + flatHeight + FLAT_PAD_Y - st.height),
   };
 }
