@@ -1182,12 +1182,13 @@ export function ProcessMontage() {
     stamp: 0,
   });
   const [paused, setPaused] = useState(false);
-  // It runs only while it is on or near the screen. Off screen it holds the
-  // current slide's finished state, as when paused; back on, that slide plays
-  // again from the start.
+  // It starts once most of it has scrolled into view, then runs while it is
+  // on or near the screen. Off screen it holds the current slide's finished
+  // state, as when paused; back on, that slide plays again from the start.
   const figure = useRef<HTMLElement>(null);
-  const onScreen = useInView(figure, { margin: "25% 0px", initial: true });
-  const playing = !paused && !reduced && onScreen;
+  const started = useInView(figure, { once: true, amount: 0.6 });
+  const onScreen = useInView(figure, { margin: "25% 0px" });
+  const playing = !paused && !reduced && started && onScreen;
   const still = !playing;
   const duration = slides[index].ms ?? SLIDE_MS;
   const show = (next: number) =>
