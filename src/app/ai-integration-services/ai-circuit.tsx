@@ -41,29 +41,34 @@ type Product = Box & { id: string };
 /** A service a product runs on. */
 type Chip = Box & { id: string; name: string; role: string; Icon: ComponentType<IconProps> };
 
+// The board's dot grid is 20 units apart, and every edge sits on it. Chips
+// are 60 tall and products are sized so their screens come out 20 short of a
+// multiple of 40, which puts each wire halfway between two rows of dots and
+// lines the middles up along it.
+const GRID = 20;
 const CHIP_W = 240;
-const CHIP_H = 56;
+const CHIP_H = 60;
 
 // Heights follow each screen's own shape (with the browser bar for browsers).
 // One row per product, each wired to its own services. The last row is
 // mirrored, so the board zigzags as it scrolls by.
 const PRODUCTS: Product[] = [
-  { id: "stylespin", x: 20, y: 30, w: 400, h: 288 },
-  { id: "rankdat", x: 20, y: 420, w: 400, h: 288 },
-  { id: "donotstay-panel", x: 640, y: 800, w: 280, h: 409 },
+  { id: "stylespin", x: 0, y: 20, w: 420, h: 300 },
+  { id: "rankdat", x: 0, y: 420, w: 420, h: 300 },
+  { id: "donotstay-panel", x: 740, y: 800, w: 260, h: 380 },
 ];
 
 // What each product actually calls, from its code. Every node sits 40 units
 // from the next along its wire.
 const CHIPS: Chip[] = [
-  { id: "fal", name: "fal.ai", role: "Model hosting", Icon: Lightning, x: 460, y: 146, w: 200, h: CHIP_H },
+  { id: "fal", name: "fal.ai", role: "Model hosting", Icon: Lightning, x: 460, y: 140, w: 200, h: CHIP_H },
   { id: "gemini", name: "Gemini 2.5 Flash", role: "Edits the photo", Icon: ImageSquare, x: 700, y: 40, w: CHIP_W, h: CHIP_H },
-  { id: "kling", name: "Kling 2.5 Turbo", role: "Animates it", Icon: FilmSlate, x: 700, y: 130, w: CHIP_W, h: CHIP_H },
-  { id: "minimax", name: "MiniMax Video", role: "Fallback video", Icon: FilmSlate, x: 700, y: 220, w: CHIP_W, h: CHIP_H },
-  { id: "rankdat-claude", name: "Claude", role: "Writes the rankings", Icon: Sparkle, x: 460, y: 536, w: 210, h: CHIP_H },
-  { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 710, y: 536, w: 280, h: CHIP_H },
-  { id: "donotstay-claude", name: "Claude", role: "Judges the hotel", Icon: Sparkle, x: 390, y: 976, w: 210, h: CHIP_H },
-  { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 90, y: 976, w: 260, h: CHIP_H },
+  { id: "kling", name: "Kling 2.5 Turbo", role: "Animates it", Icon: FilmSlate, x: 700, y: 140, w: CHIP_W, h: CHIP_H },
+  { id: "minimax", name: "MiniMax Video", role: "Fallback video", Icon: FilmSlate, x: 700, y: 240, w: CHIP_W, h: CHIP_H },
+  { id: "rankdat-claude", name: "Claude", role: "Writes the rankings", Icon: Sparkle, x: 460, y: 540, w: 220, h: CHIP_H },
+  { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 720, y: 540, w: 280, h: CHIP_H },
+  { id: "donotstay-claude", name: "Claude", role: "Judges the hotel", Icon: Sparkle, x: 480, y: 960, w: 220, h: CHIP_H },
+  { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 180, y: 960, w: 260, h: CHIP_H },
 ];
 
 const boxes: Record<string, Box> = Object.fromEntries([...PRODUCTS, ...CHIPS].map((b) => [b.id, b]));
@@ -253,8 +258,10 @@ export function AiCircuit() {
           sight while the board turns, back once it lies flat. */}
       <motion.div
         aria-hidden
-        style={{ ...board, opacity: grid }}
-        className="absolute -inset-[8%] text-muted-foreground/30 [background-image:radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_72%)]"
+        // A dot every GRID units, on the board's own lines: the layer starts
+        // a whole number of steps out, and each tile's dot sits at its centre.
+        style={{ ...board, opacity: grid, backgroundSize: `${GRID / 10}cqw ${GRID / 10}cqw`, backgroundPosition: `${GRID / 20}cqw ${GRID / 20}cqw` }}
+        className="absolute -inset-x-[8cqw] -inset-y-[10cqw] text-muted-foreground/30 [background-image:radial-gradient(currentColor_1px,transparent_1.5px)] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_72%)]"
       />
       {/* Each group rises and falls off the board on its own, and turns flat
           a step behind the one before it. Seen flat, the rise doesn't show. */}
