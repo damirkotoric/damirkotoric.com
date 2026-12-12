@@ -26,12 +26,12 @@ export default function KaboomPage() {
   return (
     // Always dark: the game's colours sit on a night background whatever the site theme.
     <div className="dark flex min-h-svh flex-col bg-background text-foreground lg:h-svh lg:flex-row">
-      <section className="flex flex-1 flex-col px-6 py-12 sm:px-12 lg:w-1/2 lg:flex-none lg:px-16 xl:px-24">
+      <section className="flex flex-1 flex-col px-6 py-12 sm:px-12 lg:w-1/2 lg:flex-none lg:px-16 xl:px-20">
         <div className="my-auto">
         <h1 className="mb-8">
           <KaboomLogo className="h-auto w-full max-w-[min(100%,34rem)]" />
         </h1>
-        <p className="mb-8 max-w-md text-lg text-muted-foreground">
+        <p className="mb-8 max-w-md text-lg lg:max-w-none text-muted-foreground">
           A turn-based artillery game where every shot carves up a destructible pixel
           world. Take the fight on a world tour from Edo Japan to Bali to New York, on
           iPhone, iPad and Mac.
