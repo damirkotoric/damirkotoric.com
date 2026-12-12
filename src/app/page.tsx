@@ -25,6 +25,7 @@ import {
 import {
   EMAIL,
   FULL_NAME,
+  NAME,
   PERSON_ID,
   PROFILES,
   ROLE,
@@ -121,29 +122,27 @@ export default function HomePage() {
                       There the copy also waits for the portrait and pieces to come
                       in first, so the eye goes down the page once. */}
                   <div className="relative z-40 max-lg:max-w-(--hero-copy-max) max-lg:[--hero-copy-delay:1.2s] max-lg:[--hero-copy-from-opacity:0]">
+                    {/* Kept to a big name, one line on what I do, and two ways to
+                        get in touch. */}
                     <HeroContent>
-                      <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
-                        €35M conversion boost at Booking.com
-                      </span>
-                      <h1 className="mb-3 text-[45px] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:max-xl:text-[56px] xl:text-[88px]">
-                        {FULL_NAME}
+                      <h1 className="mb-6 text-[72px] font-bold leading-[0.95] tracking-tighter sm:text-[88px] xl:text-[120px]">
+                        {NAME.first}
+                        <br />
+                        {NAME.last}
                       </h1>
-                      <p className="relative mb-3 text-[23px] font-semibold text-muted-foreground sm:text-[28px]">
-                        <Highlighter color="var(--highlight)" delay={400} smallScreenDelay={1700} isView className="relative inline-block bg-transparent tracking-tight" activeClassName="text-highlight-foreground transition-colors">{ROLE}</Highlighter>
-                      </p>
-                      <p className="mb-6 leading-relaxed text-pretty lg:max-xl:max-w-[480px]">
-                        I partner with funded startups and product teams on the{" "}
-                        <span className="whitespace-nowrap">end-to-end</span> design and
-                        development of{" "}
-                        <span className="whitespace-nowrap">AI-powered</span> web, iOS and
-                        Android products.
+                      <p className="mb-8 text-xl leading-snug text-pretty text-muted-foreground sm:text-2xl">
+                        I&rsquo;m a{" "}
+                        <Highlighter color="var(--highlight)" delay={400} smallScreenDelay={1700} isView className="relative mx-1 inline-block bg-transparent font-semibold text-foreground" activeClassName="text-highlight-foreground transition-colors">
+                          product engineer
+                        </Highlighter>{" "}
+                        designing and building <span className="whitespace-nowrap">AI-powered</span> apps for funded startups, on the web, iOS and Android.
                       </p>
                       <div className="flex flex-col sm:flex-row gap-4">
                         <ContactFormTrigger className="w-full sm:w-auto" />
                         {/* The work is the next thing down the page, so the second
                             button is a second way to get in touch. */}
                         <AnimateIn delay={0.3}>
-                          <CopyEmailButton className="w-full sm:w-auto" />
+                          <CopyEmailButton variant="ghost" className="w-full sm:w-auto" />
                         </AnimateIn>
                       </div>
                     </HeroContent>
