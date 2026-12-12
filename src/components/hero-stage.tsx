@@ -33,7 +33,7 @@ type Piece = {
   top: number;
   size: number;
   rotate: number;
-  /** Behind the portrait or in front of it. */
+  /** A nearer piece: on small screens it sinks faster on scroll. All pieces sit behind the portrait. */
   front: boolean;
   /** How far the piece shifts against the cursor, in px. Nearer pieces move more. */
   depth: number;
@@ -278,7 +278,8 @@ function FloatingPiece({
         "absolute",
         compact ? "text-[2.1cqw]" : "hero-piece",
         !compact && !piece.mobile && "hero-piece-wide-only",
-        piece.front ? "z-20" : "z-0"
+        // Every piece sits behind the portrait: the bust is always in front.
+        "z-0"
       )}
       style={
         compact
@@ -353,7 +354,7 @@ type HeroStageProps = {
 
 /**
  * The hero's visual: the live portrait with product pieces floating around
- * it — some behind, some in front. Each piece is a short loop: a wireframe
+ * it, all behind it. Each piece is a short loop: a wireframe
  * that builds into the real product in use. The pieces bob slowly and, on devices
  * with a cursor, shift against it by depth. Everything is placed in shares
  * of one scene box, so the composition scales as a unit.
