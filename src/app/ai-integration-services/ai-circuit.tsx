@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ComponentType } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
+import { easeInOut, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import {
   ChatsCircle,
   Database,
@@ -14,6 +14,7 @@ import {
 import { PIECES, PieceFrame } from "@/components/hero-stage";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { cn } from "@/lib/utils";
+import { STORY, useHeroStory } from "./hero-scroll";
 
 // Everything is laid out on one 1000 × 780 board, in board units, and the
 // board scales as a whole: the products and chips are placed in shares of it,
@@ -116,12 +117,14 @@ const WIRE_DELAY = 1.2;
  * moving along the wires. Each product screen is its looping build from the home hero.
  */
 export function AiCircuit() {
-  const ref = useRef<HTMLDivElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const playing = useInView(ref, { margin: "20% 0px" });
+  const playing = useInView(slotRef, { margin: "20% 0px" });
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
   const animated = !(hydrated && prefersReducedMotion);
+  const story = useHeroStory();
 
   // The pulses run on the SVG's own clock; it stops with the loops off screen.
   useEffect(() => {
@@ -131,17 +134,41 @@ export function AiCircuit() {
     else svg.pauseAnimations();
   }, [playing, animated]);
 
+  // The board is laid out at the size it ends at, flat and filling the
+  // pinned window, so its text stays sharp all the way. In the hero it is
+  // that board turned and scaled down onto its slot beside the copy.
+  const [fit, setFit] = useState<Fit | null>(null);
+  useEffect(() => {
+    const slot = slotRef.current;
+    const stage = boardRef.current?.offsetParent;
+    if (!slot || !(stage instanceof HTMLElement)) return;
+    const measure = () => setFit(fitBoard(slot, stage));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(slot);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [story]);
+
+  const still = useMotionValue(0);
+  const flat = useTransform(story ?? still, [...STORY.boardFlat], [0, 1], { ease: easeInOut });
+  const x = useTransform(flat, (t) => (fit ? fit.dx * (1 - t) : 0));
+  const y = useTransform(flat, (t) => (fit ? fit.dy * (1 - t) : 0));
+  const scale = useTransform(flat, (t) => (fit ? fit.scale + (1 - fit.scale) * t : 1));
+  const rotateX = useTransform(flat, (t) => TILT * (1 - t));
+  const rotateZ = useTransform(flat, (t) => TURN * (1 - t));
+
   return (
-    <div
-      ref={ref}
-      role="img"
-      aria-label="StyleSpin wired to fal.ai and its image and video models, Rankdat and DoNotStay wired to Claude, with their data sources"
-      className="relative aspect-[1000/780] w-full"
-    >
-      {/* The board lies flat and is seen from above at an angle, like a
-          circuit board on a desk. It is drawn larger than its column and runs
-          off the window's right edge (the hero clips it). */}
-      <div className="@container absolute inset-0 [transform:translateX(var(--board-shift))_rotateX(var(--board-tilt))_rotateZ(var(--board-turn))_scale(var(--board-scale))] [--board-scale:1.1] [--board-shift:14%] [--board-tilt:55deg] [--board-turn:-30deg]">
+    <>
+      {/* Holds the board's place in the hero, and is where it starts from. */}
+      <div ref={slotRef} className="aspect-[1000/780] w-full" />
+      <motion.div
+        ref={boardRef}
+        role="img"
+        aria-label="StyleSpin wired to fal.ai and its image and video models, Rankdat and DoNotStay wired to Claude, with their data sources"
+        className={cn("@container absolute aspect-[1000/780]", !fit && "invisible")}
+        style={fit ? { left: fit.left, top: fit.top, width: fit.width, x, y, scale, rotateX, rotateZ } : undefined}
+      >
       {/* The board: a dot grid that fades out towards its edges. */}
       <div
         aria-hidden
@@ -209,7 +236,35 @@ export function AiCircuit() {
           </span>
         </motion.div>
       ))}
-      </div>
-    </div>
+      </motion.div>
+    </>
   );
+}
+
+// The angle the board is seen at in the hero, and how much bigger than its
+// slot it is drawn there, nudged right by a share of the slot's width.
+const TILT = 55;
+const TURN = -30;
+const HERO_SCALE = 1.1;
+const HERO_SHIFT = 0.14;
+// Room left around the flat board when it fills the window.
+const FLAT_PAD_X = 24;
+const FLAT_PAD_Y = 48;
+
+type Fit = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
+
+/**
+ * The flat board, centred and as large as the window allows, and the offset
+ * and scale that put it back on its slot beside the copy.
+ */
+function fitBoard(slot: HTMLElement, stage: HTMLElement): Fit {
+  const s = slot.getBoundingClientRect();
+  const st = stage.getBoundingClientRect();
+  const width = Math.min(st.width - FLAT_PAD_X * 2, ((st.height - FLAT_PAD_Y * 2) * W) / H);
+  const height = (width * H) / W;
+  const left = (st.width - width) / 2;
+  const top = (st.height - height) / 2;
+  const slotX = s.left - st.left + s.width / 2 + s.width * HERO_SHIFT;
+  const slotY = s.top - st.top + s.height / 2;
+  return { left, top, width, dx: slotX - st.width / 2, dy: slotY - st.height / 2, scale: (s.width * HERO_SCALE) / width };
 }
