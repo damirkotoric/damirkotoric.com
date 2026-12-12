@@ -11,7 +11,11 @@ export const logos = [
 
 type Logo = (typeof logos)[number];
 
-/** One company logo, drawn in the current text colour so it follows the theme. */
+/**
+ * One company logo, drawn in the current text colour so it follows the theme.
+ * A parent can size it with `--logo-scale`, which draws it at that size rather
+ * than shrinking a full-size drawing.
+ */
 export function LogoMark({ name, width, height, yOffset, src }: Logo) {
   return (
     <div
@@ -19,8 +23,8 @@ export function LogoMark({ name, width, height, yOffset, src }: Logo) {
       aria-label={name}
       className="bg-current opacity-60"
       style={{
-        width,
-        height: height || 32,
+        width: `calc(${width}px * var(--logo-scale, 1))`,
+        height: `calc(${height || 32}px * var(--logo-scale, 1))`,
         maskImage: `url(${src})`,
         maskSize: "contain",
         maskRepeat: "no-repeat",
