@@ -301,8 +301,19 @@ svg.rough-annotation {
       );
       right: min(0px, calc(100cqw - var(--scene-w)));
       width: var(--scene-w);
+      /* How far the window's right edge is from the scene's left edge. The
+         bust reads it to keep the whole head in view. */
+      --hero-visible-w: calc(min(var(--scene-w), 100cqw) + var(--hero-pad, 0px));
     }
   }
+}
+
+/* Registered, so the length resolves against the stage where it is set, not
+   against the scene where the bust reads it. */
+@property --hero-visible-w {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 100vw;
 }
 
 @keyframes hero-sink-back {
