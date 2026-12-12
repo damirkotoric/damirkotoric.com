@@ -10,6 +10,7 @@ import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { HeroShowreel } from "@/components/hero-showreel";
 import { DirectionChat } from "./direction-chat";
 import { AiCircuit } from "./ai-circuit";
+import { HeroCopyFade, HeroPin, HeroScroll } from "./hero-scroll";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
@@ -183,8 +184,9 @@ export default function AiDevelopmentServicesPage() {
       />
       <main>
         {/* Hero */}
-        <section className={`${gutter} grid min-h-[88vh] grid-cols-1 items-center gap-12 overflow-x-clip py-16 ${split} lg:py-24`}>
-          <div className="max-w-[600px]">
+        <HeroScroll className={`${gutter} relative overflow-x-clip`}>
+          <HeroPin className={`grid min-h-[88vh] grid-cols-1 items-center gap-12 py-16 ${split} lg:py-24`}>
+          <HeroCopyFade className="max-w-[600px]">
             <HeroContent>
               <Breadcrumb className="mb-6" />
               <h1 className="mb-5 text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-[72px]">
@@ -203,7 +205,7 @@ export default function AiDevelopmentServicesPage() {
                 </AnimateIn>
               </div>
             </HeroContent>
-          </div>
+          </HeroCopyFade>
 
           {/* Stacked under the copy, at the column's full width. */}
           <HeroShowreel variant="mobile" delay={0.5} className="mt-4 lg:hidden" />
@@ -211,7 +213,8 @@ export default function AiDevelopmentServicesPage() {
           <div className="hidden lg:block lg:w-full">
             <AiCircuit />
           </div>
-        </section>
+          </HeroPin>
+        </HeroScroll>
 
         {/* The argument */}
         <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-32`}>
