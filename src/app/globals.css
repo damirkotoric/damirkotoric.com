@@ -375,8 +375,8 @@ svg.rough-annotation {
          column), and up to 30% off the window's edge, as on a phone. Pushed
          in, a piece slides behind the bust. */
       left: clamp(
-        48px,
-        calc(var(--box-l) + var(--m) * var(--ml) / 100),
+        var(--nmin, 48px),
+        calc(var(--box-l) + var(--m) * var(--nl, var(--ml)) / 100),
         calc(var(--hero-visible-w) - var(--w) * 0.7)
       );
       top: calc(var(--box-t) + var(--m) * 1.2 * var(--mt) / 100);
