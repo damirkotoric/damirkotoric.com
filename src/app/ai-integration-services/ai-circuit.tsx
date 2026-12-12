@@ -93,21 +93,40 @@ const GROUPS = [
 // How high a group rises off the board, in px, and its seconds per rise and fall.
 const FLOAT = 36;
 const FLOAT_S = [7, 8.5, 6.5];
-// How far each group strays, in board units, halfway through turning flat;
-// it's back in place at both ends.
-const STRAY = [
-  { x: 40, y: -70 },
-  { x: -50, y: 30 },
-  { x: 30, y: 90 },
-];
+// How far each group trails the one before it while the board turns flat,
+// as a share of the turn: the first leads, the last arrives with the scroll.
+const LAG = 0.1;
 
-/** A group's own path while the board turns flat. */
-function GroupLayer({ group, flat, animated, children }: { group: number; flat: MotionValue<number>; animated: boolean; children: ReactNode }) {
-  const bump = useTransform(flat, (t) => Math.sin(Math.PI * t));
-  const x = useTransform(bump, (b) => STRAY[group].x * b);
-  const y = useTransform(bump, (b) => STRAY[group].y * b);
+type Turn = { fit: Fit | null; pan: MotionValue<number> };
+
+/** The board's place, size and angle at a point in its turn (0 tilted, 1 flat). */
+function useTurn(t: MotionValue<number>, { fit, pan }: Turn) {
+  const x = useTransform(t, (v) => (fit ? fit.dx * (1 - v) : 0));
+  const y = useTransform([t, pan], ([v, p]: number[]) => (fit ? fit.dy * (1 - v) - fit.overflow * p : 0));
+  const scale = useTransform(t, (v) => (fit ? fit.scale + (1 - fit.scale) * v : 1));
+  const rotateX = useTransform(t, (v) => TILT * (1 - v));
+  const rotateZ = useTransform(t, (v) => TURN * (1 - v));
+  return { x, y, scale, rotateX, rotateZ };
+}
+
+/** A group's own turn, a step behind the group before it. */
+function GroupLayer({
+  group,
+  turn,
+  progress,
+  animated,
+  children,
+}: {
+  group: number;
+  turn: Turn;
+  progress: MotionValue<number>;
+  animated: boolean;
+  children: ReactNode;
+}) {
+  const span = 1 - LAG * (GROUPS.length - 1);
+  const t = useTransform(progress, (p) => easeInOut(Math.min(1, Math.max(0, (p - LAG * group) / span))));
   return (
-    <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ x, y }}>
+    <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={useTurn(t, turn)}>
       <motion.div
         className="absolute inset-0 [transform-style:preserve-3d]"
         animate={animated ? { z: [0, FLOAT, 0] } : undefined}
@@ -206,14 +225,13 @@ export function AiCircuit() {
   }, [story]);
 
   const still = useMotionValue(0);
-  const flat = useTransform(story?.flip ?? still, [0.15, 1], [0, 1], { ease: easeInOut });
-  const pan = story?.pan ?? still;
-  const x = useTransform(flat, (t) => (fit ? fit.dx * (1 - t) : 0));
-  const y = useTransform([flat, pan], ([t, p]: number[]) => (fit ? fit.dy * (1 - t) - fit.overflow * p : 0));
-  const scale = useTransform(flat, (t) => (fit ? fit.scale + (1 - fit.scale) * t : 1));
-  const rotateX = useTransform(flat, (t) => TILT * (1 - t));
-  const rotateZ = useTransform(flat, (t) => TURN * (1 - t));
-  const grid = useTransform(flat, [0, 0.12, 0.88, 1], [1, 0, 0, 1]);
+  // How far through the turn the scroll is; each group eases through its own
+  // stretch of it, and the grid goes with the board as a whole.
+  const progress = useTransform(story?.flip ?? still, [0.15, 1], [0, 1]);
+  const flat = useTransform(progress, (p) => easeInOut(p));
+  const turn = { fit, pan: story?.pan ?? still };
+  const board = useTurn(flat, turn);
+  const grid = useTransform(progress, [0, 0.08, 0.92, 1], [1, 0, 0, 1]);
 
   return (
     <>
@@ -226,7 +244,7 @@ export function AiCircuit() {
         className={cn("@container absolute aspect-[1000/1320]", !fit && "invisible")}
         style={
           fit
-            ? { left: fit.left, top: fit.top, width: fit.width, x, y, scale, rotateX, rotateZ, transformStyle: "preserve-3d" }
+            ? { left: fit.left, top: fit.top, width: fit.width }
             : undefined
         }
       >
@@ -234,16 +252,16 @@ export function AiCircuit() {
           sight while the board turns, back once it lies flat. */}
       <motion.div
         aria-hidden
-        style={{ opacity: grid }}
+        style={{ ...board, opacity: grid }}
         className="absolute -inset-[8%] text-muted-foreground/30 [background-image:radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_72%)]"
       />
-      {/* Each group rises and falls off the board on its own, and takes its
-          own path while the board turns flat. Seen flat, the rise doesn't show. */}
+      {/* Each group rises and falls off the board on its own, and turns flat
+          a step behind the one before it. Seen flat, the rise doesn't show. */}
       {GROUPS.map((ids, group) => {
         const wires = WIRES.filter((wire) => ids.includes(wire.from));
         const first = WIRES.indexOf(wires[0]);
         return (
-          <GroupLayer key={ids[0]} group={group} flat={flat} animated={animated}>
+          <GroupLayer key={ids[0]} group={group} turn={turn} progress={progress} animated={animated}>
             <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
               {wires.map((wire, i) => {
                 const index = first + i;
