@@ -9,7 +9,7 @@ import { getTestimonialByName } from "@/data/testimonials";
 import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { HeroShowreel } from "@/components/hero-showreel";
 import { DirectionChat } from "./direction-chat";
-import { ProductCluster } from "./product-cluster";
+import { AiCircuit } from "./ai-circuit";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
@@ -209,7 +209,7 @@ export default function AiDevelopmentServicesPage() {
           <HeroShowreel variant="mobile" delay={0.5} className="mt-4 lg:hidden" />
 
           <div className="hidden lg:block lg:w-full">
-            <ProductCluster />
+            <AiCircuit />
           </div>
         </section>
 
