@@ -39,6 +39,12 @@ interface HighlighterProps {
    * instead, so it can't reach them.
    */
   tight?: boolean
+  /**
+   * Pixels to take off each end of the stroke. With more iterations the
+   * strokes' wandering ends add up to a wider mark, so this keeps it the same
+   * size while making the cover steadier.
+   */
+  trimEnds?: number
 }
 
 /** How far rough-notation can move either end of a highlight stroke, in pixels. */
@@ -86,6 +92,7 @@ export function Highlighter({
   smallScreenDelay,
   activeClassName,
   tight = false,
+  trimEnds = 0,
 }: HighlighterProps) {
   const [isActive, setIsActive] = useState(false)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -108,7 +115,8 @@ export function Highlighter({
     let restoreEnds: (() => void) | null = null
 
     if (shouldShow && element) {
-      if (tight) restoreEnds = pullInEnds(element, STROKE_WANDER - TIGHT_OVERHANG)
+      const trim = tight ? STROKE_WANDER - TIGHT_OVERHANG : trimEnds
+      if (trim > 0) restoreEnds = pullInEnds(element, trim)
 
       const show = () => {
         const annotationConfig = {
@@ -165,6 +173,7 @@ export function Highlighter({
     delay,
     smallScreenDelay,
     tight,
+    trimEnds,
   ])
 
   // rough-notation draws a highlight across the element's box only (it

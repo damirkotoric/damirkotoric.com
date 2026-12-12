@@ -132,7 +132,7 @@ export default function HomePage() {
                       </h1>
                       <p className="mb-8 text-xl leading-snug text-pretty text-muted-foreground sm:text-2xl lg:text-[25px]">
                         I&rsquo;m a{" "}
-                        <Highlighter color="var(--highlight)" delay={400} smallScreenDelay={1700} isView className="relative mx-[calc(1px+0.15em)]! px-[0.15em]! inline-block bg-transparent font-semibold text-foreground" activeClassName="text-highlight-foreground transition-colors">
+                        <Highlighter color="var(--highlight)" iterations={4} trimEnds={3} delay={400} smallScreenDelay={1700} isView className="relative mx-[calc(1px+0.15em)]! px-[0.15em]! inline-block bg-transparent font-semibold text-foreground" activeClassName="text-highlight-foreground transition-colors">
                           product engineer
                         </Highlighter>{" "}
                         building <span className="whitespace-nowrap">AI-powered</span> apps for startups, on web, iOS and Android.
