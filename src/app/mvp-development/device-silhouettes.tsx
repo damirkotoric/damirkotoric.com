@@ -107,15 +107,19 @@ const phoneScreens: ReactNode[] = [
   </>,
 ];
 
+// On a phone the row has no room for three devices side by side. Each keeps
+// its shape instead: the browser stays landscape and runs off the card's
+// right edge, and the phones, at a phone's proportions, stand in front of it,
+// the second one running off the edge too.
 const phones = [
   {
-    position: "mt-8",
+    position: "mt-8 max-sm:absolute max-sm:right-16 max-sm:top-[16px]",
     radius: "rounded-[26px]",
     camera: "h-3 w-10 rounded-full",
     delay: 0.3,
   },
   {
-    position: "mt-14",
+    position: "mt-14 max-sm:absolute max-sm:-right-8 max-sm:top-0",
     radius: "rounded-[18px]",
     camera: "size-2.5 rounded-full",
     delay: 0.6,
@@ -152,7 +156,7 @@ function Screen({
 }
 
 /**
- * Three unnamed devices, cut off and fading out at the bottom: a hint at the project, not a
+ * Three unnamed devices, cut off by the card's bottom edge: a hint at the project, not a
  * reveal. Their screens keep being built, in step, to show the work is still under way.
  */
 export function DeviceSilhouettes() {
@@ -171,15 +175,14 @@ export function DeviceSilhouettes() {
   }, [inView, reduced]);
 
   // Laid out in a row with a real gap, so the phones never run into the
-  // browser or each other. On a phone the browser keeps its width and the
-  // last phone runs off the edge, rather than everything being squeezed.
+  // browser or each other. On a phone they overlap instead (see phones).
   return (
     <div
       ref={ref}
       aria-hidden="true"
-      className="relative mx-8 flex h-52 items-start gap-3 [mask-image:linear-gradient(to_bottom,black_35%,transparent)] lg:mx-12 lg:mt-12 lg:h-64 lg:gap-4"
+      className="relative ml-6 flex h-52 sm:mx-8 items-start gap-3 lg:mx-12 lg:mt-12 lg:h-64 lg:gap-4"
     >
-      <div className={`${deviceFrame} h-80 min-w-[58%] flex-[62_1_0%] rounded-xl sm:min-w-0`}>
+      <div className={`${deviceFrame} h-80 w-[26rem] flex-none rounded-xl sm:w-auto sm:min-w-0 sm:flex-[62_1_0%]`}>
         <div className="flex items-center gap-1.5 border-b border-dashed border-muted-foreground px-3 py-2.5">
           <span className="size-2 rounded-full bg-muted-foreground/40" />
           <span className="size-2 rounded-full bg-muted-foreground/40" />
@@ -197,7 +200,7 @@ export function DeviceSilhouettes() {
       {phones.map(({ position, radius, camera, delay }) => (
         <div
           key={position}
-          className={`${deviceFrame} ${position} ${radius} h-80 min-w-20 flex-[17_0_0%] p-2.5`}
+          className={`${deviceFrame} ${position} ${radius} h-48 w-[5.5rem] flex-[17_0_0%] p-2.5 sm:h-80 sm:w-auto sm:min-w-20`}
         >
           <div className={`mx-auto mb-3 bg-muted-foreground/40 ${camera}`} />
           <Screen
