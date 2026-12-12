@@ -17,6 +17,7 @@ import {
 } from "motion/react";
 import { useTheme } from "next-themes";
 import { LivePortrait } from "@/components/live-portrait";
+import { PortraitMarks } from "@/components/portrait-marks";
 import { cn } from "@/lib/utils";
 
 export type Piece = {
@@ -443,6 +444,9 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         <LivePortrait
           paused={!playing}
           extend={compact}
+          // The spark draws in once the portrait has landed. Not on the share
+          // image, which places the portrait itself and is a still.
+          decor={portraitClassName ? undefined : <PortraitMarks delay={compact ? 1.1 : 2.1} />}
           className={cn(
             // Fades in on load. On large screens it waits a second for the
             // copy beside it; on small ones it leads and the copy follows.
