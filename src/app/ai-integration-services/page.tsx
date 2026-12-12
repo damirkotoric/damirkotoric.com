@@ -39,7 +39,7 @@ export const metadata: Metadata = pageMetadata({
 const shortfalls = [
   {
     heading: "AI has no taste",
-    body: "Left alone it makes slop, and slop is recognisable. My products look handcrafted, and almost none of it was typed by hand.",
+    body: "Left alone it makes slop, and slop is recognisable. My products look handcrafted because I sweat the details.",
   },
   {
     heading: "AI builds what you asked for, not what you need",
@@ -47,11 +47,11 @@ const shortfalls = [
   },
   {
     heading: "AI cannot see the whole business",
-    body: "It sees the code you give it. It does not know your customers, your margins, or what sales promised last week.",
+    body: "It sees the task you give it. It does not know your customers, your margins, or what you promised your investors.",
   },
   {
-    heading: "AI never says no",
-    body: "Ask for a bad idea and you get a well-built bad idea. I will tell you it is a bad idea before we build it.",
+    heading: "AI says it's done when it isn't",
+    body: "It reports the fix as finished without ever looking at the screen. I check every change on real phones, tablets and browsers before it ships.",
   },
 ];
 
