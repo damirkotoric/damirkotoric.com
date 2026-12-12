@@ -444,60 +444,39 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   );
 }
 
-// The frosted panel's top edge, in px: it reaches 70% of the page colour over
-// the blur, so the copy on it reads against anything behind, then eases
-// (sine, as in larsenwork.com/easing-gradients) to solid over this distance.
+// The frosted panel is a sheet of glass with a hard, rounded top edge: it
+// starts as a share of the page colour over the blur, so the copy on it reads against
+// anything behind, then eases (sine, as in larsenwork.com/easing-gradients) to
+// solid over this distance, where the page takes over.
 const FADE_PX = 120;
-// The first stretch brings the panel in from nothing, so the bust sinks into
-// it instead of stopping at a line. The copy starts just below that stretch.
-const FADE_IN_PX = 40;
-const easeInOut = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
-const fadeStop = (opacity: number, px: number) =>
-  `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${Math.round(px)}px`;
-const easedFade = (frost: number) =>
-  `linear-gradient(to bottom, ${[
-    ...Array.from({ length: 6 }, (_, i) => fadeStop(frost * easeInOut(i / 6), (i / 6) * FADE_IN_PX)),
-    ...Array.from({ length: 13 }, (_, i) =>
-      fadeStop(frost + (1 - frost) * easeInOut(i / 12), FADE_IN_PX + (i / 12) * (FADE_PX - FADE_IN_PX))
-    ),
-  ].join(", ")})`;
-// On light, a dark shirt under 70% of the page colour reads as a grey smudge,
-// so the light panel holds more of it; the blur still shows through.
-const DARK_FADE = easedFade(0.7);
-const LIGHT_FADE = easedFade(0.85);
+const FROST = 0.7;
+const EASED_FADE = `linear-gradient(to bottom, ${Array.from({ length: 13 }, (_, i) => {
+  const t = i / 12;
+  const opacity = FROST + (1 - FROST) * ((1 - Math.cos(Math.PI * t)) / 2);
+  return `color-mix(in oklab, var(--background) ${(opacity * 100).toFixed(1)}%, transparent) ${Math.round(t * FADE_PX)}px`;
+}).join(", ")})`;
 
-// Each layer blurs what is behind it and comes in a little lower than the one
-// before, so the blur deepens down the panel's edge. In px on a 390px stage;
-// a wider stage shows a larger bust, and the blur grows with it.
-const BLUR_STEPS = [4, 12];
+// How far the glass blurs what is behind it, in px on a 390px stage; a wider
+// stage shows a larger bust, and the blur grows with it.
+const BLUR_PX = 14;
 const BLUR_DESIGN_WIDTH = 390;
+const BLUR = `blur(max(${BLUR_PX}px, calc(var(--hero-stage-w) * ${BLUR_PX / BLUR_DESIGN_WIDTH})))`;
 
 /**
  * The small-screen scene ends in a frosted panel that the copy sits on. It
  * scrolls with the copy, over the slower scene behind it.
  */
 function BottomBlur() {
-  const step = FADE_PX / BLUR_STEPS.length;
-
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-30"
-      style={{ top: "var(--hero-panel-top)" }}
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 rounded-t-3xl border-t border-border"
+      style={{
+        top: "var(--hero-panel-top)",
+        backdropFilter: BLUR,
+        WebkitBackdropFilter: BLUR,
+        backgroundImage: EASED_FADE,
+      }}
       aria-hidden="true"
-    >
-      {BLUR_STEPS.map((px, i) => {
-        const mask = `linear-gradient(to bottom, transparent ${Math.round(i * step)}px, black ${Math.round((i + 1) * step)}px)`;
-        const blur = `blur(max(${px}px, calc(var(--hero-stage-w) * ${px / BLUR_DESIGN_WIDTH})))`;
-        return (
-          <div
-            key={px}
-            className="absolute inset-0"
-            style={{ backdropFilter: blur, WebkitBackdropFilter: blur, maskImage: mask, WebkitMaskImage: mask }}
-          />
-        );
-      })}
-      <div className="absolute inset-0 dark:hidden" style={{ backgroundImage: LIGHT_FADE }} />
-      <div className="absolute inset-0 hidden dark:block" style={{ backgroundImage: DARK_FADE }} />
-    </div>
+    />
   );
 }
