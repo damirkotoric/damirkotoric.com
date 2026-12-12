@@ -13,9 +13,16 @@ const MARK_COLOUR = "bg-highlight dark:bg-[color-mix(in_oklab,var(--highlight)_9
  * Five overlapping bristle strokes in a loose Z, with dry-paint streaks cut
  * into their edges (public/images/hero/brush.svg, from a generator kit). The
  * file is a mask, so the brush takes the theme's yellow and the streaks are
- * real gaps. Wiped on left to right.
+ * real gaps. Wiped on left to right, as the screens come in.
  */
-export function BrushMark({ delay }: { /** Seconds before it starts: it comes in last. */ delay: number }) {
+export function BrushMark({
+  delay,
+  duration,
+}: {
+  /** Seconds before it starts: with the screens. */
+  delay: number;
+  duration: number;
+}) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -26,7 +33,7 @@ export function BrushMark({ delay }: { /** Seconds before it starts: it comes in
       className={`pointer-events-none absolute left-0 top-[15.4%] aspect-[740/645] w-full -rotate-1 ${MARK_COLOUR} [mask-image:url(/images/hero/brush.svg)] [mask-size:100%_100%] [mask-repeat:no-repeat]`}
       initial={reduceMotion ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
       animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1], delay }}
+      transition={{ duration, ease: [0.65, 0, 0.35, 1], delay }}
     />
   );
 }
@@ -39,7 +46,7 @@ const FLICKS = [
   { d: "M83 40Q87 1 97 4Q105 7 87 42Z", origin: "0% 100%" },
 ];
 
-/** The spark off the top-left of the head, in the portrait's square. */
+/** The spark off the top-left of the head, in the portrait's square. It comes in last. */
 export function SparkMark({ delay }: { /** Seconds before it pops out. */ delay: number }) {
   const reduceMotion = useReducedMotion();
 
@@ -47,7 +54,7 @@ export function SparkMark({ delay }: { /** Seconds before it pops out. */ delay:
     <svg
       viewBox="0 0 106 96"
       aria-hidden="true"
-      className="absolute left-[15%] top-[23%] w-[11.5%] origin-bottom-right -rotate-8 overflow-visible text-highlight dark:text-[color-mix(in_oklab,var(--highlight)_92%,black)]"
+      className="absolute left-[22%] top-[10%] w-[13%] origin-bottom-right -rotate-8 overflow-visible text-highlight dark:text-[color-mix(in_oklab,var(--highlight)_92%,black)]"
     >
       {FLICKS.map(({ d, origin }, i) => (
         <motion.path
