@@ -410,7 +410,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   // No transitions: the fade's duration and delay would otherwise also
   // apply to its size, which then lags behind a resized window.
   const portraitFade =
-    "animate-in fade-in fill-mode-both duration-400 ease-out transition-none motion-reduce:animate-none delay-700 lg:delay-1600";
+    "animate-in fade-in fill-mode-both duration-300 ease-out transition-none motion-reduce:animate-none delay-700 lg:delay-1600";
   // Where the portrait's square sits in the scene; the marks around it share it.
   const portraitBox = cn(
     "absolute bottom-0",
