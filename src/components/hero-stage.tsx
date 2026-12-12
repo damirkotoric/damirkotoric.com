@@ -12,6 +12,7 @@ import {
   useScroll,
   useSpring,
   useTransform,
+  type MotionStyle,
   type MotionValue,
 } from "motion/react";
 import { useTheme } from "next-themes";
@@ -32,7 +33,7 @@ type Piece = {
   top: number;
   size: number;
   rotate: number;
-  /** Behind the portrait or in front of it. */
+  /** A nearer piece: on small screens it sinks faster on scroll. All pieces sit behind the portrait. */
   front: boolean;
   /** How far the piece shifts against the cursor, in px. Nearer pieces move more. */
   depth: number;
@@ -273,8 +274,29 @@ function FloatingPiece({
 
   return (
     <motion.div
-      className={cn("absolute", compact ? "text-[2.1cqw]" : "text-[1.5cqw]", piece.front ? "z-20" : "z-0")}
-      style={{ left: `${place.left}%`, top: `${place.top}%`, width: `${place.size}%`, x, y }}
+      className={cn(
+        "absolute",
+        compact ? "text-[2.1cqw]" : "hero-piece",
+        !compact && !piece.mobile && "hero-piece-wide-only",
+        // Every piece sits behind the portrait: the bust is always in front.
+        "z-0"
+      )}
+      style={
+        compact
+          ? { left: `${place.left}%`, top: `${place.top}%`, width: `${place.size}%`, x, y }
+          : ({
+              // Large screens: the scene layout, and the phone layout around
+              // the bust for a narrow column (.hero-piece, globals.css).
+              "--pl": place.left,
+              "--pt": place.top,
+              "--ps": place.size,
+              "--ml": piece.mobile?.left ?? 0,
+              "--mt": piece.mobile?.top ?? 0,
+              "--ms": piece.mobile?.size ?? 0,
+              x,
+              y,
+            } as MotionStyle)
+      }
     >
       {/* Small screens: sinks on scroll, so it scrolls slower than the page (globals.css). */}
       <div className={compact ? (piece.front ? "hero-depth-front" : "hero-depth-back") : undefined}>
@@ -332,7 +354,7 @@ type HeroStageProps = {
 
 /**
  * The hero's visual: the live portrait with product pieces floating around
- * it — some behind, some in front. Each piece is a short loop: a wireframe
+ * it, all behind it. Each piece is a short loop: a wireframe
  * that builds into the real product in use. The pieces bob slowly and, on devices
  * with a cursor, shift against it by depth. Everything is placed in shares
  * of one scene box, so the composition scales as a unit.
@@ -386,7 +408,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         compact ? "-mx-6 h-(--hero-stage-h) w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
         className
       )}
-      style={{ containerType: "size" }}
+      style={{ containerType: "size", containerName: "hero-stage" }}
     >
       <motion.div
         style={compact ? { opacity: sceneOpacity } : undefined}
@@ -438,10 +460,20 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
                 // so the bust grows with the stage's height (its head starts
                 // 17.7% down the image), centred where it was. On a tall,
                 // narrow one that would push the face under the copy, so it
-                // stops at about twice the scene's width. On large screens,
-                // where the scene is sized from the bust (.hero-scene), it
-                // stays inside the scene, or it would cover the pieces.
-                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)] lg:[--pw:min(max(72%,calc(61cqh+195px)),92cqw)]",
+                // stops at about twice the scene's width. On large screens
+                // the head meets the kicker above the name (61cqh + 220px,
+                // measured at 1024-1440px wide). Where the column is too
+                // narrow for the scene to hold that, the bust grows past the
+                // scene, up to 125% of it, with the pieces staying put. The
+                // head (its right ear is 69% across the image) always stays
+                // 16px inside the window: the bust moves left if it must.
+                // From lg the size and place come from the scene
+                // (--hero-pw, --hero-bust-left in globals.css), where the
+                // pieces read them too.
+                cn(
+                  "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)]",
+                  !portraitClassName && "lg:left-(--hero-bust-left) lg:w-(--hero-pw)"
+                ),
             portraitClassName
           )}
         />

@@ -110,7 +110,7 @@ export default function HomePage() {
       <section className="grid min-h-[min(100vh,calc(528px+45vh),max(900px,70vw))] grid-rows-[1fr_auto]">
         <div className="h-full overflow-hidden">
           <ScrollLinkedProvider className="h-full max-lg:grid-cols-1! px-(--hero-pad) [--hero-pad:--spacing(6)] lg:[--hero-pad:--spacing(16)] 2xl:[--hero-pad:--spacing(40)] 3xl:[--hero-pad:--spacing(80)]">
-            <ScrollLinkedContent className="h-full justify-center lg:max-w-(--hero-copy-max)">
+            <ScrollLinkedContent className="h-full justify-center lg:max-xl:max-w-[400px] xl:max-w-(--hero-copy-max)">
               <ScrollSection id="intro">
                 <div className="pb-12 pt-2 lg:py-24">
                   {/* Up to tablets the portrait leads and the copy follows: side by
@@ -125,7 +125,7 @@ export default function HomePage() {
                       <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                         €35M conversion boost at Booking.com
                       </span>
-                      <h1 className="mb-3 text-[45px] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[72px]">
+                      <h1 className="mb-3 text-[45px] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:max-xl:text-[56px] xl:text-[72px]">
                         {FULL_NAME}
                       </h1>
                       <p className="relative mb-3 text-[23px] font-semibold text-muted-foreground sm:text-[28px]">
