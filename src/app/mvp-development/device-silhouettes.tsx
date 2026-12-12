@@ -113,7 +113,7 @@ const phoneScreens: ReactNode[] = [
 // the second one running off the edge too.
 const phones = [
   {
-    position: "mt-8 max-sm:absolute max-sm:right-16 max-sm:top-0",
+    position: "mt-8 max-sm:absolute max-sm:right-16 max-sm:top-[16px]",
     radius: "rounded-[26px]",
     camera: "h-3 w-10 rounded-full",
     delay: 0.3,
