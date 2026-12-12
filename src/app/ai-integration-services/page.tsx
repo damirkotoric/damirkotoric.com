@@ -16,6 +16,7 @@ import { CtaSection } from "@/components/cta-section";
 import { ProcessSteps } from "@/components/process-steps";
 import { products } from "@/data/showcase";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
+import { gutter, split } from "@/lib/layout";
 
 const PATH = "/ai-integration-services";
 const HEADLINE = "AI integration for product teams";
@@ -163,7 +164,6 @@ const structuredData = {
 
 const sectionLabel =
   "mb-10 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
-const gutter = "px-6 lg:px-16 2xl:px-40 3xl:px-80";
 
 export default function AiDevelopmentServicesPage() {
   const pageTestimonials = testimonialNames
@@ -182,7 +182,7 @@ export default function AiDevelopmentServicesPage() {
       />
       <main>
         {/* Hero */}
-        <section className={`${gutter} grid min-h-[88vh] grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 lg:py-24`}>
+        <section className={`${gutter} grid min-h-[88vh] grid-cols-1 items-center gap-12 py-16 ${split} lg:py-24`}>
           <div className="max-w-[600px]">
             <HeroContent>
               <Breadcrumb className="mb-6" />
@@ -218,7 +218,7 @@ export default function AiDevelopmentServicesPage() {
           {/* On phones the replay comes straight after the intro, so the
               points are not a wall of text with no picture. On large screens
               it spans both rows beside them. */}
-          <div className="grid grid-cols-1 items-start gap-y-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-x-20">
+          <div className={`grid grid-cols-1 items-start gap-y-14 ${split}`}>
             <div className="max-w-[560px]">
               <p className="font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
                 The model is the easy part.
@@ -322,7 +322,7 @@ export default function AiDevelopmentServicesPage() {
 
         {/* Questions */}
         <section className={`${gutter} pb-24 lg:pb-32`}>
-          <div className="grid grid-cols-1 lg:grid-cols-[33%_2fr] lg:gap-8 2xl:gap-24 3xl:gap-32">
+          <div className={`grid grid-cols-1 ${split}`}>
             <h2 className={sectionLabel}>Questions</h2>
             <dl className="grid grid-cols-1 gap-y-10">
               {faqs.map((faq) => (

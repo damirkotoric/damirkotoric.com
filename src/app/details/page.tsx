@@ -12,6 +12,7 @@ import { LighthouseScores } from "./lighthouse-scores";
 import { ThemedImage } from "@/components/themed-image";
 import { ThemeToggle } from "./theme-toggle";
 import { UndoDemo } from "./undo-demo";
+import { gutter } from "@/lib/layout";
 
 const TITLE = "The details that make or break a product";
 const DESCRIPTION =
@@ -233,7 +234,6 @@ const stillToCome = [
   "SEO with Ahrefs and Claude",
 ];
 
-const gutter = "px-6 lg:px-16 2xl:px-40 3xl:px-80";
 
 export default function DetailsPage() {
   return (
