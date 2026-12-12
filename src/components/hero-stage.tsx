@@ -17,7 +17,7 @@ import {
 } from "motion/react";
 import { useTheme } from "next-themes";
 import { LivePortrait } from "@/components/live-portrait";
-import { PortraitMarks } from "@/components/portrait-marks";
+import { BrushMark, SparkMark } from "@/components/portrait-marks";
 import { cn } from "@/lib/utils";
 
 export type Piece = {
@@ -397,6 +397,34 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const compact = variant === "mobile";
   const pieces = compact ? PIECES.filter((p) => p.mobile) : PIECES;
 
+  // Where the portrait's square sits in the scene; the marks around it share it.
+  const portraitBox = cn(
+    // Fades in on load. On large screens it waits a second for the
+    // copy beside it; on small ones it leads and the copy follows.
+    // No transitions: the fade's duration and delay would otherwise also
+    // apply to its size, which then lags behind a resized window.
+    "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none lg:delay-1000",
+    // On a large screen the bust stands on the hero's bottom edge. On
+    // a small one the head stays where it was but the bust is drawn
+    // larger, so more of it shows before it blurs and fades into the
+    // copy below; the stage clips what runs past its bottom edge.
+    compact
+      ? "bottom-auto top-[6.5%] left-[calc(50%-var(--hero-stage-w)*0.485)] w-[calc(var(--hero-stage-w)*0.97)]"
+      : // The head should line up with the top of the copy. On short,
+        // wide screens 72% of the scene leaves the head well below it,
+        // so the bust grows with the stage's height (its head starts
+        // 17.7% down the image), centred where it was. On a tall,
+        // narrow one that would push the face under the copy, so it
+        // stops at about twice the scene's width. From lg the size and
+        // place come from the scene (--hero-pw, --hero-bust-left in
+        // globals.css): the head meets the kicker above the name and
+        // stays inside the window, and the pieces read them too.
+        cn(
+          "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)]",
+          !portraitClassName && "lg:left-(--hero-bust-left) lg:w-(--hero-pw)"
+        )
+  );
+
   return (
     <div
       ref={stageRef}
@@ -444,44 +472,29 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         <LivePortrait
           paused={!playing}
           extend={compact}
-          // The spark draws in once the portrait has landed. Not on the share
-          // image, which places the portrait itself and is a still.
-          decor={portraitClassName ? undefined : <PortraitMarks delay={compact ? 1.1 : 2.1} />}
-          className={cn(
-            // Fades in on load. On large screens it waits a second for the
-            // copy beside it; on small ones it leads and the copy follows.
-            // No transitions: the fade's duration and delay would otherwise also
-            // apply to its size, which then lags behind a resized window.
-            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none lg:delay-1000",
-            // On a large screen the bust stands on the hero's bottom edge. On
-            // a small one the head stays where it was but the bust is drawn
-            // larger, so more of it shows before it blurs and fades into the
-            // copy below; the stage clips what runs past its bottom edge.
-            compact
-              ? "hero-portrait-sides bottom-auto top-[6.5%] left-[calc(50%-var(--hero-stage-w)*0.485)] w-[calc(var(--hero-stage-w)*0.97)]"
-              : // The head should line up with the top of the copy. On short,
-                // wide screens 72% of the scene leaves the head well below it,
-                // so the bust grows with the stage's height (its head starts
-                // 17.7% down the image), centred where it was. On a tall,
-                // narrow one that would push the face under the copy, so it
-                // stops at about twice the scene's width. On large screens
-                // the head meets the kicker above the name (61cqh + 220px,
-                // measured at 1024-1440px wide). Where the column is too
-                // narrow for the scene to hold that, the bust grows past the
-                // scene, up to 125% of it, with the pieces staying put. The
-                // head (its right ear is 69% across the image) always stays
-                // 16px inside the window: the bust moves left if it must.
-                // From lg the size and place come from the scene
-                // (--hero-pw, --hero-bust-left in globals.css), where the
-                // pieces read them too.
-                cn(
-                  "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)]",
-                  !portraitClassName && "lg:left-(--hero-bust-left) lg:w-(--hero-pw)"
-                ),
-            portraitClassName
-          )}
+          // On a small screen the bust's shoulders fade out at the sides when
+          // the scene is narrower than the screen (globals.css).
+          className={cn(portraitBox, compact && "hero-portrait-sides", portraitClassName)}
         />
         </div>
+        {/* The hand-drawn marks, in the portrait's square: the brush at the
+            very back, behind the screens; the spark in front of everything,
+            off the top of the head. Not on the share image, which places the
+            portrait itself and is a still. */}
+        {!portraitClassName && (
+          <>
+            <div className={cn("absolute inset-0 -z-10", compact && "hero-depth-portrait")}>
+              <div className={cn(portraitBox, "aspect-square")}>
+                <BrushMark />
+              </div>
+            </div>
+            <div className={cn("pointer-events-none absolute inset-0 z-30", compact && "hero-depth-portrait")}>
+              <div className={cn(portraitBox, "aspect-square")}>
+                <SparkMark delay={compact ? 1.1 : 2.1} />
+              </div>
+            </div>
+          </>
+        )}
       </motion.div>
       {compact && <BottomBlur ref={panelRef} edgeOpacity={sceneOpacity} />}
     </div>
