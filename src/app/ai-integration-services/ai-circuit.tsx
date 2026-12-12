@@ -1,7 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentType } from "react";
-import { easeInOut, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import {
+  easeInOut,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import {
   ChatsCircle,
   Database,
@@ -75,6 +83,42 @@ const WIRES: Wire[] = [
   { from: "donotstay-claude", fromSide: "right", to: "donotstay-panel", toSide: "left" },
 ];
 
+// Each product with the services it runs on: a group floats on its own,
+// above the board, with its wires.
+const GROUPS = [
+  ["stylespin", "fal", "gemini", "kling", "minimax"],
+  ["rankdat", "rankdat-claude", "data"],
+  ["donotstay-panel", "donotstay-claude", "reviews"],
+];
+// How high a group rises off the board, in px, and its seconds per rise and fall.
+const FLOAT = 36;
+const FLOAT_S = [7, 8.5, 6.5];
+// How far each group strays, in board units, halfway through turning flat;
+// it's back in place at both ends.
+const STRAY = [
+  { x: 40, y: -70 },
+  { x: -50, y: 30 },
+  { x: 30, y: 90 },
+];
+
+/** A group's own path while the board turns flat. */
+function GroupLayer({ group, flat, animated, children }: { group: number; flat: MotionValue<number>; animated: boolean; children: ReactNode }) {
+  const bump = useTransform(flat, (t) => Math.sin(Math.PI * t));
+  const x = useTransform(bump, (b) => STRAY[group].x * b);
+  const y = useTransform(bump, (b) => STRAY[group].y * b);
+  return (
+    <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ x, y }}>
+      <motion.div
+        className="absolute inset-0 [transform-style:preserve-3d]"
+        animate={animated ? { z: [0, FLOAT, 0] } : undefined}
+        transition={{ duration: FLOAT_S[group], ease: "easeInOut", repeat: Infinity, delay: group * 1.1 }}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
 function anchor(box: Box, side: Side) {
   switch (side) {
     case "left":
@@ -127,19 +171,18 @@ const WIRE_DELAY = 1.2;
 export function AiCircuit() {
   const slotRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
   const playing = useInView(slotRef, { margin: "20% 0px" });
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
   const animated = !(hydrated && prefersReducedMotion);
   const story = useHeroStory();
 
-  // The pulses run on the SVG's own clock; it stops with the loops off screen.
+  // The pulses run on each SVG's own clock; they stop with the loops off screen.
   useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg) return;
-    if (playing && animated) svg.unpauseAnimations();
-    else svg.pauseAnimations();
+    for (const svg of boardRef.current?.querySelectorAll("svg") ?? []) {
+      if (playing && animated) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    }
   }, [playing, animated]);
 
   // The board is laid out at the size it ends at, flat and filling the
@@ -170,6 +213,7 @@ export function AiCircuit() {
   const scale = useTransform(flat, (t) => (fit ? fit.scale + (1 - fit.scale) * t : 1));
   const rotateX = useTransform(flat, (t) => TILT * (1 - t));
   const rotateZ = useTransform(flat, (t) => TURN * (1 - t));
+  const grid = useTransform(flat, [0, 0.12, 0.88, 1], [1, 0, 0, 1]);
 
   return (
     <>
@@ -180,75 +224,98 @@ export function AiCircuit() {
         role="img"
         aria-label="StyleSpin wired to fal.ai and its image and video models, Rankdat and DoNotStay wired to Claude, with their data sources"
         className={cn("@container absolute aspect-[1000/1320]", !fit && "invisible")}
-        style={fit ? { left: fit.left, top: fit.top, width: fit.width, x, y, scale, rotateX, rotateZ } : undefined}
+        style={
+          fit
+            ? { left: fit.left, top: fit.top, width: fit.width, x, y, scale, rotateX, rotateZ, transformStyle: "preserve-3d" }
+            : undefined
+        }
       >
-      {/* The board: a dot grid that fades out towards its edges. */}
-      <div
+      {/* The board: a dot grid that fades out towards its edges, and out of
+          sight while the board turns, back once it lies flat. */}
+      <motion.div
         aria-hidden
+        style={{ opacity: grid }}
         className="absolute -inset-[8%] text-muted-foreground/30 [background-image:radial-gradient(currentColor_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_72%)]"
       />
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-        {WIRES.map((wire, index) => {
-          const d = trace(wire);
-          return (
-            <g key={`${wire.from}-${wire.to}`}>
-              <motion.path
-                d={d}
-                fill="none"
-                className="stroke-muted-foreground/45"
-                strokeWidth={1.5}
-                initial={animated ? { pathLength: 0 } : false}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.8, ease: "easeInOut", delay: WIRE_DELAY + index * 0.1 }}
-              />
-              {animated && (
-                <circle r={3.5} className="fill-foreground" opacity={0}>
-                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.4s" begin={`${WIRE_DELAY + 1 + index * 0.35}s`} repeatCount="indefinite" />
-                  <animateMotion path={d} dur="2.4s" begin={`${WIRE_DELAY + 1 + index * 0.35}s`} repeatCount="indefinite" />
-                </circle>
-              )}
-            </g>
-          );
-        })}
-        {WIRES.flatMap((wire) => [anchor(boxes[wire.from], wire.fromSide), anchor(boxes[wire.to], wire.toSide)]).map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r={4} className="fill-background stroke-muted-foreground" strokeWidth={1.5} />
-        ))}
-      </svg>
+      {/* Each group rises and falls off the board on its own, and takes its
+          own path while the board turns flat. Seen flat, the rise doesn't show. */}
+      {GROUPS.map((ids, group) => {
+        const wires = WIRES.filter((wire) => ids.includes(wire.from));
+        const first = WIRES.indexOf(wires[0]);
+        return (
+          <GroupLayer key={ids[0]} group={group} flat={flat} animated={animated}>
+            <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+              {wires.map((wire, i) => {
+                const index = first + i;
+                const d = trace(wire);
+                return (
+                  <g key={`${wire.from}-${wire.to}`}>
+                    <motion.path
+                      d={d}
+                      fill="none"
+                      className="stroke-muted-foreground/45"
+                      strokeWidth={1.5}
+                      initial={animated ? { pathLength: 0 } : false}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.8, ease: "easeInOut", delay: WIRE_DELAY + index * 0.1 }}
+                    />
+                    {animated && (
+                      <circle r={3.5} className="fill-foreground" opacity={0}>
+                        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.4s" begin={`${WIRE_DELAY + 1 + index * 0.35}s`} repeatCount="indefinite" />
+                        <animateMotion path={d} dur="2.4s" begin={`${WIRE_DELAY + 1 + index * 0.35}s`} repeatCount="indefinite" />
+                      </circle>
+                    )}
+                  </g>
+                );
+              })}
+              {wires.flatMap((wire) => [anchor(boxes[wire.from], wire.fromSide), anchor(boxes[wire.to], wire.toSide)]).map((p, i) => (
+                <circle key={i} cx={p.x} cy={p.y} r={4} className="fill-background stroke-muted-foreground" strokeWidth={1.5} />
+              ))}
+            </svg>
 
-      {PRODUCTS.map((product, index) => (
-        <motion.div
-          key={product.id}
-          className="absolute text-[1.2cqw]"
-          style={at(product)}
-          initial={animated ? { opacity: 0, y: 16 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.5 + index * 0.15 }}
-        >
-          <PieceFrame piece={pieces[product.id]} animated={animated} playing={playing} delay={0.5 + index * 0.45} />
-        </motion.div>
-      ))}
+            {PRODUCTS.filter((product) => ids.includes(product.id)).map((product) => {
+              const index = PRODUCTS.indexOf(product);
+              return (
+                <motion.div
+                  key={product.id}
+                  className="absolute text-[1.2cqw]"
+                  style={at(product)}
+                  initial={animated ? { opacity: 0, y: 16 } : false}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.5 + index * 0.15 }}
+                >
+                  <PieceFrame piece={pieces[product.id]} animated={animated} playing={playing} delay={0.5 + index * 0.45} />
+                </motion.div>
+              );
+            })}
 
-      {CHIPS.map((chip, index) => (
-        <motion.div
-          key={chip.id}
-          className={cn(
-            "absolute flex items-center gap-[0.7em] rounded-[0.8em] border border-border bg-card p-[0.4em] pr-[1em] text-[1.6cqw] shadow-sm",
-            "dark:border-muted-foreground/35"
-          )}
-          style={{ ...at(chip), height: `${(chip.h / H) * 100}%` }}
-          initial={animated ? { opacity: 0, scale: 0.94 } : false}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, ease: "easeOut", delay: WIRE_DELAY + 0.5 + index * 0.1 }}
-        >
-          <span className="flex aspect-square h-full items-center justify-center rounded-[0.55em] bg-muted text-foreground">
-            <chip.Icon weight="duotone" className="size-[1.3em]" />
-          </span>
-          <span className="min-w-0 leading-tight">
-            <span className="block truncate font-semibold">{chip.name}</span>
-            <span className="block truncate text-[0.85em] text-muted-foreground">{chip.role}</span>
-          </span>
-        </motion.div>
-      ))}
+            {CHIPS.filter((chip) => ids.includes(chip.id)).map((chip) => {
+              const index = CHIPS.indexOf(chip);
+              return (
+                <motion.div
+                  key={chip.id}
+                  className={cn(
+                    "absolute flex items-center gap-[0.7em] rounded-[0.8em] border border-border bg-card p-[0.4em] pr-[1em] text-[1.6cqw] shadow-sm",
+                    "dark:border-muted-foreground/35"
+                  )}
+                  style={{ ...at(chip), height: `${(chip.h / H) * 100}%` }}
+                  initial={animated ? { opacity: 0, scale: 0.94 } : false}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, ease: "easeOut", delay: WIRE_DELAY + 0.5 + index * 0.1 }}
+                >
+                  <span className="flex aspect-square h-full items-center justify-center rounded-[0.55em] bg-muted text-foreground">
+                    <chip.Icon weight="duotone" className="size-[1.3em]" />
+                  </span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block truncate font-semibold">{chip.name}</span>
+                    <span className="block truncate text-[0.85em] text-muted-foreground">{chip.role}</span>
+                  </span>
+                </motion.div>
+              );
+            })}
+          </GroupLayer>
+        );
+      })}
       </motion.div>
     </>
   );
