@@ -36,12 +36,12 @@ export function NewsletterSection() {
   }
 
   return (
-    <section className="relative bg-muted px-6 py-24 lg:py-48 lg:px-16 2xl:px-40 3xl:px-80">
+    <section className="relative bg-muted px-6 py-24 lg:py-32 lg:px-16 2xl:px-40 3xl:px-80">
       <div className="mx-auto max-w-xl text-center">
-        <h2 className="mb-4 text-3xl font-bold sm:text-4xl tracking-tight">
+        <h2 className="mb-3 text-3xl font-bold leading-[1.1] sm:text-4xl tracking-tight">
           Get the next post
         </h2>
-        <p className="mb-10 text-lg text-muted-foreground">
+        <p className="mb-8 text-lg text-muted-foreground">
           New posts by email. Nothing else.
         </p>
 

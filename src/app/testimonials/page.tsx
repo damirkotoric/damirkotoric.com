@@ -89,7 +89,7 @@ export default function TestimonialsPage() {
         </section>
       </main>
 
-      <CtaSection className="bg-muted px-6 py-24 lg:py-48 lg:px-16 2xl:px-40 3xl:px-80" />
+      <CtaSection className="bg-muted px-6 py-24 lg:py-32 lg:px-16 2xl:px-40 3xl:px-80" />
 
       <Footer />
     </>

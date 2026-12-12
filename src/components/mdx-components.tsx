@@ -37,7 +37,7 @@ function Highlight({ children }: { children: React.ReactNode }) {
 export const mdxComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2
-      className="mt-16 mb-4 text-3xl font-bold leading-tight tracking-tight text-balance"
+      className="mt-12 mb-3 text-3xl font-bold leading-[1.1] tracking-tight text-balance"
       {...props}
     />
   ),

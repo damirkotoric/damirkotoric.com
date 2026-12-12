@@ -101,7 +101,7 @@ function PortfolioGridItem({ item, isPersonalProject }: { item: PortfolioItem; i
       <div className="mb-5 overflow-hidden rounded-lg border border-border shadow-lg">
         {item.customBg}
       </div>
-      <h3 className="mb-1 text-xl font-bold leading-tight tracking-tight">{itemTitle}</h3>
+      <h3 className="mb-1 text-xl font-bold leading-[1.15] tracking-tight">{itemTitle}</h3>
       <p className="mb-3 text-pretty text-muted-foreground">{item.description}</p>
       {isPersonalProject ? (
         <Button variant="outline" size="sm" trailingIcon={<ArrowUpRight />} asChild>
@@ -162,7 +162,7 @@ function PortfolioShowcaseItem({ item, isPersonalProject }: { item: PortfolioIte
           scrolls past, and lets go 80px before the image ends. */}
       <motion.div variants={textVariants} className="lg:pb-20">
         <div className="lg:sticky lg:top-24">
-          <h3 className="mb-2 text-xl lg:text-3xl font-bold leading-tight tracking-tight">
+          <h3 className="mb-1 text-xl lg:text-3xl font-bold leading-[1.1] tracking-tight">
             {itemTitle}
           </h3>
           <p className="text-balance text-muted-foreground lg:text-lg mb-3 lg:mb-4">{item.description}</p>
@@ -218,7 +218,7 @@ export function PortfolioShowcase({
   return (
     // Above the next section, so the last card's shadow falls over its
     // background instead of being cut off by it.
-    <section className={cn("relative z-10 overflow-x-clip pt-24 pb-24 lg:pb-32", className)}>
+    <section className={cn("relative z-10 overflow-x-clip pt-16 pb-16 lg:pb-24", className)}>
       <div className="px-6 lg:px-16 2xl:px-40 3xl:px-80">
         {/* Section header */}
         <h2 className="mb-16 text-xs font-semibold uppercase tracking-widest text-muted-foreground">

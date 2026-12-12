@@ -174,7 +174,7 @@ const structuredData = {
 };
 
 const sectionLabel =
-  "mb-10 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
+  "mb-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
 
 export default function MvpDevelopmentPage() {
   const pageTestimonials = testimonialNames
@@ -219,9 +219,9 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* What it costs: the cost comparison */}
-        <section id="why" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-32`}>
+        <section id="why" className={`${gutter} scroll-mt-12 bg-muted py-16 lg:py-24`}>
           <h2 className={sectionLabel}>What it costs</h2>
-          <div className="mb-16 max-w-[640px] lg:mb-24">
+          <div className="mb-12 max-w-[640px] lg:mb-16">
             <p className="text-lg font-semibold text-muted-foreground sm:text-xl">
               Projects from
             </p>
@@ -239,9 +239,9 @@ export default function MvpDevelopmentPage() {
             </p>
           </div>
           <div className={`grid grid-cols-1 gap-16 ${split}`}>
-            <div className="flex max-w-[520px] flex-col gap-12">
+            <div className="flex max-w-[520px] flex-col gap-8">
               <div>
-                <h3 className="mb-3 text-2xl font-bold leading-tight tracking-tight lg:text-3xl">
+                <h3 className="mb-2 text-2xl font-bold leading-[1.1] tracking-tight lg:text-3xl">
                   You would otherwise hire at least two people
                 </h3>
                 <p className="leading-relaxed text-pretty">
@@ -252,7 +252,7 @@ export default function MvpDevelopmentPage() {
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-2xl font-bold leading-tight tracking-tight lg:text-3xl">
+                <h3 className="mb-2 text-2xl font-bold leading-[1.1] tracking-tight lg:text-3xl">
                   The cheap build gets paid for twice
                 </h3>
                 <p className="leading-relaxed text-pretty">
@@ -264,7 +264,7 @@ export default function MvpDevelopmentPage() {
                 </p>
               </div>
               <div>
-                <h3 className="mb-3 text-2xl font-bold leading-tight tracking-tight lg:text-3xl">
+                <h3 className="mb-2 text-2xl font-bold leading-[1.1] tracking-tight lg:text-3xl">
                   You could build it yourself with Claude
                 </h3>
                 <p className="leading-relaxed text-pretty">
@@ -346,7 +346,7 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* Proof */}
-        <section className={`${gutter} py-24 lg:py-32`}>
+        <section className={`${gutter} py-16 lg:py-24`}>
           <h2 className={sectionLabel}>Track record</h2>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             {outcomes.map((outcome) => (
@@ -368,7 +368,7 @@ export default function MvpDevelopmentPage() {
         {/* Design quality */}
         <section className={`${gutter} pt-8 lg:pt-16`}>
           <div>
-            <h2 className="mb-4 max-w-[960px] font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
+            <h2 className="mb-3 max-w-[960px] font-display text-3xl font-bold leading-[1.05] tracking-tight text-balance sm:text-4xl lg:text-5xl">
               An MVP your users trust and investors back
             </h2>
             <p className="max-w-[640px] text-lg leading-relaxed text-pretty">
@@ -376,7 +376,7 @@ export default function MvpDevelopmentPage() {
               Investors and first customers see a polished product, not AI slop.
             </p>
           </div>
-          <h3 className={`${sectionLabel} mt-16 lg:mt-24`}>
+          <h3 className={`${sectionLabel} mt-12 lg:mt-16`}>
             Where those seventeen years went
           </h3>
           <div className="grid grid-cols-2 gap-x-6 gap-y-6 pb-8 sm:grid-cols-4 lg:gap-y-12 lg:pb-16">
@@ -392,15 +392,15 @@ export default function MvpDevelopmentPage() {
           items={products}
           isPersonalProject
           layout="grid"
-          className="pb-24 lg:pb-32"
+          className="pb-16 lg:pb-24"
         />
-        <section className={`${gutter} pb-24 lg:pb-32`}>
+        <section className={`${gutter} pb-16 lg:pb-24`}>
           <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-dashed border-muted-foreground lg:grid-cols-2">
             <div className="p-8 lg:p-12">
               <p className="mb-3 text-sm font-semibold text-muted-foreground">
                 In the works
               </p>
-              <p className="max-w-[720px] text-2xl font-bold leading-tight tracking-tight text-balance lg:text-3xl">
+              <p className="max-w-[720px] text-2xl font-bold leading-[1.1] tracking-tight text-balance lg:text-3xl">
                 A website, an iOS app and an Android app for a European travel
                 company. One design system across all three.
               </p>
@@ -410,7 +410,7 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* How it runs */}
-        <section className={`${gutter} bg-muted py-24 lg:py-32`}>
+        <section className={`${gutter} bg-muted py-16 lg:py-24`}>
           <h2 className={sectionLabel}>How it runs</h2>
           <ProcessSteps
             steps={steps}
@@ -432,7 +432,7 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* Founders */}
-        <section className={`${gutter} py-24 lg:py-32`}>
+        <section className={`${gutter} py-16 lg:py-24`}>
           <h2 className={sectionLabel}>What founders say</h2>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
             {pageTestimonials.map((t, i) => (
@@ -451,13 +451,13 @@ export default function MvpDevelopmentPage() {
         </section>
 
         {/* Questions */}
-        <section className={`${gutter} pb-24 lg:pb-32`}>
+        <section className={`${gutter} pb-16 lg:pb-24`}>
           <div className={`grid grid-cols-1 ${split}`}>
             <h2 className={sectionLabel}>Questions</h2>
-            <dl className="grid grid-cols-1 gap-y-10">
+            <dl className="grid grid-cols-1 gap-y-8">
               {faqs.map((faq) => (
                 <div key={faq.question} className="max-w-[640px]">
-                  <dt className="mb-2 text-xl font-bold tracking-tight">{faq.question}</dt>
+                  <dt className="mb-1 text-xl font-bold tracking-tight">{faq.question}</dt>
                   <dd className="leading-relaxed text-pretty text-muted-foreground">{faq.answer}</dd>
                 </div>
               ))}

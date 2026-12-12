@@ -143,7 +143,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* CTA */}
-        <CtaSection className="bg-muted px-6 py-24 lg:px-16 lg:py-48 2xl:px-40 3xl:px-80" />
+        <CtaSection className="bg-muted px-6 py-24 lg:px-16 lg:py-32 2xl:px-40 3xl:px-80" />
       </main>
 
       <Footer />
