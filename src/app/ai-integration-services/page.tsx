@@ -201,9 +201,11 @@ export default function AiDevelopmentServicesPage() {
                   </Button>
                 </AnimateIn>
               </div>
-              <HeroShowreel variant="mobile" delay={0.5} className="mt-16 lg:hidden" />
             </HeroContent>
           </div>
+
+          {/* Stacked under the copy, at the column's full width. */}
+          <HeroShowreel variant="mobile" delay={0.5} className="mt-4 lg:hidden" />
 
           <div className="hidden lg:block lg:h-full lg:justify-self-end lg:w-full">
             <HeroShowreel delay={0.6} />
