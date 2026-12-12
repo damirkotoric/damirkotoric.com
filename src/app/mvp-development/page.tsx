@@ -372,9 +372,8 @@ export default function MvpDevelopmentPage() {
               An MVP your users trust and investors back
             </h2>
             <p className="max-w-[640px] text-lg leading-relaxed text-pretty">
-              Seventeen years of product design go into every screen. Investors
-              and first customers see a polished product, not a template or AI
-              slop.
+              Seventeen years of product design experience go into every screen.
+              Investors and first customers see a polished product, not AI slop.
             </p>
           </div>
           <h3 className={`${sectionLabel} mt-16 lg:mt-24`}>

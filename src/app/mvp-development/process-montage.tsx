@@ -32,7 +32,7 @@ import { ScoreGauge } from "@/components/score-gauge";
 import { ThemedImage } from "@/components/themed-image";
 import { CommentPin } from "@/components/comment-pin";
 import { MyMessage, WorkingStatus } from "@/components/build-chat";
-import { dottedCanvas } from "@/lib/utils";
+import { cn, dottedCanvas } from "@/lib/utils";
 
 // How a project runs, as ten short animated slides. Slides 1 to 7 are drawn in code and
 // illustrate the process. Slides 8 to 10 show Beamy, a product I designed and built.
@@ -834,21 +834,34 @@ function Call() {
 
 /* 7. Automated tests and manual quality analysis */
 
-// Test counts are from Beamy's UI test targets, 25 November 2026.
+// The automated checks tick themselves off quickly; the ones done by hand
+// are ticked one by one by Damir's cursor.
 const checks = [
   {
     title: "Automated",
-    rows: ["iPhone and iPad: 19 UI tests", "Apple TV: 1 UI test"],
+    rows: [
+      "Cross-platform UI tests",
+      "Accessibility checks",
+      "Performance improvements",
+      "Optimising slow connections",
+    ],
     at: 0.5,
+    step: 0.3,
   },
   {
     title: "By hand",
-    rows: ["Dark mode", "Small screens", "Screen reader", "Slow connection"],
+    rows: [
+      "End-to-end testing",
+      "Payment processes",
+      "Look and feel checks",
+      "User feedback",
+    ],
     at: 2.2,
+    step: 0.8,
     clicked: true,
   },
 ];
-const ROW_S = 0.8;
+const ROW_S = checks[1].step;
 // The cursor reaches a tick this long before pressing it, and stays this long after.
 const DWELL_S = 0.2;
 const byHand = checks[1];
@@ -862,75 +875,86 @@ const tickTop = (row: number) => `${3.75 + row * 2}rem`;
 function Quality() {
   const still = useStill();
   return (
-    <div className="grid w-[90%] grid-cols-1 items-start gap-4 sm:grid-cols-2">
-      {checks.map(({ title, rows, at, clicked }) => (
-        <div key={title} className="relative">
-          <motion.div
-            {...appear(still, at - 0.4)}
-            className={`${card} flex flex-col gap-3 p-5`}
-          >
-            <p className="text-sm font-semibold text-muted-foreground">
-              {title}
-            </p>
-            {rows.map((row, position) => (
-              <div
-                key={row}
-                className="flex h-5 items-center justify-between gap-2.5 text-sm font-medium whitespace-nowrap"
-              >
-                {row}
-                <span className="relative size-5 shrink-0">
-                  {/* A clicked tick gives under the cursor before it fills in. */}
-                  <motion.span
-                    className="absolute inset-0 text-muted-foreground"
-                    animate={
-                      clicked && !still ? { scale: [1, 0.8, 1] } : undefined
-                    }
-                    transition={{
-                      delay: at + position * ROW_S - PRESS_DOWN_S,
-                      duration: PRESS_DOWN_S + PRESS_UP_S,
-                    }}
-                  >
-                    <Circle size={20} />
-                  </motion.span>
-                  <motion.span
-                    {...pop(
-                      still,
-                      at + position * ROW_S + (clicked ? PRESS_UP_S / 2 : 0),
-                    )}
-                    className="absolute inset-0"
-                  >
-                    <CheckCircle size={20} weight="fill" />
-                  </motion.span>
-                </span>
-              </div>
-            ))}
-          </motion.div>
-          {clicked && (
-            <Pointer
-              name="Damir"
-              solid
-              left={[
-                "calc(100% - 7rem)",
-                ...tickClicks.flatMap(() => [TICK_LEFT, TICK_LEFT]),
-              ]}
-              top={[
-                tickTop(byHand.rows.length + 1),
-                ...tickClicks.flatMap((_, row) => [tickTop(row), tickTop(row)]),
-              ]}
-              times={[
-                0,
-                ...tickClicks.flatMap((_, row) => [
-                  ((row + 1) * ROW_S - DWELL_S) / tickRun,
-                  ((row + 1) * ROW_S + DWELL_S) / tickRun,
-                ]),
-              ]}
-              duration={tickRun}
-              delay={byHand.at - ROW_S}
-              clicks={tickClicks}
-            />
-          )}
-        </div>
-      ))}
+    // Side by side wherever there is room. In a narrow stage the rows set smaller and
+    // the hand-checked card takes more of the width: its rows stay on one line for
+    // the cursor, while the automated ones, which no cursor has to find, may wrap.
+    <div className="@container w-[90%]">
+      <div className="grid grid-cols-1 items-start gap-4 @[20rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] @[33rem]:grid-cols-2">
+        {checks.map(({ title, rows, at, step, clicked }) => (
+          <div key={title} className="relative">
+            <motion.div
+              {...appear(still, at - 0.4)}
+              className={`${card} flex flex-col gap-3 p-5`}
+            >
+              <p className="text-sm font-semibold text-muted-foreground">
+                {title}
+              </p>
+              {rows.map((row, position) => (
+                <div
+                  key={row}
+                  className={cn(
+                  "flex items-center justify-between gap-2.5 text-xs font-medium @[33rem]:text-sm",
+                  clicked ? "h-5 whitespace-nowrap" : "min-h-5 leading-tight",
+                )}
+                >
+                  {row}
+                  <span className="relative size-5 shrink-0">
+                    {/* A clicked tick gives under the cursor before it fills in. */}
+                    <motion.span
+                      className="absolute inset-0 text-muted-foreground"
+                      animate={
+                        clicked && !still ? { scale: [1, 0.8, 1] } : undefined
+                      }
+                      transition={{
+                        delay: at + position * step - PRESS_DOWN_S,
+                        duration: PRESS_DOWN_S + PRESS_UP_S,
+                      }}
+                    >
+                      <Circle size={20} />
+                    </motion.span>
+                    <motion.span
+                      {...pop(
+                        still,
+                        at + position * step + (clicked ? PRESS_UP_S / 2 : 0),
+                      )}
+                      className="absolute inset-0"
+                    >
+                      <CheckCircle size={20} weight="fill" />
+                    </motion.span>
+                  </span>
+                </div>
+              ))}
+            </motion.div>
+            {clicked && (
+              <Pointer
+                name="Damir"
+                solid
+                left={[
+                  "calc(100% - 7rem)",
+                  ...tickClicks.flatMap(() => [TICK_LEFT, TICK_LEFT]),
+                ]}
+                top={[
+                  tickTop(byHand.rows.length + 1),
+                  ...tickClicks.flatMap((_, row) => [
+                    tickTop(row),
+                    tickTop(row),
+                  ]),
+                ]}
+                times={[
+                  0,
+                  ...tickClicks.flatMap((_, row) => [
+                    ((row + 1) * ROW_S - DWELL_S) / tickRun,
+                    ((row + 1) * ROW_S + DWELL_S) / tickRun,
+                  ]),
+                ]}
+                duration={tickRun}
+                delay={byHand.at - ROW_S}
+                clicks={tickClicks}
+              />
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
