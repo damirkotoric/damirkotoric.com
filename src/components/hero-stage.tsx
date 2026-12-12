@@ -19,7 +19,7 @@ import { useTheme } from "next-themes";
 import { LivePortrait } from "@/components/live-portrait";
 import { cn } from "@/lib/utils";
 
-type Piece = {
+export type Piece = {
   /** Names its files: a silent loop in /videos and a still in /images/hero. */
   id: string;
   /** A second set of files, `<id>-dark`, exists for the site's dark mode. */
@@ -48,7 +48,7 @@ type Piece = {
 };
 
 // Laid out around the portrait's head and shoulders so nothing covers the face.
-const PIECES: Piece[] = [
+export const PIECES: Piece[] = [
   {
     id: "rankdat",
     dark: true,
@@ -213,7 +213,7 @@ function PieceMedia({ piece, animated, playing, delay, still }: { piece: Piece }
   );
 }
 
-function PieceFrame({ piece, ...state }: { piece: Piece } & PieceState) {
+export function PieceFrame({ piece, ...state }: { piece: Piece } & PieceState) {
   const media = <PieceMedia piece={piece} {...state} />;
   if (piece.frame === "browser") {
     return (

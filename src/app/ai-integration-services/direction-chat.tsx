@@ -462,12 +462,6 @@ const exchanges: {
   Screen: (props: Phase) => ReactNode;
 }[] = [
   {
-    id: "fade",
-    theirs: "Added the fade at the bottom of the card.",
-    mine: "That is a linear fade, so you can see where it starts and where it stops. Ease it. Look up easing gradients, it needs a lot more stops than two.",
-    Screen: Fade,
-  },
-  {
     id: "timing",
     theirs: "Added the transition between steps. Three seconds, ease out.",
     mine: "3 seconds is a wait, not a transition. Make it 2.",
@@ -513,6 +507,12 @@ const exchanges: {
     mine: "That is the desktop squeezed. Nobody is hitting a target that size with a thumb.",
     note: "44pt tap targets",
     Screen: Thumbs,
+  },
+  {
+    id: "fade",
+    theirs: "Added the fade at the bottom of the card.",
+    mine: "That is a linear fade, so you can see where it starts and where it stops. Ease it. Look up easing gradients, it needs a lot more stops than two.",
+    Screen: Fade,
   },
 ];
 
