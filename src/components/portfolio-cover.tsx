@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
+import { usePlayInView } from "@/hooks/use-play-in-view";
 import { BeyondWordsBg } from "@/components/beyondwords-bg";
 import { BrokerEngineBg } from "@/components/brokerengine-bg";
 import { NametagBg } from "@/components/nametag-bg";
@@ -61,14 +63,7 @@ export function PortfolioCover({ slug, coverImage }: PortfolioCoverProps) {
   if (coverImage.src.endsWith(".mp4")) {
     return (
       <div className="overflow-hidden rounded-lg border border-border">
-        <video
-          src={coverImage.src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="bg-muted aspect-[3/2] w-full object-cover"
-        />
+        <CoverVideo src={coverImage.src} />
       </div>
     );
   }
@@ -85,5 +80,22 @@ export function PortfolioCover({ slug, coverImage }: PortfolioCoverProps) {
         className="bg-muted aspect-[3/2] w-full object-cover"
       />
     </div>
+  );
+}
+
+/** A video cover loops while it is on screen and pauses once scrolled past. */
+function CoverVideo({ src }: { src: string }) {
+  const video = useRef<HTMLVideoElement>(null);
+  usePlayInView(video);
+
+  return (
+    <video
+      ref={video}
+      src={src}
+      loop
+      muted
+      playsInline
+      className="bg-muted aspect-[3/2] w-full object-cover"
+    />
   );
 }

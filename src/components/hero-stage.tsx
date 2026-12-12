@@ -298,13 +298,14 @@ function FloatingPiece({
           initial={{ rotate: piece.rotate }}
           // The slow bob runs on large screens only; small ones have the
           // scroll parallax, and fewer things moving at once scroll smoother.
+          // It stops with the loops once the hero is off screen.
           animate={
-            animated && !compact
+            animated && !compact && playing
               ? { y: ["0%", "-3%", "0%"], rotate: [piece.rotate, piece.rotate + 1, piece.rotate] }
               : { rotate: piece.rotate }
           }
           transition={
-            animated && !compact
+            animated && !compact && playing
               ? { duration: piece.drift, ease: "easeInOut", repeat: Infinity, delay: index * 0.6 }
               : { duration: 0 }
           }

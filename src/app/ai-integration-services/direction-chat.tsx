@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Pause, Play } from "@phosphor-icons/react/dist/ssr";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { CommentPin } from "@/components/comment-pin";
 import { ClaudeMessage, MyMessage, WorkingStatus } from "@/components/build-chat";
@@ -570,7 +570,11 @@ export function DirectionChat() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  const playing = !paused && !reduced;
+  // It runs only while it is on or near the screen. Off screen the clock
+  // stops; back on, the current exchange starts over, as it does after a pause.
+  const figure = useRef<HTMLElement>(null);
+  const onScreen = useInView(figure, { margin: "25% 0px", initial: true });
+  const playing = !paused && !reduced && onScreen;
 
   const timings = useMemo(
     () =>
@@ -649,7 +653,7 @@ export function DirectionChat() {
   const { Screen } = exchange;
 
   return (
-    <figure className="w-full">
+    <figure ref={figure} className="w-full">
       <ul className="sr-only">
         {exchanges.map(({ id, theirs: said, mine: replied, note: pinned }) => (
           <li key={id}>

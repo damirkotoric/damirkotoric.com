@@ -1182,7 +1182,12 @@ export function ProcessMontage() {
     stamp: 0,
   });
   const [paused, setPaused] = useState(false);
-  const playing = !paused && !reduced;
+  // It runs only while it is on or near the screen. Off screen it holds the
+  // current slide's finished state, as when paused; back on, that slide plays
+  // again from the start.
+  const figure = useRef<HTMLElement>(null);
+  const onScreen = useInView(figure, { margin: "25% 0px", initial: true });
+  const playing = !paused && !reduced && onScreen;
   const still = !playing;
   const duration = slides[index].ms ?? SLIDE_MS;
   const show = (next: number) =>
@@ -1204,7 +1209,6 @@ export function ProcessMontage() {
 
   // Left and right arrow keys step through the slides while the carousel is on screen,
   // unless the visitor is typing in a field.
-  const figure = useRef<HTMLElement>(null);
   const inView = useInView(figure, { amount: 0.5 });
 
   useEffect(() => {
@@ -1247,7 +1251,7 @@ export function ProcessMontage() {
               className="pointer-events-none absolute inset-0 flex items-center justify-center"
             >
               {(!fresh || position === index || position === leaving) && (
-                <Fragment key={fresh && position === index ? stamp : "kept"}>
+                <Fragment key={fresh && position === index ? `${stamp}-${playing}` : "kept"}>
                   {render(position === index && playing)}
                 </Fragment>
               )}

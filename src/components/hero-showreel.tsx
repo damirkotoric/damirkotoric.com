@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { usePlayInView } from "@/hooks/use-play-in-view";
 
 type Reel = {
   /** Best format first; the browser plays the first it can. */
@@ -43,46 +44,16 @@ export function HeroShowreel({
   delay = 0.4,
   variant = "large",
 }: HeroShowreelProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   // Applied only once hydrated, so the first render matches the server's.
   const hydrated = useHydrated();
   const reduceMotion = useReducedMotion();
   const prefersReducedMotion = hydrated && reduceMotion;
-  const inView = useInView(containerRef, { margin: "25% 0px" });
 
-  // The reel plays while it is on or near the screen and the tab is in front,
-  // and picks up where it paused. A page can hold many loops, and a phone or
-  // tablet will not run them all at once: a reel that asked to play once, on
-  // load, could be refused and then sit on its poster for good. Asking each
-  // time it comes into view, and again once it can play, gets it going.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || prefersReducedMotion) return;
-
-    const sync = () => {
-      if (inView && !document.hidden) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    };
-
-    sync();
-    video.addEventListener("canplay", sync);
-    // Some browsers drop out of a loop after a stall; nudge it back.
-    video.addEventListener("ended", sync);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      video.removeEventListener("canplay", sync);
-      video.removeEventListener("ended", sync);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, [inView, prefersReducedMotion]);
+  usePlayInView(videoRef, !prefersReducedMotion);
 
   return (
     <motion.div
-      ref={containerRef}
       initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={
