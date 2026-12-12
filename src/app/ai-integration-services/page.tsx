@@ -42,7 +42,7 @@ export const metadata: Metadata = pageMetadata({
 const shortfalls = [
   {
     heading: "AI has no taste",
-    body: "Left alone it makes slop. I desloppify it, down to the last detail.",
+    body: "I desloppify it, down to the last detail.",
   },
   {
     heading: "AI builds what you asked for, not what you need",
