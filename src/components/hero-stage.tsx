@@ -426,7 +426,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             // copy beside it; on small ones it leads and the copy follows.
             // No transitions: the fade's duration and delay would otherwise also
             // apply to its size, which then lags behind a resized window.
-            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none md:delay-1000",
+            "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none lg:delay-1000",
             // On a large screen the bust stands on the hero's bottom edge. On
             // a small one the head stays where it was but the bust is drawn
             // larger, so more of it shows before it blurs and fades into the

@@ -109,16 +109,18 @@ export default function HomePage() {
           window's width (900px at least), for tall, narrow windows. */}
       <section className="grid min-h-[min(100vh,calc(528px+45vh),max(900px,70vw))] grid-rows-[1fr_auto]">
         <div className="h-full overflow-hidden">
-          <ScrollLinkedProvider className="h-full px-(--hero-pad) [--hero-pad:--spacing(6)] lg:[--hero-pad:--spacing(16)] 2xl:[--hero-pad:--spacing(40)] 3xl:[--hero-pad:--spacing(80)]">
-            <ScrollLinkedContent className="h-full justify-center md:max-lg:max-w-[440px] lg:max-w-(--hero-copy-max)">
+          <ScrollLinkedProvider className="h-full max-lg:grid-cols-1! px-(--hero-pad) [--hero-pad:--spacing(6)] lg:[--hero-pad:--spacing(16)] 2xl:[--hero-pad:--spacing(40)] 3xl:[--hero-pad:--spacing(80)]">
+            <ScrollLinkedContent className="h-full justify-center lg:max-w-(--hero-copy-max)">
               <ScrollSection id="intro">
-                <div className="pb-12 pt-2 md:py-24">
-                  {/* On small screens the portrait leads and the copy follows. */}
-                  <HeroStage variant="mobile" className="-mb-[116px] md:hidden" />
+                <div className="pb-12 pt-2 lg:py-24">
+                  {/* Up to tablets the portrait leads and the copy follows: side by
+                      side, a column that narrow makes the bust huge and the
+                      screens tiny. */}
+                  <HeroStage variant="mobile" className="-mb-[116px] lg:hidden" />
                   {/* Above the stage, whose faded bottom it overlaps on small screens.
                       There the copy also waits for the portrait and pieces to come
                       in first, so the eye goes down the page once. */}
-                  <div className="relative z-40 max-md:max-w-(--hero-copy-max) max-md:[--hero-copy-delay:1.2s] max-md:[--hero-copy-from-opacity:0]">
+                  <div className="relative z-40 max-lg:max-w-(--hero-copy-max) max-lg:[--hero-copy-delay:1.2s] max-lg:[--hero-copy-from-opacity:0]">
                     <HeroContent>
                       <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                         €35M conversion boost at Booking.com
@@ -150,7 +152,7 @@ export default function HomePage() {
               </ScrollSection>
             </ScrollLinkedContent>
 
-            <ScrollLinkedMedia className="h-full hidden md:flex items-center">
+            <ScrollLinkedMedia className="h-full max-lg:hidden! lg:flex items-center">
               <ScrollMediaItem sectionId="intro" className="h-full w-full">
                 <HeroStage />
               </ScrollMediaItem>
