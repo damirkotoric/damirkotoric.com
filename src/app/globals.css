@@ -296,7 +296,7 @@ svg.rough-annotation {
     .hero-scene {
       --scene-w: min(
         125cqh,
-        calc((61cqh + 195px) / 0.75),
+        calc((61cqh + 220px) / 0.75),
         calc((100cqw + var(--hero-pad, 0px)) / 0.92)
       );
       right: min(0px, calc(100cqw - var(--scene-w)));

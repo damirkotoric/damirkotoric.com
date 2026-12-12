@@ -438,10 +438,12 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
                 // so the bust grows with the stage's height (its head starts
                 // 17.7% down the image), centred where it was. On a tall,
                 // narrow one that would push the face under the copy, so it
-                // stops at about twice the scene's width. On large screens,
-                // where the scene is sized from the bust (.hero-scene), it
-                // stays inside the scene, or it would cover the pieces.
-                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)] lg:[--pw:min(max(72%,calc(61cqh+195px)),92cqw)]",
+                // stops at about twice the scene's width. On large screens
+                // the head meets the kicker above the name (61cqh + 220px,
+                // measured at 1024-1440px wide). Where the column is too
+                // narrow for the scene to hold that, the bust grows past the
+                // scene, up to 125% of it, with the pieces staying put.
+                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)] lg:[--pw:min(max(72%,calc(61cqh+220px)),125cqw)]",
             portraitClassName
           )}
         />
