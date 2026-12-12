@@ -301,19 +301,86 @@ svg.rough-annotation {
       );
       right: min(0px, calc(100cqw - var(--scene-w)));
       width: var(--scene-w);
-      /* How far the window's right edge is from the scene's left edge. The
-         bust reads it to keep the whole head in view. */
+      /* How far the window's right edge is from the scene's left edge. */
       --hero-visible-w: calc(min(var(--scene-w), 100cqw) + var(--hero-pad, 0px));
+      --hero-scene-px: var(--scene-w);
+      /* The bust: its head level with the kicker above the name (61cqh +
+         220px, measured at 1024-1440px wide), at least 72% of the scene and at
+         most 125% of it. Centred, unless its head (right ear 69% across the
+         image) would come within 16px of the window's edge. */
+      --hero-pw: min(
+        max(calc(var(--scene-w) * 0.72), calc(61cqh + 220px)),
+        calc(var(--scene-w) * 1.25)
+      );
+      --hero-bust-left: min(
+        calc(var(--scene-w) / 2 - var(--hero-pw) / 2),
+        calc(var(--hero-visible-w) - 16px - var(--hero-pw) * 0.69)
+      );
     }
   }
 }
 
-/* Registered, so the length resolves against the stage where it is set, not
-   against the scene where the bust reads it. */
+/* Registered, so these lengths resolve against the stage where they are set,
+   not against the scene where the bust and the pieces read them. */
 @property --hero-visible-w {
   syntax: "<length>";
   inherits: true;
   initial-value: 100vw;
+}
+@property --hero-scene-px {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --hero-pw {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --hero-bust-left {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/*
+ * The large hero's pieces. By default they sit in the scene (--pl/--pt/--ps,
+ * shares of it). In a column too narrow for the scene to keep up with the
+ * bust, the scene and its pieces come out small beside a big head; there the
+ * pieces take the phone layout instead (--ml/--mt/--ms), laid out on a box
+ * around the bust as on a phone: bigger, tucked over the shoulders.
+ */
+.hero-piece {
+  left: calc(var(--pl) * 1%);
+  top: calc(var(--pt) * 1%);
+  width: calc(var(--ps) * 1%);
+  font-size: 1.5cqw;
+}
+@media (width >= 64rem) {
+  @container hero-stage (aspect-ratio < 0.75) {
+    .hero-piece {
+      /* The phone scene around the bust: the bust is 97% of its width, 1.5%
+         in from its left, 6.5% of its 6:5 height down. */
+      --m: calc(var(--hero-pw) / 0.97);
+      --box-l: calc(var(--hero-bust-left) - var(--m) * 0.015);
+      --box-t: calc(var(--hero-scene-px) * 0.8 - var(--hero-pw) - var(--m) * 0.078);
+      --w: calc(var(--m) * var(--ms) / 100);
+      /* Pushed in from the edges only as far as needed: into the 32px gap
+         beside the copy at most, and up to 30% off the window's edge, as on
+         a phone. Pushed in further, the pieces would cover the face. */
+      left: clamp(
+        -32px,
+        calc(var(--box-l) + var(--m) * var(--ml) / 100),
+        calc(var(--hero-visible-w) - var(--w) * 0.7)
+      );
+      top: calc(var(--box-t) + var(--m) * 1.2 * var(--mt) / 100);
+      width: var(--w);
+      font-size: calc(var(--m) * 0.021);
+    }
+    .hero-piece-wide-only {
+      display: none;
+    }
+  }
 }
 
 @keyframes hero-sink-back {

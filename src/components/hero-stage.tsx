@@ -12,6 +12,7 @@ import {
   useScroll,
   useSpring,
   useTransform,
+  type MotionStyle,
   type MotionValue,
 } from "motion/react";
 import { useTheme } from "next-themes";
@@ -273,8 +274,28 @@ function FloatingPiece({
 
   return (
     <motion.div
-      className={cn("absolute", compact ? "text-[2.1cqw]" : "text-[1.5cqw]", piece.front ? "z-20" : "z-0")}
-      style={{ left: `${place.left}%`, top: `${place.top}%`, width: `${place.size}%`, x, y }}
+      className={cn(
+        "absolute",
+        compact ? "text-[2.1cqw]" : "hero-piece",
+        !compact && !piece.mobile && "hero-piece-wide-only",
+        piece.front ? "z-20" : "z-0"
+      )}
+      style={
+        compact
+          ? { left: `${place.left}%`, top: `${place.top}%`, width: `${place.size}%`, x, y }
+          : ({
+              // Large screens: the scene layout, and the phone layout around
+              // the bust for a narrow column (.hero-piece, globals.css).
+              "--pl": place.left,
+              "--pt": place.top,
+              "--ps": place.size,
+              "--ml": piece.mobile?.left ?? 0,
+              "--mt": piece.mobile?.top ?? 0,
+              "--ms": piece.mobile?.size ?? 0,
+              x,
+              y,
+            } as MotionStyle)
+      }
     >
       {/* Small screens: sinks on scroll, so it scrolls slower than the page (globals.css). */}
       <div className={compact ? (piece.front ? "hero-depth-front" : "hero-depth-back") : undefined}>
@@ -386,7 +407,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         compact ? "-mx-6 h-(--hero-stage-h) w-[calc(100%+3rem)] overflow-hidden" : "h-full w-full",
         className
       )}
-      style={{ containerType: "size" }}
+      style={{ containerType: "size", containerName: "hero-stage" }}
     >
       <motion.div
         style={compact ? { opacity: sceneOpacity } : undefined}
@@ -445,7 +466,13 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
                 // scene, up to 125% of it, with the pieces staying put. The
                 // head (its right ear is 69% across the image) always stays
                 // 16px inside the window: the bust moves left if it must.
-                "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)] lg:[--pw:min(max(72%,calc(61cqh+220px)),125cqw)] lg:left-[min(calc(50%-var(--pw)/2),calc(var(--hero-visible-w)-16px-var(--pw)*0.69))]",
+                // From lg the size and place come from the scene
+                // (--hero-pw, --hero-bust-left in globals.css), where the
+                // pieces read them too.
+                cn(
+                  "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)]",
+                  !portraitClassName && "lg:left-(--hero-bust-left) lg:w-(--hero-pw)"
+                ),
             portraitClassName
           )}
         />
