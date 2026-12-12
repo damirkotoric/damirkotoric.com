@@ -46,6 +46,12 @@ export type Piece = {
    * piece without one is left out there.
    */
   mobile?: { left: number; top: number; size: number };
+  /**
+   * Its left in that layout around the bust on a narrow desktop column, where
+   * a piece up beside the name may come nearer the copy than the 48px kept
+   * clear of its buttons.
+   */
+  narrowLeft?: number;
 };
 
 // Laid out around the portrait's head and shoulders so nothing covers the face.
@@ -57,14 +63,14 @@ export const PIECES: Piece[] = [
     width: 960,
     height: 640,
     alt: "Rankdat home page",
-    left: 1,
-    top: 5,
+    left: 0,
+    top: 50,
     size: 37,
     rotate: -4,
-    front: false,
-    depth: -12,
+    front: true,
+    depth: 22,
     drift: 9,
-    mobile: { left: -8, top: 3, size: 50 },
+    mobile: { left: -10, top: 42, size: 46 },
   },
   {
     id: "stylespin",
@@ -104,14 +110,15 @@ export const PIECES: Piece[] = [
     width: 390,
     height: 844,
     alt: "Beamy on a phone",
-    left: 8,
-    top: 44,
+    left: 10,
+    top: 4,
     size: 14,
     rotate: -5,
-    front: true,
-    depth: 22,
+    front: false,
+    depth: -12,
     drift: 8,
-    mobile: { left: 3, top: 39, size: 21 },
+    mobile: { left: 1, top: 4, size: 19 },
+    narrowLeft: -12,
   },
   {
     id: "donotstay-panel",
@@ -294,6 +301,7 @@ function FloatingPiece({
               "--ml": piece.mobile?.left ?? 0,
               "--mt": piece.mobile?.top ?? 0,
               "--ms": piece.mobile?.size ?? 0,
+              ...(piece.narrowLeft !== undefined && { "--nl": piece.narrowLeft, "--nmin": "-120px" }),
               x,
               y,
             } as MotionStyle)
