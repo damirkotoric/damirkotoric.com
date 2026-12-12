@@ -38,7 +38,7 @@ export const products = [
     id: "beamy",
     name: "Beamy",
     description:
-      "An audiobook player for iPhone, iPad, Mac, Apple TV and CarPlay. Live on the App Store.",
+      "An audiobook player for iPhone, iPad, Mac, Apple TV and CarPlay.",
     href: "https://getbeamy.app",
     customBg: <BeamyBg />,
   },

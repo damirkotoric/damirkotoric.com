@@ -188,6 +188,13 @@ const pieces = Object.fromEntries(PIECES.map((p) => [p.id, p]));
 // Products come in first, then the wires draw out to the services.
 const WIRE_DELAY = 1.2;
 
+// When a product or chip starts to show: products one after another, chips
+// once the wires have started out.
+function shownAt(id: string) {
+  const product = PRODUCTS.findIndex((p) => p.id === id);
+  return product >= 0 ? 0.5 + product * 0.15 : WIRE_DELAY + 0.5 + CHIPS.findIndex((c) => c.id === id) * 0.1;
+}
+
 /**
  * The AI page's hero visual on large screens: my products, laid flat on a
  * board seen at an angle and wired to the AI services they run on, with data
@@ -247,7 +254,8 @@ export function AiCircuit() {
         ref={boardRef}
         role="img"
         aria-label="StyleSpin wired to fal.ai and its image and video models, Rankdat and DoNotStay wired to Claude, with their data sources"
-        className={cn("@container absolute aspect-[1000/1320]", !fit && "invisible")}
+        // A picture laid over the hero: clicks go through it to the buttons.
+        className={cn("@container pointer-events-none absolute aspect-[1000/1320]", !fit && "invisible")}
         style={
           fit
             ? { left: fit.left, top: fit.top, width: fit.width }
@@ -294,8 +302,26 @@ export function AiCircuit() {
                   </g>
                 );
               })}
-              {wires.flatMap((wire) => [anchor(boxes[wire.from], wire.fromSide), anchor(boxes[wire.to], wire.toSide)]).map((p, i) => (
-                <circle key={i} cx={p.x} cy={p.y} r={4} className="fill-background stroke-muted-foreground" strokeWidth={1.5} />
+              {/* A wire's end dots show once their piece is on the board and
+                  the wire has reached them, never ahead of either. */}
+              {wires.flatMap((wire, i) => {
+                const start = WIRE_DELAY + (first + i) * 0.1;
+                return [
+                  { p: anchor(boxes[wire.from], wire.fromSide), delay: Math.max(start, shownAt(wire.from)) },
+                  { p: anchor(boxes[wire.to], wire.toSide), delay: Math.max(start + 0.8, shownAt(wire.to)) },
+                ];
+              }).map(({ p, delay }, i) => (
+                <motion.circle
+                  key={i}
+                  cx={p.x}
+                  cy={p.y}
+                  r={4}
+                  className="fill-background stroke-muted-foreground"
+                  strokeWidth={1.5}
+                  initial={animated ? { opacity: 0 } : false}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.3, ease: "easeOut", delay }}
+                />
               ))}
             </svg>
 
@@ -308,16 +334,14 @@ export function AiCircuit() {
                   style={at(product)}
                   initial={animated ? { opacity: 0, y: 16 } : false}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.5 + index * 0.15 }}
+                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: shownAt(product.id) }}
                 >
                   <PieceFrame piece={pieces[product.id]} animated={animated} playing={playing} delay={0.5 + index * 0.45} />
                 </motion.div>
               );
             })}
 
-            {CHIPS.filter((chip) => ids.includes(chip.id)).map((chip) => {
-              const index = CHIPS.indexOf(chip);
-              return (
+            {CHIPS.filter((chip) => ids.includes(chip.id)).map((chip) => (
                 <motion.div
                   key={chip.id}
                   className={cn(
@@ -327,7 +351,7 @@ export function AiCircuit() {
                   style={{ ...at(chip), height: `${(chip.h / H) * 100}%` }}
                   initial={animated ? { opacity: 0, scale: 0.94 } : false}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, ease: "easeOut", delay: WIRE_DELAY + 0.5 + index * 0.1 }}
+                  transition={{ duration: 0.5, ease: "easeOut", delay: shownAt(chip.id) }}
                 >
                   <span className="flex aspect-square h-full items-center justify-center rounded-[0.55em] bg-muted text-foreground">
                     <chip.Icon weight="duotone" className="size-[1.3em]" />
@@ -337,8 +361,7 @@ export function AiCircuit() {
                     <span className="block truncate text-[0.85em] text-muted-foreground">{chip.role}</span>
                   </span>
                 </motion.div>
-              );
-            })}
+            ))}
           </GroupLayer>
         );
       })}
