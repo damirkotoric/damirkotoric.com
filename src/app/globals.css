@@ -241,9 +241,13 @@ svg.rough-annotation {
 :root {
   /* The hero copy's column. */
   --hero-copy-max: 580px;
-  /* The small stage runs edge to edge, so the bust and the frosted panel under
-     it end at the screen's edges and nowhere else. */
-  --hero-stage-w: 100vw;
+  /* The small stage's scene: as wide as the screen, up to the width that keeps the copy's first line within the top 60% of
+     the window, so on a short or wide window the copy shows without a
+     scroll. The stage stays edge to edge; only the scene is capped. */
+  --hero-stage-w: min(100vw, calc((60svh - 30px) / 1.0242));
+  /* The floating screens get more of the room beside a capped scene: their
+     layout is up to 1.4 times as wide, so they spread out and grow. */
+  --hero-pieces-w: min(100vw, calc(var(--hero-stage-w) * 1.4));
   /* Where the frosted panel under the small scene starts: the bottom of the
      portrait square (top 6.5% of a 5:6 scene, 97% wide), where the extended
      bust begins. */
@@ -255,6 +259,20 @@ svg.rough-annotation {
   --hero-stage-h: max(
     calc(var(--hero-stage-w) * 5 / 6 + 220px),
     calc(var(--hero-panel-top) + 146px)
+  );
+}
+
+/* When the small scene is capped narrower than the screen, the bust's
+   shoulders would end in hard vertical edges; they fade out instead. On a
+   phone, where the scene is the screen's width, the fade is zero wide. */
+.hero-portrait-sides {
+  --side: clamp(0px, calc((100vw - var(--hero-stage-w)) / 2), 48px);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--side),
+    #000 calc(100% - var(--side)),
+    transparent
   );
 }
 
