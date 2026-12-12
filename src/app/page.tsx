@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/footer";
 import { Testimonial } from "@/components/testimonial";
 import { testimonials } from "@/data/testimonials";
@@ -11,6 +10,7 @@ import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { LogoReel } from "@/components/logo-reel";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { Toolbelt } from "@/components/toolbelt";
 import { Highlighter } from "@/components/ui/highlighter";
 import { CtaSection } from "@/components/cta-section";
@@ -125,7 +125,7 @@ export default function HomePage() {
                       <span className="mb-3 lg:mb-4 inline-block rounded-full border border-muted-foreground/40 px-3 py-1 text-xs tracking-tight font-medium text-muted-foreground">
                         €35M conversion boost at Booking.com
                       </span>
-                      <h1 className="mb-3 text-[45px] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:max-xl:text-[56px] xl:text-[72px]">
+                      <h1 className="mb-3 text-[45px] font-bold leading-[1.05] tracking-tight sm:text-6xl lg:max-xl:text-[56px] xl:text-[88px]">
                         {FULL_NAME}
                       </h1>
                       <p className="relative mb-3 text-[23px] font-semibold text-muted-foreground sm:text-[28px]">
@@ -140,10 +140,10 @@ export default function HomePage() {
                       </p>
                       <div className="flex flex-col sm:flex-row gap-4">
                         <ContactFormTrigger className="w-full sm:w-auto" />
+                        {/* The work is the next thing down the page, so the second
+                            button is a second way to get in touch. */}
                         <AnimateIn delay={0.3}>
-                          <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                            <Link href="/portfolio">View portfolio</Link>
-                          </Button>
+                          <CopyEmailButton className="w-full sm:w-auto" />
                         </AnimateIn>
                       </div>
                     </HeroContent>
