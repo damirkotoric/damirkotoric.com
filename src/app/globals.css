@@ -245,6 +245,9 @@ svg.rough-annotation {
      the window, so on a short or wide window the copy shows without a
      scroll. The stage stays edge to edge; only the scene is capped. */
   --hero-stage-w: min(100vw, calc((60svh - 30px) / 1.0242));
+  /* The floating screens get more of the room beside a capped scene: their
+     layout is up to 1.4 times as wide, so they spread out and grow. */
+  --hero-pieces-w: min(100vw, calc(var(--hero-stage-w) * 1.4));
   /* Where the frosted panel under the small scene starts: the bottom of the
      portrait square (top 6.5% of a 5:6 scene, 97% wide), where the extended
      bust begins. */
