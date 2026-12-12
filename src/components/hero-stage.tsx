@@ -469,7 +469,7 @@ const BLUR = `blur(max(${BLUR_PX}px, calc(var(--hero-stage-w) * ${BLUR_PX / BLUR
 function BottomBlur() {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 rounded-t-3xl border-t border-border"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 rounded-t-3xl"
       style={{
         top: "var(--hero-panel-top)",
         backdropFilter: BLUR,
@@ -477,6 +477,10 @@ function BottomBlur() {
         backgroundImage: EASED_FADE,
       }}
       aria-hidden="true"
-    />
+    >
+      {/* The edge goes with the scene: once nothing is behind the glass, it
+          would only draw a line across the page. */}
+      <div className="hero-fade absolute inset-0 rounded-t-3xl border-t border-border" />
+    </div>
   );
 }
