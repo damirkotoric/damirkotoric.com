@@ -1,5 +1,6 @@
 import type { Resend } from "resend";
 import { EMAIL, FULL_NAME } from "@/data/socials";
+import { findOrCreateSegment } from "@/lib/resend-segments";
 
 /** The Resend segment every blog subscriber sits in. Broadcasts go to this segment only. */
 const SEGMENT_NAME = "Newsletter";
@@ -20,20 +21,8 @@ export function broadcastName(postId: string) {
 }
 
 /** Finds the subscriber segment, creating it the first time. */
-export async function getNewsletterSegmentId(resend: Resend) {
-  const { data: list, error: listError } = await resend.segments.list();
-  if (listError) throw new Error(`Listing segments failed: ${listError.message}`);
-
-  const existing = list?.data.find((segment) => segment.name === SEGMENT_NAME);
-  if (existing) return existing.id;
-
-  const { data: created, error: createError } = await resend.segments.create({
-    name: SEGMENT_NAME,
-  });
-  if (createError || !created) {
-    throw new Error(`Creating the segment failed: ${createError?.message}`);
-  }
-  return created.id;
+export function getNewsletterSegmentId(resend: Resend) {
+  return findOrCreateSegment(resend, SEGMENT_NAME);
 }
 
 /** Every broadcast name on the account, across all pages of the list. */
