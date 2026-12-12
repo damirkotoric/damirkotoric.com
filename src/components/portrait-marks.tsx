@@ -2,35 +2,42 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-// A hand-drawn spark off the portrait's head, in the highlighter's yellow.
+// Hand-drawn marks around the portrait, in the highlighter's yellow: a brush
+// swipe at the very back and a spark off the head in front. Both are placed in
+// the portrait's square, so they scale and move with it.
 
-const f = (n: number) => n.toFixed(2);
+// Slightly muted on dark, where the full yellow glares.
+const MARK_COLOUR = "bg-highlight dark:bg-[color-mix(in_oklab,var(--highlight)_92%,black)]";
 
-/** A tapered dash: a sharp point at (x0, y0) swelling to a round end at (x1, y1). */
-function taper(x0: number, y0: number, x1: number, y1: number, w: number) {
-  const len = Math.hypot(x1 - x0, y1 - y0);
-  const nx = (-(y1 - y0) / len) * (w / 2);
-  const ny = ((x1 - x0) / len) * (w / 2);
-  const mx = x0 + (x1 - x0) * 0.55;
-  const my = y0 + (y1 - y0) * 0.55;
+/**
+ * Five overlapping bristle strokes in a loose Z, with dry-paint streaks cut
+ * into their edges (public/images/hero/brush.svg, from a generator kit). The
+ * file is a mask, so the brush takes the theme's yellow and the streaks are
+ * real gaps. Wiped on left to right.
+ */
+export function BrushMark({ delay }: { /** Seconds before it starts: it comes in last. */ delay: number }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    `M${f(x0)} ${f(y0)}` +
-    `Q${f(mx + nx * 1.1)} ${f(my + ny * 1.1)} ${f(x1 + nx)} ${f(y1 + ny)}` +
-    `A${f(w / 2)} ${f(w / 2)} 0 0 0 ${f(x1 - nx)} ${f(y1 - ny)}` +
-    `Q${f(mx - nx * 1.1)} ${f(my - ny * 1.1)} ${f(x0)} ${f(y0)}Z`
+    <motion.div
+      aria-hidden="true"
+      // The kit's layout: a 740 × 645 box as wide as the square, sitting on its
+      // bottom edge, the brush 3% down that box and turned 1°.
+      className={`pointer-events-none absolute left-0 top-[15.4%] aspect-[740/645] w-full -rotate-1 ${MARK_COLOUR} [mask-image:url(/images/hero/brush.svg)] [mask-size:100%_100%] [mask-repeat:no-repeat]`}
+      initial={reduceMotion ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
+      animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1], delay }}
+    />
   );
 }
 
-// Three dashes flying off the head, each from its point out, in a 100 × 100
-// box, with the corner of its box where the point is, to grow out from.
-const SPARK = [
-  { d: taper(66, 70, 36, 38, 9), origin: "100% 100%" },
-  { d: taper(80, 58, 86, 16, 8), origin: "0% 100%" },
-  { d: taper(54, 84, 12, 88, 8), origin: "100% 0%" },
+// The kit's three flicks in a 106 × 96 box, each with the corner of its own
+// box nearest the head, to pop out from.
+const FLICKS = [
+  { d: "M43 81Q4 77 2 84Q-1 89 10 90L44 87Q50 84 43 81Z", origin: "100% 50%" },
+  { d: "M57 56Q21 4 13 15Q8 20 19 29Q42 49 55 60Z", origin: "100% 100%" },
+  { d: "M83 40Q87 1 97 4Q105 7 87 42Z", origin: "0% 100%" },
 ];
-
-// Slightly muted on dark, where the full yellow glares.
-const MARK_COLOUR = "text-highlight dark:text-[color-mix(in_oklab,var(--highlight)_92%,black)]";
 
 /** The spark off the top-left of the head, in the portrait's square. */
 export function SparkMark({ delay }: { /** Seconds before it pops out. */ delay: number }) {
@@ -38,11 +45,11 @@ export function SparkMark({ delay }: { /** Seconds before it pops out. */ delay:
 
   return (
     <svg
-      viewBox="0 0 100 100"
+      viewBox="0 0 106 96"
       aria-hidden="true"
-      className={`absolute left-[22%] top-[10%] w-[14%] -rotate-8 overflow-visible ${MARK_COLOUR}`}
+      className="absolute left-[15%] top-[23%] w-[11.5%] origin-bottom-right -rotate-8 overflow-visible text-highlight dark:text-[color-mix(in_oklab,var(--highlight)_92%,black)]"
     >
-      {SPARK.map(({ d, origin }, i) => (
+      {FLICKS.map(({ d, origin }, i) => (
         <motion.path
           key={d}
           d={d}
