@@ -53,16 +53,17 @@ const PRODUCTS: Product[] = [
   { id: "donotstay-panel", x: 640, y: 800, w: 280, h: 409 },
 ];
 
-// What each product actually calls, from its code.
+// What each product actually calls, from its code. Every node sits 40 units
+// from the next along its wire.
 const CHIPS: Chip[] = [
-  { id: "fal", name: "fal.ai", role: "Model hosting", Icon: Lightning, x: 470, y: 146, w: 200, h: CHIP_H },
-  { id: "gemini", name: "Gemini 2.5 Flash", role: "Edits the photo", Icon: ImageSquare, x: 730, y: 40, w: CHIP_W, h: CHIP_H },
-  { id: "kling", name: "Kling 2.5 Turbo", role: "Animates it", Icon: FilmSlate, x: 730, y: 130, w: CHIP_W, h: CHIP_H },
-  { id: "minimax", name: "MiniMax Video", role: "Fallback video", Icon: FilmSlate, x: 730, y: 220, w: CHIP_W, h: CHIP_H },
-  { id: "rankdat-claude", name: "Claude", role: "Writes the rankings", Icon: Sparkle, x: 470, y: 536, w: 210, h: CHIP_H },
-  { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 700, y: 536, w: 296, h: CHIP_H },
-  { id: "donotstay-claude", name: "Claude", role: "Judges the hotel", Icon: Sparkle, x: 370, y: 976, w: 210, h: CHIP_H },
-  { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 20, y: 976, w: 260, h: CHIP_H },
+  { id: "fal", name: "fal.ai", role: "Model hosting", Icon: Lightning, x: 460, y: 146, w: 200, h: CHIP_H },
+  { id: "gemini", name: "Gemini 2.5 Flash", role: "Edits the photo", Icon: ImageSquare, x: 700, y: 40, w: CHIP_W, h: CHIP_H },
+  { id: "kling", name: "Kling 2.5 Turbo", role: "Animates it", Icon: FilmSlate, x: 700, y: 130, w: CHIP_W, h: CHIP_H },
+  { id: "minimax", name: "MiniMax Video", role: "Fallback video", Icon: FilmSlate, x: 700, y: 220, w: CHIP_W, h: CHIP_H },
+  { id: "rankdat-claude", name: "Claude", role: "Writes the rankings", Icon: Sparkle, x: 460, y: 536, w: 210, h: CHIP_H },
+  { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 710, y: 536, w: 280, h: CHIP_H },
+  { id: "donotstay-claude", name: "Claude", role: "Judges the hotel", Icon: Sparkle, x: 390, y: 976, w: 210, h: CHIP_H },
+  { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 90, y: 976, w: 260, h: CHIP_H },
 ];
 
 const boxes: Record<string, Box> = Object.fromEntries([...PRODUCTS, ...CHIPS].map((b) => [b.id, b]));
