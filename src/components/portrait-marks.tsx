@@ -13,27 +13,16 @@ const MARK_COLOUR = "bg-highlight dark:bg-[color-mix(in_oklab,var(--highlight)_9
  * Five overlapping bristle strokes in a loose Z, with dry-paint streaks cut
  * into their edges (public/images/hero/brush.svg, from a generator kit). The
  * file is a mask, so the brush takes the theme's yellow and the streaks are
- * real gaps. Wiped on left to right, as the screens come in.
+ * real gaps.
  */
-export function BrushMark({
-  delay,
-  duration,
-}: {
-  /** Seconds before it starts: with the screens. */
-  delay: number;
-  duration: number;
-}) {
-  const reduceMotion = useReducedMotion();
-
+export function BrushMark() {
   return (
-    <motion.div
+    <div
       aria-hidden="true"
       // The kit's layout: a 740 × 645 box as wide as the square, sitting on its
-      // bottom edge, the brush 3% down that box and turned 1°.
+      // bottom edge, the brush 3% down that box and turned 1°. There from the
+      // first frame, like the portrait.
       className={`pointer-events-none absolute left-0 top-[15.4%] aspect-[740/645] w-full -rotate-1 ${MARK_COLOUR} [mask-image:url(/images/hero/brush.svg)] [mask-size:100%_100%] [mask-repeat:no-repeat]`}
-      initial={reduceMotion ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
-      animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      transition={{ duration, ease: [0.65, 0, 0.35, 1], delay }}
     />
   );
 }
