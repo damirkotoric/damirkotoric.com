@@ -42,7 +42,7 @@ export const metadata: Metadata = pageMetadata({
 const shortfalls = [
   {
     heading: "AI has no taste",
-    body: "Left alone it makes slop. I sweat the details.",
+    body: "I bring the taste and sweat every detail.",
   },
   {
     heading: "AI builds what you asked for, not what you need",
@@ -50,7 +50,7 @@ const shortfalls = [
   },
   {
     heading: "AI cannot see the whole business",
-    body: "It doesn't know your customers, margins or investors.",
+    body: "I build around your customers, margins and investors.",
   },
   {
     heading: "AI says it's done when it isn't",
