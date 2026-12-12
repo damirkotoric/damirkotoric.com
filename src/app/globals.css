@@ -365,11 +365,11 @@ svg.rough-annotation {
       --box-l: calc(var(--hero-bust-left) - var(--m) * 0.015);
       --box-t: calc(var(--hero-scene-px) * 0.8 - var(--hero-pw) - var(--m) * 0.078);
       --w: calc(var(--m) * var(--ms) / 100);
-      /* Pushed in from the edges only as far as needed: into the 32px gap
-         beside the copy at most, and up to 30% off the window's edge, as on
-         a phone. Pushed in further, the pieces would cover the face. */
+      /* Kept clear of the copy (its buttons run about 46px past the 400px
+         column), and up to 30% off the window's edge, as on a phone. Pushed
+         in, a piece slides behind the bust. */
       left: clamp(
-        -32px,
+        48px,
         calc(var(--box-l) + var(--m) * var(--ml) / 100),
         calc(var(--hero-visible-w) - var(--w) * 0.7)
       );
