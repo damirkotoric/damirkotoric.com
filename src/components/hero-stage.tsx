@@ -405,13 +405,15 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const compact = variant === "mobile";
   const pieces = compact ? PIECES.filter((p) => p.mobile) : PIECES;
 
+  // The portrait fades in on load. On large screens it waits a second for the
+  // copy beside it; on small ones it leads and the copy follows.
+  // No transitions: the fade's duration and delay would otherwise also
+  // apply to its size, which then lags behind a resized window.
+  const portraitFade =
+    "animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none lg:delay-1000";
   // Where the portrait's square sits in the scene; the marks around it share it.
   const portraitBox = cn(
-    // Fades in on load. On large screens it waits a second for the
-    // copy beside it; on small ones it leads and the copy follows.
-    // No transitions: the fade's duration and delay would otherwise also
-    // apply to its size, which then lags behind a resized window.
-    "absolute bottom-0 animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none lg:delay-1000",
+    "absolute bottom-0",
     // On a large screen the bust stands on the hero's bottom edge. On
     // a small one the head stays where it was but the bust is drawn
     // larger, so more of it shows before it blurs and fades into the
@@ -482,18 +484,19 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           extend={compact}
           // On a small screen the bust's shoulders fade out at the sides when
           // the scene is narrower than the screen (globals.css).
-          className={cn(portraitBox, compact && "hero-portrait-sides", portraitClassName)}
+          className={cn(portraitBox, portraitFade, compact && "hero-portrait-sides", portraitClassName)}
         />
         </div>
         {/* The hand-drawn marks, in the portrait's square: the brush at the
-            very back, behind the screens, coming in with them; the spark in
+            very back, behind the screens, first in so the stage isn't empty
+            while the rest loads; the spark in
             front of everything, last in. Not on the share image, which places the portrait
             itself and is a still. */}
         {!portraitClassName && (
           <>
             <div className={cn("pointer-events-none absolute inset-0 -z-10", compact && "hero-depth-portrait")}>
               <div className={cn(portraitBox, "aspect-square")}>
-                <BrushMark delay={compact ? 0.35 : 1.4} duration={compact ? 0.8 : 1.1} />
+                <BrushMark delay={compact ? 0.1 : 0.3} duration={compact ? 0.8 : 0.9} />
               </div>
             </div>
             <div className={cn("pointer-events-none absolute inset-0 z-30", compact && "hero-depth-portrait")}>
