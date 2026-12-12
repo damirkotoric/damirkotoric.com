@@ -156,7 +156,7 @@ function Screen({
 }
 
 /**
- * Three unnamed devices, cut off and fading out at the bottom: a hint at the project, not a
+ * Three unnamed devices, cut off by the card's bottom edge: a hint at the project, not a
  * reveal. Their screens keep being built, in step, to show the work is still under way.
  */
 export function DeviceSilhouettes() {
@@ -180,7 +180,7 @@ export function DeviceSilhouettes() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="relative ml-6 flex h-52 sm:mx-8 items-start gap-3 [mask-image:linear-gradient(to_bottom,black_35%,transparent)] lg:mx-12 lg:mt-12 lg:h-64 lg:gap-4"
+      className="relative ml-6 flex h-52 sm:mx-8 items-start gap-3 lg:mx-12 lg:mt-12 lg:h-64 lg:gap-4"
     >
       <div className={`${deviceFrame} h-80 w-[26rem] flex-none rounded-xl sm:w-auto sm:min-w-0 sm:flex-[62_1_0%]`}>
         <div className="flex items-center gap-1.5 border-b border-dashed border-muted-foreground px-3 py-2.5">
