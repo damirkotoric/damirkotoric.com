@@ -9,6 +9,7 @@ import { getTestimonialByName } from "@/data/testimonials";
 import { HeroContent, AnimateIn } from "@/components/hero-content";
 import { HeroShowreel } from "@/components/hero-showreel";
 import { DirectionChat } from "./direction-chat";
+import { ProductCluster } from "./product-cluster";
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
@@ -182,7 +183,7 @@ export default function AiDevelopmentServicesPage() {
       />
       <main>
         {/* Hero */}
-        <section className={`${gutter} grid min-h-[88vh] grid-cols-1 items-center gap-12 py-16 ${split} lg:py-24`}>
+        <section className={`${gutter} grid min-h-[88vh] grid-cols-1 items-center gap-12 overflow-x-clip py-16 ${split} lg:py-24`}>
           <div className="max-w-[600px]">
             <HeroContent>
               <Breadcrumb className="mb-6" />
@@ -207,8 +208,8 @@ export default function AiDevelopmentServicesPage() {
           {/* Stacked under the copy, at the column's full width. */}
           <HeroShowreel variant="mobile" delay={0.5} className="mt-4 lg:hidden" />
 
-          <div className="hidden lg:block lg:h-full lg:justify-self-end lg:w-full">
-            <HeroShowreel delay={0.6} />
+          <div className="hidden lg:block lg:w-full">
+            <ProductCluster />
           </div>
         </section>
 
