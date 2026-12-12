@@ -50,7 +50,7 @@ export default async function BlogPage() {
                       {formatPostDate(post.date)}
                       {post.draft && " (draft, hidden in production)"}
                     </p>
-                    <h2 className="mb-2 text-2xl font-bold leading-tight tracking-tight text-balance group-hover:underline lg:text-3xl">
+                    <h2 className="mb-1 text-2xl font-bold leading-[1.1] tracking-tight text-balance group-hover:underline lg:text-3xl">
                       {post.title}
                     </h2>
                     <p className="leading-relaxed text-muted-foreground text-pretty">

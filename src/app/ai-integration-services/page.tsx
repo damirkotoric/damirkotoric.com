@@ -165,7 +165,7 @@ const structuredData = {
 };
 
 const sectionLabel =
-  "mb-10 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
+  "mb-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
 
 export default function AiDevelopmentServicesPage() {
   const pageTestimonials = testimonialNames
@@ -217,17 +217,17 @@ export default function AiDevelopmentServicesPage() {
         </HeroScroll>
 
         {/* The argument */}
-        <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-24 lg:py-32`}>
+        <section id="hard-part" className={`${gutter} scroll-mt-12 bg-muted py-16 lg:py-24`}>
           <h2 className={sectionLabel}>The hard part</h2>
           {/* On phones the replay comes straight after the intro, so the
               points are not a wall of text with no picture. On large screens
               it spans both rows beside them. */}
-          <div className={`grid grid-cols-1 items-start gap-y-14 ${split}`}>
+          <div className={`grid grid-cols-1 items-start gap-y-10 ${split}`}>
             <div className="max-w-[560px]">
-              <p className="font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
+              <p className="font-display text-3xl font-bold leading-[1.05] tracking-tight text-balance sm:text-4xl lg:text-5xl">
                 The model is the easy part.
               </p>
-              <p className="mt-6 text-lg leading-relaxed text-pretty">
+              <p className="mt-3 text-lg leading-relaxed text-pretty">
                 Everyone has the same models now. What is scarce is the judgment
                 around them.
               </p>
@@ -238,10 +238,10 @@ export default function AiDevelopmentServicesPage() {
             <div className="lg:sticky lg:top-[max(1.5rem,calc(50vh-14rem))] lg:col-start-2 lg:row-span-2 lg:row-start-1">
               <DirectionChat />
             </div>
-            <div className="flex max-w-[560px] flex-col gap-10">
+            <div className="flex max-w-[560px] flex-col gap-8">
               {shortfalls.map((item) => (
                 <div key={item.heading}>
-                  <h3 className="mb-2 text-xl font-bold tracking-tight">{item.heading}</h3>
+                  <h3 className="mb-1 text-xl font-bold tracking-tight">{item.heading}</h3>
                   <p className="leading-relaxed text-pretty text-muted-foreground">
                     {item.body}
                   </p>
@@ -252,7 +252,7 @@ export default function AiDevelopmentServicesPage() {
         </section>
 
         {/* Proof */}
-        <section className={`${gutter} py-24 lg:py-32`}>
+        <section className={`${gutter} py-16 lg:py-24`}>
           <h2 className={sectionLabel}>Track record</h2>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
             {outcomes.map((outcome) => (
@@ -282,11 +282,11 @@ export default function AiDevelopmentServicesPage() {
           items={aiProducts}
           isPersonalProject
           layout="grid"
-          className="pb-24 lg:pb-32"
+          className="pb-16 lg:pb-24"
         />
 
         {/* How it runs */}
-        <section className={`${gutter} pb-24 lg:pb-32`}>
+        <section className={`${gutter} pb-16 lg:pb-24`}>
           <h2 className={sectionLabel}>How a project runs</h2>
           <ProcessSteps
             steps={steps}
@@ -306,7 +306,7 @@ export default function AiDevelopmentServicesPage() {
         </section>
 
         {/* Testimonials */}
-        <section className={`${gutter} pb-24 lg:pb-32`}>
+        <section className={`${gutter} pb-16 lg:pb-24`}>
           <h2 className={sectionLabel}>What people say</h2>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
             {pageTestimonials.map((t, i) => (
@@ -325,13 +325,13 @@ export default function AiDevelopmentServicesPage() {
         </section>
 
         {/* Questions */}
-        <section className={`${gutter} pb-24 lg:pb-32`}>
+        <section className={`${gutter} pb-16 lg:pb-24`}>
           <div className={`grid grid-cols-1 ${split}`}>
             <h2 className={sectionLabel}>Questions</h2>
-            <dl className="grid grid-cols-1 gap-y-10">
+            <dl className="grid grid-cols-1 gap-y-8">
               {faqs.map((faq) => (
                 <div key={faq.question} className="max-w-[640px]">
-                  <dt className="mb-2 text-xl font-bold tracking-tight">{faq.question}</dt>
+                  <dt className="mb-1 text-xl font-bold tracking-tight">{faq.question}</dt>
                   <dd className="leading-relaxed text-pretty text-muted-foreground">
                     {faq.answer}
                     {faq.action && (

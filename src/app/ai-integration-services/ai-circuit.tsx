@@ -65,9 +65,9 @@ const CHIPS: Chip[] = [
   { id: "gemini", name: "Gemini 2.5 Flash", role: "Edits the photo", Icon: ImageSquare, x: 700, y: 40, w: CHIP_W, h: CHIP_H },
   { id: "kling", name: "Kling 2.5 Turbo", role: "Animates it", Icon: FilmSlate, x: 700, y: 140, w: CHIP_W, h: CHIP_H },
   { id: "minimax", name: "MiniMax Video", role: "Fallback video", Icon: FilmSlate, x: 700, y: 240, w: CHIP_W, h: CHIP_H },
-  { id: "rankdat-claude", name: "Claude", role: "Writes the rankings", Icon: Sparkle, x: 460, y: 540, w: 220, h: CHIP_H },
+  { id: "rankdat-claude", name: "claude.ai", role: "Writes the rankings", Icon: Sparkle, x: 460, y: 540, w: 220, h: CHIP_H },
   { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 720, y: 540, w: 280, h: CHIP_H },
-  { id: "donotstay-claude", name: "Claude", role: "Judges the hotel", Icon: Sparkle, x: 480, y: 960, w: 220, h: CHIP_H },
+  { id: "donotstay-claude", name: "claude.ai", role: "Judges the hotel", Icon: Sparkle, x: 480, y: 960, w: 220, h: CHIP_H },
   { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 180, y: 960, w: 260, h: CHIP_H },
 ];
 
@@ -374,7 +374,7 @@ export function AiCircuit() {
 // slot it is drawn there, nudged right by a share of the slot's width.
 const TILT = 42;
 const TURN = -30;
-const HERO_SCALE = 1.1;
+const HERO_SCALE = 1.3;
 const HERO_SHIFT = 0.14;
 // The flat board's widest, and the room left around it in the window.
 const FLAT_MAX_W = 1100;
@@ -396,7 +396,8 @@ function fitBoard(slot: HTMLElement, stage: HTMLElement): Fit {
   const height = (width * H) / W;
   const left = (st.width - width) / 2;
   const top = FLAT_PAD_Y;
-  const scale = (s.width * HERO_SCALE) / width;
+  // Never past 1: drawn bigger than its flat size, the board would blur.
+  const scale = Math.min(1, (s.width * HERO_SCALE) / width);
   // Where the hero part of the board sits relative to the board's centre,
   // once turned: rotateZ then rotateX, which foreshortens it, then scaled.
   const offset = ((HERO_H - H) / 2 / H) * height;

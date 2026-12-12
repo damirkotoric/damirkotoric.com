@@ -131,11 +131,11 @@ export function Toolbelt() {
   let globalIndex = 0;
 
   return (
-    <section className="px-6 py-24 lg:py-32 lg:px-16 2xl:px-40 3xl:px-80">
+    <section className="px-6 py-16 lg:py-24 lg:px-16 2xl:px-40 3xl:px-80">
       <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
         Toolbelt
       </h2>
-      <p className="mb-12 text-muted-foreground">
+      <p className="mb-10 text-muted-foreground">
         Software I use to create, research and collaborate.
       </p>
 

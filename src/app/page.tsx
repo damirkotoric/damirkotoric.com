@@ -167,7 +167,7 @@ export default function HomePage() {
 
       {/* Section 3: Outcomes */}
       <section className="px-6 lg:pt-24 lg:px-16 2xl:px-40 3xl:px-80">
-        <h2 className="mb-10 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+        <h2 className="mb-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Outcomes
         </h2>
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-10">
@@ -188,8 +188,8 @@ export default function HomePage() {
       </section>
 
       {/* Section 4: Testimonials */}
-      <section className="px-6 py-24 lg:py-32 lg:px-16 2xl:px-40 3xl:px-80">
-        <h2 className="mb-10 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+      <section className="px-6 py-16 lg:py-24 lg:px-16 2xl:px-40 3xl:px-80">
+        <h2 className="mb-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           Testimonials
         </h2>
         {(() => {
