@@ -570,11 +570,13 @@ export function DirectionChat() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  // It runs only while it is on or near the screen. Off screen the clock
-  // stops; back on, the current exchange starts over, as it does after a pause.
+  // It starts once most of it has scrolled into view, then runs while it is
+  // on or near the screen. Off screen the clock stops; back on, the current
+  // exchange starts over, as it does after a pause.
   const figure = useRef<HTMLElement>(null);
-  const onScreen = useInView(figure, { margin: "25% 0px", initial: true });
-  const playing = !paused && !reduced && onScreen;
+  const started = useInView(figure, { once: true, amount: 0.6 });
+  const onScreen = useInView(figure, { margin: "25% 0px" });
+  const playing = !paused && !reduced && started && onScreen;
 
   const timings = useMemo(
     () =>
