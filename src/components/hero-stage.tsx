@@ -318,7 +318,7 @@ function FloatingPiece({
         transition={
           compact
             ? { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.35 + index * 0.08 }
-            : { duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 1.4 + index * 0.12 }
+            : { duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.6 + index * 0.12 }
         }
       >
         <motion.div
@@ -405,12 +405,12 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const compact = variant === "mobile";
   const pieces = compact ? PIECES.filter((p) => p.mobile) : PIECES;
 
-  // The portrait fades in on load. On large screens it waits a second for the
-  // copy beside it; on small ones it leads and the copy follows.
+  // The portrait fades in on load, after the brush and the screens; only the
+  // spark comes after it.
   // No transitions: the fade's duration and delay would otherwise also
   // apply to its size, which then lags behind a resized window.
   const portraitFade =
-    "animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none lg:delay-1000";
+    "animate-in fade-in fill-mode-both duration-1000 ease-out transition-none motion-reduce:animate-none delay-700 lg:delay-1600";
   // Where the portrait's square sits in the scene; the marks around it share it.
   const portraitBox = cn(
     "absolute bottom-0",
@@ -501,7 +501,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             </div>
             <div className={cn("pointer-events-none absolute inset-0 z-30", compact && "hero-depth-portrait")}>
               <div className={cn(portraitBox, "aspect-square")}>
-                <SparkMark delay={compact ? 1.5 : 3} />
+                <SparkMark delay={compact ? 1.6 : 2.8} />
               </div>
             </div>
           </>
