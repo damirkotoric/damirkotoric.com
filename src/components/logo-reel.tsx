@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useRef, useState } from "react";
+import { motion, useInView } from "motion/react";
 import Marquee from "react-fast-marquee";
 import { LogoMark, logos } from "@/components/logo-mark";
 
@@ -11,9 +11,13 @@ interface LogoReelProps {
 
 export function LogoReel({ animationDelay = 0 }: LogoReelProps) {
   const [playMarquee, setPlayMarquee] = useState(false);
+  // It scrolls only while it is on screen.
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
 
   return (
     <motion.div
+      ref={ref}
       className="relative py-2 2xl:py-12 overflow-hidden border-b border-t border-border"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -28,7 +32,7 @@ export function LogoReel({ animationDelay = 0 }: LogoReelProps) {
         speed={40}
         gradient={false}
         autoFill
-        play={playMarquee}
+        play={playMarquee && inView}
         style={{
           maskImage: "linear-gradient(to right, transparent, black 100px, black calc(100% - 100px), transparent)",
           WebkitMaskImage: "linear-gradient(to right, transparent, black 100px, black calc(100% - 100px), transparent)",
