@@ -110,8 +110,10 @@ async function assemble(id, buildUpInput, clipInput, width, crf) {
 const recorded = [
   { id: "rankdat", width: 960, crf: 30, scale: 2 },
   { id: "stylespin", width: 960, crf: 30, scale: 2 },
-  // Recorded at 2x, so the thin outlines stay smooth on retina screens.
-  { id: "beamy-phone", width: 780, crf: 28, scale: 3.6, dpr: 2 },
+  // Recorded at 2x and scaled down here to about the size the phone is
+  // shown at (~280 device px). Browsers shrink video without smoothing, so a
+  // bigger file draws the thin pill outlines as jagged steps.
+  { id: "beamy-phone", width: 320, crf: 26, scale: 3.6, dpr: 2 },
 ];
 for (const r of recorded.filter((r) => want(r.id))) {
   // The layout is the same in both colour schemes, so one measured scene
