@@ -301,24 +301,18 @@ svg.rough-annotation {
     translate: 0 calc(var(--hero-stage-w) * 0.3);
   }
 }
-@keyframes hero-fade-out {
-  to {
-    opacity: 0;
-  }
-}
 
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero-depth-back,
     .hero-depth-front,
-    .hero-depth-portrait,
-    .hero-fade {
+    .hero-depth-portrait {
       animation-duration: auto;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: 0 var(--hero-stage-h);
-      will-change: translate, opacity;
+      will-change: translate;
     }
     .hero-depth-back {
       animation-name: hero-sink-back;
@@ -328,11 +322,6 @@ svg.rough-annotation {
     }
     .hero-depth-portrait {
       animation-name: hero-sink-portrait;
-    }
-    .hero-fade {
-      animation-name: hero-fade-out;
-      animation-range: calc(var(--hero-stage-h) * 0.15)
-        calc(var(--hero-stage-h) * 0.4);
     }
   }
 }
