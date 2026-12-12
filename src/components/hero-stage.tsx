@@ -391,7 +391,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
           // has; the small one is the stage itself.
-          compact ? "inset-x-0 top-0 aspect-[6/5]" : "hero-scene bottom-0 aspect-[5/4]",
+          compact ? "inset-x-0 top-0 mx-auto aspect-[6/5] w-(--hero-stage-w)" : "hero-scene bottom-0 aspect-[5/4]",
           sceneClassName
         )}
       >
@@ -424,7 +424,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
             // larger, so more of it shows before it blurs and fades into the
             // copy below; the stage clips what runs past its bottom edge.
             compact
-              ? "bottom-auto top-[6.5%] left-[1.5%] w-[97%]"
+              ? "hero-portrait-sides bottom-auto top-[6.5%] left-[1.5%] w-[97%]"
               : // The head should line up with the top of the copy. On short,
                 // wide screens 72% of the scene leaves the head well below it,
                 // so the bust grows with the stage's height (its head starts
