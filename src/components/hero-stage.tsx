@@ -405,12 +405,11 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const compact = variant === "mobile";
   const pieces = compact ? PIECES.filter((p) => p.mobile) : PIECES;
 
-  // The portrait fades in on load, after the brush and the screens; only the
-  // spark comes after it.
+  // The portrait fades in straight away; the brush, screens and spark follow.
   // No transitions: the fade's duration and delay would otherwise also
   // apply to its size, which then lags behind a resized window.
   const portraitFade =
-    "animate-in fade-in fill-mode-both duration-300 ease-out transition-none motion-reduce:animate-none delay-700 lg:delay-1600";
+    "animate-in fade-in fill-mode-both duration-300 ease-out transition-none motion-reduce:animate-none";
   // Where the portrait's square sits in the scene; the marks around it share it.
   const portraitBox = cn(
     "absolute bottom-0",
