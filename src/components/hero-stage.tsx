@@ -340,11 +340,13 @@ type HeroStageProps = {
 export function HeroStage({ className, variant = "large", stills, sceneClassName, portraitClassName }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const inView = useInView(stageRef, { margin: "20% 0px" });
-  // On small screens the glass slides up over the slower scene; once its top
-  // edge passes the top of the window, nothing of the scene shows, and the
-  // loops stop, as they do off screen, and pick up where they were.
+  // On small screens the glass slides up over the slower scene. In the last
+  // stretch before its top edge reaches the top of the window, the scene fades
+  // out: from when the edge is 64px below it to 8px below it. Once it is gone
+  // the loops stop, as they do off screen, and pick up where they were.
   const panelRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: handover } = useScroll({ target: panelRef, offset: ["start end", "start start"] });
+  const { scrollYProgress: handover } = useScroll({ target: panelRef, offset: ["start 64px", "start 8px"] });
+  const sceneOpacity = useTransform(handover, [0, 1], [1, 0]);
   const [covered, setCovered] = useState(false);
   useMotionValueEvent(handover, "change", (p) => setCovered(variant === "mobile" && p >= 1));
   const playing = inView && !covered;
@@ -386,7 +388,8 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
       )}
       style={{ containerType: "size" }}
     >
-      <div
+      <motion.div
+        style={compact ? { opacity: sceneOpacity } : undefined}
         className={cn(
           "@container absolute",
           // The large scene keeps its shape inside whatever room the column
@@ -438,8 +441,8 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           )}
         />
         </div>
-      </div>
-      {compact && <BottomBlur ref={panelRef} />}
+      </motion.div>
+      {compact && <BottomBlur ref={panelRef} edgeOpacity={sceneOpacity} />}
     </div>
   );
 }
@@ -466,11 +469,11 @@ const BLUR = `blur(max(${BLUR_PX}px, calc(var(--hero-stage-w) * ${BLUR_PX / BLUR
  * The small-screen scene ends in a frosted panel that the copy sits on. It
  * scrolls with the copy and slides up over the slower scene behind it.
  */
-function BottomBlur({ ref }: { ref: RefObject<HTMLDivElement | null> }) {
+function BottomBlur({ ref, edgeOpacity }: { ref: RefObject<HTMLDivElement | null>; edgeOpacity: MotionValue<number> }) {
   return (
     <div
       ref={ref}
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 rounded-t-3xl border-t border-border"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 rounded-t-3xl"
       style={{
         top: "var(--hero-panel-top)",
         backdropFilter: BLUR,
@@ -478,6 +481,9 @@ function BottomBlur({ ref }: { ref: RefObject<HTMLDivElement | null> }) {
         backgroundImage: EASED_FADE,
       }}
       aria-hidden="true"
-    />
+    >
+      {/* The edge fades with the scene, so no line is left over an empty page. */}
+      <motion.div className="absolute inset-0 rounded-t-3xl border-t border-border" style={{ opacity: edgeOpacity }} />
+    </div>
   );
 }
