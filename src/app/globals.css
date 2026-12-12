@@ -296,7 +296,7 @@ svg.rough-annotation {
     .hero-scene {
       --scene-w: min(
         125cqh,
-        calc((61cqh + 220px) / 0.75),
+        calc((61cqh + 275px) / 0.75),
         calc((100cqw + var(--hero-pad, 0px)) / 0.92)
       );
       right: min(0px, calc(100cqw - var(--scene-w)));
@@ -304,12 +304,12 @@ svg.rough-annotation {
       /* How far the window's right edge is from the scene's left edge. */
       --hero-visible-w: calc(min(var(--scene-w), 100cqw) + var(--hero-pad, 0px));
       --hero-scene-px: var(--scene-w);
-      /* The bust: its head level with the kicker above the name (61cqh +
-         220px, measured at 1024-1440px wide), at least 72% of the scene and at
+      /* The bust: its head level with the top of the name (61cqh +
+         275px, measured at 1024-1920px wide), at least 72% of the scene and at
          most 125% of it. Centred, unless its head (right ear 69% across the
          image) would come within 16px of the window's edge. */
       --hero-pw: min(
-        max(calc(var(--scene-w) * 0.72), calc(61cqh + 220px)),
+        max(calc(var(--scene-w) * 0.72), calc(61cqh + 275px)),
         calc(var(--scene-w) * 1.25)
       );
       --hero-bust-left: min(

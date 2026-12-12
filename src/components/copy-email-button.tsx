@@ -7,7 +7,13 @@ import { EMAIL } from "@/data/socials";
 import { cn } from "@/lib/utils";
 
 /** Copies the email address, and says so on the button for a couple of seconds. */
-export function CopyEmailButton({ className }: { className?: string }) {
+export function CopyEmailButton({
+  className,
+  variant = "outline",
+}: {
+  className?: string;
+  variant?: "outline" | "ghost";
+}) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -27,7 +33,7 @@ export function CopyEmailButton({ className }: { className?: string }) {
   };
 
   return (
-    <Button size="lg" variant="outline" className={className} onClick={copy}>
+    <Button size="lg" variant={variant} className={className} onClick={copy}>
       {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
       {/* Both labels share one cell, so the button keeps its width when it switches. */}
       <span className="grid" aria-live="polite">

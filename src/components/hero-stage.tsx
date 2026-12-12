@@ -17,7 +17,7 @@ import {
 } from "motion/react";
 import { useTheme } from "next-themes";
 import { LivePortrait } from "@/components/live-portrait";
-import { BrushMark, SparkMark } from "@/components/portrait-marks";
+import { SparkMark } from "@/components/portrait-marks";
 import { cn } from "@/lib/utils";
 
 export type Piece = {
@@ -397,7 +397,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
   const compact = variant === "mobile";
   const pieces = compact ? PIECES.filter((p) => p.mobile) : PIECES;
 
-  // Where the portrait's square sits in the scene; the marks around it share it.
+  // Where the portrait's square sits in the scene; the spark shares it.
   const portraitBox = cn(
     // Fades in on load. On large screens it waits a second for the
     // copy beside it; on small ones it leads and the copy follows.
@@ -417,7 +417,7 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
         // narrow one that would push the face under the copy, so it
         // stops at about twice the scene's width. From lg the size and
         // place come from the scene (--hero-pw, --hero-bust-left in
-        // globals.css): the head meets the kicker above the name and
+        // globals.css): the head lines up with the top of the name and
         // stays inside the window, and the pieces read them too.
         cn(
           "left-[calc(50%-var(--pw)/2)] w-(--pw) [--pw:min(max(72%,calc(61cqh+195px)),210cqw)]",
@@ -477,23 +477,15 @@ export function HeroStage({ className, variant = "large", stills, sceneClassName
           className={cn(portraitBox, compact && "hero-portrait-sides", portraitClassName)}
         />
         </div>
-        {/* The hand-drawn marks, in the portrait's square: the brush at the
-            very back, behind the screens; the spark in front of everything,
-            off the top of the head. Not on the share image, which places the
+        {/* The spark off the top of the head, in the portrait's square and in
+            front of everything. Not on the share image, which places the
             portrait itself and is a still. */}
         {!portraitClassName && (
-          <>
-            <div className={cn("absolute inset-0 -z-10", compact && "hero-depth-portrait")}>
-              <div className={cn(portraitBox, "aspect-square")}>
-                <BrushMark />
-              </div>
+          <div className={cn("pointer-events-none absolute inset-0 z-30", compact && "hero-depth-portrait")}>
+            <div className={cn(portraitBox, "aspect-square")}>
+              <SparkMark delay={compact ? 1.2 : 2.5} />
             </div>
-            <div className={cn("pointer-events-none absolute inset-0 z-30", compact && "hero-depth-portrait")}>
-              <div className={cn(portraitBox, "aspect-square")}>
-                <SparkMark delay={compact ? 1.1 : 2.1} />
-              </div>
-            </div>
-          </>
+          </div>
         )}
       </motion.div>
       {compact && <BottomBlur ref={panelRef} edgeOpacity={sceneOpacity} />}
