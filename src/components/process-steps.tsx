@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { split } from "@/lib/layout";
 
 type ProcessStep = {
   name: string;
@@ -19,7 +20,7 @@ type ProcessStepsProps = {
 export function ProcessSteps({ steps, notes }: ProcessStepsProps) {
   return (
     <>
-      <ol className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+      <ol className={cn("grid grid-cols-1 gap-12", split)}>
         {steps.map((step, index) => (
           <li key={step.name} className="border-t-2 border-foreground pt-6">
             <div className="mb-4 flex items-baseline justify-between gap-6">
@@ -34,7 +35,7 @@ export function ProcessSteps({ steps, notes }: ProcessStepsProps) {
           </li>
         ))}
       </ol>
-      <div className="mt-12 grid grid-cols-1 gap-4 text-muted-foreground lg:grid-cols-2 lg:gap-16">
+      <div className={cn("mt-12 grid grid-cols-1 gap-4 text-muted-foreground", split)}>
         {notes.map((note, index) => (
           <p
             key={index}
