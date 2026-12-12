@@ -112,8 +112,8 @@ const WIRE_DELAY = 1.2;
 
 /**
  * The AI page's hero visual on large screens: my products, laid flat on a
- * board and wired to the AI services they run on, with data moving along the
- * wires. Each product screen is its looping build from the home hero.
+ * board seen at an angle and wired to the AI services they run on, with data
+ * moving along the wires. Each product screen is its looping build from the home hero.
  */
 export function AiCircuit() {
   const ref = useRef<HTMLDivElement>(null);
@@ -136,8 +136,12 @@ export function AiCircuit() {
       ref={ref}
       role="img"
       aria-label="StyleSpin wired to fal.ai and its image and video models, Rankdat and DoNotStay wired to Claude, with their data sources"
-      className="@container relative aspect-[1000/780] w-full"
+      className="relative aspect-[1000/780] w-full"
     >
+      {/* The board lies flat and is seen from above at an angle, like a
+          circuit board on a desk. It is drawn larger than its column and runs
+          off the window's right edge (the hero clips it). */}
+      <div className="@container absolute inset-0 [transform:translateX(var(--board-shift))_rotateX(var(--board-tilt))_rotateZ(var(--board-turn))_scale(var(--board-scale))] [--board-scale:1.1] [--board-shift:14%] [--board-tilt:55deg] [--board-turn:-30deg]">
       {/* The board: a dot grid that fades out towards its edges. */}
       <div
         aria-hidden
@@ -205,6 +209,7 @@ export function AiCircuit() {
           </span>
         </motion.div>
       ))}
+      </div>
     </div>
   );
 }
