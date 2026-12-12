@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useInView, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
@@ -58,11 +58,8 @@ export function LivePortrait({
   className,
   extend = false,
   paused = false,
-  decor,
 }: {
   className?: string;
-  /** Drawn behind the bust, inside its square, e.g. marks around the head. */
-  decor?: ReactNode;
   /** Hold the loop even while on screen, e.g. while something covers it. */
   paused?: boolean;
   /** Carry the bust on below the square, for a layout that fades it out there. */
@@ -118,7 +115,6 @@ export function LivePortrait({
 
   return (
     <div ref={wrapRef} className={cn("relative aspect-square", className)}>
-      {decor}
       {/* Once the loop runs the still steps aside, or it would show through
           the transparent video wherever the head has moved. */}
       <Image

@@ -113,39 +113,49 @@ const SPARK = [
 // Slightly muted on dark, where the full yellow glares.
 const MARK_COLOUR = "text-highlight dark:text-[color-mix(in_oklab,var(--highlight)_92%,black)]";
 
-export function PortraitMarks({ delay }: { /** Seconds before the spark pops out. */ delay: number }) {
+/** The brush swipe behind the head. Fills the portrait's square. */
+export function BrushMark() {
+  return (
+    <svg
+      viewBox="0 0 200 120"
+      aria-hidden="true"
+      className={`pointer-events-none absolute left-[2%] top-[12%] w-[98%] overflow-visible ${MARK_COLOUR}`}
+    >
+      <g fill="none" stroke="currentColor" strokeLinecap="round">
+        {BRUSH.bristles.map((line, i) => (
+          <path key={i} d={line.d} strokeWidth={line.width} opacity={line.opacity} />
+        ))}
+      </g>
+      <g fill="none" strokeLinecap="round" className="stroke-background">
+        {BRUSH.streaks.map((line, i) => (
+          <path key={i} d={line.d} strokeWidth={line.width} opacity={line.opacity} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/** The spark off the top-left of the head, in the portrait's square. */
+export function SparkMark({ delay }: { /** Seconds before it pops out. */ delay: number }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      <svg viewBox="0 0 200 120" className={`absolute left-[2%] top-[12%] w-[98%] overflow-visible ${MARK_COLOUR}`}>
-        <g fill="none" stroke="currentColor" strokeLinecap="round">
-          {BRUSH.bristles.map((line, i) => (
-            <path key={i} d={line.d} strokeWidth={line.width} opacity={line.opacity} />
-          ))}
-        </g>
-        <g fill="none" strokeLinecap="round" className="stroke-background">
-          {BRUSH.streaks.map((line, i) => (
-            <path key={i} d={line.d} strokeWidth={line.width} opacity={line.opacity} />
-          ))}
-        </g>
-      </svg>
-      <svg
-        viewBox="0 0 100 100"
-        className={`absolute left-[12%] top-[3%] w-[17%] -rotate-8 overflow-visible ${MARK_COLOUR}`}
-      >
-        {SPARK.map(({ d, origin }, i) => (
-          <motion.path
-            key={d}
-            d={d}
-            fill="currentColor"
-            style={{ transformBox: "fill-box", transformOrigin: origin }}
-            initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1], delay: delay + i * 0.1 }}
-          />
-        ))}
-      </svg>
-    </div>
+    <svg
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      className={`absolute left-[22%] top-[10%] w-[14%] -rotate-8 overflow-visible ${MARK_COLOUR}`}
+    >
+      {SPARK.map(({ d, origin }, i) => (
+        <motion.path
+          key={d}
+          d={d}
+          fill="currentColor"
+          style={{ transformBox: "fill-box", transformOrigin: origin }}
+          initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1], delay: delay + i * 0.1 }}
+        />
+      ))}
+    </svg>
   );
 }
