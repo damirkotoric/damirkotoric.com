@@ -14,13 +14,16 @@ import {
 import { PIECES, PieceFrame } from "@/components/hero-stage";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { cn } from "@/lib/utils";
-import { STORY, useHeroStory } from "./hero-scroll";
+import { useHeroStory } from "./hero-scroll";
 
-// Everything is laid out on one 1000 × 780 board, in board units, and the
+// Everything is laid out on one 1000 × 1320 board, in board units, and the
 // board scales as a whole: the products and chips are placed in shares of it,
 // and the wiring is an SVG drawn in the same units.
 const W = 1000;
-const H = 780;
+const H = 1320;
+// The part of the board shown beside the copy in the hero: its top two rows.
+// The rest comes into view as the board turns flat and scrolls by.
+const HERO_H = 780;
 
 type Box = { x: number; y: number; w: number; h: number };
 
@@ -34,10 +37,12 @@ const CHIP_W = 240;
 const CHIP_H = 56;
 
 // Heights follow each screen's own shape (with the browser bar for browsers).
+// One row per product, each wired to its own services. The last row is
+// mirrored, so the board zigzags as it scrolls by.
 const PRODUCTS: Product[] = [
   { id: "stylespin", x: 20, y: 30, w: 400, h: 288 },
-  { id: "rankdat", x: 20, y: 400, w: 400, h: 288 },
-  { id: "donotstay-panel", x: 760, y: 360, w: 220, h: 322 },
+  { id: "rankdat", x: 20, y: 420, w: 400, h: 288 },
+  { id: "donotstay-panel", x: 640, y: 800, w: 280, h: 409 },
 ];
 
 // What each product actually calls, from its code.
@@ -46,9 +51,10 @@ const CHIPS: Chip[] = [
   { id: "gemini", name: "Gemini 2.5 Flash", role: "Edits the photo", Icon: ImageSquare, x: 730, y: 40, w: CHIP_W, h: CHIP_H },
   { id: "kling", name: "Kling 2.5 Turbo", role: "Animates it", Icon: FilmSlate, x: 730, y: 130, w: CHIP_W, h: CHIP_H },
   { id: "minimax", name: "MiniMax Video", role: "Fallback video", Icon: FilmSlate, x: 730, y: 220, w: CHIP_W, h: CHIP_H },
-  { id: "claude", name: "Claude", role: "Writes and judges", Icon: Sparkle, x: 470, y: 516, w: 200, h: CHIP_H },
-  { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 60, y: 716, w: 320, h: CHIP_H },
-  { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 740, y: 716, w: 260, h: CHIP_H },
+  { id: "rankdat-claude", name: "Claude", role: "Writes the rankings", Icon: Sparkle, x: 470, y: 480, w: 220, h: CHIP_H },
+  { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 470, y: 594, w: 320, h: CHIP_H },
+  { id: "donotstay-claude", name: "Claude", role: "Judges the hotel", Icon: Sparkle, x: 300, y: 920, w: 220, h: CHIP_H },
+  { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 260, y: 1034, w: 260, h: CHIP_H },
 ];
 
 const boxes: Record<string, Box> = Object.fromEntries([...PRODUCTS, ...CHIPS].map((b) => [b.id, b]));
@@ -61,10 +67,10 @@ const WIRES: Wire[] = [
   { from: "fal", fromSide: "right", to: "gemini", toSide: "left" },
   { from: "fal", fromSide: "right", to: "kling", toSide: "left" },
   { from: "fal", fromSide: "right", to: "minimax", toSide: "left" },
-  { from: "rankdat", fromSide: "right", to: "claude", toSide: "left" },
-  { from: "claude", fromSide: "right", to: "donotstay-panel", toSide: "left" },
-  { from: "data", fromSide: "top", to: "rankdat", toSide: "bottom" },
-  { from: "reviews", fromSide: "top", to: "donotstay-panel", toSide: "bottom" },
+  { from: "rankdat", fromSide: "right", to: "rankdat-claude", toSide: "left" },
+  { from: "rankdat", fromSide: "right", to: "data", toSide: "left" },
+  { from: "donotstay-claude", fromSide: "right", to: "donotstay-panel", toSide: "left" },
+  { from: "reviews", fromSide: "right", to: "donotstay-panel", toSide: "left" },
 ];
 
 function anchor(box: Box, side: Side) {
@@ -142,7 +148,11 @@ export function AiCircuit() {
     const slot = slotRef.current;
     const stage = boardRef.current?.offsetParent;
     if (!slot || !(stage instanceof HTMLElement)) return;
-    const measure = () => setFit(fitBoard(slot, stage));
+    const measure = () => {
+      const next = fitBoard(slot, stage);
+      setFit(next);
+      story?.setOverflow(next.overflow);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(slot);
@@ -151,9 +161,10 @@ export function AiCircuit() {
   }, [story]);
 
   const still = useMotionValue(0);
-  const flat = useTransform(story ?? still, [...STORY.boardFlat], [0, 1], { ease: easeInOut });
+  const flat = useTransform(story?.flip ?? still, [0.15, 1], [0, 1], { ease: easeInOut });
+  const pan = story?.pan ?? still;
   const x = useTransform(flat, (t) => (fit ? fit.dx * (1 - t) : 0));
-  const y = useTransform(flat, (t) => (fit ? fit.dy * (1 - t) : 0));
+  const y = useTransform([flat, pan], ([t, p]: number[]) => (fit ? fit.dy * (1 - t) - fit.overflow * p : 0));
   const scale = useTransform(flat, (t) => (fit ? fit.scale + (1 - fit.scale) * t : 1));
   const rotateX = useTransform(flat, (t) => TILT * (1 - t));
   const rotateZ = useTransform(flat, (t) => TURN * (1 - t));
@@ -166,7 +177,7 @@ export function AiCircuit() {
         ref={boardRef}
         role="img"
         aria-label="StyleSpin wired to fal.ai and its image and video models, Rankdat and DoNotStay wired to Claude, with their data sources"
-        className={cn("@container absolute aspect-[1000/780]", !fit && "invisible")}
+        className={cn("@container absolute aspect-[1000/1320]", !fit && "invisible")}
         style={fit ? { left: fit.left, top: fit.top, width: fit.width, x, y, scale, rotateX, rotateZ } : undefined}
       >
       {/* The board: a dot grid that fades out towards its edges. */}
@@ -247,24 +258,43 @@ const TILT = 55;
 const TURN = -30;
 const HERO_SCALE = 1.1;
 const HERO_SHIFT = 0.14;
-// Room left around the flat board when it fills the window.
+// The flat board's widest, and the room left around it in the window.
+const FLAT_MAX_W = 1100;
 const FLAT_PAD_X = 24;
 const FLAT_PAD_Y = 48;
 
-type Fit = { left: number; top: number; width: number; dx: number; dy: number; scale: number };
+type Fit = { left: number; top: number; width: number; dx: number; dy: number; scale: number; overflow: number };
 
 /**
- * The flat board, centred and as large as the window allows, and the offset
- * and scale that put it back on its slot beside the copy.
+ * The flat board: as wide as the window allows (up to FLAT_MAX_W), its top
+ * near the top of the window, running past the bottom by `overflow`, which
+ * the story scrolls through. And the offset and scale that put it back
+ * beside the copy, turned, with its top two rows over the slot.
  */
 function fitBoard(slot: HTMLElement, stage: HTMLElement): Fit {
   const s = slot.getBoundingClientRect();
   const st = stage.getBoundingClientRect();
-  const width = Math.min(st.width - FLAT_PAD_X * 2, ((st.height - FLAT_PAD_Y * 2) * W) / H);
+  const width = Math.min(st.width - FLAT_PAD_X * 2, FLAT_MAX_W);
   const height = (width * H) / W;
   const left = (st.width - width) / 2;
-  const top = (st.height - height) / 2;
+  const top = FLAT_PAD_Y;
+  const scale = (s.width * HERO_SCALE) / width;
+  // Where the hero part of the board sits relative to the board's centre,
+  // once turned: rotateZ then rotateX, which foreshortens it, then scaled.
+  const offset = ((HERO_H - H) / 2 / H) * height;
+  const turn = (TURN * Math.PI) / 180;
+  const tilt = (TILT * Math.PI) / 180;
+  const offsetX = -offset * Math.sin(turn) * scale;
+  const offsetY = offset * Math.cos(turn) * Math.cos(tilt) * scale;
   const slotX = s.left - st.left + s.width / 2 + s.width * HERO_SHIFT;
   const slotY = s.top - st.top + s.height / 2;
-  return { left, top, width, dx: slotX - st.width / 2, dy: slotY - st.height / 2, scale: (s.width * HERO_SCALE) / width };
+  return {
+    left,
+    top,
+    width,
+    dx: slotX - offsetX - (left + width / 2),
+    dy: slotY - offsetY - (top + height / 2),
+    scale,
+    overflow: Math.max(0, top + height + FLAT_PAD_Y - st.height),
+  };
 }
