@@ -144,6 +144,9 @@ if (want("donotstay-panel")) {
   const id = "donotstay-panel";
   const SHOT = `${process.env.HOME}/src/donotstay/apps/web/public/2.jpg`;
   const panel = { x: 1604, y: 30, w: 920, h: 1344 };
+  // Twice the size it shows in the home hero: on the AI page it is shown
+  // flat and large, and on a retina screen 360px came out blurry.
+  const width = 720;
   const placed = { x: 311, y: 0, w: 658, h: 960 };
   ffmpeg(
     "-i", SHOT,
@@ -156,13 +159,13 @@ if (want("donotstay-panel")) {
   const first = `${TMP}/${id}-first.png`;
   ffmpeg(
     "-i", SHOT,
-    "-vf", `crop=${panel.w}:${panel.h}:${panel.x}:${panel.y},scale=360:526:flags=lanczos`,
+    "-vf", `crop=${panel.w}:${panel.h}:${panel.x}:${panel.y},scale=${width}:-2:flags=lanczos`,
     "-frames:v", "1", first
   );
   const scenePath = `${TMP}/${id}.scene.json`;
-  writeFileSync(scenePath, JSON.stringify(cropScene("/tmp/bts/dns-stay.scene.json", placed, 360)));
+  writeFileSync(scenePath, JSON.stringify(cropScene("/tmp/bts/dns-stay.scene.json", placed, width)));
   // It is a still, so the product part of the loop simply holds.
-  await assemble(id, buildUp(id, first, scenePath, 1), ["-loop", "1", "-t", "4", "-i", first], 360, 27);
+  await assemble(id, buildUp(id, first, scenePath, 1), ["-loop", "1", "-t", "4", "-i", first], width, 27);
 
   // The extension has no dark mode. For the site's dark mode the same
   // screenshot is rendered dark: lightness inverted, hues kept, and black
@@ -174,7 +177,7 @@ if (want("donotstay-panel")) {
     "-vf", "negate,hue=h=180,colorlevels=romin=0.067:gomin=0.067:bomin=0.075",
     "-frames:v", "1", darkFirst
   );
-  await assemble(dark, buildUp(dark, darkFirst, scenePath, 1), ["-loop", "1", "-t", "4", "-i", darkFirst], 360, 27);
+  await assemble(dark, buildUp(dark, darkFirst, scenePath, 1), ["-loop", "1", "-t", "4", "-i", darkFirst], width, 27);
 }
 
 // Two cards from Rankdat's Top Insights row, dissolving into each other.

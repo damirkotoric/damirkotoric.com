@@ -51,10 +51,10 @@ const CHIPS: Chip[] = [
   { id: "gemini", name: "Gemini 2.5 Flash", role: "Edits the photo", Icon: ImageSquare, x: 730, y: 40, w: CHIP_W, h: CHIP_H },
   { id: "kling", name: "Kling 2.5 Turbo", role: "Animates it", Icon: FilmSlate, x: 730, y: 130, w: CHIP_W, h: CHIP_H },
   { id: "minimax", name: "MiniMax Video", role: "Fallback video", Icon: FilmSlate, x: 730, y: 220, w: CHIP_W, h: CHIP_H },
-  { id: "rankdat-claude", name: "Claude", role: "Writes the rankings", Icon: Sparkle, x: 470, y: 480, w: 220, h: CHIP_H },
-  { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 470, y: 594, w: 320, h: CHIP_H },
-  { id: "donotstay-claude", name: "Claude", role: "Judges the hotel", Icon: Sparkle, x: 300, y: 920, w: 220, h: CHIP_H },
-  { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 260, y: 1034, w: 260, h: CHIP_H },
+  { id: "rankdat-claude", name: "Claude", role: "Writes the rankings", Icon: Sparkle, x: 470, y: 536, w: 210, h: CHIP_H },
+  { id: "data", name: "OECD, WHO, World Bank", role: "Source data", Icon: Database, x: 700, y: 536, w: 296, h: CHIP_H },
+  { id: "donotstay-claude", name: "Claude", role: "Judges the hotel", Icon: Sparkle, x: 370, y: 976, w: 210, h: CHIP_H },
+  { id: "reviews", name: "Booking.com, Airbnb", role: "Guest reviews", Icon: ChatsCircle, x: 20, y: 976, w: 260, h: CHIP_H },
 ];
 
 const boxes: Record<string, Box> = Object.fromEntries([...PRODUCTS, ...CHIPS].map((b) => [b.id, b]));
@@ -67,10 +67,12 @@ const WIRES: Wire[] = [
   { from: "fal", fromSide: "right", to: "gemini", toSide: "left" },
   { from: "fal", fromSide: "right", to: "kling", toSide: "left" },
   { from: "fal", fromSide: "right", to: "minimax", toSide: "left" },
-  { from: "rankdat", fromSide: "right", to: "rankdat-claude", toSide: "left" },
-  { from: "rankdat", fromSide: "right", to: "data", toSide: "left" },
+  // Data runs into Claude, and what Claude writes runs into the product; the
+  // pulses travel that way.
+  { from: "data", fromSide: "left", to: "rankdat-claude", toSide: "right" },
+  { from: "rankdat-claude", fromSide: "left", to: "rankdat", toSide: "right" },
+  { from: "reviews", fromSide: "right", to: "donotstay-claude", toSide: "left" },
   { from: "donotstay-claude", fromSide: "right", to: "donotstay-panel", toSide: "left" },
-  { from: "reviews", fromSide: "right", to: "donotstay-panel", toSide: "left" },
 ];
 
 function anchor(box: Box, side: Side) {
