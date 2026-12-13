@@ -25,7 +25,7 @@ const PATH = "/mvp-development";
 // The search term stays in the tab title and structured data; the page itself
 // leads with what the founder gets.
 const HEADLINE = "AI MVP development services for funded startups";
-const H1 = "Your AI MVP, in front of users in weeks";
+const H1 = "Your AI MVP, in front of real users";
 const PRICE_FLOOR = "$15K";
 const PRICE_FLOOR_USD = 15000;
 const PRICE_RANGE = "Most MVPs land between $15K and $30K.";
@@ -126,7 +126,7 @@ const faqs = [
   {
     question: "Do you build with AI?",
     answer:
-      "Yes. I build with Claude Code every day. That is why one person can ship in weeks. The design decisions, the architecture and the testing on real devices are mine.",
+      "Yes. I build with Claude Code every day. The design decisions, the architecture and the testing on real devices are mine.",
   },
   {
     question: "Why not build it myself with Claude?",
