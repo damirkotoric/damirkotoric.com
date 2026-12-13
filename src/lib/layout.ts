@@ -8,3 +8,6 @@ export const gutter = "px-6 lg:px-16 2xl:px-40 3xl:px-80";
  * all the way down the page.
  */
 export const split = "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16 2xl:gap-x-24";
+
+/** Two equal columns with the split's gap, for pairs of equals such as the project steps. */
+export const halves = "lg:grid-cols-2 lg:gap-x-16 2xl:gap-x-24";
