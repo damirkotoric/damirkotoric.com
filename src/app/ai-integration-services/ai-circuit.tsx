@@ -225,8 +225,9 @@ export function AiCircuit() {
     const slot = slotRef.current;
     const stage = boardRef.current?.offsetParent;
     if (!slot || !(stage instanceof HTMLElement)) return;
+    const headline = slot.closest("section")?.querySelector("h1") ?? null;
     const measure = () => {
-      const next = fitBoard(slot, stage);
+      const next = fitBoard(slot, stage, headline);
       setFit(next);
       story?.setOverflow(next.overflow);
     };
@@ -234,6 +235,7 @@ export function AiCircuit() {
     const observer = new ResizeObserver(measure);
     observer.observe(slot);
     observer.observe(stage);
+    if (headline) observer.observe(headline);
     return () => observer.disconnect();
   }, [story]);
 
@@ -376,10 +378,9 @@ const TILT = 42;
 const TURN = -30;
 const HERO_SCALE = 1.3;
 const HERO_SHIFT = 0.14;
-// From 1280px wide the headline sits on fewer, longer lines, so the board
-// moves further right to keep clear of it; below that it cuts in under it.
-const HERO_SHIFT_WIDE = 0.22;
-const WIDE = 1280;
+// The least room between the headline and the board's nearest corner (the
+// StyleSpin screen's top left); the board moves right until it has it.
+const HEADLINE_GAP = 32;
 // The flat board's widest, and the room left around it in the window.
 const FLAT_MAX_W = 1100;
 const FLAT_PAD_X = 24;
@@ -397,7 +398,7 @@ type Fit = { left: number; top: number; width: number; dx: number; dy: number; s
  * the hero, and only ever scaled down from there (`scale` turned, `flat` flat),
  * so it stays sharp at both ends of the turn.
  */
-function fitBoard(slot: HTMLElement, stage: HTMLElement): Fit {
+function fitBoard(slot: HTMLElement, stage: HTMLElement, headline: Element | null): Fit {
   const s = slot.getBoundingClientRect();
   const st = stage.getBoundingClientRect();
   const flatWidth = Math.min(st.width - FLAT_PAD_X * 2, FLAT_MAX_W);
@@ -415,7 +416,18 @@ function fitBoard(slot: HTMLElement, stage: HTMLElement): Fit {
   const tilt = (TILT * Math.PI) / 180;
   const offsetX = -offset * Math.sin(turn) * scale;
   const offsetY = offset * Math.cos(turn) * Math.cos(tilt) * scale;
-  const slotX = s.left - st.left + s.width / 2 + s.width * (window.innerWidth >= WIDE ? HERO_SHIFT_WIDE : HERO_SHIFT);
+  const k = width / W;
+  const corner = boxes.stylespin;
+  const cornerX = ((corner.x - W / 2) * Math.cos(turn) - (corner.y - H / 2) * Math.sin(turn)) * k * scale;
+  let slotX = s.left - st.left + s.width / 2 + s.width * HERO_SHIFT;
+  if (headline) {
+    // The headline's text, not its box, which fills the column.
+    const range = document.createRange();
+    range.selectNodeContents(headline);
+    const text = Math.max(...Array.from(range.getClientRects(), (r) => r.right));
+    const clear = text - st.left + HEADLINE_GAP;
+    slotX += Math.max(0, clear - (slotX - offsetX + cornerX));
+  }
   const slotY = s.top - st.top + s.height / 2;
   return {
     left,
