@@ -376,6 +376,10 @@ const TILT = 42;
 const TURN = -30;
 const HERO_SCALE = 1.3;
 const HERO_SHIFT = 0.14;
+// From 1280px wide the headline sits on fewer, longer lines, so the board
+// moves further right to keep clear of it; below that it cuts in under it.
+const HERO_SHIFT_WIDE = 0.22;
+const WIDE = 1280;
 // The flat board's widest, and the room left around it in the window.
 const FLAT_MAX_W = 1100;
 const FLAT_PAD_X = 24;
@@ -411,7 +415,7 @@ function fitBoard(slot: HTMLElement, stage: HTMLElement): Fit {
   const tilt = (TILT * Math.PI) / 180;
   const offsetX = -offset * Math.sin(turn) * scale;
   const offsetY = offset * Math.cos(turn) * Math.cos(tilt) * scale;
-  const slotX = s.left - st.left + s.width / 2 + s.width * HERO_SHIFT;
+  const slotX = s.left - st.left + s.width / 2 + s.width * (window.innerWidth >= WIDE ? HERO_SHIFT_WIDE : HERO_SHIFT);
   const slotY = s.top - st.top + s.height / 2;
   return {
     left,
