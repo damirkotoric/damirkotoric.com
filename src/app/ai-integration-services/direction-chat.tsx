@@ -462,15 +462,6 @@ const exchanges: {
   Screen: (props: Phase) => ReactNode;
 }[] = [
   {
-    id: "timing",
-    theirs: "Added the transition between steps. Three seconds, ease out.",
-    mine: "3 seconds is a wait, not a transition. Make it 2.",
-    note: "Lose the bounce at the end",
-    // The difference is only legible over a few cycles, so this one holds longer.
-    extra: 4200,
-    Screen: Timing,
-  },
-  {
     id: "empty",
     theirs: "Added the empty state for the library.",
     mine: "“No items yet” tells users nothing. Say what goes here, and put the button that makes the first one right there.",
@@ -513,6 +504,15 @@ const exchanges: {
     theirs: "Added the fade at the bottom of the card.",
     mine: "That is a linear fade, so you can see where it starts and where it stops. Ease it. Look up easing gradients, it needs a lot more stops than two.",
     Screen: Fade,
+  },
+  {
+    id: "timing",
+    theirs: "Added the transition between steps. Three seconds, ease out.",
+    mine: "3 seconds is a wait, not a transition. Make it 2.",
+    note: "Lose the bounce at the end",
+    // The difference is only legible over a few cycles, so this one holds longer.
+    extra: 4200,
+    Screen: Timing,
   },
 ];
 
