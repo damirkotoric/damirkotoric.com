@@ -126,12 +126,12 @@ const faqs = [
   {
     question: "Do you build with AI?",
     answer:
-      "Yes. I build with Claude Code every day. That is why one person can ship in weeks. The design decisions, the architecture and the review of every line are mine.",
+      "Yes. I build with Claude Code every day. That is why one person can ship in weeks. The design decisions, the architecture and the testing on real devices are mine.",
   },
   {
     question: "Why not build it myself with Claude?",
     answer:
-      "You can build a demo that way, and plenty of founders do. Getting from a demo to something users trust and pay for is the hard part: the design calls, the edge cases, and a review of every line before it ships.",
+      "Feel free. Build the proof of concept yourself and hand it over. I'll quote the full build from there: polish down to the last detail, every edge case covered, and the backend and AI systems it needs to run.",
   },
   {
     question: "What if I don't know exactly what to build yet?",
