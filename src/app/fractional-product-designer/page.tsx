@@ -53,6 +53,10 @@ const strengths = [
     body: "One design system across all three.",
   },
   {
+    heading: "No AI slop",
+    body: "If something on the screen doesn't help the person using it, it goes.",
+  },
+  {
     heading: "AI features included",
     body: "I've designed AI products since 2016 and build with Claude Code every day.",
   },
