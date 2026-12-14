@@ -35,7 +35,6 @@ const columns: { heading: string; links: FooterLink[] }[] = [
     links: [
       { label: "Testimonials", href: "/testimonials" },
       { label: "Blog", href: "/blog" },
-      { label: "Home", href: "/" },
     ],
   },
 ];
@@ -68,7 +67,9 @@ export function Footer() {
         {/* Who this is, whether I'm free, and how to reach me */}
         <div className="col-span-2 flex flex-col gap-4 sm:col-span-4 lg:col-span-1">
           <div>
-            <p className="font-semibold text-foreground">{FULL_NAME}</p>
+            <Link href="/" className="font-semibold text-foreground hover:underline">
+              {FULL_NAME}
+            </Link>
             <p>{ROLE}</p>
           </div>
           <AvailabilityStatus builtIn={monthLabel(new Date())} />
