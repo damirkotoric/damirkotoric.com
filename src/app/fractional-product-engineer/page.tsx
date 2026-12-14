@@ -58,7 +58,7 @@ const strengths: { heading: string; body: ReactNode }[] = [
   },
   {
     heading: "No AI slop",
-    body: "If something on the screen doesn't help the person using it, it goes.",
+    body: "AI tools pad a screen with filler. I cut whatever doesn't help the person using it.",
   },
   {
     heading: "AI features included",
@@ -161,10 +161,6 @@ const outcomes = [
 // Each answer opens with the fact itself, so it can be quoted without the rest.
 const faqs = [
   {
-    question: "What does a fractional product engineer cost?",
-    answer: `${PRICE} USD a month for ${DAYS}, with a ${MINIMUM}. The first week is a trial: if it isn't working for you, I refund ${REFUND} of the first month.`,
-  },
-  {
     question: "What is a fractional product engineer?",
     answer:
       "One senior person who designs the product and builds it, working inside your team part-time on a monthly retainer instead of full-time or per project.",
@@ -197,6 +193,11 @@ const faqs = [
     question: "Can you take on a one-off project?",
     answer:
       "Three months is the smallest engagement I take. What I work on in that time is up to you, one project or several.",
+  },
+  // Last on purpose: the price already fills the cost section above.
+  {
+    question: "What does a fractional product engineer cost?",
+    answer: `${PRICE} USD a month for ${DAYS}, with a ${MINIMUM}. The first week is a trial: if it isn't working for you, I refund ${REFUND} of the first month.`,
   },
 ];
 
@@ -291,9 +292,9 @@ export default function FractionalProductEngineerPage() {
                 No handoff.
               </p>
               <p className="mt-3 text-lg leading-relaxed text-pretty">
-                Design and code usually sit with two people, and detail gets
-                lost every time work passes between them. With me it stays in
-                one head.
+                Design and code usually sit with at least two people, and
+                detail gets lost every time work passes between them. With me
+                it stays in one head.
               </p>
             </div>
             <div className="flex max-w-[560px] flex-col gap-8">
