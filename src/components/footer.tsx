@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ThemeSwitcher } from "./theme-switcher";
 import { EMAIL, FULL_NAME, ROLE, socials } from "@/data/socials";
-import { AVAILABILITY } from "@/data/availability";
+import { AvailabilityStatus } from "./availability-status";
+import { monthLabel } from "@/data/availability";
 import { products, selectedWork } from "@/data/showcase";
 import { gutter } from "@/lib/layout";
 
@@ -70,13 +71,7 @@ export function Footer() {
             <p className="font-semibold text-foreground">{FULL_NAME}</p>
             <p>{ROLE}</p>
           </div>
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="inline-flex items-center gap-2 font-semibold text-foreground">
-              <span aria-hidden="true" className="size-2 rounded-full bg-lighthouse-pass" />
-              {AVAILABILITY.label}
-            </span>
-            <span>Updated {AVAILABILITY.asOf}</span>
-          </p>
+          <AvailabilityStatus builtIn={monthLabel(new Date())} />
           <a href={socials.email} className={`w-fit underline ${linkClass}`}>
             {EMAIL}
           </a>

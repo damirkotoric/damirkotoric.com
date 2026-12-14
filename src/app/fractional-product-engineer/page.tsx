@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
@@ -15,7 +16,8 @@ import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigg
 import { CtaSection } from "@/components/cta-section";
 import { CostBars } from "@/components/cost-bars";
 import { products } from "@/data/showcase";
-import { AVAILABILITY } from "@/data/availability";
+import { AvailabilityStatus } from "@/components/availability-status";
+import { monthLabel } from "@/data/availability";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { gutter, split } from "@/lib/layout";
 
@@ -40,7 +42,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // The argument: design and code in one head, so nothing is lost between them.
-const strengths = [
+const strengths: { heading: string; body: ReactNode }[] = [
   {
     heading: "Designed in code",
     body: "You review working screens in your browser and on your phone.",
@@ -59,7 +61,16 @@ const strengths = [
   },
   {
     heading: "AI features included",
-    body: "I've designed AI products since 2016 and build with Claude Code every day.",
+    // The year is backed by the case study it links to.
+    body: (
+      <>
+        I was designing text-to-image tools at{" "}
+        <Link href="/portfolio/creative-ai" className="underline transition-colors hover:text-foreground">
+          creative.ai
+        </Link>{" "}
+        in 2016, before the AI era. Today I build with Claude Code every day.
+      </>
+    ),
   },
 ];
 
@@ -232,14 +243,10 @@ export default function FractionalProductEngineerPage() {
                   </Button>
                 </AnimateIn>
               </div>
-              {/* A status with its date, so it reads as kept up to date. */}
-              <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-                <span className="inline-flex items-center gap-2 font-semibold text-foreground">
-                  <span aria-hidden="true" className="size-2 rounded-full bg-lighthouse-pass" />
-                  {AVAILABILITY.label}
-                </span>
-                <span>Updated {AVAILABILITY.asOf}</span>
-              </p>
+              <AvailabilityStatus
+                builtIn={monthLabel(new Date())}
+                className="mt-6 text-sm text-muted-foreground"
+              />
             </HeroContent>
           </div>
 
