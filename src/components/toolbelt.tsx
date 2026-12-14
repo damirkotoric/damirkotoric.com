@@ -29,6 +29,7 @@ const toolCategories: ToolCategory[] = [
       { name: "Figma", slug: "figma" },
       { name: "Recraft", icon: "/images/tools/tool-recraft.png" },
       { name: "Adobe Creative Suite", icon: "/images/tools/tool-adobe.svg" },
+      { name: "ArtCraft", icon: "/images/tools/tool-artcraft.png" },
       { name: "Mobbin", icon: "/images/tools/tool-mobbin.svg" },
       { name: "Optimal Workshop", icon: "/images/tools/tool-optimal.svg", darkInvert: true },
       { name: "UserTesting", icon: "/images/tools/tool-usertesting.svg" },
