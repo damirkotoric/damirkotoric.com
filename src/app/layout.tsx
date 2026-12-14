@@ -57,6 +57,8 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: ["/images/og.jpg"],
   },
+  // Proves ownership of the site to Bing Webmaster Tools; removing it drops the verification.
+  verification: { other: { "msvalidate.01": "19635FE71C0CF61D02E6F8C91D9F119B" } },
 };
 
 export default function RootLayout({
