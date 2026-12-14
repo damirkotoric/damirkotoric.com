@@ -20,12 +20,13 @@ export function AvailabilityStatus({
   const hydrated = useHydrated();
 
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-2 gap-y-1", className)}>
-      <span className="inline-flex items-center gap-2 font-semibold text-foreground">
-        <span aria-hidden="true" className="size-2 rounded-full bg-lighthouse-pass" />
-        {AVAILABILITY.label}
+    <p className={cn("flex items-baseline gap-2", className)}>
+      <span aria-hidden="true" className="size-2 shrink-0 self-center rounded-full bg-lighthouse-pass" />
+      {/* One sentence, with ordinary word spacing. */}
+      <span>
+        <span className="font-semibold text-foreground">{AVAILABILITY.label}</span> as of{" "}
+        {hydrated ? monthLabel(new Date()) : builtIn}
       </span>
-      <span>as of {hydrated ? monthLabel(new Date()) : builtIn}</span>
     </p>
   );
 }

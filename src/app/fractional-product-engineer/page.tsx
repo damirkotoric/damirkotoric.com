@@ -14,7 +14,8 @@ import { InlineHighlight } from "@/components/ui/highlighter";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
 import { CtaSection } from "@/components/cta-section";
-import { CostBars } from "@/components/cost-bars";
+import { SourceNote } from "@/components/source-note";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { products } from "@/data/showcase";
 import { AvailabilityStatus } from "@/components/availability-status";
 import { monthLabel } from "@/data/availability";
@@ -74,27 +75,50 @@ const strengths: { heading: string; body: ReactNode }[] = [
   },
 ];
 
-// The alternative is two hires. US median pay (May 2025) of $104,000 for a
-// digital interface designer and $135,980 for a software developer, each
-// divided by 68.5%, the share of a full-time employee's cost that is wages
-// (June 2026): $12.7K and $16.5K a month. Bar widths are a share of the
-// $29.2K total.
-const costRows = [
+// The alternative is two hires. The $29K is US median pay (May 2025) of
+// $104,000 for a digital interface designer and $135,980 for a software
+// developer, each divided by 68.5%, the share of a full-time employee's cost
+// that is wages (June 2026): $12.7K and $16.5K a month.
+const comparison = [
   {
-    label: "A product designer and a software developer on staff",
-    total: "$29K a month",
-    bars: [
-      { width: "43.3%", label: "Designer $12.7K", className: "bg-foreground text-background" },
-      { width: "56.7%", label: "Developer $16.5K", className: "bg-muted-foreground text-background" },
-    ],
+    label: "Monthly cost",
+    hires: "$29K in pay and benefits",
+    me: `${PRICE}, fixed`,
   },
   {
-    label: `Me, ${DAYS}, design and code`,
-    total: `${PRICE} a month`,
-    mine: true,
-    bars: [
-      { width: "34.2%", label: "Design and build", className: "bg-highlight text-highlight-foreground" },
-    ],
+    label: "What you get",
+    hires: "A designer and a developer, five days a week",
+    me: `Design and code from one person, ${DAYS}`,
+  },
+  {
+    label: "Handoff",
+    hires: "Between two people, on every feature",
+    me: "None",
+  },
+  {
+    label: "Benefits and payroll tax",
+    hires: "Yours to pay",
+    me: "None. I invoice once a month",
+  },
+  {
+    label: "Laptop and software",
+    hires: "Yours to buy",
+    me: "Mine",
+  },
+  {
+    label: "AI tools",
+    hires: "Yours to pay for, per person",
+    me: "Mine: Claude Max and ChatGPT Pro",
+  },
+  {
+    label: "Trying it out",
+    hires: "A hiring process, then a probation period",
+    me: `A trial week, with ${REFUND} back if it isn't a fit`,
+  },
+  {
+    label: "Ending it",
+    hires: "Notice, severance and local employment law",
+    me: "30 days' notice after the first three months",
   },
 ];
 
@@ -154,6 +178,11 @@ const faqs = [
     question: "Do you write production code?",
     answer:
       "Yes. I design in code and build in your codebase, front end and back end: web, iOS and Android. There's no handoff to a second person, so the design and the code never drift apart.",
+  },
+  {
+    question: "Who pays for the AI tools?",
+    answer:
+      "I pay for the AI tools I work with, Claude Max and ChatGPT Pro. AI that runs inside your product, such as model API usage, runs on your accounts and is billed to you.",
   },
   {
     question: "How does the trial week work?",
@@ -320,21 +349,51 @@ export default function FractionalProductEngineerPage() {
               </div>
               <div>
                 <h3 className="mb-2 text-2xl font-bold leading-[1.1] tracking-tight lg:text-3xl">
-                  Three months, then month to month
+                  Three-month minimum
                 </h3>
                 <p className="leading-relaxed text-pretty">
-                  The minimum term is three months. After that either of us
-                  can end it with 30 days&apos; notice.
+                  After that it runs month to month, and either of us can end
+                  it with 30 days&apos; notice.
                 </p>
               </div>
             </div>
 
-            <CostBars
-              rows={costRows}
-              sources={sources}
-              note="Two full-time salaries of $104,000 and $135,980 a year, plus benefits at 31.5% of total pay, against three days a week of one person. All figures in USD."
-              className="self-center"
-            />
+            <figure className="self-center">
+              <Table className="text-sm sm:text-base">
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead className="h-auto w-[26%] px-0 pb-3" />
+                    <TableHead className="h-auto px-0 pr-4 pb-3 font-semibold whitespace-normal text-muted-foreground">
+                      Two hires on staff
+                    </TableHead>
+                    <TableHead className="h-auto px-0 pb-3 font-semibold whitespace-normal">
+                      Me, on retainer
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {comparison.map((row) => (
+                    <TableRow key={row.label} className="hover:bg-transparent">
+                      <TableHead scope="row" className="h-auto px-0 py-4 pr-4 align-top font-semibold whitespace-normal">
+                        {row.label}
+                      </TableHead>
+                      <TableCell className="px-0 py-4 pr-4 align-top whitespace-normal text-muted-foreground">
+                        {row.hires}
+                      </TableCell>
+                      <TableCell className="px-0 py-4 align-top font-medium whitespace-normal">
+                        {row.me}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <figcaption className="mt-8 max-w-[560px] text-xs leading-relaxed text-muted-foreground">
+                <SourceNote
+                  sources={sources}
+                  note="The $29K is two full-time salaries of $104,000 and $135,980 a year, plus benefits at 31.5% of total pay. All figures in USD."
+                />
+              </figcaption>
+            </figure>
           </div>
         </section>
 

@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { SourceNote } from "@/components/source-note";
 
 type CostRow = {
   label: string;
@@ -63,21 +64,7 @@ export function CostBars({ rows, sources, note, className }: CostBarsProps) {
         ))}
       </div>
       <figcaption className="mt-8 max-w-[560px] text-xs leading-relaxed text-muted-foreground">
-        Sources:{" "}
-        {sources.map((source, index) => (
-          <span key={source.href}>
-            <a
-              href={source.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline transition-colors hover:text-foreground"
-            >
-              {source.label}
-            </a>
-            {index < sources.length - 1 ? "; " : ". "}
-          </span>
-        ))}
-        {note}
+        <SourceNote sources={sources} note={note} />
       </figcaption>
     </figure>
   );
