@@ -1,65 +1,106 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ThemeSwitcher } from "./theme-switcher";
-import { socials } from "@/data/socials";
-import { cn } from "@/lib/utils";
+import { EMAIL, FULL_NAME, ROLE, socials } from "@/data/socials";
+import { AvailabilityStatus } from "./availability-status";
+import { monthLabel } from "@/data/availability";
+import { products, selectedWork } from "@/data/showcase";
+import { gutter } from "@/lib/layout";
 
-// LinkedIn and X sit at the end of the links on phones and desktops. On a
-// tablet (700px up to lg) the links fill the row and X would wrap on its own,
-// so there the pair moves to the copyright line. Below 700px the six links no
-// longer fit on one row themselves.
-function SocialLinks({ className }: { className?: string }) {
-  return (
-    <div className={cn("gap-6", className)}>
-      {[
-        { href: socials.linkedIn, label: "LinkedIn" },
-        { href: socials.x, label: "X" },
-      ].map(({ href, label }) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="whitespace-nowrap hover:text-foreground"
-        >
-          {label} ↗
-        </a>
-      ))}
-    </div>
+type FooterLink = { label: string; href: string };
+
+const columns: { heading: string; links: FooterLink[] }[] = [
+  {
+    heading: "Services",
+    links: [
+      { label: "MVP development", href: "/mvp-development" },
+      { label: "AI integration", href: "/ai-integration-services" },
+    ],
+  },
+  {
+    heading: "Work",
+    links: [
+      { label: "Booking.com", href: "/portfolio/booking-com" },
+      ...selectedWork.map((work) => ({ label: work.title, href: work.href })),
+      { label: "All work", href: "/portfolio" },
+    ],
+  },
+  {
+    heading: "Products",
+    links: products.map((product) => ({ label: product.name, href: product.href })),
+  },
+  {
+    heading: "More",
+    links: [
+      { label: "Testimonials", href: "/testimonials" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+];
+
+const profiles: FooterLink[] = [
+  { label: "LinkedIn", href: socials.linkedIn },
+  { label: "X", href: socials.x },
+  { label: "GitHub", href: socials.gitHub },
+];
+
+const linkClass = "transition-colors hover:text-foreground";
+
+/** A link that leaves the site opens in a new tab and says so with an arrow. */
+function FooterAnchor({ href, children }: { href: string; children: ReactNode }) {
+  return href.startsWith("/") ? (
+    <Link href={href} className={linkClass}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`whitespace-nowrap ${linkClass}`}>
+      {children} ↗
+    </a>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="py-12 text-sm text-muted-foreground px-6 lg:px-16 2xl:px-40 3xl:px-80">
-      <div>
-        <div className="mb-4 flex flex-wrap gap-6">
-          <Link href="/" className="hover:text-foreground">
-            Home
-          </Link>
-          <Link href="/portfolio" className="hover:text-foreground">
-            Portfolio
-          </Link>
-          <Link href="/mvp-development" className="hover:text-foreground">
-            MVP development
-          </Link>
-          <Link href="/ai-integration-services" className="hover:text-foreground">
-            AI integration
-          </Link>
-          <Link href="/testimonials" className="hover:text-foreground">
-            Testimonials
-          </Link>
-          <Link href="/blog" className="hover:text-foreground">
-            Blog
-          </Link>
-          <SocialLinks className="flex min-[700px]:max-lg:hidden" />
-        </div>
-        <div className="flex items-center justify-between gap-6">
-          <div className="flex gap-6">
-            <div>&copy; {new Date().getFullYear()} Damir Kotorić</div>
-            <SocialLinks className="hidden min-[700px]:max-lg:flex" />
+    <footer className={`${gutter} border-t border-border pt-16 pb-10 text-sm text-muted-foreground`}>
+      <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4 lg:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] lg:gap-x-12">
+        {/* Who this is, whether I'm free, and how to reach me */}
+        <div className="col-span-2 flex flex-col gap-4 sm:col-span-4 lg:col-span-1">
+          <div>
+            <Link href="/" className="font-semibold text-foreground hover:underline">
+              {FULL_NAME}
+            </Link>
+            <p>{ROLE}</p>
           </div>
-          <ThemeSwitcher />
+          <AvailabilityStatus builtIn={monthLabel(new Date())} />
+          <a href={socials.email} className={`w-fit underline ${linkClass}`}>
+            {EMAIL}
+          </a>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            {profiles.map((profile) => (
+              <FooterAnchor key={profile.label} href={profile.href}>
+                {profile.label}
+              </FooterAnchor>
+            ))}
+          </div>
         </div>
+
+        {columns.map((column) => (
+          <nav key={column.heading} aria-label={column.heading}>
+            <p className="mb-4 font-semibold text-foreground">{column.heading}</p>
+            <ul className="flex flex-col gap-3">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <FooterAnchor href={link.href}>{link.label}</FooterAnchor>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+
+      <div className="mt-12 flex items-center justify-between gap-6 border-t border-border pt-6">
+        <div>&copy; {new Date().getFullYear()} {FULL_NAME}</div>
+        <ThemeSwitcher />
       </div>
     </footer>
   );
