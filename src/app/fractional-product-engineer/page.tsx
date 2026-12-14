@@ -19,18 +19,19 @@ import { AVAILABILITY } from "@/data/availability";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { gutter, split } from "@/lib/layout";
 
-const PATH = "/fractional-product-designer";
-const HEADLINE = "Fractional product designer who ships the code";
+const PATH = "/fractional-product-engineer";
+const HEADLINE = "Fractional product engineer";
 const PRICE = "$10K";
 const PRICE_USD = 10000;
 const DAYS = "three days a week";
 const MINIMUM = "three-month minimum";
 const REFUND = "80%";
-const DESCRIPTION = `Fractional product designer and design engineer. I join your team ${DAYS}, design the product and build it in production code, with no handoff. ${PRICE} USD a month, ${MINIMUM}.`;
+const DESCRIPTION = `Fractional product engineer: a product designer who ships the code. I join your team ${DAYS}, design the product and build it in production code, with no handoff. ${PRICE} USD a month, ${MINIMUM}.`;
 
-// The title tag carries the search term: "fractional product designer" is the
-// phrase buyers of a design retainer search for (Ahrefs, Dec 2026).
-const title = `${HEADLINE} • ${FULL_NAME}`;
+// "Product engineer" is the title on the home page, so the page keeps it. The
+// phrase people search for, "fractional product designer" (Ahrefs, Dec 2026),
+// is carried by the title tag's second half, the description and the questions.
+const title = `${HEADLINE}: design and code, no handoff • ${FULL_NAME}`;
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -125,13 +126,18 @@ const outcomes = [
 // Each answer opens with the fact itself, so it can be quoted without the rest.
 const faqs = [
   {
-    question: "What does a fractional product designer cost?",
+    question: "What does a fractional product engineer cost?",
     answer: `${PRICE} USD a month for ${DAYS}, with a ${MINIMUM}. The first week is a trial: if it isn't working for you, I refund ${REFUND} of the first month.`,
   },
   {
-    question: "What is a fractional product designer?",
+    question: "What is a fractional product engineer?",
     answer:
-      "A senior designer who works inside your team part-time on a monthly retainer, instead of full-time or per project. I also write the production code, so what I design is what ships.",
+      "One senior person who designs the product and builds it, working inside your team part-time on a monthly retainer instead of full-time or per project.",
+  },
+  {
+    question: "How is that different from a fractional product designer?",
+    answer:
+      "A fractional product designer designs the product and hands it to your developers. I design it and write the production code too, so what I design is what ships.",
   },
   {
     question: "Do you write production code?",
@@ -140,7 +146,7 @@ const faqs = [
   },
   {
     question: "How does the trial week work?",
-    answer: `You pay the first month up front and we start on real work. If it isn't a fit after the first week, tell me and I refund ${REFUND} of that month.`,
+    answer: `You pay the first month up front and we start on real work. If it isn't a fit after the first week, tell me and I send back ${REFUND} of that month the same day.`,
   },
   {
     question: "How do you work with more than one client?",
@@ -198,7 +204,7 @@ const structuredData = {
 const sectionLabel =
   "mb-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
 
-export default function FractionalProductDesignerPage() {
+export default function FractionalProductEngineerPage() {
   const pageTestimonials = testimonialNames
     .map((name) => getTestimonialByName(name))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
