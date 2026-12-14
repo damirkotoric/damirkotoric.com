@@ -23,7 +23,7 @@ const PATH = "/fractional-product-designer";
 const HEADLINE = "Fractional product designer who ships the code";
 const PRICE = "$10K";
 const PRICE_USD = 10000;
-const DAYS = "two days a week";
+const DAYS = "three days a week";
 const MINIMUM = "three-month minimum";
 const REFUND = "80%";
 const DESCRIPTION = `Fractional product designer and design engineer. I join your team ${DAYS}, design the product and build it in production code, with no handoff. ${PRICE} USD a month, ${MINIMUM}.`;
@@ -128,7 +128,7 @@ const steps = [
     name: "The retainer",
     price: `${PRICE} a month`,
     duration: "Three-month minimum",
-    body: "Two fixed days a week that are only yours. I design and build in your codebase and you see working software every week. After three months it runs month to month, with 30 days' notice either way.",
+    body: "Three fixed days a week that are only yours. I design and build in your codebase and you see working software every week. After three months it runs month to month, with 30 days' notice either way.",
   },
 ];
 
@@ -281,16 +281,13 @@ export default function FractionalProductDesignerPage() {
         <section id="cost" className={`${gutter} scroll-mt-12 py-16 lg:py-24`}>
           <h2 className={sectionLabel}>What it costs</h2>
           <div className="mb-12 max-w-[640px] lg:mb-16">
-            <p className="text-lg font-semibold text-muted-foreground sm:text-xl">
-              One price
-            </p>
             <div className="h-36 sm:h-52 lg:h-64">
               <TextHoverEffect text={PRICE} />
             </div>
             <p className="max-w-[440px] leading-relaxed text-pretty">
               <InlineHighlight delay={2200} isView>
                 <span className="font-semibold">
-                  A month, for two fixed days a week.
+                  A month, for three fixed days a week.
                 </span>
               </InlineHighlight>{" "}
               Three-month minimum, then month to month. Fixed price in USD.
@@ -332,7 +329,7 @@ export default function FractionalProductDesignerPage() {
             <CostBars
               rows={costRows}
               sources={sources}
-              note="Two full-time salaries of $104,000 and $92,650 a year, plus benefits at 31.5% of total pay, against two days a week of one person. All figures in USD."
+              note="Two full-time salaries of $104,000 and $92,650 a year, plus benefits at 31.5% of total pay, against three days a week of one person. All figures in USD."
               className="self-center"
             />
           </div>
