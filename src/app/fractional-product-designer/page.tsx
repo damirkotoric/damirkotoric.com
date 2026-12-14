@@ -14,8 +14,8 @@ import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
 import { CtaSection } from "@/components/cta-section";
 import { CostBars } from "@/components/cost-bars";
-import { ProcessSteps } from "@/components/process-steps";
 import { products } from "@/data/showcase";
+import { AVAILABILITY } from "@/data/availability";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { gutter, split } from "@/lib/layout";
 
@@ -63,16 +63,17 @@ const strengths = [
 ];
 
 // The alternative is two hires. US median pay (May 2025) of $104,000 for a
-// digital interface designer and $92,650 for a web developer, each divided by
-// 68.5%, the share of a full-time employee's cost that is wages (June 2026):
-// $12.7K and $11.3K a month. Bar widths are a share of the $23.9K total.
+// digital interface designer and $135,980 for a software developer, each
+// divided by 68.5%, the share of a full-time employee's cost that is wages
+// (June 2026): $12.7K and $16.5K a month. Bar widths are a share of the
+// $29.2K total.
 const costRows = [
   {
-    label: "A product designer and a front-end developer on staff",
-    total: "$24K a month",
+    label: "A product designer and a software developer on staff",
+    total: "$29K a month",
     bars: [
-      { width: "52.9%", label: "Designer $12.7K", className: "bg-foreground text-background" },
-      { width: "47.1%", label: "Developer $11.3K", className: "bg-muted-foreground text-background" },
+      { width: "43.3%", label: "Designer $12.7K", className: "bg-foreground text-background" },
+      { width: "56.7%", label: "Developer $16.5K", className: "bg-muted-foreground text-background" },
     ],
   },
   {
@@ -80,15 +81,19 @@ const costRows = [
     total: `${PRICE} a month`,
     mine: true,
     bars: [
-      { width: "41.8%", label: "Design and build", className: "bg-highlight text-highlight-foreground" },
+      { width: "34.2%", label: "Design and build", className: "bg-highlight text-highlight-foreground" },
     ],
   },
 ];
 
 const sources = [
   {
-    label: "US Bureau of Labor Statistics, median pay for digital interface designers and web developers, May 2025",
+    label: "US Bureau of Labor Statistics, median pay for digital interface designers, May 2025",
     href: "https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm",
+  },
+  {
+    label: "US Bureau of Labor Statistics, median pay for software developers, May 2025",
+    href: "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
   },
   {
     label: "US Bureau of Labor Statistics, employer costs for employee compensation, June 2026",
@@ -117,21 +122,6 @@ const outcomes = [
   },
 ];
 
-const steps = [
-  {
-    name: "Trial week",
-    price: `${REFUND} refund`,
-    duration: "Week one",
-    body: `We start on real work in your product. You pay the first month up front, and if it isn't working for you after the first week, I refund ${REFUND} of it.`,
-  },
-  {
-    name: "The retainer",
-    price: `${PRICE} a month`,
-    duration: "Three-month minimum",
-    body: "Three fixed days a week that are only yours. I design and build in your codebase and you see working software every week. After three months it runs month to month, with 30 days' notice either way.",
-  },
-];
-
 // Each answer opens with the fact itself, so it can be quoted without the rest.
 const faqs = [
   {
@@ -146,7 +136,7 @@ const faqs = [
   {
     question: "Do you write production code?",
     answer:
-      "Yes. I design in code and build in your codebase: web, iOS and Android. There's no handoff to a second person, so the design and the code never drift apart.",
+      "Yes. I design in code and build in your codebase, front end and back end: web, iOS and Android. There's no handoff to a second person, so the design and the code never drift apart.",
   },
   {
     question: "How does the trial week work?",
@@ -155,7 +145,7 @@ const faqs = [
   {
     question: "How do you work with more than one client?",
     answer:
-      "Each client gets fixed days that are only theirs, and I work with two clients at most. I'm currently on retainer with a European travel company, so one slot is open.",
+      `Each client gets fixed days that are only theirs, and I work with two clients at most. I'm currently on retainer with a European travel company. ${AVAILABILITY.sentence}`,
   },
   {
     question: "What happens after three months?",
@@ -241,8 +231,13 @@ export default function FractionalProductDesignerPage() {
                   </Button>
                 </AnimateIn>
               </div>
-              <p className="mt-6 text-sm text-muted-foreground">
-                One slot open. I work with two clients at most.
+              {/* A status with its date, so it reads as kept up to date. */}
+              <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-2 font-semibold text-foreground">
+                  <span aria-hidden="true" className="size-2 rounded-full bg-lighthouse-pass" />
+                  {AVAILABILITY.label}
+                </span>
+                <span>Updated {AVAILABILITY.asOf}</span>
               </p>
             </HeroContent>
           </div>
@@ -300,10 +295,10 @@ export default function FractionalProductDesignerPage() {
                   You&apos;d otherwise hire two people
                 </h3>
                 <p className="leading-relaxed text-pretty">
-                  A product designer and a front-end developer on staff cost
-                  about $24K a month in the US at median pay, once benefits
+                  A product designer and a software developer on staff cost
+                  about $29K a month in the US at median pay, once benefits
                   are counted. That&apos;s before recruiting and equity. You
-                  get both skills in one person for less than half.
+                  get both skills in one person for about a third.
                 </p>
               </div>
               <div>
@@ -329,21 +324,10 @@ export default function FractionalProductDesignerPage() {
             <CostBars
               rows={costRows}
               sources={sources}
-              note="Two full-time salaries of $104,000 and $92,650 a year, plus benefits at 31.5% of total pay, against three days a week of one person. All figures in USD."
+              note="Two full-time salaries of $104,000 and $135,980 a year, plus benefits at 31.5% of total pay, against three days a week of one person. All figures in USD."
               className="self-center"
             />
           </div>
-        </section>
-
-        {/* How it runs */}
-        <section className={`${gutter} pb-16 lg:pb-24`}>
-          <h2 className={sectionLabel}>How it runs</h2>
-          <ProcessSteps
-            steps={steps}
-            notes={[
-              "I'm currently on retainer with a European travel company, building its website, iOS app and Android app. One slot is open.",
-            ]}
-          />
         </section>
 
         {/* Proof */}
