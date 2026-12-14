@@ -149,11 +149,6 @@ const faqs = [
     answer: `You pay the first month up front and we start on real work. If it isn't a fit after the first week, tell me and I send back ${REFUND} of that month the same day.`,
   },
   {
-    question: "How do you work with more than one client?",
-    answer:
-      `Each client gets fixed days that are only theirs, and I work with two clients at most. I'm currently on retainer with a European travel company. ${AVAILABILITY.sentence}`,
-  },
-  {
     question: "What happens after three months?",
     answer:
       "It runs month to month. Either of us can end it with 30 days' notice.",
@@ -161,7 +156,7 @@ const faqs = [
   {
     question: "Can you take on a one-off project?",
     answer:
-      "Three months is the smallest engagement I take. If the work is smaller than that, I'm not the right fit for it.",
+      "Three months is the smallest engagement I take. What I work on in that time is up to you, one project or several.",
   },
 ];
 
@@ -354,6 +349,10 @@ export default function FractionalProductEngineerPage() {
               </div>
             ))}
           </div>
+          <p className="mt-12 max-w-[640px] text-lg leading-relaxed text-pretty">
+            I&apos;m currently on retainer with a European travel company,
+            building its website, iOS app and Android app.
+          </p>
         </section>
 
         {/* My own products */}
