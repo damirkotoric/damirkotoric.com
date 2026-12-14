@@ -45,6 +45,9 @@ export function Footer() {
           <Link href="/ai-integration-services" className="hover:text-foreground">
             AI integration
           </Link>
+          <Link href="/fractional-product-designer" className="hover:text-foreground">
+            Fractional product design
+          </Link>
           <Link href="/testimonials" className="hover:text-foreground">
             Testimonials
           </Link>
