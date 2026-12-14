@@ -6,12 +6,11 @@ import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { EMAIL, socials } from "@/data/socials";
+import { PRICE } from "@/data/offer";
 
 const budgetOptions = [
-  "Scoping sprint, $4K USD",
-  "MVP build, $15\u201330K USD",
-  "MVP build, $30K+ USD",
-  "Monthly retainer",
+  `Monthly retainer, ${PRICE} USD`,
+  "A smaller budget",
   "Not sure yet",
 ];
 

@@ -18,15 +18,12 @@ import { CtaSection } from "@/components/cta-section";
 import { ProcessSteps } from "@/components/process-steps";
 import { products } from "@/data/showcase";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
+import { DAYS, MINIMUM, PRICE, REFUND, RETAINER_TERMS, TRIAL_TERMS, offerFaqs, offerSchema } from "@/data/offer";
 import { gutter, split } from "@/lib/layout";
 
 const PATH = "/ai-integration-services";
 const HEADLINE = "AI integration for product teams";
-const PRICE_FLOOR = "$15K";
-const PRICE_FLOOR_USD = 15000;
-const SPRINT_PRICE = "$4K";
-const DESCRIPTION =
-  "AI integration services for products that already exist. I design and build the AI features: web, iOS and Android. Fixed price from $15K USD.";
+const DESCRIPTION = `AI integration services for products that already exist. I design and build the AI features: web, iOS and Android. ${PRICE} USD a month, ${DAYS}, ${MINIMUM}.`;
 
 // The title tag carries the search term: "ai integration services" has
 // buyer intent and a low enough difficulty to win (Ahrefs, Dec 2026).
@@ -81,16 +78,16 @@ const outcomes = [
 
 const steps = [
   {
-    name: "Scoping sprint",
-    price: SPRINT_PRICE,
-    duration: "1 week",
-    body: "We work out which part of your product an AI feature genuinely improves, and which parts it would only complicate. I prototype the core interaction in code so you can use it rather than imagine it. You leave with a scope and a fixed quote.",
+    name: "Trial week",
+    price: `${REFUND} refund`,
+    duration: "Week one",
+    body: `You pay the first month up front and we start on real work. We work out which part of your product an AI feature genuinely improves, and which parts it would only complicate. I prototype the core interaction in code so you can use it rather than imagine it. ${TRIAL_TERMS}`,
   },
   {
-    name: "The build",
-    price: `From ${PRICE_FLOOR}`,
-    duration: "Quoted after the sprint",
-    body: "I design and build the feature end to end and wire it into what you already have. You see working software every week. Fixed price in USD, agreed before we start.",
+    name: "The retainer",
+    price: `${PRICE} a month`,
+    duration: "Three days a week, three-month minimum",
+    body: `I design and build the feature end to end and wire it into what you already have. You see working software every week. ${RETAINER_TERMS}`,
   },
 ];
 
@@ -107,7 +104,7 @@ const faqs: {
   {
     question: "What if we need the whole product built, not just the AI part?",
     answer:
-      "Then it is a build rather than an integration. Same person and the same price floor, but it runs differently and usually takes longer, so it is a separate service.",
+      "Then it is a build rather than an integration. Same person and the same retainer, but it runs differently, so it has its own page.",
     action: { href: "/mvp-development", label: "See MVP development" },
   },
   {
@@ -116,14 +113,10 @@ const faqs: {
       "Both, which is the point. The interface around a model is where these features succeed or fail, and handing that across two people is where the detail goes missing.",
   },
   {
-    question: "What does it cost?",
-    answer: `Projects start at ${PRICE_FLOOR} USD, fixed price, agreed before we start. The ${SPRINT_PRICE} scoping sprint is the way in if the scope is not settled yet.`,
-  },
-  {
     question: "What if the feature turns out not to be worth building?",
-    answer:
-      "The sprint is designed to find that out in a week for four thousand dollars rather than in three months for sixty. I will also warn you if I do not believe the idea is worth building.",
+    answer: `The trial week is there to find that out early. I'll tell you if I don't believe the idea is worth building, and if you stop after that week I refund ${REFUND} of the first month.`,
   },
+  ...offerFaqs,
 ];
 
 const testimonialNames = ["Roelof Pieters", "Chris Thelwell", "Craig Vaughan"];
@@ -140,15 +133,7 @@ const structuredData = {
       description: DESCRIPTION,
       url: `${SITE_URL}${PATH}`,
       provider: { "@id": PERSON_ID },
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "USD",
-          minPrice: PRICE_FLOOR_USD,
-        },
-      },
+      offers: offerSchema,
     },
     {
       "@type": "FAQPage",
@@ -287,7 +272,7 @@ export default function AiDevelopmentServicesPage() {
 
         {/* How it runs */}
         <section className={`${gutter} pb-16 lg:pb-24`}>
-          <h2 className={sectionLabel}>How a project runs</h2>
+          <h2 className={sectionLabel}>How it runs</h2>
           <ProcessSteps
             steps={steps}
             notes={[

@@ -14,27 +14,22 @@ import { InlineHighlight } from "@/components/ui/highlighter";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
 import { ContactFormTrigger } from "@/components/contact-form/contact-form-trigger";
 import { CtaSection } from "@/components/cta-section";
-import { CostBars } from "@/components/cost-bars";
+import { SourceNote } from "@/components/source-note";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ProcessSteps } from "@/components/process-steps";
 import { products } from "@/data/showcase";
 import { ProcessMontage } from "./process-montage";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
+import { DAYS, MINIMUM, PRICE, REFUND, RETAINER_TERMS, TRIAL_TERMS, offerFaqs, offerSchema } from "@/data/offer";
 import { gutter, split } from "@/lib/layout";
+import { cn } from "@/lib/utils";
 
 const PATH = "/mvp-development";
 // The search term stays in the tab title and structured data; the page itself
 // leads with what the founder gets.
 const HEADLINE = "AI MVP development services for funded startups";
 const H1 = "Your AI MVP, in front of real users";
-const PRICE_FLOOR = "$15K";
-const PRICE_FLOOR_USD = 15000;
-const PRICE_RANGE = "Most MVPs land between $15K and $30K.";
-const PRICE_TERMS = "Fixed price in USD, agreed before we start.";
-const TIMELINE =
-  "4 to 6 weeks on average. Some take far longer, a rare few are faster.";
-const SPRINT_PRICE = "$4K";
-const DESCRIPTION =
-  "MVP development services for funded startups. I design and build AI-powered MVPs: web, iOS and Android. 4 to 6 weeks on average. Fixed price from $15K USD.";
+const DESCRIPTION = `MVP development services for funded startups. I design and build AI-powered MVPs: web, iOS and Android. ${PRICE} USD a month, ${DAYS}, ${MINIMUM}.`;
 
 const title = `${HEADLINE} • ${FULL_NAME}`;
 
@@ -44,32 +39,24 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
 });
 
-// Bar widths are a share of the largest figure on the chart ($50K).
-const costRows = [
+// The alternatives, priced for the same three days a week: 104 hours a month
+// each at $72 (designer) and $100 (engineer) an hour is $7.5K plus $10.4K.
+const comparison = [
   {
-    label: "A product designer plus a senior engineer, 5 weeks",
-    total: "$34K",
-    // Designer first: that is the order they work in on a build.
-    bars: [
-      { width: "28.8%", label: "Designer $14K", className: "bg-foreground text-background" },
-      { width: "40%", label: "Engineer $20K", className: "bg-muted-foreground text-background" },
-    ],
+    option: "A product designer plus a senior engineer, freelance",
+    cost: "$18K a month",
+    result: "Two people, and a handoff on every feature",
   },
   {
-    label: "A DIY or cheap AI build, then the professional rebuild",
-    total: "$5K to $50K extra",
-    bars: [
-      { width: "6%", label: "", className: "bg-foreground" },
-      { width: "94%", label: "Rebuild: $5K to $50K", className: "border border-dashed border-muted-foreground text-muted-foreground" },
-    ],
+    option: "A DIY or cheap AI build",
+    cost: "$5K to $50K extra for the rebuild",
+    result: "Fine in a demo, rebuilt once real users arrive",
   },
   {
-    label: "Me, one product engineer who also designs",
-    total: `From ${PRICE_FLOOR}`,
+    option: "Me, one product engineer who also designs",
+    cost: `${PRICE} a month`,
+    result: `Design and code from one person, ${DAYS}`,
     mine: true,
-    bars: [
-      { width: "30%", label: "Design and build", className: "bg-highlight text-highlight-foreground" },
-    ],
   },
 ];
 
@@ -101,27 +88,24 @@ const outcomes = [
 
 const steps = [
   {
-    name: "Scoping sprint",
-    price: SPRINT_PRICE,
-    duration: "1 week",
-    body: "We pin down what the first version has to do and cut the rest. I prototype the core flow in code. You leave with a scope and a fixed quote for the build.",
+    name: "Trial week",
+    price: `${REFUND} refund`,
+    duration: "Week one",
+    body: `You pay the first month up front and we start on real work. We pin down what the first version has to do and cut the rest, and I prototype the core flow in code. ${TRIAL_TERMS}`,
   },
   {
-    name: "The build",
-    price: `From ${PRICE_FLOOR}`,
-    duration: "4 to 6 weeks on average",
-    body: "I design and build the product end to end. You see working software every week, not slides. Some builds take far longer, a rare few are faster.",
+    name: "The retainer",
+    price: `${PRICE} a month`,
+    duration: "Three days a week, three-month minimum",
+    body: `I design and build the product end to end. You see working software every week, not slides. ${RETAINER_TERMS}`,
   },
 ];
 
 const faqs = [
   {
     question: "How long does an MVP take?",
-    answer: TIMELINE,
-  },
-  {
-    question: "What does it cost?",
-    answer: `Projects start at ${PRICE_FLOOR} USD. ${PRICE_RANGE} It depends on scope, platforms and AI features. ${PRICE_TERMS}`,
+    answer:
+      "It depends on scope. I work on it three days a week and you see working software every week. The minimum term is three months.",
   },
   {
     question: "Do you build with AI?",
@@ -131,12 +115,13 @@ const faqs = [
   {
     question: "Why not build it myself with Claude?",
     answer:
-      "Feel free. Build the proof of concept yourself and hand it over. I'll quote the full build from there: polish down to the last detail, every edge case covered, and the backend and AI systems it needs to run.",
+      "Feel free. Build the proof of concept yourself and hand it over. I take it from there: polish down to the last detail, every edge case covered, and the backend and AI systems it needs to run.",
   },
   {
     question: "What if I don't know exactly what to build yet?",
-    answer: `Start with the scoping sprint. It takes one week and costs ${SPRINT_PRICE}. You get a scope, a prototype of the core flow and a fixed quote for the build.`,
+    answer: `That's what the first week is for. We pin down what the first version has to do and I prototype the core flow in code. If it isn't a fit after that week, I refund ${REFUND} of the first month.`,
   },
+  ...offerFaqs,
 ];
 
 const testimonialNames = ["Bradley Zarich", "Craig Vaughan", "Patrick O'Flaherty"];
@@ -152,15 +137,7 @@ const structuredData = {
       description: DESCRIPTION,
       url: `${SITE_URL}${PATH}`,
       provider: { "@id": PERSON_ID },
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "USD",
-          minPrice: PRICE_FLOOR_USD,
-        },
-      },
+      offers: offerSchema,
     },
     {
       "@type": "FAQPage",
@@ -222,20 +199,15 @@ export default function MvpDevelopmentPage() {
         <section id="why" className={`${gutter} scroll-mt-12 bg-muted py-16 lg:py-24`}>
           <h2 className={sectionLabel}>What it costs</h2>
           <div className="mb-12 max-w-[640px] lg:mb-16">
-            <p className="text-lg font-semibold text-muted-foreground sm:text-xl">
-              Projects from
-            </p>
             <div className="h-36 sm:h-52 lg:h-64">
-              <TextHoverEffect text={PRICE_FLOOR} />
+              <TextHoverEffect text={PRICE} />
             </div>
             <p className="max-w-[440px] leading-relaxed text-pretty">
               <InlineHighlight delay={2200} isView>
-                <span className="font-semibold">{PRICE_RANGE}</span>
+                <span className="font-semibold">A month, for {DAYS}.</span>
               </InlineHighlight>{" "}
-              {PRICE_TERMS}
-            </p>
-            <p className="mt-3 max-w-[440px] text-sm text-muted-foreground">
-              {TIMELINE}
+              Three-month minimum, in USD. The first week is a trial, with{" "}
+              {REFUND} back if it isn&apos;t a fit.
             </p>
           </div>
           <div className={`grid grid-cols-1 gap-16 ${split}`}>
@@ -245,10 +217,10 @@ export default function MvpDevelopmentPage() {
                   You would otherwise hire at least two people
                 </h3>
                 <p className="leading-relaxed text-pretty">
-                  A product designer and a senior engineer for the same five
-                  weeks cost about $34K at published contractor rates. Many
-                  teams hire five specialists. You get all of it in one
-                  person, so the design and the code never drift apart.
+                  A product designer and a senior engineer for the same three
+                  days a week cost about $18K a month at published freelance
+                  rates. Many teams hire five specialists. You get all of it
+                  in one person, so the design and the code never drift apart.
                 </p>
               </div>
               <div>
@@ -282,12 +254,51 @@ export default function MvpDevelopmentPage() {
               </div>
             </div>
 
-            <CostBars
-              rows={costRows}
-              sources={sources}
-              note="Freelance costs assume 200 hours each. All figures in USD."
-              className="self-center"
-            />
+            <figure className="self-center">
+              <Table className="text-sm sm:text-base">
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead className="h-auto w-[38%] px-0 pb-3" />
+                    <TableHead className="h-auto w-[26%] px-0 pr-4 pb-3 font-semibold whitespace-normal">
+                      Cost
+                    </TableHead>
+                    <TableHead className="h-auto px-0 pb-3 font-semibold whitespace-normal">
+                      What you get
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {comparison.map((row) => (
+                    <TableRow
+                      key={row.option}
+                      className={cn("hover:bg-transparent", !row.mine && "text-muted-foreground")}
+                    >
+                      <TableHead
+                        scope="row"
+                        className={cn(
+                          "h-auto px-0 py-4 pr-4 align-top whitespace-normal",
+                          row.mine ? "font-semibold" : "font-normal text-muted-foreground",
+                        )}
+                      >
+                        {row.option}
+                      </TableHead>
+                      <TableCell className="px-0 py-4 pr-4 align-top font-semibold whitespace-normal">
+                        {row.cost}
+                      </TableCell>
+                      <TableCell className={cn("px-0 py-4 align-top whitespace-normal", row.mine && "font-medium")}>
+                        {row.result}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <figcaption className="mt-8 max-w-[560px] text-xs leading-relaxed text-muted-foreground">
+                <SourceNote
+                  sources={sources}
+                  note="Freelance costs assume 104 hours a month each, three days a week. All figures in USD."
+                />
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -361,7 +372,7 @@ export default function MvpDevelopmentPage() {
           <ProcessSteps
             steps={steps}
             notes={[
-              `${PRICE_TERMS} No hourly meter running in the background.`,
+              "A fixed monthly price in USD. No hourly meter running in the background.",
               <>
                 Adding AI to a product you already have rather than building a
                 new one?{" "}

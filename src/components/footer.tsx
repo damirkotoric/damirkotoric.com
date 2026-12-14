@@ -13,7 +13,6 @@ const columns: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Services",
     links: [
-      { label: "Fractional product engineer", href: "/fractional-product-engineer" },
       { label: "MVP development", href: "/mvp-development" },
       { label: "AI integration", href: "/ai-integration-services" },
     ],
