@@ -57,8 +57,13 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: ["/images/og.jpg"],
   },
-  // Proves ownership of the site to Bing Webmaster Tools; removing it drops the verification.
-  verification: { other: { "msvalidate.01": "19635FE71C0CF61D02E6F8C91D9F119B" } },
+  // Proves ownership of the site to Bing Webmaster Tools and ChatGPT's Business Hub; removing either drops that verification.
+  verification: {
+    other: {
+      "msvalidate.01": "19635FE71C0CF61D02E6F8C91D9F119B",
+      "business-profile-verification": "k2-b51lLsPoArok92c-5XCn9t6y_W4F7ZAUSIpEQlnI",
+    },
+  },
 };
 
 export default function RootLayout({
