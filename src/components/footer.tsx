@@ -62,15 +62,16 @@ function FooterAnchor({ href, children }: { href: string; children: ReactNode })
 export function Footer() {
   return (
     <footer className={`${gutter} border-t border-border pt-16 pb-10 text-sm text-muted-foreground`}>
+      <Link
+        href="/"
+        className="mb-10 block w-fit font-display text-5xl font-bold leading-none tracking-tight text-foreground hover:underline sm:text-6xl lg:mb-12 lg:text-7xl"
+      >
+        {FULL_NAME}
+      </Link>
       <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4 lg:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] lg:gap-x-12">
         {/* Who this is, whether I'm free, and how to reach me */}
         <div className="col-span-2 flex flex-col gap-4 sm:col-span-4 lg:col-span-1">
-          <div>
-            <Link href="/" className="font-semibold text-foreground hover:underline">
-              {FULL_NAME}
-            </Link>
-            <p>{ROLE}</p>
-          </div>
+          <p className="font-semibold text-foreground">{ROLE}</p>
           <AvailabilityStatus builtIn={monthLabel(new Date())} />
           <a href={socials.email} className={`w-fit underline ${linkClass}`}>
             {EMAIL}
