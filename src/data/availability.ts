@@ -4,7 +4,7 @@
  * line reads as the state of things now.
  */
 export const AVAILABILITY = {
-  label: "One slot open",
+  label: "Open for one new client",
 } as const;
 
 /** A date as "December 2026", the stamp shown beside the status. */
