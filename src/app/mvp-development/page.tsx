@@ -22,7 +22,6 @@ import { ProcessMontage } from "./process-montage";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { DAYS, MINIMUM, PRICE, REFUND, RETAINER_TERMS, TRIAL_TERMS, offerFaqs, offerSchema } from "@/data/offer";
 import { gutter, split } from "@/lib/layout";
-import { cn } from "@/lib/utils";
 
 const PATH = "/mvp-development";
 // The search term stays in the tab title and structured data; the page itself
@@ -39,28 +38,95 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
 });
 
-// The alternatives, priced for the same three days a week: 104 hours a month
-// each at $72 (designer) and $100 (engineer) an hour is $7.5K plus $10.4K.
+// The two ways to get the same skills without me. Staff: US median pay
+// (May 2025) of $104,000 for a digital interface designer and $135,980 for a
+// software developer, each divided by 68.5%, the share of an employee's cost
+// that is wages (June 2026): $12.7K plus $16.5K a month. Freelance: 104 hours
+// a month each at $72 and $100 an hour, $7.5K plus $10.4K.
+const options = [
+  { key: "staff", heading: "Two hires on staff", short: "On staff" },
+  { key: "freelance", heading: "Two freelancers", short: "Freelance" },
+  { key: "me", heading: "Me, on retainer", short: "Me" },
+] as const;
+
 const comparison = [
   {
-    option: "A product designer plus a senior engineer, freelance",
-    cost: "$18K a month",
-    result: "Two people, and a handoff on every feature",
+    label: "Monthly cost",
+    staff: "About $29K, five days a week",
+    freelance: "About $18K, three days a week",
+    me: `${PRICE}, ${DAYS}`,
+  },
+  { label: "People to manage", staff: "Two", freelance: "Two", me: "One" },
+  {
+    label: "Handoff from design to code",
+    staff: "On every feature",
+    freelance: "On every feature",
+    me: "None. One person does both",
   },
   {
-    option: "A DIY or cheap AI build",
-    cost: "$5K to $50K extra for the rebuild",
-    result: "Fine in a demo, rebuilt once real users arrive",
+    label: "Finding them",
+    staff: "A hiring round for each role",
+    freelance: "Finding and vetting two people",
+    me: "One call",
   },
   {
-    option: "Me, one product engineer who also designs",
-    cost: `${PRICE} a month`,
-    result: `Design and code from one person, ${DAYS}`,
-    mine: true,
+    label: "Benefits and payroll tax",
+    staff: "Yours to pay. Benefits are 31.5% of what a US employee costs",
+    freelance: "None. They invoice you",
+    me: "None. I invoice you",
+  },
+  {
+    label: "Admin each month",
+    staff: "Payroll, tax filings and pension contributions",
+    freelance: "Two invoices",
+    me: "One invoice",
+  },
+  { label: "Laptop and software", staff: "Yours to buy", freelance: "Theirs", me: "Mine" },
+  {
+    label: "AI tools",
+    staff: "Yours to pay for, per seat",
+    freelance: "Depends on each freelancer",
+    me: "I pay for Claude Max and ChatGPT Pro",
+  },
+  {
+    label: "Trying it out",
+    staff: "A probation period, with you already the employer",
+    freelance: "Depends on each freelancer",
+    me: `A trial week, with ${REFUND} back if it isn't a fit`,
+  },
+  {
+    label: "Minimum commitment",
+    staff: "An open-ended contract",
+    freelance: "Depends on each freelancer",
+    me: "Three months, then month to month",
+  },
+  {
+    label: "Notice to end it",
+    staff: "Set by local law. In Germany it grows with tenure, up to seven months",
+    freelance: "Their contract terms",
+    me: "30 days, after the first three months",
+  },
+  {
+    label: "Letting someone go",
+    staff: "In the Netherlands, without the employee's consent, you need approval from UWV or a court, and you owe a transition payment",
+    freelance: "End the contract",
+    me: "No reason needed",
   },
 ];
 
 const sources = [
+  {
+    label: "US Bureau of Labor Statistics, median pay for digital interface designers, May 2025",
+    href: "https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm",
+  },
+  {
+    label: "US Bureau of Labor Statistics, median pay for software developers, May 2025",
+    href: "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+  },
+  {
+    label: "US Bureau of Labor Statistics, employer costs for employee compensation, June 2026",
+    href: "https://www.bls.gov/news.release/ecec.nr0.htm",
+  },
   {
     label: "YunoJuno 2026 rates report, senior software engineer at $100 an hour",
     href: "https://www.yunojuno.com/freelancer-rates-report/software-engineering-contractor-rates",
@@ -76,6 +142,14 @@ const sources = [
   {
     label: "Vibe Code Rescue, fixed-price rebuilds at $15K to $50K",
     href: "https://justinmckelvey.com/vibe-code-rescue",
+  },
+  {
+    label: "Eurofound, German notice periods",
+    href: "https://apps.eurofound.europa.eu/legislationdb/notice-period-to-employees/germany",
+  },
+  {
+    label: "Business.gov.nl, Dutch dismissal procedures",
+    href: "https://business.gov.nl/regulations/dismissal-procedures/",
   },
 ];
 
@@ -210,17 +284,17 @@ export default function MvpDevelopmentPage() {
               {REFUND} back if it isn&apos;t a fit.
             </p>
           </div>
-          <div className={`grid grid-cols-1 gap-16 ${split}`}>
-            <div className="flex max-w-[520px] flex-col gap-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-12">
               <div>
                 <h3 className="mb-2 text-2xl font-bold leading-[1.1] tracking-tight lg:text-3xl">
                   You would otherwise hire at least two people
                 </h3>
                 <p className="leading-relaxed text-pretty">
-                  A product designer and a senior engineer for the same three
-                  days a week cost about $18K a month at published freelance
-                  rates. Many teams hire five specialists. You get all of it
-                  in one person, so the design and the code never drift apart.
+                  A product designer and a software developer on staff cost
+                  about $29K a month at US median pay, benefits included. As
+                  freelancers for three days a week, about $18K. You get both
+                  skills in one person, so the design and the code never drift
+                  apart.
                 </p>
               </div>
               <div>
@@ -252,54 +326,64 @@ export default function MvpDevelopmentPage() {
                   is what you are paying for.
                 </p>
               </div>
-            </div>
-
-            <figure className="self-center">
-              <Table className="text-sm sm:text-base">
-                <TableHeader>
-                  <TableRow className="hover:bg-transparent">
-                    <TableHead className="h-auto w-[38%] px-0 pb-3" />
-                    <TableHead className="h-auto w-[26%] px-0 pr-4 pb-3 font-semibold whitespace-normal">
-                      Cost
-                    </TableHead>
-                    <TableHead className="h-auto px-0 pb-3 font-semibold whitespace-normal">
-                      What you get
-                    </TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {comparison.map((row) => (
-                    <TableRow
-                      key={row.option}
-                      className={cn("hover:bg-transparent", !row.mine && "text-muted-foreground")}
-                    >
-                      <TableHead
-                        scope="row"
-                        className={cn(
-                          "h-auto px-0 py-4 pr-4 align-top whitespace-normal",
-                          row.mine ? "font-semibold" : "font-normal text-muted-foreground",
-                        )}
-                      >
-                        {row.option}
-                      </TableHead>
-                      <TableCell className="px-0 py-4 pr-4 align-top font-semibold whitespace-normal">
-                        {row.cost}
-                      </TableCell>
-                      <TableCell className={cn("px-0 py-4 align-top whitespace-normal", row.mine && "font-medium")}>
-                        {row.result}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-              <figcaption className="mt-8 max-w-[560px] text-xs leading-relaxed text-muted-foreground">
-                <SourceNote
-                  sources={sources}
-                  note="Freelance costs assume 104 hours a month each, three days a week. All figures in USD."
-                />
-              </figcaption>
-            </figure>
           </div>
+
+          <figure className="mt-16 lg:mt-20">
+            {/* Phones and tablets: one block per factor, so my answer is never scrolled out of view */}
+            <dl className="divide-y divide-border border-y border-border lg:hidden">
+              {comparison.map((row) => (
+                <div key={row.label} className="py-4">
+                  <dt className="mb-2 font-semibold">{row.label}</dt>
+                  {options.map((option) => (
+                    <dd
+                      key={option.key}
+                      className={option.key === "me" ? "font-medium" : "text-muted-foreground"}
+                    >
+                      <span className="font-semibold">{option.short}:</span> {row[option.key]}
+                    </dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
+            <Table className="hidden table-fixed lg:table">
+              <TableHeader>
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="h-auto w-[22%] px-0 pb-3" />
+                  {options.map((option) => (
+                    <TableHead
+                      key={option.key}
+                      className={`h-auto px-0 pb-3 font-semibold whitespace-normal ${option.key === "me" ? "" : "pr-6 text-muted-foreground"}`}
+                    >
+                      {option.heading}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {comparison.map((row) => (
+                  <TableRow key={row.label} className="hover:bg-transparent">
+                    <TableHead scope="row" className="h-auto px-0 py-4 pr-6 align-top font-semibold whitespace-normal">
+                      {row.label}
+                    </TableHead>
+                    {options.map((option) => (
+                      <TableCell
+                        key={option.key}
+                        className={`px-0 py-4 align-top whitespace-normal ${option.key === "me" ? "font-medium" : "pr-6 text-muted-foreground"}`}
+                      >
+                        {row[option.key]}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <figcaption className="mt-8 max-w-[720px] text-xs leading-relaxed text-muted-foreground">
+              <SourceNote
+                sources={sources}
+                note="Pay and benefits are US figures. Freelance costs assume 104 hours a month each, three days a week. All figures in USD."
+              />
+            </figcaption>
+          </figure>
         </section>
 
         {/* Proof */}
