@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
+import styles from "./tour.module.css";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -45,15 +45,15 @@ export function WaitlistForm() {
 
   if (status === "success") {
     return (
-      <p role="status" className="text-lg font-semibold text-foreground">
+      <p role="status" className={styles.success}>
         {SUCCESS_MESSAGE}
       </p>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-md">
-      <div className="flex flex-col gap-3 sm:flex-row">
+    <form onSubmit={handleSubmit} className={styles.waitlist}>
+      <div className={styles.signup}>
         <label htmlFor="kaboom-email" className="sr-only">
           Email address
         </label>
@@ -68,11 +68,11 @@ export function WaitlistForm() {
             setEmail(event.target.value);
             if (status === "error") setStatus("idle");
           }}
-          placeholder="you@example.com"
+          placeholder="Email address"
           autoComplete="email"
           aria-invalid={status === "error"}
           aria-describedby={status === "error" ? "kaboom-email-error" : undefined}
-          className="h-12 w-full min-w-0 rounded-md sm:flex-1 border border-input bg-background/60 px-4 text-base outline-none transition-colors placeholder:text-muted-foreground/60 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive"
+          className={styles.email}
         />
         {/* Honeypot: off screen and out of the tab order, so only bots fill it. */}
         <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
@@ -87,12 +87,13 @@ export function WaitlistForm() {
             onChange={(event) => setWebsite(event.target.value)}
           />
         </div>
-        <Button type="submit" size="lg" disabled={status === "loading"}>
-          {status === "loading" ? "Adding you…" : "Notify me"}
-        </Button>
+        <button type="submit" className={styles.submit} disabled={status === "loading"}>
+          {status === "loading" ? "Adding you…" : "Join waitlist"}
+        </button>
       </div>
+      <p className={styles.platforms}>Coming to iPhone, iPad and Mac</p>
       {status === "error" && (
-        <p id="kaboom-email-error" role="alert" className="mt-3 text-sm text-destructive">
+        <p id="kaboom-email-error" role="alert" className={styles.error}>
           {error}
         </p>
       )}

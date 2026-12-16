@@ -1,68 +1,46 @@
-// The KABOOM!! wordmark as pixel art: a 5x7 bitmap face, one <rect> per pixel,
-// with a half-pixel drop shadow. crispEdges keeps every pixel sharp at any size.
-
-const GLYPHS: Record<string, string[]> = {
-  K: ["X...X", "X..X.", "X.X..", "XX...", "X.X..", "X..X.", "X...X"],
-  A: [".XXX.", "X...X", "X...X", "XXXXX", "X...X", "X...X", "X...X"],
-  B: ["XXXX.", "X...X", "X...X", "XXXX.", "X...X", "X...X", "XXXX."],
-  O: [".XXX.", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
-  M: ["X...X", "XX.XX", "X.X.X", "X.X.X", "X...X", "X...X", "X...X"],
-  "!": ["X", "X", "X", "X", "X", ".", "X"],
+// Solid, stepped faces with a lit top edge and a shaded extrusion.
+const letters: Record<string, string[]> = {
+  K: ["110011","110011","110110","111100","110110","110011","110011"],
+  A: ["011110","110011","110011","111111","110011","110011","110011"],
+  B: ["111110","110011","110011","111110","110011","110011","111110"],
+  O: ["011110","110011","110011","110011","110011","110011","011110"],
+  M: ["1100011","1110111","1111111","1101011","1100011","1100011","1100011"],
+  "!": ["11","11","11","11","11","00","11"],
 };
 
-const WORD = "KABOOM!!";
-const GLYPH_HEIGHT = 7;
-// Each bitmap pixel is drawn as 2x2 units so the shadow can sit half a pixel off.
-const UNIT = 2;
-const SHADOW = 1;
-// Top rows yellow, lower rows orange: a hot, sunlit face.
-const FACE_TOP = "#ffd23f";
-const FACE_BOTTOM = "#ff9f1c";
-const SHADOW_COLOR = "#8a1c12";
-
-function layout() {
-  const pixels: { x: number; y: number }[] = [];
-  let cursor = 0;
-  for (const char of WORD) {
-    const rows = GLYPHS[char];
-    rows.forEach((row, y) => {
-      [...row].forEach((cell, x) => {
-        if (cell === "X") pixels.push({ x: (cursor + x) * UNIT, y: y * UNIT });
-      });
-    });
-    cursor += rows[0].length + 1;
-  }
-  return { pixels, width: (cursor - 1) * UNIT };
+let width = 0;
+let face = "";
+for (const letter of "KABOOM!!") {
+  const rows = letters[letter];
+  rows.forEach((row, y) => {
+    for (const run of row.matchAll(/1+/g)) {
+      const length = run[0].length * 4;
+      face += `M${width + run.index * 4} ${y * 4}h${length}v4h-${length}Z`;
+    }
+  });
+  width += (rows[0].length + 1) * 4;
 }
-
-const { pixels, width } = layout();
-const viewWidth = width + SHADOW;
-const viewHeight = GLYPH_HEIGHT * UNIT + SHADOW;
+width -= 4;
 
 export function KaboomLogo({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox={`0 0 ${viewWidth} ${viewHeight}`}
-      shapeRendering="crispEdges"
-      role="img"
-      aria-label="Kaboom!!"
-      className={className}
-    >
-      <g fill={SHADOW_COLOR}>
-        {pixels.map(({ x, y }) => (
-          <rect key={`s${x}-${y}`} x={x + SHADOW} y={y + SHADOW} width={UNIT} height={UNIT} />
-        ))}
+    <svg viewBox={`-3 -2 ${width + 6} 37`} shapeRendering="crispEdges"
+      role="img" aria-label="Kaboom!!" className={className}>
+      <defs>
+        <path id="kaboom-face" d={face} />
+        <linearGradient id="kaboom-light" x2="0" y2="1">
+          {["#fffde1","#fff1ad","#ffdf79","#ffbc48","#ff943d"].map((color, i) => {
+            const edges = [0, 7, 39, 54, 82, 100];
+            return [i, i+1].map(j => <stop key={j} offset={edges[j] + "%"} stopColor={color} />);
+          })}
+        </linearGradient>
+      </defs>
+      <g stroke="#180f29" strokeWidth="3.5" fill="#180f29">
+        <use href="#kaboom-face" y="4.5" /><use href="#kaboom-face" y="2" /><use href="#kaboom-face" />
       </g>
-      {pixels.map(({ x, y }) => (
-        <rect
-          key={`f${x}-${y}`}
-          x={x}
-          y={y}
-          width={UNIT}
-          height={UNIT}
-          fill={y < 4 * UNIT ? FACE_TOP : FACE_BOTTOM}
-        />
-      ))}
+      <use href="#kaboom-face" y="3" fill="#9a3240" />
+      <use href="#kaboom-face" y="1.5" fill="#e25f38" />
+      <use href="#kaboom-face" fill="url(#kaboom-light)" />
     </svg>
   );
 }
