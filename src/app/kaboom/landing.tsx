@@ -179,7 +179,7 @@ export function RooftopDuel({ night, still }: { night: boolean; still?: boolean 
       type="button"
       className={styles.duel}
       disabled={!!still}
-      aria-label="Choose where the left crew sends its next spark"
+      aria-label="Fire a spark from the left rooftop"
     >
       <canvas aria-hidden="true" ref={canvas} />
     </button>

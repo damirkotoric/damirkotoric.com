@@ -402,11 +402,9 @@ export function createDuel(canvas: HTMLCanvasElement) {
     prev = 0,
     frame = 0,
     seq = 0,
-    ready = 0,
     next = 0;
+  let nextSide: Side = 0;
   let aim: Point | null = null;
-  // During a volley, remember just the last tap. The marker stays visible until our turn.
-  let queued: Point | null = null;
   let lastMiss = false;
   let hitsInRow = 0;
   const missed = [false, false];
@@ -426,8 +424,6 @@ export function createDuel(canvas: HTMLCanvasElement) {
     const start = { x: edge(from) + dir(from) * (offset() + 14), y: base(from) - 14 };
     const manual = !!target;
     const miss = !manual && !lastMiss && (seq === 1 || hitsInRow >= 3 || (seq > 1 && Math.random() < 0.32));
-    lastMiss = miss;
-    hitsInRow = miss ? 0 : hitsInRow + 1;
     const type = seq === 0 ? 0 : floor(Math.random() * 4);
     const long = miss && Math.random() < 0.55;
     const gap = ledge() + 12 + Math.random() * w * 0.12;
@@ -449,10 +445,14 @@ export function createDuel(canvas: HTMLCanvasElement) {
     missed[from] = miss;
     if (long) duckAt[other] = born + 0.83;
     shots.push({ from, start, end, rise, born, manual, miss, type });
-    seq++;
-    // Only a left turn may use the queued tap. Hold on the aftermath before handing over.
-    ready = born + duration + 1.77;
-    next = ready + 0.3 + Math.random() * 0.83;
+    if (!manual) {
+      seq++;
+      lastMiss = miss;
+      hitsInRow = miss ? 0 : hitsInRow + 1;
+    }
+    // A tap takes the left turn immediately. Give the last shot time to land before the reply.
+    nextSide = from === 0 ? 1 : 0;
+    next = born + duration + 2.07 + Math.random() * 0.83;
   }
   function resize() {
     const width = canvas.clientWidth,
@@ -469,7 +469,6 @@ export function createDuel(canvas: HTMLCanvasElement) {
     seq = 0;
     lastMiss = false;
     hitsInRow = 0;
-    queued = null;
     duckAt.fill(-10);
     hitAt.fill(-10);
     shotAt.fill(-10);
@@ -536,7 +535,7 @@ export function createDuel(canvas: HTMLCanvasElement) {
       ctx.translate(0, y);
       const dodge = t - duckAt[s];
       players(p, s, t, t - shotAt[s], dodge >= 0 && dodge < 0.58 ? dodge : elapsed, x, missed[s]);
-      if (seq % 2 === s && t > ready - 0.8) {
+      if (nextSide === s && t > next - 1.4) {
         const y = -26 + round(sin(t * 5));
         for (let i = 0; i < 4; i++) box(x - 15 + i, y + i, 7 - i * 2, 1, s ? "#ff6e59" : amber);
       }
@@ -570,8 +569,9 @@ export function createDuel(canvas: HTMLCanvasElement) {
       else box(x, y, 1, 1, amber);
     }
     ctx.globalAlpha = 1;
-    if (queued) {
-      const { x, y } = queued;
+    for (const shot of shots) {
+      if (!shot.manual || t >= shot.born + duration) continue;
+      const { x, y } = shot.end;
       glow(x, y, 13, "#33c7ffab");
       const r = 7 + round(sin(t * 6));
       for (let i = 0; i < 8; i++)
@@ -594,14 +594,13 @@ export function createDuel(canvas: HTMLCanvasElement) {
   function tick(now: number) {
     frame = requestAnimationFrame(tick);
     if (document.hidden || now - prev < 1000 / 48 || !w) return;
+    const previousTime = t;
     t += min(0.06, (now - prev) / 1000);
     prev = now;
-    if (seq % 2 === 0 && queued && t >= ready) {
-      launch(0, queued);
-      queued = null;
-    } else if (t >= next) launch((seq % 2) as Side);
+    if (t >= next) launch(nextSide);
+    // Each shot lands once, even when several taps share the same animation frame.
     for (const s of shots)
-      if (!s.miss && t >= s.born + duration && !hits.some((b) => b.born === s.born + duration)) {
+      if (!s.miss && previousTime < s.born + duration && t >= s.born + duration) {
         const side: Side = s.end.x > w / 2 ? 1 : 0;
         if (Math.abs(s.end.y - base(side)) < 22 && Math.abs(s.end.x - edge(side)) < ledge() + 10)
           hitAt[side] = t;
@@ -624,7 +623,7 @@ export function createDuel(canvas: HTMLCanvasElement) {
   function play(e: MouseEvent) {
     if (still || !w) return;
     const pt = e.detail ? locate(e) : { x: w * 0.65, y: h * 0.38 };
-    queued = pt;
+    launch(0, pt);
   }
   const observer = new ResizeObserver(resize);
   resize();
