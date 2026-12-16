@@ -21,6 +21,7 @@ export function Landing({
   const still = paused ?? reduced;
   const scene = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const stage = scene.current;
@@ -106,6 +107,13 @@ export function Landing({
         onClick={() => {
           setWatching(true);
           dialog.current?.showModal();
+          // Keep sound playback inside the user's gesture on mobile Safari.
+          const trailer = video.current;
+          if (trailer) {
+            trailer.src = "/kaboom/your-turn.mp4";
+            // Native controls stay available when automatic playback is restricted.
+            void trailer.play().catch(() => {});
+          }
         }}
       >
         <svg width="16" height="18" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true">
@@ -117,7 +125,15 @@ export function Landing({
         ref={dialog}
         className={styles.cinema}
         aria-label="Kaboom!! game trailer"
-        onClose={() => setWatching(false)}
+        onClose={() => {
+          const trailer = video.current;
+          if (trailer) {
+            trailer.pause();
+            trailer.removeAttribute("src");
+            trailer.load();
+          }
+          setWatching(false);
+        }}
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current.close();
         }}
@@ -130,17 +146,13 @@ export function Landing({
         >
           ✕
         </button>
-        {watching && (
-          <video
-            src="/kaboom/world-tour.mp4"
-            controls
-            muted
-            playsInline
-            autoPlay
-            loop
-            aria-label="Silent gameplay from all eight stops on the Kaboom!! world tour"
-          />
-        )}
+        <video
+          ref={video}
+          controls
+          playsInline
+          preload="none"
+          aria-label="Kaboom!! — Your turn. Gameplay trailer with original music and sound effects, 24 seconds."
+        />
       </dialog>
     </div>
   );
@@ -167,7 +179,7 @@ export function RooftopDuel({ night, still }: { night: boolean; still?: boolean 
       type="button"
       className={styles.duel}
       disabled={!!still}
-      aria-label="Launch a spark over the rooftops"
+      aria-label="Choose where the left crew sends its next spark"
     >
       <canvas aria-hidden="true" ref={canvas} />
     </button>

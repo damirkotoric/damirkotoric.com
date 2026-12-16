@@ -112,8 +112,8 @@
 .cinema[open] {display:grid;place-items:center;}
 .cinema::backdrop {background:#0a071aed;}
 .stage:has(.cinema[open]) .clouds img {animation-play-state:paused;}
-.cinema video {width:min(94vw,50svh);max-height:89svh;background:var(--ink);aspect-ratio:9/16;}
-.close {position:absolute;right:24px;top:20px;background:#171127;color:white;font-size:23px;line-height:44px;width:44px;z-index:2}
+.cinema video {width:min(100vw,calc((100svh - 90px) * 16 / 9),1600px);background:var(--ink);aspect-ratio:16/9;}
+.close {position:absolute;right:max(12px,env(safe-area-inset-right));top:max(1px,env(safe-area-inset-top));background:#171127;color:white;font-size:23px;line-height:44px;width:44px;z-index:2}
 .card {width:1200px;height:630px;padding-top:94px}
 .card .title {width:700px;}
 .card p {font-size:38px;margin:16px 0 0;font-weight:600;}
@@ -140,7 +140,7 @@
   .submit {font-size:16px;min-width:121px;padding-inline:15px;height:50px;}
   .platforms {font-size:14px;margin-top:13px;}
   .play {font-size:16px;min-height:49px;margin-bottom:34px;padding:12px 20px 14px;}
-  .close {right:8px;top:6px}
+  .close {right:8px;}
 }
 @media (max-height:650px) and (min-aspect-ratio:7/5) {
   .stage {min-height:max(510px,100svh)}

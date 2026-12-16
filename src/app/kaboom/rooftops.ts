@@ -159,7 +159,15 @@ function reaction(p: Brush, x: number, y: number, age: number, palette: string) 
   box(x - 1, v - 5, 2, 5, palette);
   box(x - 1, v + 1, 2, 2, ink);
 }
-function players(p: Brush, side: Side, t: number, sinceShot: number, sinceHit: number, x: number) {
+function players(
+  p: Brush,
+  side: Side,
+  t: number,
+  sinceShot: number,
+  sinceHit: number,
+  x: number,
+  missed: boolean,
+) {
   const { box, line, sprite, disc } = p;
   const paint = {
     "#": ink,
@@ -175,7 +183,7 @@ function players(p: Brush, side: Side, t: number, sinceShot: number, sinceHit: n
     c: "#9edfeb",
   };
   const duck = sinceHit < 0.62,
-    jump = sinceShot > 1.4 && sinceShot < 1.93;
+    jump = !missed && sinceShot > 1.4 && sinceShot < 1.93;
   const up = jump ? -round(sin(((sinceShot - 1.4) / 0.53) * PI) * 5) : 0;
   const y = up + (duck ? 5 : sin(t * 3.1 + side) > 0.45 ? 1 : 0);
   const back = x - 20;
@@ -236,6 +244,8 @@ type Shot = {
   born: number;
   rise: number;
   manual: boolean;
+  miss: boolean;
+  type: number;
 };
 type Hit = Point & { born: number; type: number; manual: boolean };
 const duration = 1.38;
@@ -392,9 +402,15 @@ export function createDuel(canvas: HTMLCanvasElement) {
     prev = 0,
     frame = 0,
     seq = 0,
-    last = -10,
+    ready = 0,
     next = 0;
   let aim: Point | null = null;
+  // During a volley, remember just the last tap. The marker stays visible until our turn.
+  let queued: Point | null = null;
+  let lastMiss = false;
+  let hitsInRow = 0;
+  const missed = [false, false];
+  const duckAt = [-10, -10];
   let shots: Shot[] = [],
     hits: Hit[] = [];
   const roofs: HTMLCanvasElement[] = [];
@@ -408,22 +424,35 @@ export function createDuel(canvas: HTMLCanvasElement) {
   function launch(from: Side, target?: Point, headStart = 0) {
     const other: Side = from ? 0 : 1;
     const start = { x: edge(from) + dir(from) * (offset() + 14), y: base(from) - 14 };
-    const type = seq % 4;
+    const manual = !!target;
+    const miss = !manual && !lastMiss && (seq === 1 || hitsInRow >= 3 || (seq > 1 && Math.random() < 0.32));
+    lastMiss = miss;
+    hitsInRow = miss ? 0 : hitsInRow + 1;
+    const type = seq === 0 ? 0 : floor(Math.random() * 4);
+    const long = miss && Math.random() < 0.55;
+    const gap = ledge() + 12 + Math.random() * w * 0.12;
+    const land = [ledge() - 4, offset() - 19, offset(), ledge() - 11][type] + (Math.random() - 0.5) * 5;
+    // A long miss clears the water tower. A short miss falls into the street.
     const end = target ?? {
-      x:
-        edge(other) +
-        dir(other) *
-          (type === 0 ? ledge() - 4 : type === 1 ? offset() - 22 : type === 2 ? offset() : ledge() - 11),
-      y: base(other) - (type === 2 ? 7 : 1),
+      x: edge(other) + dir(other) * (miss ? (long ? -18 : gap) : land),
+      y: miss ? (long ? base(other) - 36 : h + 14) : base(other) - (type === 2 ? 7 : 1),
     };
     const born = t - headStart;
     const rise = target
       ? min(h * 0.34, max(0, min(end.y - 4, start.y - 3) * 0.8))
-      : h * [0.363, 0.27, 0.395, 0.33][type];
+      : miss
+        ? long
+          ? h * 0.21
+          : h * 0.33
+        : h * (seq === 0 ? 0.363 : 0.22 + 0.17 * Math.random());
     shotAt[from] = born;
-    shots.push({ from, start, end, rise, born, manual: !!target });
-    if (!target) seq++;
-    next = t + (target ? 3.25 : [2.22, 2.68, 2.42, 2.95][type]) - headStart;
+    missed[from] = miss;
+    if (long) duckAt[other] = born + 0.83;
+    shots.push({ from, start, end, rise, born, manual, miss, type });
+    seq++;
+    // Only a left turn may use the queued tap. Hold on the aftermath before handing over.
+    ready = born + duration + 1.77;
+    next = ready + 0.3 + Math.random() * 0.83;
   }
   function resize() {
     const width = canvas.clientWidth,
@@ -438,6 +467,12 @@ export function createDuel(canvas: HTMLCanvasElement) {
     shots = [];
     hits = [];
     seq = 0;
+    lastMiss = false;
+    hitsInRow = 0;
+    queued = null;
+    duckAt.fill(-10);
+    hitAt.fill(-10);
+    shotAt.fill(-10);
     aim = null;
     scenery();
     launch(0, undefined, 0.61);
@@ -499,7 +534,12 @@ export function createDuel(canvas: HTMLCanvasElement) {
         ctx.globalAlpha = 1;
       }
       ctx.translate(0, y);
-      players(p, s, t, t - shotAt[s], elapsed, x);
+      const dodge = t - duckAt[s];
+      players(p, s, t, t - shotAt[s], dodge >= 0 && dodge < 0.58 ? dodge : elapsed, x, missed[s]);
+      if (seq % 2 === s && t > ready - 0.8) {
+        const y = -26 + round(sin(t * 5));
+        for (let i = 0; i < 4; i++) box(x - 15 + i, y + i, 7 - i * 2, 1, s ? "#ff6e59" : amber);
+      }
       ctx.restore();
       // The nearest ledges catch the evening light.
       ctx.save();
@@ -530,6 +570,14 @@ export function createDuel(canvas: HTMLCanvasElement) {
       else box(x, y, 1, 1, amber);
     }
     ctx.globalAlpha = 1;
+    if (queued) {
+      const { x, y } = queued;
+      glow(x, y, 13, "#33c7ffab");
+      const r = 7 + round(sin(t * 6));
+      for (let i = 0; i < 8; i++)
+        box(x + cos((i * PI) / 4) * r - 1, y + sin((i * PI) / 4) * r - 1, 2, 2, "#88ffff");
+      star(x, y, 3, cream);
+    }
     if (aim && !still) {
       const x = aim.x,
         y = aim.y;
@@ -548,13 +596,16 @@ export function createDuel(canvas: HTMLCanvasElement) {
     if (document.hidden || now - prev < 1000 / 48 || !w) return;
     t += min(0.06, (now - prev) / 1000);
     prev = now;
-    if (t >= next) launch((seq % 2) as Side);
+    if (seq % 2 === 0 && queued && t >= ready) {
+      launch(0, queued);
+      queued = null;
+    } else if (t >= next) launch((seq % 2) as Side);
     for (const s of shots)
-      if (t >= s.born + duration && !hits.some((b) => b.born === s.born + duration)) {
+      if (!s.miss && t >= s.born + duration && !hits.some((b) => b.born === s.born + duration)) {
         const side: Side = s.end.x > w / 2 ? 1 : 0;
         if (Math.abs(s.end.y - base(side)) < 22 && Math.abs(s.end.x - edge(side)) < ledge() + 10)
           hitAt[side] = t;
-        hits.push({ ...s.end, born: s.born + duration, type: seq % 4, manual: s.manual });
+        hits.push({ ...s.end, born: s.born + duration, type: s.type, manual: s.manual });
       }
     shots = shots.filter((s) => t - s.born < duration + 0.65);
     hits = hits.filter((b) => t - b.born < 1.9);
@@ -571,10 +622,9 @@ export function createDuel(canvas: HTMLCanvasElement) {
     aim = null;
   }
   function play(e: MouseEvent) {
-    if (still || t - last < 0.45) return;
-    last = t;
+    if (still || !w) return;
     const pt = e.detail ? locate(e) : { x: w * 0.65, y: h * 0.38 };
-    launch(pt.x > w / 2 ? 0 : 1, pt);
+    queued = pt;
   }
   const observer = new ResizeObserver(resize);
   resize();
