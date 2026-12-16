@@ -22,7 +22,6 @@ export default function KaboomPage() {
   return (
     <Landing
       credit={<Link href="/" className={styles.credit}>
-        <span aria-hidden="true" className={styles.crew} />
         <span><span className={styles.by}>A game by </span>{FULL_NAME}</span>
       </Link>}
       follow={<a href={socials.x} target="_blank" rel="noopener noreferrer"

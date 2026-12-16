@@ -47,8 +47,6 @@
   font-weight:560;font-size:15px;letter-spacing:.005em;
 }
 .credit, .actions, .follow, .time {display:flex;align-items:center;gap:10px;min-height:44px;}
-.crew {width:32px;height:36px;background:url('/kaboom/city/crew.png') center / contain no-repeat;image-rendering:pixelated;}
-.credit:hover .crew {transform:translateY(-3px)}
 .by {color:#c5c1dc;}
 .actions {gap:26px}
 .time {justify-content:center;width:44px;margin-right:-10px;color:#ffdc80;}
@@ -124,11 +122,10 @@
 }
 @media (max-width:680px) {
   .stage {min-height:max(690px,100svh);}
-  .top {padding:17px 20px 0 14px;font-size:14px;}
+  .top {padding:17px 20px 0 20px;font-size:14px;}
   .actions {gap:6px}
   .time {margin-right:0;}
   .duel {min-height:283px;}
-  .credit {gap:5px}
   .follow {justify-content:center;min-width:40px}
   .follow span,.actions::before {display:none;}
   .hero {margin-top:clamp(26px,6svh,90px);width:90%;}
@@ -156,7 +153,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .clouds img {animation:none;}
-  .backdrop picture,.credit:hover .crew {transition:none;transform:none;}
+  .backdrop picture {transition:none;transform:none;}
 }
 @media (max-width:360px) {
   .by {display:none;}
