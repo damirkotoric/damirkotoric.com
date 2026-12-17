@@ -23,7 +23,7 @@ export async function POST(request: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: "Contact Form <contact@damirkotoric.com>",
       to: EMAIL,
       replyTo: email,
@@ -35,6 +35,14 @@ export async function POST(request: Request) {
         `Budget: ${budget || "Not selected"}`,
       ].join("\n\n"),
     });
+
+    if (error || !data?.id) {
+      console.error("Contact form provider did not accept the message:", error?.name ?? "missing message ID");
+      return NextResponse.json(
+        { error: "Failed to send message. Please try again." },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ success: true });
   } catch (error) {
