@@ -173,7 +173,11 @@
 .play:hover span::after { background: #f03716; }
 .duel, .duel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .duel { padding: 0; touch-action: manipulation; overflow: hidden; }
-.stage .duel { cursor: crosshair; }
+.stage .duel { cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.stage .duel:active { cursor: none; }
+@media (min-height: 640px) {
+  .stage .duel { touch-action: pinch-zoom; }
+}
 .stage .duel:disabled { cursor: default; }
 .stage .duel:focus-visible { outline-offset: -7px; }
 .cinema { position: fixed; inset: 0; border: 0; width: 100%; max-width: none; height: 100%; max-height: none; background: transparent; margin: auto; padding: 0; }
