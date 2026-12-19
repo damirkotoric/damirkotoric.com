@@ -1,14 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { createDuel } from "./rooftops";
-import { Skyline } from "./skyline";
+import { Bay } from "./skyline";
 import styles from "./tour.module.css";
 
 export function Landing({
-  children,
-  credit,
-  follow,
+  children, credit, follow,
 }: {
   children: ReactNode;
   credit: ReactNode;
@@ -19,169 +16,106 @@ export function Landing({
   const [paused, setPaused] = useState<boolean | null>(null);
   const [reduced, setReduced] = useState<boolean>();
   const still = paused ?? reduced;
-  const scene = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const stage = scene.current;
-    if (!stage) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     function preference() {
-      setReduced(reduced.matches);
+      setReduced(reduce.matches);
       setPaused(null);
     }
     preference();
-    reduced.addEventListener("change", preference);
-    let frame = 0;
-    function pan(event: PointerEvent) {
-      if (reduced.matches || stage?.dataset.paused === "true" || event.pointerType !== "mouse" || frame)
-        return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        stage?.style.setProperty("--travel", String(1 - (2 * event.clientX) / innerWidth));
-      });
-    }
-    window.addEventListener("pointermove", pan);
-    return () => {
-      window.removeEventListener("pointermove", pan);
-      reduced.removeEventListener("change", preference);
-      cancelAnimationFrame(frame);
-    };
+    reduce.addEventListener("change", preference);
+    return () => reduce.removeEventListener("change", preference);
   }, []);
 
+  function watch() {
+    setWatching(true);
+    dialog.current?.showModal();
+    const trailer = video.current;
+    if (trailer) {
+      // Safari requires play() in the user gesture. No video bytes at page load.
+      trailer.src = "/kaboom/quiet-please.mp4";
+      void trailer.play().catch(() => {});
+    }
+  }
+
+  function dismiss() {
+    const trailer = video.current;
+    if (trailer) {
+      trailer.pause();
+      trailer.removeAttribute("src");
+      trailer.load();
+    }
+    setWatching(false);
+  }
+
   return (
-    <div className={styles.stage} ref={scene} data-paused={still}>
-      <Skyline night={night} />
+    <div className={styles.stage} data-night={night}>
       <header className={styles.top}>
         {credit}
         <div className={styles.actions}>
           {follow}
-          <button
-            type="button"
-            className={styles.pause}
+          <button type="button" className={styles.tool}
             aria-label={still ? "Play animation" : "Pause animation"}
             title={still ? "Play animation" : "Pause animation"}
             onClick={() => setPaused(!still)}
           >
-            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path
-                d={
-                  still
-                    ? "M3 1h2v1h2v1h2v1h2v1h2v2h2v2h-2v2h-2v1H9v1H7v1H5v1H3z"
-                    : "M3 2h4v12H3zM10 2h4v12h-4z"
-                }
-              />
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={still ? "M5 2L22 12L4 22Z" : "M5 3L10 2.5L9.7 21L4.4 21.3ZM14.6 3L19.3 2.7L19.5 21L14 21.4Z"} />
             </svg>
           </button>
-          <button
-            className={styles.time}
-            type="button"
-            aria-label={night ? "Show sunset" : "Show night"}
-            title={night ? "Show sunset" : "Show night"}
+          <button type="button" className={styles.tool}
+            aria-label={night ? "Show day" : "Show night"}
+            title={night ? "Show day" : "Show night"}
             onClick={() => setNight(!night)}
           >
-            <svg
-              viewBox="0 0 16 16"
-              width="22"
-              height="22"
-              shapeRendering="crispEdges"
-              fill="currentColor"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 26 26" width="24" height="24" fill="currentColor" aria-hidden="true">
               {night ? (
-                <path d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 12h2v2h-2zM12 2h2v2h-2zM2 12h2v2H2zM6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z" />
+                <>
+                  <path d="M18 13C18 20 7.5 20 7.4 13C7.3 6 18.6 5 18 13Z" />
+                  <path d="M13 1L13 4M5 5L7 7M1 13H4M5 21L7 19M13 25V22M21 21L19 19M22 13H25M21 5L19 7"
+                    fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2.5" />
+                </>
               ) : (
-                <path d="M6 1h3v1H7v2H6v4h1v2h2v1h4v-1h2v1h-1v2h-2v1h-2v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2zM12 2h1v2h2v1h-2v2h-1V5h-2V4h2z" />
+                <path d="M13 2C.6 1-2 21 11 24C17 25.5 22 21 23 17C12.4 20 7.5 9 13 2ZM20 2L21 6L25 7L21 8L20 12L18.4 8L15 7L18.5 6Z" />
               )}
             </svg>
           </button>
         </div>
       </header>
-      <section className={styles.hero}>{children}</section>
-      <RooftopDuel night={night} still={watching || still} />
-      <button
-        type="button"
-        className={styles.play}
-        aria-haspopup="dialog"
-        onClick={() => {
-          setWatching(true);
-          dialog.current?.showModal();
-          // Keep sound playback inside the user's gesture on mobile Safari.
-          const trailer = video.current;
-          if (trailer) {
-            trailer.src = "/kaboom/your-turn.mp4";
-            // Native controls stay available when automatic playback is restricted.
-            void trailer.play().catch(() => {});
-          }
-        }}
-      >
-        <svg width="16" height="18" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true">
-          <path d="M0 0h2v1h2v1h1v1h2v1h1v1H7v1H5v1H4v1H2v1H0z" />
-        </svg>
-        Watch trailer
-      </button>
-      <dialog
-        ref={dialog}
-        className={styles.cinema}
-        aria-label="Kaboom!! game trailer"
-        onClose={() => {
-          const trailer = video.current;
-          if (trailer) {
-            trailer.pause();
-            trailer.removeAttribute("src");
-            trailer.load();
-          }
-          setWatching(false);
-        }}
-        onClick={(event) => {
-          if (event.target === dialog.current) dialog.current.close();
-        }}
-      >
-        <button
-          className={styles.close}
-          type="button"
-          aria-label="Close trailer"
-          onClick={() => dialog.current?.close()}
-        >
-          ✕
+      <section className={styles.hero} aria-label="Kaboom!!">
+        {children}
+        <button type="button" className={styles.play} aria-haspopup="dialog" onClick={watch}>
+          <svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true">
+            <path d="M23 2C49 3 46 42 22 42C-4 42-6 1 23 2Z" fill="#f1371d" stroke="currentColor" strokeWidth="2.3"/>
+            <path d="M17 12L32.5 21.5L16 32Z" fill="#fff7df" stroke="#201715" strokeWidth="1.6" strokeLinejoin="round"/>
+          </svg>
+          <span>Watch trailer</span>
         </button>
-        <video
-          ref={video}
-          controls
-          playsInline
-          preload="none"
-          aria-label="Kaboom!! — Your turn. Gameplay trailer with original music and sound effects, 24 seconds."
-        />
+      </section>
+      <Bay night={night} still={watching || still} />
+      <dialog ref={dialog} className={styles.cinema} onClose={dismiss}
+        aria-label="Kaboom!! game trailer"
+        onClick={(event) => { if (event.target === dialog.current) dialog.current.close(); }}
+      >
+        <button type="button" className={styles.close} aria-label="Close trailer"
+          onClick={() => dialog.current?.close()}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 5L20 20M20 4L4 20" />
+          </svg>
+        </button>
+        <video ref={video} controls playsInline preload="none"
+          aria-label="Quiet, please. A 26-second gameplay trailer with original music and sound effects."
+          aria-describedby="trailer-story">
+          <track kind="captions" srcLang="en" label="English" src="/kaboom/quiet-please.vtt" />
+        </video>
+        <p id="trailer-story" className="sr-only">
+          Nino whistles. Baffo demands silence, then fires a cannon. A flag sticks out its tongue.
+          A gunner flies over a village, a cable car falls and a piano crashes through a rooftop.
+        </p>
       </dialog>
     </div>
-  );
-}
-
-export function RooftopDuel({ night, still }: { night: boolean; still?: boolean }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const duel = useRef<ReturnType<typeof createDuel> | null>(null);
-  useEffect(() => {
-    if (!canvas.current) return;
-    const animation = createDuel(canvas.current);
-    duel.current = animation;
-    return () => {
-      animation.destroy();
-      duel.current = null;
-    };
-  }, []);
-  useEffect(() => {
-    duel.current?.setDisplay(night, still ?? matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, [night, still]);
-
-  return (
-    <button
-      type="button"
-      className={styles.duel}
-      disabled={!!still}
-      aria-label="Fire a spark from the left rooftop"
-    >
-      <canvas aria-hidden="true" ref={canvas} />
-    </button>
   );
 }

@@ -1,20 +1,34 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
+import { createDuel } from "./duel";
 import styles from "./tour.module.css";
 
-const planes = ["sky", "clouds", "river", "street"];
+export function Bay({ night, still, print = false }: { night: boolean; still?: boolean; print?: boolean }) {
+  preload("/kaboom/comic/sicilia.webp", { as: "image", fetchPriority: "high" });
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const duel = useRef<ReturnType<typeof createDuel> | null>(null);
 
-// The same skyline composed for each aspect ratio. Only the selected PNGs load.
-export function Skyline({ night = false }: { night?: boolean }) {
-  const time = night ? "night" : "dusk";
+  useEffect(() => {
+    const display = canvas.current;
+    if (!display) return;
+    const animation = createDuel(display, print);
+    duel.current = animation;
+    return () => {
+      animation.destroy();
+      duel.current = null;
+    };
+  }, [print]);
+
+  useEffect(() => {
+    duel.current?.setDisplay(night, still ?? matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, [night, still]);
+
   return (
-    <div className={styles.backdrop} aria-hidden="true">
-      {planes.map((name) => (
-        <picture key={name} className={styles[name]}>
-          <source media="(max-aspect-ratio: 3/4)" srcSet={`/kaboom/city/tall-${time}-${name}.png`} />
-          <source media="(max-aspect-ratio: 7/5)" srcSet={`/kaboom/city/mid-${time}-${name}.png`} />
-          {/* Four layers behind the animated foreground, responsive by aspect ratio with no resampling. */}
-          <img src={`/kaboom/city/wide-${time}-${name}.png`} alt="" draggable="false" />
-        </picture>
-      ))}
-    </div>
+    <button type="button" className={styles.duel} disabled={!!still}
+      aria-label="Fire from Baffo’s cannon. Aim with the arrow keys and press Space to fire.">
+      <canvas aria-hidden="true" ref={canvas} />
+    </button>
   );
 }
