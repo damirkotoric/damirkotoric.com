@@ -162,6 +162,7 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
   let lastLeft = -10, lastRight = -10, mockUntil = -1, duckUntil = -1;
   let damaged = 0, repair = 0, quake = -2;
   let crosshair: Point | null = null;
+  let aiming: number | null = null;
   let invited = false;
   const shots: Shot[] = [], impacts: Impact[] = [];
 
@@ -205,7 +206,7 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
   function play(dt: number) {
     now += dt;
     parallax += (tilt - parallax) * (1 - Math.exp(-dt * 3));
-    if (now >= next) {
+    if (now >= next && aiming === null) {
       fire(turn % 2 ? "right" : "left", target(g, turn), turn);
       next = now + 4.95 + 0.58 * sin(turn * 8);
       turn++;
@@ -251,14 +252,21 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
     if (crosshair && !still) {
       const guide = aim(g, "left", crosshair, now);
       const color = night ? paper : ink;
-      for (let f = 0.04; f < 1; f += 0.04) {
+      // Keep the bay and the lettering clear. Only sight along the muzzle.
+      for (let f = 0.024; f < 0.23; f += 0.024) {
         const v = position(g, guide, f);
         b.dot(color, v.x, v.y, max(1.5, 2.3 * u));
       }
       const x = crosshair.x * w, y = crosshair.y * h;
-      b.dot(ink, x, y, 11);
-      b.dot(yellow, x, y, 8);
-      b.dot(ink, x, y, 4);
+      for (const [stroke, width] of [[ink, 7], [yellow, 3]] as const) {
+        c.beginPath();
+        c.arc(x, y, 13, 0, PI * 2);
+        c.strokeStyle = stroke;
+        c.lineWidth = width;
+        c.stroke();
+      }
+      b.dot(ink, x, y, 3.8);
+      b.dot(yellow, x, y, 2);
     }
   }
 
@@ -286,7 +294,7 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
   function tick(stamp: number) {
     if (!live || still || document.hidden) return;
     const ms = stamp - last;
-    if (!last || ms >= (shots.length || impacts.length ? 29 : 59)) {
+    if (!last || aiming !== null || ms >= (shots.length || impacts.length ? 29 : 59)) {
       play(last ? min(0.1, ms * 0.001) : 0);
       last = stamp;
       render();
@@ -297,25 +305,52 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
   function wake() {
     cancelAnimationFrame(frame);
     last = 0;
+    if (still || document.hidden) forget();
     if (!live || document.hidden || !ready) return;
     render();
     if (!still) frame = requestAnimationFrame(tick);
   }
 
-  function fireHere(e: MouseEvent) {
-    if (!ready || still) return;
+  function point(e: PointerEvent) {
     const bounds = button.getBoundingClientRect();
-    const click = { x: (e.clientX - bounds.left) / bounds.width, y: (e.clientY - bounds.top) / bounds.height };
-    fire("left", e.detail ? click : crosshair ?? target(g, 0));
+    return { x: (e.clientX - bounds.left) / bounds.width, y: (e.clientY - bounds.top) / bounds.height };
+  }
+  function fireHere(at: Point) {
+    fire("left", at);
     invited = true;
     next = max(next, now + 3.46);
     crosshair = null;
     render();
   }
+  function press(e: PointerEvent) {
+    if (!ready || still || print || aiming !== null || !e.isPrimary || e.button !== 0 || e.ctrlKey) return;
+    button.setPointerCapture(e.pointerId);
+    button.focus({ preventScroll: true });
+    aiming = e.pointerId;
+    crosshair = point(e);
+    render();
+  }
+  function release(e: PointerEvent) {
+    if (e.pointerId !== aiming) return;
+    const at = point(e);
+    forget();
+    if (!still && at.x >= 0 && at.x <= 1 && at.y >= 0 && at.y <= 1) fireHere(at);
+  }
+  function cancel(e: PointerEvent) {
+    if (e.pointerId === aiming) forget();
+  }
+  function activate(e: MouseEvent) {
+    // Keyboard and assistive clicks have no pointerup. A pointer has
+    // already discharged on release, including after a long drag.
+    if (!e.detail && ready && !still && !print && aiming === null) fireHere(crosshair ?? target(g, 0));
+  }
   function drift(e: PointerEvent) {
+    if (e.pointerId === aiming) crosshair = point(e);
     if (e.pointerType === "mouse" && !still) tilt = 1 - (2 * e.clientX) / innerWidth;
   }
   function keyboard(e: KeyboardEvent) {
+    if (e.key === "Escape") forget();
+    if (aiming !== null) return;
     if (!ready || still || e.altKey || e.metaKey || e.ctrlKey || !e.key.startsWith("Arrow")) return;
     e.preventDefault();
     const p = crosshair ?? target(g, 0);
@@ -325,13 +360,22 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
     crosshair = { x: clamp(p.x + x / g.w, 0.02, 0.99), y: clamp(p.y + y / g.h, 0.04, 0.99) };
     render();
   }
-  function forget() { crosshair = null; }
+  function forget() {
+    const id = aiming;
+    aiming = crosshair = null;
+    if (id !== null && button.hasPointerCapture(id)) button.releasePointerCapture(id);
+  }
 
   const observer = new ResizeObserver(resize);
   observer.observe(button);
   document.addEventListener("visibilitychange", wake);
   window.addEventListener("pointermove", drift, { passive: true });
-  button.addEventListener("click", fireHere);
+  window.addEventListener("blur", forget);
+  button.addEventListener("pointerdown", press);
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", cancel);
+  button.addEventListener("lostpointercapture", cancel);
+  button.addEventListener("click", activate);
   button.addEventListener("keydown", keyboard);
   button.addEventListener("blur", forget);
   image.onload = () => {
@@ -351,12 +395,18 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
     },
     destroy() {
       live = false;
+      forget();
       image.onload = null;
       observer.disconnect();
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("pointermove", drift);
-      button.removeEventListener("click", fireHere);
+      window.removeEventListener("blur", forget);
+      button.removeEventListener("pointerdown", press);
+      button.removeEventListener("pointerup", release);
+      button.removeEventListener("pointercancel", cancel);
+      button.removeEventListener("lostpointercapture", cancel);
+      button.removeEventListener("click", activate);
       button.removeEventListener("keydown", keyboard);
       button.removeEventListener("blur", forget);
     },
