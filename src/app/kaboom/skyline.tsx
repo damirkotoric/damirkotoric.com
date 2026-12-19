@@ -27,7 +27,7 @@ export function Bay({ night, still, print = false }: { night: boolean; still?: b
 
   return (
     <button type="button" className={styles.duel} disabled={!!still}
-      aria-label="Fire from Baffo’s cannon. Click or tap a target, or hold to aim and release to fire. Arrow keys aim and Space fires.">
+      aria-label="Fire from Baffo’s cannon. Click or tap a target, or pull down and left, then release. Arrow keys aim and Space fires.">
       <canvas aria-hidden="true" ref={canvas} />
     </button>
   );

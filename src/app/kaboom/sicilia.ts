@@ -218,9 +218,8 @@ function cliff(b: Brush, points: Point[], u: number, h: number, night: boolean, 
   c.restore();
 }
 
-export function land(b: Brush, g: Layout, night: boolean) {
-  const { stamp } = b;
-  const { w, h, u, captain, gun, enemy, foot, ledge, l, r, upright, beach, quay } = g;
+export function terrain(g: Layout) {
+  const { w, u, captain, gun, enemy, foot, ledge, l, r, upright, beach, quay } = g;
   const p = (x: number, y: number) => ({ x, y });
   const cliffEdge = gun + 64 * u;
   const leftRamp = cliffEdge + min(43 * u, (l - cliffEdge) * 0.406);
@@ -228,18 +227,28 @@ export function land(b: Brush, g: Layout, night: boolean) {
   const bottom = beach + 72 * min((r - l) / 412, quay);
   const step = enemy - (upright ? 51 : 69) * u;
   const low = (step + r) / 2;
-  stamp("grove", low + 0.6 * (step - low), ledge + 52 * u, upright ? u * 0.57 : u * 0.85);
-  cliff(b, [
+  const left = [
     p(-6, foot - 4 * u), p(captain, foot), p(gun + 15 * u, foot), p(cliffEdge, foot + 3 * u),
-    p(cliffEdge + 6 * u, foot + 32 * u), p(leftRamp, ground), p(l, beach), p(l - 16 * u, bottom),
-    p(l - (upright ? 50 : -18) * u, h + 5)
-  ], u, h, night, 83);
+    p(cliffEdge + 6 * u, foot + 32 * u), p(leftRamp, ground), p(l, beach)
+  ];
 
-  cliff(b, [
-    p(r + (upright ? 49 : -25) * u, h + 4), p(r + 7 * u, bottom), p(r, beach), p(low - 6 * u, beach - 27 * u),
+  const right = [
+    p(r, beach), p(low - 6 * u, beach - 27 * u),
     p(low, ledge + 56 * u), p(low + 12 * u, ledge + 42 * u), p(step, ledge + 4 * u),
     p(enemy - 15 * u, ledge), p(w + 6, ledge)
-  ], u, h, night, 39);
+  ];
+  return { left, right, step, low, bottom, leftRamp, ground };
+}
+
+export function land(b: Brush, g: Layout, night: boolean) {
+  const { stamp } = b;
+  const { w, h, u, foot, ledge, l, r, upright, beach } = g;
+  const { left, right, step, low, bottom, leftRamp, ground } = terrain(g);
+  stamp("grove", low + 0.6 * (step - low), ledge + 52 * u, upright ? u * 0.57 : u * 0.85);
+  cliff(b, [...left, { x: l - 16 * u, y: bottom },
+    { x: l - (upright ? 50 : -18) * u, y: h + 5 }], u, h, night, 83);
+  cliff(b, [{ x: r + (upright ? 49 : -25) * u, y: h + 4 },
+    { x: r + 7 * u, y: bottom }, ...right], u, h, night, 39);
   if (!night) {
     stamp("root", 0.13 * w, foot, u * 0.98);
     stamp("root", w - 122 * u, ledge, u, 0, true);
@@ -254,6 +263,39 @@ export function land(b: Brush, g: Layout, night: boolean) {
   stamp("cactus", low + u * 7, beach - u * 16, u * 0.42, 0, true);
 }
 
+const barrel = Math.hypot(67, 36);
+
+export function leftMuzzle(g: Layout, angle: number) {
+  return { x: g.gun + cos(angle) * barrel * g.u, y: g.foot + (sin(angle) * barrel - 43) * g.u };
+}
+
+// Keep the wheel planted. Pivot only the barrel cut from the original ink drawing.
+function pointGun(b: Brush, g: Layout, angle: number) {
+  const { c, stamp } = b;
+  c.save();
+  c.translate(g.gun, g.foot - 43 * g.u);
+  c.scale(g.u, g.u);
+  c.save();
+  c.beginPath();
+  c.rect(-105, -69, 105, 135);
+  c.moveTo(42.3, 0);
+  c.arc(0, 0, 42.3, 0, PI * 2);
+  c.clip();
+  stamp("gun", 0, 43, 1);
+  c.restore();
+  c.rotate(angle + Math.atan2(36, 67));
+  c.beginPath();
+  c.rect(0, -67, 95, 78);
+  c.clip();
+  c.beginPath();
+  c.rect(-100, -100, 200, 200);
+  c.moveTo(41.8, 0);
+  c.arc(0, 0, 41.8, 0, PI * 2, true);
+  c.clip("evenodd");
+  stamp("gun", 0, 43, 1);
+  c.restore();
+}
+
 export type Actors = {
   time: number;
   kick: number;
@@ -263,6 +305,9 @@ export type Actors = {
   duck: boolean;
   damage: number;
   shake: number;
+  angle?: number;
+  toppled: number;
+  sunk: number;
 };
 
 export function actors(b: Brush, g: Layout, a: Actors) {
@@ -277,23 +322,69 @@ export function actors(b: Brush, g: Layout, a: Actors) {
     captain + 113 * u, foot, u, 0.016 * sin(2.75 * t) - 0.055 * rock);
   stamp(flinch ? "baffoBrace" : taunt ? "baffoShock" : alarm ? "baffoAim" : "baffo",
     captain, foot, u, 0.012 * sin(t * 2.1) - 0.04 * rock);
-  stamp(rock > 0.3 ? "kick" : "gun", gun - 8 * rock * u, foot - 5 * rock * u, u, -rock * 0.056);
+  if (a.angle !== undefined) pointGun(b, g, a.angle);
+  else stamp(rock > 0.3 ? "kick" : "gun", gun - 8 * rock * u, foot - 5 * rock * u, u, -rock * 0.056);
   // The ensign and its eyes travel with the surviving parapet.
   const x = fort + shake * u;
   const pole = x + 19 * u;
-  const top = ledge - 368 * u;
-  line(ink, 6 * u, pole, ledge - 219 * u, pole + u, top);
-  line(paper, 1.5 * u, pole - u, ledge - 219 * u, pole, top);
+  const base = ledge + a.sunk * u;
+  const top = base - 368 * u;
+  b.c.save();
+  b.c.beginPath();
+  b.c.rect(0, 0, g.w, ledge + 2 * u);
+  b.c.clip();
+  line(ink, 6 * u, pole, base - 219 * u, pole + u, top);
+  line(paper, 1.5 * u, pole - u, base - 219 * u, pole, top);
 
   const wave = sin(3.6 * t);
-  const flag = alarm ? "flagEye" : taunt ? "flagHa" :
+  const flag = a.toppled >= 0 ? "flagDown" : alarm ? "flagEye" : taunt ? "flagHa" :
     wave > 0.65 ? "flagUp" : wave < -0.65 ? "flagDown" : "flag";
   stamp(flag, pole - 1.5 * u, top + 5 * u, u, 0.023 * sin(t * 4.6));
   line(ink, 5.5 * u, pole + 0.79 * u, top + 5 * u, pole + 0.58 * u, top + 91 * u);
   line(paper, 1.5 * u, pole, top + 5 * u, pole, top + 91 * u);
   dot(ink, pole, top - 4 * u, 7.5 * u);
   dot(paper, pole - u, top - 5 * u, 4.35 * u);
-  stamp(damage === 0 ? "fort" : damage === 1 ? "breach" : "ruin", x, ledge, u);
+  stamp(damage === 0 ? "fort" : damage === 1 ? "breach" : "ruin", x, base, u);
+  b.c.restore();
+  if (a.toppled >= 0) {
+    // A blow sends both pieces tumbling. Leave them flat and seeing stars
+    // for the whole disabled turn, then let the crew scramble back up.
+    const t = a.toppled;
+    const spin = min(1, t / 0.74), rise = min(1, max(0, (t - 5.95) / 0.55));
+    const leap = 4 * spin * (1 - spin);
+    const fall = spin - rise;
+    const rotate = (id: "pirate" | "gun", x: number, lift: number, pivot: number, angle: number, size: number) => {
+      b.c.save();
+      b.c.translate(x, ledge - lift * u);
+      b.c.rotate(angle);
+      stamp(id, 0, pivot * u, size * u, 0, true);
+      b.c.restore();
+    };
+    const head = fort - (99 - fall * 21) * u;
+    rotate("pirate", head, 56 + 151 * leap - 24 * fall, 56, 2 * PI * spin + fall * PI * 0.5, 0.91);
+    rotate("gun", enemy - 9 * u * fall, 30 + 89 * leap, 30, -PI * 2 * spin - fall * 0.83, 0.7);
+    if (spin === 1 && rise === 0) {
+      for (let i = 0; i < 3; i++) {
+        const turn = t * 3.4 + i * 2 * PI / 3;
+        b.c.save();
+        b.c.translate(head + (21 + 45 * cos(turn)) * u, ledge - (94 + 9 * sin(turn)) * u);
+        b.c.rotate(turn * 0.45);
+        b.c.beginPath();
+        for (let j = 0; j < 10; j++) {
+          const radius = (j % 2 ? 4.6 : 11) * u;
+          b.c.lineTo(cos(j * PI / 5) * radius, sin(j * PI / 5) * radius);
+        }
+        b.c.closePath();
+        b.c.fillStyle = yellow;
+        b.c.strokeStyle = ink;
+        b.c.lineWidth = 2.5 * u;
+        b.c.fill();
+        b.c.stroke();
+        b.c.restore();
+      }
+    }
+    return;
+  }
   stamp("pirate", fort - 99 * u, ledge, 0.91 * u, back * 0.13 + 0.021 * sin(t * 2.71), true);
   stamp(back > 0.3 ? "kick" : "gun", enemy + back * 7 * u, ledge - 3 * back * u, 0.7 * u, back * 0.08, true);
 }

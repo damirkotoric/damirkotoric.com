@@ -1,29 +1,11 @@
 import { actors, bay, brush, ink, land, layout, paper, sky, yellow } from "./sicilia";
 import type { Brush, Layout, Point } from "./sicilia";
+import { aim, contact, muzzle, position, sling, type Contact, type Shot, type Side } from "./ballistics";
 
 const { PI, sin, cos, min, max } = Math;
 const clamp = (value: number, low: number, high: number) => max(low, min(high, value));
-type Side = "left" | "right";
-type Shot = {
-  from: Side;
-  start: number;
-  duration: number;
-  target: Point;
-  height: number;
-  volley?: number;
-};
 type Result = "water" | "stone" | "sand" | "air";
 type Impact = { kind: Result; start: number; at: Point };
-
-// Store the destination in page coordinates, so a rotation or resize never
-// leaves a live shell attached to an old cannon position.
-function position(g: Layout, shot: Shot, part: number): Point {
-  const gun = g[shot.from];
-  return {
-    x: gun.x + (shot.target.x * g.w - gun.x) * part,
-    y: gun.y + (shot.target.y * g.h - gun.y) * part - 4 * shot.height * g.h * part * (1 - part),
-  };
-}
 
 function projectile(b: Brush, g: Layout, shot: Shot, part: number, night: boolean) {
   const { dot, line } = b;
@@ -138,18 +120,6 @@ function target(g: Layout, turn: number): Point {
   return choices[turn % choices.length];
 }
 
-function aim(g: Layout, from: Side, at: Point, now: number): Shot {
-  const d = Math.abs(g[from].x / g.w - at.x);
-  const level = (g[from].y / g.h + at.y) / 2;
-  const rise = max(0.02, level - (g.upright ? 0.598 : 0.634));
-  return {
-    from, start: now, target: at,
-    duration: clamp(0.83 + d * 1.45, 0.94, 2.3),
-    height: min(rise, (g.upright ? 0.25 : 0.22) * d + 0.022),
-  };
-}
-
-
 export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
   const button = canvas.parentElement!;
   const image = new Image();
@@ -160,53 +130,66 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
   let frame = 0, last = 0, now = 0, turn = 0, next = 0;
   let tilt = 0, parallax = 0;
   let lastLeft = -10, lastRight = -10, mockUntil = -1, duckUntil = -1;
-  let damaged = 0, repair = 0, quake = -2;
+  let damaged = 0, repair = 0, quake = -2, knocked = -10;
+  let launch: Shot | null = null, anchor: Point | null = null;
+  const down = () => now - knocked < 6.5;
+  let sink = 0;
   let crosshair: Point | null = null;
   let aiming: number | null = null;
   let invited = false;
   const shots: Shot[] = [], impacts: Impact[] = [];
 
-  function fire(from: Side, at: Point, volley?: number) {
-    const s = aim(g, from, at, now);
-    s.volley = volley;
+  function fire(from: Side, at: Point, volley?: number, pulled?: Shot | null) {
+    const s = pulled ?? aim(g, from, at, now, volley);
     if (volley === 0) {
       s.start -= (print ? 0.76 : 0.445) * s.duration;
       if (print) s.height = 0.225;
     }
-    if (from === "left") lastLeft = s.start;
-    else lastRight = s.start;
+    if (from === "left") {
+      lastLeft = s.start;
+      launch = s;
+    } else lastRight = s.start;
     shots.push(s);
     if (shots.length > 18) shots.shift();
   }
 
-  function landShot(s: Shot) {
-    const { x, y } = s.target;
+  function landShot(s: Shot, at: Point, hit?: Contact) {
+    const { x, y } = at;
     if (x < 0 || x > 1 || y < 0 || y > 1) {
       if (s.from === "left") mockUntil = now + 1.54;
       return;
     }
     const { w, h, u, fort, ledge, beach, l, r } = g;
     const dx = x * w - fort, dy = y * h - ledge;
-    const tower = Math.abs(dx) <= 79 * u && dy >= -237 * u && dy <= 3 * u;
-    const water = x * w > l && x * w < r && y * h >= beach - 48 * u;
-    if (tower) {
+    const fortHit = s.volley !== undefined && Math.abs(dx) <= 79 * u && dy >= -237 * u && dy <= 3 * u;
+    const enemy = hit === "battery" || hit === "flag" || hit === "wall";
+    const water = hit === "water" || (x * w > l && x * w < r && y * h >= beach - 48 * u);
+    if (enemy || fortHit) {
       quake = now;
-      damaged = min(2, damaged + 1);
+      damaged = min(6, damaged + 1);
       repair = now + 10;
       mockUntil = -1;
+      if (enemy) {
+        knocked = now;
+        // The battery stays silent until both the gun and its crew recover.
+        if (turn % 2) next = max(next, now + 7.4);
+      }
     } else if (s.from === "left" && x < 0.74 && y > 0.58) {
       mockUntil = now + 1.55;
     }
     if (x * w < g.gun + 115 * u && y * h > g.foot - 238 * u) duckUntil = now + 0.48;
-    impacts.push({ at: s.target, start: now,
-      kind: tower ? "stone" : water ? "water" : y > 0.76 ? "sand" : "air" });
+    impacts.push({ at, start: now,
+      kind: enemy || fortHit ? "stone" : water ? "water" : hit === "sand" || y > 0.76 ? "sand" : "air" });
     if (impacts.length > 9) impacts.shift();
   }
 
   function play(dt: number) {
+    const before = now;
     now += dt;
+    const depth = max(0, damaged - 2) * 35;
+    sink += clamp(depth - sink, -dt * 160, dt * 160);
     parallax += (tilt - parallax) * (1 - Math.exp(-dt * 3));
-    if (now >= next && aiming === null) {
+    if (now >= next && aiming === null && !(turn % 2 && down())) {
       fire(turn % 2 ? "right" : "left", target(g, turn), turn);
       next = now + 4.95 + 0.58 * sin(turn * 8);
       turn++;
@@ -216,7 +199,13 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
       repair = now + 0.22;
     }
     for (let i = shots.length - 1; i >= 0; i--) {
-      if (now - shots[i].start >= shots[i].duration) landShot(shots.splice(i, 1)[0]);
+      const s = shots[i];
+      const part = (now - s.start) / s.duration;
+      const strike = contact(g, s, sink, down(), max(0, (before - s.start) / s.duration), min(1, part));
+      if (strike || part >= 1) {
+        shots.splice(i, 1);
+        landShot(s, strike?.at ?? s.target, strike?.hit);
+      }
     }
     while (impacts.length && now - impacts[0].start > 1.25) impacts.shift();
   }
@@ -231,11 +220,14 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
     const alarm = !print && shots.some(s => s.from === "left" && s.target.x > 0.79 && now - s.start > s.duration * 0.53);
     const duck = now < duckUntil || shots.some(s => s.from === "right" && now - s.start > s.duration * 0.64);
     const shake = (now - quake) * 24;
+    const pulled = anchor && crosshair ? sling(g, anchor, crosshair, now) : null;
+    const guide = crosshair ? pulled ?? aim(g, "left", crosshair, now) : null;
     actors(b, g, {
+      angle: guide?.angle ?? launch?.angle, toppled: down() ? now - knocked : -1, sunk: sink,
       time: now, kick: now - lastLeft, counter: now - lastRight, alarm, duck,
       taunt: now < mockUntil, damage: damaged, shake: 8 * Math.exp(-shake * 0.36) * sin(shake),
     });
-    smoke(b, g.left, 1, now - lastLeft, u);
+    smoke(b, launch ? muzzle(g, launch) : g.left, 1, now - lastLeft, u);
     smoke(b, g.right, -1, now - lastRight, u * 0.7);
     for (const s of shots) projectile(b, g, s, (now - s.start) / s.duration, night);
     for (const mark of impacts) impact(b, g, mark, now - mark.start);
@@ -249,15 +241,24 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
     } else if (!print && !still && now < mockUntil && turn % 4 === 3) {
       b.stamp("oops", g.captain + 166 * u, g.foot - 278 * u, max(0.57, u), -0.028);
     }
-    if (crosshair && !still) {
-      const guide = aim(g, "left", crosshair, now);
+    if (crosshair && guide && !still) {
       const color = night ? paper : ink;
       // Keep the bay and the lettering clear. Only sight along the muzzle.
       for (let f = 0.024; f < 0.23; f += 0.024) {
         const v = position(g, guide, f);
         b.dot(color, v.x, v.y, max(1.5, 2.3 * u));
       }
-      const x = crosshair.x * w, y = crosshair.y * h;
+      if (pulled && anchor) {
+        const x = crosshair.x * w, y = crosshair.y * h;
+        const a = anchor.x * w, b0 = anchor.y * h;
+        b.line(ink, 6, x, y, a, b0);
+        b.line(yellow, 2.5, x, y, a, b0);
+        b.dot(ink, a, b0, 5);
+        b.dot(ink, x, y, 10);
+        b.dot(yellow, x, y, 6.5);
+      }
+      const mark = pulled ? contact(g, pulled, sink, down())?.at ?? pulled.target : crosshair;
+      const x = mark.x * w, y = mark.y * h;
       for (const [stroke, width] of [[ink, 7], [yellow, 3]] as const) {
         c.beginPath();
         c.arc(x, y, 13, 0, PI * 2);
@@ -282,8 +283,10 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
     // Automatic rounds track their physical target as the layout changes.
     // A tap stays at the fraction of the page the visitor chose.
     for (const shot of shots) {
-      if (shot.volley !== undefined) shot.target = target(g, shot.volley);
-      shot.height = print ? 0.225 : aim(g, shot.from, shot.target, now).height;
+      if (shot.volley !== undefined) {
+        shot.target = target(g, shot.volley);
+        shot.height = print ? 0.225 : aim(g, shot.from, shot.target, now).height;
+      }
     }
     if (ready) {
       if (turn === 0) play(0);
@@ -316,7 +319,7 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
     return { x: (e.clientX - bounds.left) / bounds.width, y: (e.clientY - bounds.top) / bounds.height };
   }
   function fireHere(at: Point) {
-    fire("left", at);
+    fire("left", at, undefined, anchor && sling(g, anchor, at, now));
     invited = true;
     next = max(next, now + 3.46);
     crosshair = null;
@@ -327,14 +330,14 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
     button.setPointerCapture(e.pointerId);
     button.focus({ preventScroll: true });
     aiming = e.pointerId;
-    crosshair = point(e);
+    anchor = crosshair = point(e);
     render();
   }
   function release(e: PointerEvent) {
     if (e.pointerId !== aiming) return;
     const at = point(e);
-    forget();
     if (!still && at.x >= 0 && at.x <= 1 && at.y >= 0 && at.y <= 1) fireHere(at);
+    forget();
   }
   function cancel(e: PointerEvent) {
     if (e.pointerId === aiming) forget();
@@ -362,7 +365,7 @@ export function createDuel(canvas: HTMLCanvasElement, print: boolean) {
   }
   function forget() {
     const id = aiming;
-    aiming = crosshair = null;
+    aiming = anchor = crosshair = null;
     if (id !== null && button.hasPointerCapture(id)) button.releasePointerCapture(id);
   }
 
