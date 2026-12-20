@@ -45,3 +45,20 @@ export function Artwork({
     />
   );
 }
+
+/** Reverse the ink on dark paper while keeping the highlighter yellow. */
+export function InkFilter() {
+  return (
+    <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
+      <defs>
+        <filter id="dk-ink-on-dark" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="
+             .10 0 -1.10 0 1
+            -.05 0  -.95 0 1
+            -.80 0  -.20 0 1
+               0 0     0 1 0" />
+        </filter>
+      </defs>
+    </svg>
+  );
+}

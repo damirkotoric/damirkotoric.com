@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Plus } from "lucide-react";
-import { Artwork } from "@/components/practice/artwork";
+import { Artwork, InkFilter } from "@/components/practice/artwork";
 import { WorkflowFilm } from "./workflow-film";
 import { EstimateButton, LegacyIndustryLink } from "./time-estimate";
 import { BUILD_PRICE } from "@/data/offer";
@@ -54,18 +54,7 @@ export function WorkflowExamples({ children }: { children?: ReactNode }) {
   return (
     <section className="dk-workflows dk-wrap" id="example" aria-labelledby="workflow-heading">
       <LegacyIndustryLink />
-      {/* Reverse the ink on dark paper while keeping the highlighter yellow. */}
-      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
-        <defs>
-          <filter id="dk-ink-on-dark" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="
-               .10 0 -1.10 0 1
-              -.05 0  -.95 0 1
-              -.80 0  -.20 0 1
-                 0 0     0 1 0" />
-          </filter>
-        </defs>
-      </svg>
+      <InkFilter />
       <div className="dk-industry-heading">
         <h2 id="workflow-heading">Where does work pile up?</h2>
         <p>Try these 12 examples with your own numbers. See how much work disappears, who you still need and when the time saved could cover the {BUILD_PRICE} build.</p>

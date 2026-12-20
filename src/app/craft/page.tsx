@@ -5,6 +5,7 @@ import { FeaturedFilm } from "@/components/practice/featured-film";
 import Image from "next/image";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { InkFilter } from "@/components/practice/artwork";
 import { Frame } from "@/components/practice/frame";
 import { LighthouseScores } from "@/components/practice/craft-link";
 import { DecisionStrip, DecisionTitle } from "@/components/practice/decisions";
@@ -80,6 +81,7 @@ export default function Craft() {
         </header>
 
         <section className="craft-beacon" id="lighthouse" aria-labelledby="audit">
+          <InkFilter />
           <picture>
             <source media="(max-width: 600px)" srcSet="/images/studio/lighthouse-640.webp" />
             <Image
