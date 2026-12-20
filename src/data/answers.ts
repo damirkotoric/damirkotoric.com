@@ -7,6 +7,7 @@ export type Reply = {
   text: string;
   choices?: string[];
   estimateQuestion?: string;
+  handoff?: boolean;
 };
 export type Topic = Reply & { id: string; examples: string[] };
 
@@ -76,19 +77,19 @@ export const topics: Topic[] = [
   {
     id: "fit",
     examples: ["where do I start with automation", "what should we automate first", "what is worth automating", "why hire a designer for automation", "what makes a good candidate for automation"],
-    text: "I’d start with a report everyone writes and nobody reads. Drop it. If the boss needs one number from it, put that number where they already work.\n\nWhat does your team keep doing out of habit?",
+    text: "Start with a report everyone writes and nobody reads. Drop it. If the boss needs one number from it, put that number where they already work.\n\nWhat does your team keep doing out of habit?",
     choices: ["Can you automate an entire job?", "Estimate my savings", "What would you leave to a human?"],
   },
   {
     id: "staffing",
     examples: ["can you automate an entire job", "replace a team", "eliminate a role", "reduce headcount", "automate a whole department", "fewer staff", "end to end automation"],
-    text: "Imagine 10 clerks retyping 360 delivery notes a day. Connecting dispatch to billing can eliminate that role. If 95% match automatically, one coordinator has 18 to check. At 20 minutes each, that’s six hours.\n\nI’d test the busiest day first. If 10% need checking, that’s 12 hours and you’d need two people. What usually holds up a job on your team?",
+    text: "Imagine 10 clerks retyping 360 delivery notes a day. Connecting dispatch to billing can eliminate that role. If 95% match automatically, one coordinator has 18 to check. At 20 minutes each, that’s six hours.\n\nTest the busiest day first. If 10% need checking, that’s 12 hours and you’d need two people. What usually holds up a job on your team?",
     choices: ["Freight billing", "Estimate my savings", "How does that help our bottom line?"],
   },
   {
     id: "judgement",
     examples: ["what would you leave to a human", "what should we avoid automating", "what if AI gets it wrong", "human approval review", "how reliable is it", "can I trust AI"],
-    text: "Let the software read the invoice. Let a person release the money. I’d start with past examples, track the mistakes and keep the source beside every suggestion so someone can check it in seconds.",
+    text: "Let the software read the invoice. Let a person release the money. Damir can start with past examples, track the mistakes and keep the source beside every suggestion so someone can check it in seconds.",
   },
   {
     id: "value",
@@ -123,7 +124,7 @@ export const topics: Topic[] = [
   {
     id: "available",
     examples: ["available availability schedule", "taking new clients", "when can you start", "book a call meeting", "start date book time", "free next month"],
-    text: "His site says “" + AVAILABILITY.label + "”. I know the rates. The calendar, alas, is still his. Tell Damir when you’d like to start and he’ll confirm.",
+    text: "Damir is " + AVAILABILITY.label.toLowerCase() + ". When would you like to start?",
   },
   {
     id: "remote",
@@ -171,7 +172,7 @@ export const topics: Topic[] = [
   {
     id: "product",
     examples: ["product redesign", "improve existing app", "ux audit", "design system", "website redesign", "fix onboarding conversion", "redesign dashboard"],
-    text: "I’d follow the money. Where do customers hesitate, give up or ask for help? Damir can redesign that step and measure whether more people finish it.",
+    text: "Where do customers hesitate, give up or ask for help? Damir can redesign that step and measure whether more people finish it.",
   },
   {
     id: "mvp",
@@ -203,19 +204,19 @@ export const topics: Topic[] = [
   {
     id: "leads",
     examples: ["lead generation", "lead qualification", "sales enquiries", "leads follow up", "sales team"],
-    text: "I’d start with the leads you’ve already paid for. Match each enquiry to your CRM, flag duplicates and draft the first reply for approval. Five minutes saved on 300 enquiries a month gives your team 25 hours back. For traffic or ad buying, ask Damir what’s in scope.",
+    text: "Start with the leads you’ve already paid for. Match each enquiry to your CRM, flag duplicates and draft the first reply for approval. Five minutes saved on 300 enquiries a month gives your team 25 hours back. For traffic or ad buying, ask Damir what’s in scope.",
     choices: ["Estimate my savings", "How would we start?"],
   },
   {
     id: "payroll",
     examples: ["payroll", "timesheets", "wages", "expenses expense reports"],
-    text: "I’d look at the checks before payroll. Flag missing hours and duplicate entries, then let a person approve the numbers. Even five minutes saved across 600 timesheets a month would give you 50 hours back.",
+    text: "Start with the checks before payroll. Flag missing hours and duplicate entries, then let a person approve the numbers. Even five minutes saved across 600 timesheets a month would give you 50 hours back.",
     choices: ["Estimate my savings", "How would we start?"],
   },
   {
     id: "automation",
     examples: ["automate a workflow", "automation services", "repetitive admin tasks", "cut manual work", "data entry", "spreadsheets emails crm follow ups", "save time paperwork", "process automation"],
-    text: "My favourite candidate is the task everybody hates and somebody does 40 times a day. Damir can try it with sample data, then measure how much work is left. What’s yours?",
+    text: "Which task takes up most of your team’s time? Think of the last time someone had to copy details between two tools or chase a missing document.",
     choices: ["Check invoices", "Handle referrals", "Estimate my savings"],
   },
   {
@@ -227,7 +228,8 @@ export const topics: Topic[] = [
   {
     id: "contact",
     examples: ["contact damir", "talk to human", "ask him directly", "send an email", "email address", "speak to damir", "get in touch", "how do I hire him"],
-    text: "You can reach the man himself at " + EMAIL + ". Or choose “Ask Damir” here, check the wording and send it. I keep the rest of our conversation to myself.",
+    text: "You can send Damir an editable summary here or email him at " + EMAIL + ". Only the message you approve goes to him.",
+    handoff: true,
   },
   {
     id: "secretary",

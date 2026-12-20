@@ -163,6 +163,8 @@ body:has(.dk-ask-dialog[open]) { overflow: hidden; }
   box-shadow: 0 2px 9px #0001;
 }
 .dk-question-form, .dk-chat { display: grid; gap: 17px; }
+.dk-question-form textarea { field-sizing: content; min-height: 6em; max-height: min(48svh, 24em); }
+.dk-chat .dk-talk { margin-top: 20px; min-height: 48px; }
 .dk-question-form label:not([hidden]) {
   display: grid;
   gap: 8px;

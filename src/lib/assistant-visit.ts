@@ -98,7 +98,7 @@ export function welcome(page: Page, interest?: ServiceKey, hasFigures = false): 
 }
 
 export function followUps(page: Page, last: Reply | undefined, state: Conversation, moved: boolean) {
-  if (!last) return;
+  if (!last || last.handoff) return;
   if (state.support?.asking || (state.estimate && !state.estimate.rate)) return last.choices;
   const hint = page.example ? showExample : page.service ? starters[page.service] :
     page.path === "/contact" ? "Is he available?" : undefined;
@@ -134,8 +134,10 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
     text: "Here’s how Damir would start.\n\n“" + services[service].steps[0][1] + "”", choices: [launch, pricing],
   };
   if (/^(?:what (?:do you remember|are we talking about|have (?:i|we) (?:looked at|discussed|talked about)|did we (?:talk about|discuss)|was i looking at)|where were we|recap|summari[sz]e (?:our|the) (?:chat|conversation))[?.!]*$/i.test(text)) {
-    const item = workflows.find(w => w.id === state.workflow);
+    const item = workflows.find(w => w.id === state.workflow) ?? state.task;
     const lines = [];
+    if (state.business) lines.push("You work in " + state.business + ".");
+    if (state.timing) lines.push(state.timing === "flexible" ? "Your timing is flexible." : "You’d like to start " + state.timing + ".");
     if (item) lines.push("We were looking at " + item.task.toLowerCase() + ".");
     const e = state.estimate;
     if (e?.volume && e.minutes && e.rate && e.minutes > 0) {
@@ -149,7 +151,7 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
   }
   if (/old software|legacy|outdated|ancient (?:software|system)|dinosaur|no api|old (?:tools?|system|erp)|replace (?:our|the) (?:system|software)|doesn.t have an api/i.test(text)) {
     return {
-      text: "If the old system still does its job, keep it. I’d look for an export, an import or a supported connection first. Damir can test one real handoff with sample data before you commit.\n\nWhich two tools make someone type the same thing twice?",
+      text: "If the old system still does its job, keep it. Look for an export, an import or a supported connection first. Damir can test one real handoff with sample data before you commit.\n\nWhich two tools make someone type the same thing twice?",
       choices: ["We copy data from email to Excel", "We use a CRM", impact],
     };
   }
@@ -167,7 +169,7 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
   }
   if (text === "What about my project?" || /^(?:what (?:do you think i.m interested in|(?:might|would|could) (?:interest me|you recommend)|do you (?:suggest|recommend))|based on (?:what|my|the pages).*(?:recommend|suggest)|what (?:should|would) (?:i|we) (?:look at|explore) next)[?.!]*$/i.test(text)) {
     const pick = interest ?? service;
-    return { text: pick ? "I’d explore " + services[pick].name + ". " + openers[pick] : "Are you building something new or trying to fix a bottleneck in something you already have?", choices: pick ? [starters[pick], pricing] : [starters.mvp, starters.automation] };
+    return { text: pick ? "A good starting point is " + services[pick].name + ". " + openers[pick] : "Are you building something new or trying to fix a bottleneck in something you already have?", choices: pick ? [starters[pick], pricing] : [starters.mvp, starters.automation] };
   }
   if (/^what (?:happens|would (?:you|he|damir) do) in week (?:one|1)/i.test(text) && service && service !== "automation") {
     return { text: "For " + services[service].name + ", here’s Damir’s plan.\n\n“" + services[service].steps[0][1] + "”\n\nYou get a build to try and a written update.", choices: [pricing, "How does the trial work?"] };

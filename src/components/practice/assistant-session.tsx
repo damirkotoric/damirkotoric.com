@@ -51,6 +51,8 @@ function useSession() {
   const [partial, setPartial] = useState("");
   const [open, setOpen] = useState(false);
   const [human, setHuman] = useState(false);
+  const [summary, setSummary] = useState("");
+  const [edited, setEdited] = useState<{ basis: string; value: string }>();
   const origin = useRef<HTMLElement | null>(null);
   const lock = useRef(false);
   const frame = useRef(0);
@@ -85,13 +87,13 @@ function useSession() {
     setMoved(false);
     if (raw === draft) setDraft("");
     let reply: Reply;
-    const useLatest = /(?:my|our) (?:numbers|estimate|figures)|calculator|pay ?back|break ?even|worth (?:it|the fee)|half as much|estimate my savings|add maintenance|where were we|recap|what do you remember|bottom line/i.test(visitor);
+    const useLatest = /(?:my|our) (?:numbers|estimate|figures)|calculator|pay ?back|break ?even|worth (?:it|the fee)|half as much|add maintenance|where were we|recap|what do you remember|bottom line/i.test(visitor);
     const snapshot = supplied ?? (useLatest ? figures : undefined);
     const selected = snapshot ? "automation" : visitorService(visitor) ?? service;
     let next = state;
 
     try {
-      const { loadIndex, answer, withFigures } = await import("@/lib/assistant");
+      const { loadIndex, answer, withFigures, enquiryDraft } = await import("@/lib/assistant");
       const base = snapshot ? withFigures(state, snapshot) : state;
       const context = { ...base, automation: selected ? selected === "automation" : base.automation };
       const local = contextualReply(visitor, context, page, suggested ?? selected, thread.visited);
@@ -101,8 +103,9 @@ function useSession() {
       } else {
         const result = answer(visitor, context, await loadIndex(), selected === "automation");
         next = result.state;
-        reply = { text: result.text, choices: result.choices, estimateQuestion: result.estimateQuestion };
+        reply = { text: result.text, choices: result.choices, handoff: result.handoff };
       }
+      setSummary(enquiryDraft(next, visitor, summary));
     } catch {
       reply = { text: "I couldn’t open the assistant. You can still ask Damir a question here." };
     }
@@ -166,8 +169,13 @@ function useSession() {
   }
 
   const entry: Entry = { open, started, dismissed: !!thread.dismissed, launch, close, dismiss, remember, select };
+  const question = edited?.basis === summary ? edited.value : summary;
+  function setQuestion(value: string) {
+    setEdited({ basis: summary, value });
+  }
   return {
     entry, turns, draft, setDraft, pending, response, partial, ask, last, greeting, options, human, setHuman,
+    question, setQuestion, summary, edited,
     automation: service ? service === "automation" : !!state.automation, path,
   };
 }

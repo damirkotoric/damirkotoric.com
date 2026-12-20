@@ -64,7 +64,7 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
         Your question
         <textarea
           name="question"
-          rows={3}
+          rows={initial.length > 140 ? 8 : 3}
           required
           maxLength={1800}
           value={initial}
@@ -91,7 +91,7 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
   );
 }
 
-function Chat({ inline = false }: { inline?: boolean }) {
+function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () => void }) {
   const { draft, setDraft, turns, pending, response, partial, ask, greeting, options, last } = useConversation();
   const busy = !!pending;
   const log = useRef<HTMLDivElement>(null);
@@ -149,7 +149,11 @@ function Chat({ inline = false }: { inline?: boolean }) {
             </div>
           )}
         </div>
-        {!!prompts?.length && (
+        {!busy && last?.answer.handoff ? (
+          <button type="button" className="dk-button dk-talk" onClick={onHandoff}>
+            <Mail size={18} aria-hidden="true" /> Talk to Damir
+          </button>
+        ) : !!prompts?.length && (
           <div className="dk-suggestions">
             {prompts.map((prompt) => <button type="button" key={prompt} onClick={() => submit(prompt)} disabled={busy}>{prompt}</button>)}
           </div>
@@ -181,12 +185,13 @@ function Chat({ inline = false }: { inline?: boolean }) {
 }
 
 function useHandoff() {
-  const { last, draft, pending } = useConversation();
-  const [question, setQuestion] = useState("");
+  const { draft, question, setQuestion, summary, edited } = useConversation();
   return {
     question, setQuestion,
     prepare() {
-      if (!question) setQuestion(draft || pending || last?.answer.estimateQuestion || last?.visitor || "");
+      if (edited?.basis === summary) return;
+      const note = draft.trim();
+      if (note && !summary.includes(note)) setQuestion([summary, note].filter(Boolean).join("\n\n").slice(0, 1800));
     },
   };
 }
@@ -195,10 +200,11 @@ function InlineQuestions() {
   const { entry } = useConversation();
   const [chat, setChat] = useState(false);
   const { question, setQuestion, prepare } = useHandoff();
+  function talk() { prepare(); setChat(false); }
   return (
     <div className="dk-ask">
       <div className="dk-ask-options" role="group" aria-label="Who should answer?">
-        <button type="button" aria-pressed={!chat} onClick={() => { prepare(); setChat(false); }}>
+        <button type="button" aria-pressed={!chat} onClick={talk}>
           <Mail size={17} aria-hidden="true" /> Ask Damir
         </button>
         <button type="button" aria-pressed={chat} onClick={() => {
@@ -211,7 +217,7 @@ function InlineQuestions() {
       <div hidden={chat && !entry.open}>
         <QuestionForm topic="automation" initial={question} onEdit={setQuestion} />
       </div>
-      {chat && !entry.open && <Chat inline />}
+      {chat && !entry.open && <Chat inline onHandoff={talk} />}
     </div>
   );
 }
@@ -223,6 +229,7 @@ function Drawer({ open }: { open: boolean }) {
   const closeButton = useRef<HTMLButtonElement>(null);
   const { close } = entry;
   const topic = automation ? "automation" : path === "/contact" ? "contact" : "home";
+  function talk() { prepare(); setHuman(true); }
 
   useLayoutEffect(() => {
     const panel = dialog.current;
@@ -274,8 +281,8 @@ function Drawer({ open }: { open: boolean }) {
       <div className="dk-drawer-top">
         <h2 id="dk-drawer-title">{human ? <Mail size={20} aria-hidden="true" /> : <Orb />}{human ? "Ask Damir" : "Damir’s AI"}</h2>
         <button type="button" className="dk-drawer-mode" onClick={() => {
-          if (!human) prepare();
-          setHuman(!human);
+          if (human) setHuman(false);
+          else talk();
         }}>{human ? "Back to AI" : "Ask Damir"}</button>
         <button type="button" ref={closeButton} className="dk-drawer-close" aria-label="Close assistant" onClick={() => close()}>
           <X size={20} aria-hidden="true" />
@@ -284,7 +291,7 @@ function Drawer({ open }: { open: boolean }) {
       <div hidden={!human} className="dk-ask dk-personal">
         <QuestionForm topic={topic} initial={question} onEdit={setQuestion} />
       </div>
-      {open && !human && <Chat key="panel" />}
+      {open && !human && <Chat key="panel" onHandoff={talk} />}
       {!!pending && human && <span className="sr-only">AI reply in progress</span>}
     </dialog>
   );

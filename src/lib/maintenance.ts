@@ -87,7 +87,7 @@ export function adviseOnSupport(text: string, previous: Support = {}, introduced
   const owned = support.owner === "team";
   if (!support.impact) {
     const lead = support.loss
-      ? "At " + dollars.format(support.loss) + " a day, I’d check how much of that loss you could prevent. Would orders be lost or just delayed?"
+      ? "At " + dollars.format(support.loss) + " a day, check how much of that loss you could prevent. Would orders be lost or just delayed?"
       : uncertain ? "Would work pile up, or could someone take over by hand until it’s fixed?"
       : (owned ? "Good. Your team gets a walkthrough and a written guide. " : "") + "What happens if it’s down for a day?";
     return { support: { ...support, asking: "impact" }, text: intro + lead, choices: risk };
@@ -95,15 +95,15 @@ export function adviseOnSupport(text: string, previous: Support = {}, introduced
   let verdict: string;
   if (support.impact === "low") {
     verdict = owned
-      ? "I’d take the handover. Your team can handle fixes and a day offline is manageable. Have them practise the fallback with Damir before launch."
+      ? "You could take the handover. Your team can handle fixes and a day offline is manageable. Have them practise the fallback with Damir before launch."
       : "You can work around a delay. Someone still has to fix the problem. Maintenance gives that job to Damir. Could anyone on your team take it on?";
     if (!owned && previous.asking === "owner" && previous.impact === "low") {
-      verdict = "I’d compare the monthly price with the cost of training someone internally and giving them time to handle fixes. Which is harder for you to spare, the budget or the time?";
+      verdict = "Compare the monthly price with the cost of training someone internally and giving them time to handle fixes. Which is harder for you to spare, the budget or the time?";
     } else if (!owned) return { support: { ...support, asking: "owner" }, text: intro + verdict, choices: who };
   } else if (owned) {
     verdict = "You’ve got someone to take the first call. Try a failure drill before launch. If the team can spot the fault but needs Damir to repair it, that’s a good reason to add maintenance.";
   } else {
-    verdict = "I’d put maintenance on the shortlist. You’ve got work at risk and nobody watching for failures. Damir can monitor it and handle fixes. He replies within one working day, so agree on a fallback for anything that can’t wait.";
+    verdict = "That puts maintenance on the shortlist. You’ve got work at risk and nobody watching for failures. Damir can monitor it and handle fixes. He replies within one working day, so agree on a fallback for anything that can’t wait.";
   }
   return { support: { ...support, asking: undefined }, text: intro + verdict, choices: next };
 }
