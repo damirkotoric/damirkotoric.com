@@ -7,6 +7,7 @@ import { isPreview } from "./preview";
 import { services, serviceKeys, type ServiceKey } from "@/data/services";
 import { dollars, formatHours, monthlySaving, number, workflows } from "@/data/workflows";
 import type { Conversation } from "./assistant";
+import { productService } from "./assistant-project";
 
 export const reviewFigures = "Is this worth it for us?";
 export const askSupport = "Do we need maintenance?";
@@ -156,7 +157,7 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
     }
     if (state.support?.owner) lines.push(state.support.owner === "team" ? "Your team can look after the workflow." : "Nobody owns the fixes yet.");
     if (state.support?.impact) lines.push(state.support.impact === "high" ? "A day offline would put work at risk." : "You can work around a day offline.");
-    const subjects = topics.map(t => discussed[t]).filter(Boolean);
+    const subjects = [...new Set([...(state.service ? [state.service] : []), ...topics])].map(t => discussed[t]).filter(Boolean);
     if (subjects.length) lines.push("We talked about " + new Intl.ListFormat("en").format(subjects) + ".");
     if (!lines.length && service) lines.push("We can pick up with " + services[service].name + ". " + openers[service]);
     const choices = [];
@@ -194,9 +195,7 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
 }
 
 export function visitorService(text: string): ServiceKey | undefined {
+  const product = productService(text);
+  if (product) return product;
   if (/\b(automation|automate|invoices?|freight|dispatch|change orders?|workflows?|maintenance|legacy|old software)\b/i.test(text)) return "automation";
-  if (/\b(mvp|new product|launch an app)\b/i.test(text)) return "mvp";
-  if (/\b(redesign|existing app|product retainer)\b/i.test(text)) return "product";
-  if (/\b(ai integration|ai features?|chatbots?)\b/i.test(text)) return "ai";
-  if (/\b(data visuali[sz]ation|dashboards?)\b/i.test(text)) return "data";
 }

@@ -2,6 +2,7 @@ import { BUILD_PRICE, DAYS, MAINTENANCE_PRICE, MINIMUM, PRICE } from "@/data/off
 import { dollars, formatHours, monthlySaving, number } from "@/data/workflows";
 import type { Conversation } from "./assistant";
 import { currentTask, projectNames, propertyBusiness, restricted } from "./assistant-enquiry";
+import { approvalQuestions, newProject } from "./assistant-project";
 
 // An untouched prefill should never become a stale draft. Keep a visitor's
 // own words when an answer adds context or changes an earlier estimate.
@@ -77,7 +78,7 @@ function withDetail(previous: string[], detail: string) {
 
 function projectDetail(sentence: string, subject: string | undefined, state: Conversation) {
   if (sentence.includes("?") || sentence.length < 7 || sentence.length > 280) return false;
-  if (!firstPerson.test(sentence) && !/^(?:the |a |an )?(?:project|goal|product|app|budget|team|deadline|target|based in|looking for)\b/i.test(sentence)) return false;
+  if (!firstPerson.test(sentence) && !/^(?:the |a |an )?(?:project|goal|product|app|budget|team|deadline|target|customers|users|clients|based in|looking for)\b/i.test(sentence)) return false;
   if (/^(?:i.m|we.re) (?:sold|in[.!]?$)|^i have a question\b|^(?:i|we) (?:don.t know|am not sure|are not sure)\b/i.test(sentence)) return false;
   if (/\b(?:asap|start|call|hire|book a meeting|talk to damir|not ready)\b/i.test(sentence)) return false;
   if (state.business && propertyBusiness.test(sentence) && subject === "automation" && !/\bin |based|\d/i.test(sentence)) return false;
@@ -87,7 +88,8 @@ function projectDetail(sentence: string, subject: string | undefined, state: Con
 
 export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: string, before: Conversation,
   state: Conversation, contextual?: { subject?: string }): EnquirySummary {
-  const last = previous ?? { topics: [], questions: [], details: [], message: "" };
+  const empty = { topics: [], questions: [], details: [], message: "" };
+  const last = previous ?? empty;
   // Greetings, unknowns and page-specific answers can leave state.topic
   // pointing at the previous turn. Only record the topic of the actual reply.
   let subject = contextual ? contextual.subject : state === before ? undefined : state.topic;
@@ -95,13 +97,20 @@ export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: 
   // An approximate match with a case study isn't evidence the visitor
   // asked about that client. Keep the visitor's actual question instead.
   if (subject && examples[subject] && !/booking|envato|broker ?engine|do ?not ?stay|beamy|stylespin|example|case stud/i.test(visitor)) subject = undefined;
-  const topics = new Set(last.topics);
-  let { details, questions } = last;
+  const prior = newProject.test(visitor) ? empty : last;
+  const topics = new Set(prior.topics);
+  let { details, questions } = prior;
   if (subject === "explore") {
     topics.delete("available");
     topics.delete("contact");
   } else if (subject === "price" || subject === "term") {
     topics.add(state.automation ? "build" : "retainer");
+    if (state.awaitingStart) topics.add("available");
+  } else if (subject === "buildOnly") {
+    topics.delete("maintenance");
+    topics.delete("inclusion");
+    topics.add("buildOnly");
+    topics.add("build");
   } else if (subject) {
     topics.add(subject);
   }
@@ -109,6 +118,29 @@ export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: 
   // contain the most important part of the brief. Omit small talk and keep
   // quantitative replies in the structured estimate, where they can change.
   const clean = visitor.trim().replace(/\s+/g, " ");
+  const platforms = subject === "platforms" && clean.match(/\b(?:iOS|Android|macOS|watchOS|tvOS|iPadOS|CarPlay)\b/gi);
+  if (platforms) {
+    questions = withDetail(questions, "Can you build for " + list.format([...new Set(platforms)]) + "?");
+    topics.delete("platforms");
+  }
+  if (subject && approvalQuestions[subject]) {
+    const question = interrogative.test(clean) && clean.length <= 180 ? asQuestion(clean) : approvalQuestions[subject];
+    questions = withDetail(questions, question);
+  }
+  if (subject === "hours" && clean.length <= 120) details = withDetail(details, "My preferred hours are " + clean.replace(/[.!]+$/, "") + ".");
+  if (subject === "orderFields") details = withDetail(details, "Repeat customers need to change " +
+    (/both/i.test(clean) ? "quantities and delivery dates." : /quantit/i.test(clean) ? "quantities." : "delivery dates."));
+  if (subject === "tool") questions = withDetail(questions, "Can you work with our existing reporting tools?");
+  if (subject === "designOnly") details = withDetail(details, "We need the design and can build it ourselves.");
+  if (subject === "implementation") details = withDetail(details, "We need help implementing the reports.");
+  if (subject === "payment" || subject === "delivery") details = withDetail(details, "Customers drop out at the " + subject + " step.");
+  if (subject === "monthlyBudget") {
+    topics.delete("budget");
+    topics.add("retainer");
+  }
+  if (subject === "timeline" && interrogative.test(clean) && clean.length < 180) questions = withDetail(questions, asQuestion(clean));
+  if (subject === "estimate" && state.half) topics.add("conservative");
+  if (subject === "estimate" && state.maintenance && !state.sample) topics.add("maintenance");
   for (const sentence of clean.split(/(?<=[.!?])\s+/)) {
     // The answer engine picks one reply, even when the visitor asked
     // several questions together.
@@ -116,9 +148,10 @@ export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: 
       if (/\b(?:remote(?:ly)?|time ?zones?)\b/i.test(sentence)) topics.add("remote");
       if (/\b(?:first week|week (?:one|1))\b/i.test(sentence)) topics.add("first");
     }
+    if (subject === "hours" || subject === "budget" || subject === "monthlyBudget") continue;
     if (projectDetail(sentence, subject, state)) {
       details = withDetail(details, sentence.replace(/^[a-z]/, c => c.toUpperCase()).replace(/[.!]*$/, "."));
-    } else if ((!subject || subject === "platforms" || (projectNames[subject] && sentence.split(" ").length >= 8))
+    } else if ((!subject || (subject === "platforms" && !platforms) || ((projectNames[subject] || subject === "checkout") && sentence.split(" ").length >= 8))
         && sentence.length <= 240 && interrogative.test(sentence) &&
         !/^(?:can i ask|can we talk|are you there|how are you|what.s up)\b/i.test(sentence)) {
       questions = withDetail(questions, asQuestion(sentence));
@@ -127,7 +160,8 @@ export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: 
   }
   // A concrete description takes precedence over a generic service label.
   // A later fact (e.g. a time zone) must not displace an earlier project.
-  if (subject && projectNames[subject] && (details !== last.details || questions !== last.questions)) topics.delete(subject);
+  if (subject && projectNames[subject] && (details !== prior.details || questions !== prior.questions)) topics.delete(subject);
+  if (subject === "checkout" && !details.length && !questions.length) questions = withDetail(questions, "Could you help us improve our checkout?");
   if (!subject && topics.size === last.topics.length && details === last.details && questions === last.questions) return last;
   const notes = { topics: [...topics], details, questions };
   const direct = !last.message && !state.timing && !state.call && !state.business && !state.estimate && !state.project &&
@@ -175,6 +209,11 @@ function compose(state: Conversation, notes: Omit<EnquirySummary, "message">) {
     parts.push("I’m looking at the one-off " + BUILD_PRICE + " automation build.");
   }
   if (quote) ask.push("Do those estimates look realistic for the " + BUILD_PRICE + " build" + (state.maintenance ? " with maintenance" : "") + "?");
+  if (has("conservative") && e?.volume) ask.push("Would it still pay off if we saved half as much time?");
+  if (has("inclusion") && !has("maintenance")) ask.push("How would the figures change with optional maintenance?");
+  if (has("buildOnly")) ask.push("Could we take the handover and handle maintenance ourselves?");
+  if (state.budget) parts.push("Our budget is " + dollars.format(state.budget) + (has("monthlyBudget") ? " a month." : "."));
+  if (has("budget")) ask.push("What could we do within that budget?");
   if (has("trial")) ask.push("How would the trial and refund work for us?");
   if (has("first") && (!has("retainer") || compare)) ask.push("What could we test by the end of week one?");
   if (has("remote")) ask.push("How would we handle time zones and weekly updates if we work remotely?");
@@ -188,7 +227,8 @@ function compose(state: Conversation, notes: Omit<EnquirySummary, "message">) {
   if (questions.length) parts.push(questions.join(" "));
   const next = [];
   if (state.timing) next.push(state.timing === "flexible" ? "I’m flexible on timing." : "I’d like to start " + state.timing + ".");
-  if (state.call) next.push("Could we schedule a call?");
+  if (state.email) next.push("Could you reply by email?");
+  else if (state.call) next.push("Could we schedule a call?");
   else if (state.timing || has("available")) next.push("What’s your availability?");
   else if (has("contact")) next.push("Could we discuss next steps?");
   else if (!ask.length && !questions.length && !more.length && !item && parts.length && !has("first")) next.push("Could we discuss what you’d recommend?");

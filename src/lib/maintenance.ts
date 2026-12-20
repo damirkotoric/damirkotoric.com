@@ -78,6 +78,9 @@ export function adviseOnSupport(text: string, previous: Support = {}, introduced
 
   const intro = introduced ? "" : planIntro + "\n\n";
   if (!support.owner) {
+    if (advice && previous.asking === "owner") return {
+      support, text: "It depends on who can fix a failed run and what a day offline would cost. Is someone on your team able to handle fixes?", choices: who,
+    };
     return {
       support: { ...support, asking: "owner" },
       text: intro + (uncertain ? "Think of the last time one of your tools broke. Who got the call?" : "If it stopped working tomorrow, who would notice and fix it?"),

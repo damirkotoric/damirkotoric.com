@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { verifyClientChats } from "./verify-client-chats";
 import { readFileSync } from "node:fs";
 import { answer, summariseEnquiry, makeIndex, refreshDraft, withFigures, type Conversation, type EnquirySummary } from "../src/lib/assistant";
 import { topics } from "../src/data/answers";
@@ -247,6 +248,7 @@ assert.match(contextualReply("What do you recommend?", {}, other, "ai")?.text ??
 // A visitor may open the form early, continue chatting, then open it again.
 // Check the full exchange with and without the optional local model.
 for (const index of [match, makeIndex()]) {
+  verifyClientChats(index);
   function handoff(messages: string[], path = "/") {
     let prior: Conversation = {};
     let summary: EnquirySummary | undefined;
