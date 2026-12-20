@@ -52,7 +52,7 @@ export function Landing({
   }
 
   return (
-    <div className={styles.stage} data-night={night}>
+    <main className={styles.stage} data-night={night}>
       <header className={styles.top}>
         {credit}
         <div className={styles.actions}>
@@ -116,6 +116,6 @@ export function Landing({
           A gunner flies over a village, a cable car falls and a piano crashes through a rooftop.
         </p>
       </dialog>
-    </div>
+    </main>
   );
 }

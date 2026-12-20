@@ -97,7 +97,8 @@ for (const path of paths) {
   const headingMarkup = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "";
   const heading =
     headingMarkup.replace(/<[^>]*>/g, "").trim() ||
-    attrs(headingMarkup, "svg").find((svg) => svg.role === "img")?.["aria-label"]?.trim();
+    attrs(headingMarkup, "svg").find((svg) => svg.role === "img")?.["aria-label"]?.trim() ||
+    attrs(headingMarkup, "img").find((img) => img.alt)?.alt.trim();
   assert(heading && attrs(main, "a").some((a) => a.href), "No heading or links before JavaScript on " + path);
   if (path !== "/kaboom") {
     const nav = readable.match(/<nav\b[^>]*aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
@@ -493,10 +494,14 @@ for (const path of ["/links", "/details", "/og-image", "/og-image/kaboom"]) {
 }
 const posts = ["/blog/checkout-usability-test", "/blog/audiobook-undo"];
 for (const path of posts) {
-  const mdx = await readFile("content" + path + ".mdx", "utf8");
-  if (!/^draft:\s*true\s*$/m.test(mdx)) continue;
+  // The public repository omits unpublished manuscripts altogether.
+  const mdx = await readFile("content" + path + ".mdx", "utf8").catch((error) => {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  });
+  if (mdx !== null && !/^draft:\s*true\s*$/m.test(mdx)) continue;
   assert(!paths.includes(path));
-  const r = await get(path, live ? 404 : 200);
+  const r = await get(path, live || mdx === null ? 404 : 200);
   await r.body?.cancel();
 }
 const card = await (await get("/links/damir-kotoric.vcf")).text();
