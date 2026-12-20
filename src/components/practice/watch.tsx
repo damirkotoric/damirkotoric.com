@@ -1,0 +1,40 @@
+import { Play } from "lucide-react";
+import { films, filmTime, filmSource, type FilmId } from "@/data/films";
+
+/** A normal link to a self-hosted movie is the fallback before hydration and
+ * when scripting is unavailable. The shared player enhances unmodified clicks. */
+export function Watch({
+  slug,
+  variant = "line",
+  anchor = false,
+}: {
+  slug: FilmId;
+  variant?: "line" | "badge" | "hero" | "reel" | "solid";
+  anchor?: boolean;
+}) {
+  const film = films[slug];
+  const reel = variant === "reel";
+  const compact = variant === "badge";
+  return (
+    <a
+      id={anchor ? (reel ? "reel" : "film") : undefined}
+      className={"dk-watch dk-watch-" + variant}
+      href={filmSource(slug)}
+      data-film-play={slug}
+      aria-label={
+        (reel ? "Watch reel" : "Watch video. " + film.title) + " " + Math.round(film.duration) + " seconds"
+      }
+      aria-haspopup="dialog"
+    >
+      <span className="dk-watch-icon" aria-hidden="true">
+        <Play size={reel ? 12 : 13} strokeWidth={1.8} fill="currentColor" />
+      </span>
+      {!compact && <span>{reel ? "Watch reel" : "Watch video"}</span>}
+      <span className="dk-time">{filmTime(film.duration)}</span>
+    </a>
+  );
+}
+
+export function Showreel({ anchor = false }: { anchor?: boolean }) {
+  return <Watch variant="reel" slug="reel" anchor={anchor} />;
+}

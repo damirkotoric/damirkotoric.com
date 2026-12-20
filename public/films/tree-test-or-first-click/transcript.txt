@@ -1,0 +1,35 @@
+Damir Kotorić
+
+NSW Climate Data Portal  ·  Was it the label or the layout?
+
+Text version
+
+If someone can’t find a climate dataset, do they understand the words? Or are they looking in the wrong place? I ran two remote tests with 20 target users.
+
+In a tree test, people navigate a hierarchy of words. The test returned 71% success. In a first-click test the layout is visible. It showed where people started. The click test averaged 80% task completion.
+
+The methods ask different questions. The difference between the two numbers is not a nine-point improvement.
+
+On screen
+
+A cursor moves over a small version of a data portal. A diagram removes the layout and leaves only words. Recorded clicks appear on the real homepage. Separate readouts show 71% success in a tree test and 80% average task completion in a click test.
+
+Sound
+
+0:00  [A click and a short musical phrase]
+
+0:03  [Three soft taps]
+
+0:07  [Rising notes]
+
+0:12  [Several quick clicks]
+
+0:17  [Two distinct chimes]
+
+0:22  [Closing piano notes]
+
+Credits
+
+NSW Climate Data Portal. The tree illustration is simplified. The homepage click map and research report are from the remote studies.
+
+damirkotoric.com/decisions/tree-test-or-first-click#film

@@ -1,0 +1,165 @@
+/** Image keys refer to the original project archive. Editors can lead with a
+ * small selection and leave the remaining assets available for a closer look. */
+export type Chapter = { title: string; copy: string; plates: string[][] };
+export type Story = {
+  cover: string;
+  chapters: Chapter[];
+  source?: [string, string];
+  resultTitle: string;
+};
+export const stories: Record<string, Story> = {
+  "booking-com": {
+    cover: "payment-prototype",
+    chapters: [
+      {
+        title: "One button, two intentions.",
+        copy: "In a remote test I watched people enter a separate payment flow and return to the booking. People were comfortable with that handoff. The surprise came at the last tap. They expected to review the details once more before any money moved.",
+        plates: [["prototype", "user-testing-report"]],
+      },
+      {
+        title: "A test anyone could watch.",
+        copy: "I sent the team a short report with links to the exact moments in the recordings. Anyone could see what a traveller expected. It gave us a way to discuss where to put the commitment in a flow that had to work across four platforms, more than 50 currencies and over a dozen ways to pay.",
+        plates: [["payment-presentation", "payment-vision"]],
+      },
+      {
+        title: "Deciding what to ship.",
+        copy: "I led design on mobile payments, accessibility and performance. We ran A/B tests for roughly a month per change. A rise in bookings was one signal. We also checked whether more people dropped out or needed to contact support.",
+        plates: [["payment-modal"]],
+      },
+    ],
+    resultTitle: "What the €35M covers.",
+  },
+  brokerengine: {
+    cover: "comparison",
+    chapters: [
+      {
+        title: "Which deal needs me next?",
+        copy: "A mortgage passes through fifteen stages. At any one time a broker could have dozens of them in progress. I gave status a consistent place on each card and reserved colour for information the broker needed to notice.",
+        plates: [["deal-before", "deal-after"]],
+      },
+      {
+        title: "The work between stages.",
+        copy: "A deal can stall while somebody waits for a document or a reply. I designed a task view across deals and a threaded conversation for each client. That gave the team a place for internal comments alongside the messages they sent out.",
+        plates: [["tasks"], ["messaging", "comments"]],
+      },
+      {
+        title: "Three years of small decisions.",
+        copy: "I extended Ant Design with hundreds of components across nine Figma files. A payment field had to show what happened when a card failed. A contact had to be usable on a phone. Agreeing on those states once saved the team from designing them on every screen.",
+        plates: [["card-payment-system", "responsive-contact"]],
+      },
+    ],
+    source: [
+      "Read AFG’s announcement",
+      "https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/",
+    ],
+    resultTitle: "The company behind the product.",
+  },
+  harvard: {
+    cover: "giza-hero",
+    chapters: [
+      {
+        title: "A week in Cairo.",
+        copy: "Harvard Egyptologists had worked out how the carvings might originally have looked. I designed a way for a visitor to see their interpretation in place. During a week-long hackathon we took the prototype into the tombs to try it against the real inscriptions.",
+        plates: [["giza-concepts"]],
+      },
+      {
+        title: "For visitors half a world away.",
+        copy: "A colleague standing in the tomb could point a phone at the stone. Someone at home needed to understand the room first. The team captured a three-dimensional scan of the tomb of Meresankh III. The virtual tour lets you move through the space before inspecting a detail.",
+        plates: [["giza-360"]],
+      },
+      {
+        title: "Finding a book at Harvard.",
+        copy: "For Harvard University Libraries, I applied the same idea to wayfinding. Find the building on a map, switch to directions over the view through the camera, then explore its collection once inside.",
+        plates: [["library-wayfinding", "library-gutenberg"]],
+      },
+    ],
+    source: [
+      "See the virtual tour in The Guardian",
+      "https://www.theguardian.com/travel/2020/apr/15/egyptian-tomb-ancient-wonders-open-for-virtual-tour-in-lockdown",
+    ],
+    resultTitle: "A visit from home.",
+  },
+  beyondwords: {
+    cover: "ui-library",
+    chapters: [
+      {
+        title: "The first five minutes.",
+        copy: "An editor has to get into the product before they can choose a voice. I worked on the invitation, account setup, two-factor authentication and plan screens alongside article management and publishing.",
+        plates: [["onboarding-1", "security"]],
+      },
+      {
+        title: "A shared set of parts.",
+        copy: "We started with shadcn and Tailwind CSS. I documented each component, its variants and the rules for using it. Semantic colour names let the team agree on what a state meant before deciding how it looked.",
+        plates: [["ui-library-component-details", "ui-library-usage"]],
+      },
+      {
+        title: "Did anybody listen?",
+        copy: "I used chart components from the same library to put listening time, engagement and audience growth in one dashboard. That gave publishers a way to look beyond the number of audio files they had made.",
+        plates: [["dashboard"]],
+      },
+    ],
+    resultTitle: "One system for publishing.",
+  },
+  nametag: {
+    cover: "space",
+    chapters: [
+      {
+        title: "Sign in or sign up?",
+        copy: "We removed that choice. Pick an email address, social account, wallet or QR code. The product looks for a matching account and either lets you in or starts onboarding. Completing a profile can wait.",
+        plates: [["auth-options", "profile-completion"]],
+      },
+      {
+        title: "When the last item goes.",
+        copy: "A simple button to claim a digital collectible needed dozens of states. Is there a wallet connected? Has the drop expired? Did someone else just take the last one? I laid out those possibilities together so the team could review each path.",
+        plates: [["claim-box"]],
+      },
+      {
+        title: "What we left behind.",
+        copy: "I explored native iOS and Android apps, even designing a shared component library with a separate iOS layer. The team chose to concentrate on the web. The extension let people show their collections where they already spent time, on Twitter and Discord.",
+        plates: [["mobile-concepts-1", "ds-components"]],
+      },
+    ],
+    source: [
+      "Read the funding announcement",
+      "https://finance.yahoo.com/news/okx-ventures-gsrv-co-lead-032400725.html",
+    ],
+    resultTitle: "What happened after launch.",
+  },
+  "nsw-climate-data-portal": {
+    cover: "dataset-page",
+    chapters: [
+      {
+        title: "Just the data for one region.",
+        copy: "The most helpful download is the smallest one that still answers the question. I designed a search and selection flow so someone interested in a particular part of New South Wales could get the files for that area.",
+        plates: [["faceted-search", "scale-download"]],
+      },
+      {
+        title: "Test the words first.",
+        copy: "Could somebody find the right branch of the navigation with only the labels to guide them? I used a tree test for the structure, then a click test to see where people started a task on the homepage.",
+        plates: [["testing-1", "testing-2"]],
+      },
+      {
+        title: "Watch where people pause.",
+        copy: "In moderated sessions on Zoom, I could see where participants got stuck. I brought the observations and recommendations back to the engineers and government stakeholders, working within the NSW design system and the open-source CKAN platform.",
+        plates: [["testing-summary"]],
+      },
+    ],
+    resultTitle: "What 20 people told us.",
+  },
+  "gsq-open-data-portal": {
+    cover: "map-region-selector",
+    chapters: [
+      {
+        title: "Two ways to find a dataset.",
+        copy: "A surveyor might know exactly where a site is but have no idea what the dataset is called. A researcher might know precisely which record they need. I designed a map for the first person and a set of search filters for the second.",
+        plates: [["faceted-search"]],
+      },
+      {
+        title: "A place for large downloads.",
+        copy: "Geological files can be large and field connections unreliable. A dedicated download manager gave people a single place to keep track of the files they had chosen, using familiar controls from Queensland’s design system.",
+        plates: [["downloads", "dataset"]],
+      },
+    ],
+    resultTitle: "From the first meeting to a prototype.",
+  },
+};

@@ -1,70 +1,54 @@
-import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "@/components/route-link";
+import { ArrowRight } from "lucide-react";
+import { Frame } from "@/components/practice/frame";
+import { NewsletterSection } from "@/components/newsletter-section";
 import { pageMetadata } from "@/lib/page-metadata";
-import Link from "next/link";
-import { Breadcrumb } from "@/components/breadcrumb";
-import { notFound } from "next/navigation";
-import { Footer } from "@/components/footer";
-import { BlogHero } from "@/components/blog-hero";
 import { FULL_NAME } from "@/data/socials";
 import { formatPostDate, getAllPosts } from "@/lib/blog";
 
-const DESCRIPTION =
-  "Notes on designing and building AI-powered products: the tools, the details and what actually moves the numbers.";
-
-export const metadata: Metadata = pageMetadata({
-  title: `Blog • ${FULL_NAME}`,
-  description: DESCRIPTION,
+export const metadata = pageMetadata({
+  title: "Writing on product design and development — " + FULL_NAME,
+  description: "Working notes on product design, building apps with AI and finding customers for independent software.",
   path: "/blog",
+  image: { url: "/images/share/blog.jpg", width: 1200, height: 630, alt: "Writing by " + FULL_NAME },
 });
-
 export default async function BlogPage() {
   const posts = await getAllPosts();
-
-  if (posts.length === 0) notFound();
-
   return (
-    <>
-      <main>
-        <header className="px-6 pt-16 pb-12 lg:px-16 lg:pt-20 lg:pb-16 2xl:px-40 3xl:px-80">
-          <Breadcrumb />
-          <h1 className="mb-2 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            Blog
-          </h1>
-          <p className="max-w-[520px] text-lg text-muted-foreground">{DESCRIPTION}</p>
-        </header>
-
-        <section className="px-6 pb-24 lg:px-16 lg:pb-32 2xl:px-40 3xl:px-80">
-          <ul className="max-w-4xl space-y-12 lg:space-y-16">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <Link href={`/blog/${post.slug}`} className="group block sm:flex sm:items-start sm:gap-8">
-                  {post.hero && (
-                    // A square box whatever shape the illustration is, so every
-                    // post's text starts at the same place.
-                    <div className="mb-6 aspect-square w-full max-w-[280px] sm:mb-0 sm:w-48 sm:shrink-0">
-                      <BlogHero hero={post.hero} sizes="280px" />
-                    </div>
-                  )}
-                  <div>
-                    <p className="mb-2 text-sm text-muted-foreground">
-                      {formatPostDate(post.date)}
-                      {post.draft && " (draft, hidden in production)"}
-                    </p>
-                    <h2 className="mb-1 text-2xl font-bold leading-[1.1] tracking-tight text-balance group-hover:underline lg:text-3xl">
-                      {post.title}
-                    </h2>
-                    <p className="leading-relaxed text-muted-foreground text-pretty">
-                      {post.description}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+    <Frame>
+      <section className="dk-wrap dk-pagehead dk-writing">
+        <h1>Writing</h1>
+        <p className="dk-body-lead">
+          Notes on designing software, shipping it and finding the people who need it.
+        </p>
+        <ul>
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <Link href={"/blog/" + post.slug} className="dk-story-entry" nearby>
+                <div>
+                  {post.ogImage && <Image alt="" src={post.ogImage} width={1200} height={630} unoptimized />}
+                </div>
+                <div>
+                  <span className="dk-kicker">
+                    {post.draft ? (
+                      "Private draft"
+                    ) : (
+                      <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                    )}
+                  </span>
+                  <h2>{post.title}</h2>
+                  <p>{post.description}</p>
+                  <span className="dk-text-link">
+                    Read {post.draft ? "draft" : "article"} <ArrowRight />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <NewsletterSection />
+    </Frame>
   );
 }

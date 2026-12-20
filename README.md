@@ -1,79 +1,61 @@
-# damirkotoric.com
+# Damir Kotorić · Product Designer & Engineer
 
-Product Engineer. I build with React, Next.js, TypeScript. See my work at https://damirkotoric.com
+Source for [damirkotoric.com](https://damirkotoric.com/). Changes to `master` deploy automatically.
 
-## Tech Stack
+## Review locally
 
-- Next.js 16 (App Router)
-- TypeScript
-- Tailwind CSS 4 (inline `@theme` config in `globals.css`, no `tailwind.config` file)
-- shadcn/ui
-- Motion (Framer Motion)
-- pnpm (pinned to 10.18.1 via corepack — `npm` and `yarn` won't work)
+Use Node.js 22 or 24, Corepack and the version of pnpm pinned in package.json. Install FFmpeg for ffprobe if you are changing portfolio videos. Start a terminal in this folder.
 
-## Development
-
-```bash
-pnpm dev
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm run lint
+corepack pnpm run typecheck
+corepack pnpm check:forms
+corepack pnpm check:assistant
+corepack pnpm check:films
+corepack pnpm build
+corepack pnpm exec next start --hostname 127.0.0.1 --port 3000
 ```
 
-`predev` and `prebuild` hooks auto-regenerate image dimensions before every `dev` and `build`.
+Open [the homepage](http://127.0.0.1:3000/) and [Design decisions](http://127.0.0.1:3000/decisions). In a second terminal run `corepack pnpm check:preview`. Supply `PREVIEW_PORT` if you chose a different port. For editing, use `corepack pnpm dev --hostname 127.0.0.1` in place of the build and start commands.
 
-## Images
+No credentials are needed for review. The contact form simulates a submission locally, without sending any form data. The preview disables server delivery, subscriptions, broadcasts, analytics and indexing. Following an external link, using a mail client or scanning the contact QR takes you outside the preview. Canonical metadata and the QR use the public hostname. Keep the proposal private, including drafts and the separate launch kit.
 
-All portfolio images live in `public/images/portfolio/` as AVIF.
+## Page delivery
 
-### Converting new images
+The public pages are generated as complete HTML during the production build. A direct visit, refresh or search crawler receives headings, copy and ordinary links. The mobile navigation also works with scripting disabled. Run `corepack pnpm check:preview` against the local production server to verify the prerender manifest and the HTML of every sitemap page before releasing.
 
-```bash
-ffmpeg -i input.png -c:v libaom-av1 -crf 18 -still-picture 1 output.avif
-```
+After hydration, Next can reuse the smaller server-generated navigation payload and shared assets. `src/components/route-link.tsx` prepares important links as they come into view. The larger logo and project lists wait for a pointer, keyboard focus or touch. Save Data and reported 2G connections skip speculative route requests. No speculative route request starts a film. When adding a link, use the `nearby` prop for a likely next step. Keep media, downloads, external destinations and local fragments as regular anchors.
 
-**CRF 18** (visually lossless) is the compression standard for this project. Lower CRF = higher quality/larger file, higher CRF = more compression/smaller file.
+## Editing the work
 
-### Image dimensions
+- The site uses Next.js App Router, React, TypeScript and Tailwind. The practice components are in `src/components/practice`. The styles live in `src/app/practice.css` `src/app/decisions.css` and `src/app/cinema.css`.
+- Contact details and verified links live in `src/data/socials.ts`. Check availability, pricing, working arrangements and the trial terms wherever quoted before changing the offer.
+- The six one-page PDFs in `public/working-together` contain commercial terms. At every change to the offer, regenerate all six from the same terms, verify the QR codes against the intended public addresses and refresh the corresponding private copies. The five service sheets match their featured films. Hold external circulation until the public destinations work.
+- A preview-only rewrite points the PDF links at the current local preview, including film fragments. Download a fresh copy when you switch ports. Keep the filenames and film mapping in `src/data/overviews.ts` in sync with the public masters. Test with `corepack pnpm check:preview`.
+- The [process automation page](http://127.0.0.1:3000/business-process-automation-services) presents twelve illustrative scenarios from `src/data/workflows.ts`. Keep their IDs stable for links such as [ecommerce returns](http://127.0.0.1:3000/business-process-automation-services#ecommerce). Estimates multiply monthly volume by minutes saved per case and hourly cost divided by 60. They value staff time before fees and running costs. Keep assumptions separate from Damir’s personal timing of DoNotStay. Calculator inputs stay in the browser.
+- The header, inline Ask AI panel and Contact share one in-memory session during site navigation. A reload clears it. The last 30 exchanges, a calculator snapshot, up to 6 allowlisted page labels and 12 service hints stay in the tab. Visits influence suggestions. Maintenance advice depends on who handles failures and what an interruption means. Never infer that from labour savings alone.
+- The local English embedding model loads on demand to match reviewed answers in `src/data/answers.ts`. The session and local follow-ups live in `assistant-session.tsx`, `src/lib/assistant-visit.ts`, `src/lib/assistant.ts` and `src/lib/maintenance.ts`. Switching to Ask Damir lets someone review and edit one question. The full transcript is never submitted. Both enquiry types are simulated in preview mode.
+- To refresh the model, see `public/assistant/NOTICE.txt` for the source revision and licence. Run `node scripts/prepare-assistant.mjs /path/to/model` with the pinned tokenizer and weights. The script checks both hashes. Normal builds use the committed compact copy. Check answers and the fallback with `corepack pnpm check:assistant`.
+- Original work and captions live in `src/lib/portfolio-data.tsx`. Project summaries, featured chapters and the extra gallery notes use `src/data/projects.ts`, `chapters.ts` and `project-gallery.ts`. Product examples use `products.ts`. Keep the original captions with their images.
+- Add one entry to `src/data/decisions.ts` and a corresponding 840 × 560 JPEG in `public/images/decisions/`. Give the decision a stable slug, a project key and an existing topic. A short `note` appears directly on its project with a permanent fragment link. The collection and project both use the same entry.
+- For a standalone decision, omit `note`. Add the story and related links in `src/data/decision-stories.ts`, a worked example in `src/app/decisions/[slug]/page.tsx`, and a 1200 × 630 JPEG at `public/images/share/decision-<slug>.jpg`. Check the original evidence and clearly identify illustrations. The sitemap and links update from the data. Update the expected counts in `scripts/verify-preview.mjs` with intentional additions or removals.
+- The featured homepage selection is in `HomeDecisions` in `src/components/practice/decisions.tsx`. Keep related work, evidence and final outcomes visible before the optional gallery.
+- The listening demo and its film use a short extract from the LibriVox recording of *The Great Gatsby* read by Kara Shallenberg. The demo scales down the jump to fit the sample. The two-second lead-in matches Beamy. Recheck media rights for your distribution territories.
+- The four silent product tours have chapter links, visible descriptions and matching video sitemap entries. Their files live in each product’s folder in `public/images/portfolio`. Update timelines in `src/data/tours.ts`. The original publication dates can differ. Only use a verified date for each of `TOUR_BEAMY_PUBLISHED_AT`, `TOUR_DONOTSTAY_PUBLISHED_AT`, `TOUR_RANKDAT_PUBLISHED_AT` and `TOUR_STYLESPIN_PUBLISHED_AT`. Use an ISO timestamp with a time zone and leave unknown values unset. DoNotStay uses an illustrated, anonymised example. Check reuse rights for the short published review excerpt and existing recordings before release. These chapters open paused at addresses such as `/products/beamy?t=7#tour`.
+- On StyleSpin, the comparison uses the product’s flat lay and generated still. Its silent five-second clip is the opening of the product’s own `flatlay-1.mp4`, with the soundtrack removed. It only loads on request. Check rights to the still and moving examples before launch. To replace any input, recheck the paired crops and the observations in `src/components/practice/outfit-check.tsx` and the decision note.
+- The sitemap lists one landscape master on the canonical page for each film. It uses the same titles, posters, durations and release metadata as the page. The 47-second reel and 13 short films live in `public/films/<slug>/`. Each has a landscape MP4, a separate 4:5 edit for phones and social, two covers, a hover preview strip, captions and a text version. Edit `src/data/films.ts` for titles, chapter times and programme order. Captions, the text track and `src/data/film-text.json` should stay in sync. Deep links use `/#reel` and `/decisions/<slug>#film` and open paused. To set the structured data upload date, supply the real publication time as an ISO 8601 `FILMS_PUBLISHED_AT` value at the first public build and keep that original date on later builds. An unreleased preview omits it.
+- Portfolio originals are under `public/images/portfolio`. Run `corepack pnpm gen:images` after changing artwork. The same step runs before a build and prepares the hero, cover and thumbnail sizes in `public/fit/`. Use `src/lib/art.ts` to tune the sizes and `scripts/prepare-art.ts` to change encoding settings. The cache lives under `node_modules/.cache`. Keep full-resolution assets for the native download and zoom, and use a smaller image or video poster for inline display.
+- MDX posts are in `content/blog`. Leave unapproved pieces marked `draft: true`. Public posts need their own share image and two to six highlights. Publishing may make the post eligible for the newsletter. Review that workflow separately before enabling it.
 
-`src/lib/image-dimensions.ts` is auto-generated by `scripts/generate-image-dimensions.ts`. Don't edit it manually. It runs automatically on `dev` and `build`, or manually via `pnpm gen:images`.
+## Production handoff
 
-Without correct dimensions, grid images fall back to 600px width and render blurry.
+Before releasing, review the commercial terms, credits, recipient, contact delivery, redirects and media permissions. Keep the launch kit and any private data outside this repository and the site's public directory.
 
-### Next.js Image quality
+Production deployments are live by default. Other builds are private by default. Use `NEXT_PUBLIC_SITE_MODE=live` only for a local release check with no credentials. A Vercel preview deployment stays in preview mode even if it inherits that value. Never set `NEXT_PUBLIC_EFFECTIVE_SITE_MODE` directly. Rebuild when changing modes. Set secrets only in the hosting provider. Contact delivery uses `RESEND_API_KEY`, and the existing Vercel newsletter cron also uses `CRON_SECRET`. Check the verified sender and segment settings before enabling either.
 
-Portfolio images use `quality={100}` on the Next.js `<Image>` component since CRF 18 already handles compression. Apply this to any new portfolio image usage.
+The live contact form sends the enquiry to Damir in one step. Once Resend accepts it, the sender gets a separate plain-text copy of their answers. Only Damir’s email includes the referral source. If the copy fails, the page confirms the enquiry and tells the sender that the copy failed.
 
-### Blur placeholders
+`corepack pnpm check:forms` uses a local mock. `PREVIEW_PORT=3000 node scripts/verify-preview.mjs --live` reads only from a running local build configured for the production mode. Neither check verifies inbox delivery. Test that separately with authorisation.
 
-`src/lib/blur-placeholders.ts` contains base64 blur data for portfolio showcase images. These are manually maintained (no generation script).
-
-### AVIF metadata workaround
-
-`PixelatedCanvas` (`src/components/ui/pixelated-canvas.tsx`) can't reliably read AVIF `naturalWidth`/`naturalHeight` from the browser. Pass explicit `naturalWidth` and `naturalHeight` props when using AVIF sources with this component.
-
-## Portfolio System
-
-Portfolio projects are defined in `src/lib/portfolio-data.tsx`.
-
-### Image Block Layouts
-
-- `full` - Full-width image
-- `grid-2` - Two-column grid
-- `grid-3` - Three-column grid
-
-### Interactive Covers
-
-Animated cover backgrounds are mapped in `src/components/portfolio-cover.tsx`:
-
-1. Create component (e.g., `src/components/project-bg.tsx`)
-2. Import and add to `interactiveCovers` map
-
-## Path Aliases
-
-`@/*` maps to `./src/*` (configured in `tsconfig.json`). Use `@/components`, `@/lib`, etc. for all imports.
-
-## Email
-
-Mail for @damirkotoric.com goes through [Forward Email](https://forwardemail.net) (Enhanced Protection plan, account damirkotoric@gmail.com; set up 21 Nov 2026).
-
-- **Receiving:** a catch-all, *@damirkotoric.com, forwards to damirkotoric@gmail.com. Change it under Domains → damirkotoric.com → Mailboxes.
-- **Sending:** Forward Email's SMTP (smtp.forwardemail.net, port 465, username = the address, password generated under Mailboxes → Catch-all Passwords), used from Gmail's "Send mail as".
-- **DNS (Cloudflare, DNS only):** MX mx1/mx2.forwardemail.net, the forward-email-site-verification TXT, SPF `include:spf.forwardemail.net`, DKIM `fe-*._domainkey`, CNAME fe-bounces → forwardemail.net, DMARC reports to Forward Email. Replaces Cloudflare Email Routing, which is switched off. Resend (send.damirkotoric.com) is separate and unchanged; DMARC stays p=none.
+The previous signed Wallet card is unlinked. Reissue it separately if needed. Never add signing keys or certificates to source control. The contact page previously redirected to the homepage, so check for cached permanent redirects on existing devices.

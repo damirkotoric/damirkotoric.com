@@ -1,40 +1,63 @@
+import { essays } from "@/data/decisions";
 import { EMAIL, FULL_NAME, ROLE, SITE_DESCRIPTION, SITE_URL } from "@/data/socials";
-import { DAYS, MINIMUM, PRICE, REFUND } from "@/data/offer";
+import { services, serviceKeys } from "@/data/services";
+import { products, productKeys } from "@/data/products";
+import { BUILD_PRICE, MAINTENANCE_PRICE, DAYS, MINIMUM, PRICE, REFUND } from "@/data/offer";
 import { getAllPosts } from "@/lib/blog";
-import { getAllProjectSlugs, getProjectBySlug } from "@/lib/portfolio-data";
+import { portfolioProjects } from "@/lib/portfolio-data";
 
-/**
- * A plain-text summary of the site for AI assistants that look for /llms.txt
- * before crawling. Generated from the same data the pages render from, so it
- * cannot drift out of date.
- */
+export const dynamic = "force-static";
 export async function GET() {
-  const posts = (await getAllPosts()).filter((post) => !post.draft);
-
-  const projects = getAllProjectSlugs()
-    .map(getProjectBySlug)
-    .filter((project) => project !== undefined)
-    .map(
-      (project) =>
-        `- [${project.title}](${SITE_URL}/portfolio/${project.slug}): ${project.description}`,
-    );
-
+  const posts = (await getAllPosts()).filter((p) => !p.draft);
+  const entry = (label: string, path: string, text: string) =>
+    "- [" + label + "](" + SITE_URL + path + ") — " + text;
   const sections = [
-    `# ${FULL_NAME}`,
-    `> ${SITE_DESCRIPTION}`,
-    `${FULL_NAME} is a freelance ${ROLE} with 17 years of experience, previously at Booking.com, where his payment and checkout work produced a €35M annual conversion boost. He designs and builds complete products on his own: web, iOS and Android, including AI-powered features. Contact: ${EMAIL}`,
-    `## Services\n\nBoth services are sold as one monthly retainer: ${PRICE} USD a month for ${DAYS}, ${MINIMUM}, with a trial week and an ${REFUND} refund if it is not a fit.\n\n- [AI MVP development services](${SITE_URL}/mvp-development): design and development of AI-powered MVPs for funded startups. Web, iOS and Android.\n- [AI integration services](${SITE_URL}/ai-integration-services): designing and building AI features inside products that already exist. Web, iOS and Android.`,
-    `## Work\n\n${projects.join("\n")}`,
-    `## About\n\n- [Testimonials](${SITE_URL}/testimonials): what clients and former colleagues say.\n- [Portfolio](${SITE_URL}/portfolio): all projects.`,
-    posts.length > 0
-      ? `## Writing\n\n${posts.map((post) => `- [${post.title}](${SITE_URL}/blog/${post.slug}): ${post.description}`).join("\n")}`
-      : null,
-  ].filter((section) => section !== null);
-
-  return new Response(`${sections.join("\n\n")}\n`, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
-    },
+    "# " + FULL_NAME + " · " + ROLE,
+    "> " + SITE_DESCRIPTION,
+    "Designing since 2009, working remotely since 2018. Based on Damir’s case study, Booking.com estimated the combined annual impact of experiments across mobile payments, accessibility and performance at €35M.",
+    "## Work together",
+    "Ongoing product work at " +
+      PRICE +
+      " USD a month, " +
+      DAYS +
+      ", " +
+      MINIMUM +
+      ". End the engagement after the trial week for a refund of " +
+      REFUND +
+      " of that month.",
+    `Process automation costs ${BUILD_PRICE} USD once for one workflow in one month. Maintenance is optional after launch at ${MAINTENANCE_PRICE} USD per month.`,
+    [
+      entry("Services", "/services", "Scope, trial and rates"),
+      entry(
+        "A sample project in Slack",
+        "/services/week-one",
+        "Follow a checkout redesign from product audit and prototype to design system, test build and handover",
+      ),
+      ...serviceKeys.map((key) => entry(services[key].name, services[key].path, services[key].line)),
+      entry("Contact", "/contact", "Project enquiries via the form or " + EMAIL),
+    ].join("\n"),
+    "## Case studies",
+    portfolioProjects.map((p) => entry(p.title, "/portfolio/" + p.slug, p.description)).join("\n"),
+    "## Independent products",
+    productKeys.map((k) => entry(products[k].name, "/products/" + k, products[k].line)).join("\n"),
+    "## Design decisions",
+    entry(
+      "Design decisions",
+      "/decisions",
+      "A collection of choices from my projects, with examples you can try.",
+    ),
+    essays.map((d) => entry(d.title, "/decisions/" + d.slug, d.summary)).join("\n"),
+    "## Background",
+    [
+      entry("About", "/about", "Experience and remote collaboration"),
+      entry("Testimonials", "/testimonials", "What clients and colleagues say"),
+      entry("Work", "/portfolio", "Project index"),
+    ].join("\n"),
+    ...(posts.length
+      ? ["## Writing", posts.map((p) => entry(p.title, "/blog/" + p.slug, p.description)).join("\n")]
+      : []),
+  ];
+  return new Response(sections.join("\n\n") + "\n", {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

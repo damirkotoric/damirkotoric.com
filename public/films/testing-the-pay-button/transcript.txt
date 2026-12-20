@@ -1,0 +1,37 @@
+Damir Kotorić
+
+Booking.com  ·  The question behind a tap on Pay.
+
+Text version
+
+They tapped Pay. Did they mean to?
+
+In my prototype a traveller chose when to pay. A tap on Pay now took them to a paid state.
+
+Some travellers expected one more chance to review the booking.
+
+I’d pause the next test one moment before the tap. Which screen do you expect next? When will the money leave your account?
+
+On screen
+
+Original Booking.com prototype footage appears inside the black phone. The cards and the split view illustrate the research finding. No participant footage or real charges appear.
+
+Sound
+
+0:00  [Soft electronic pulse]
+
+0:05  [Tap]
+
+0:06  [Confirmation chime]
+
+0:13  [The sound of a tape winding back]
+
+0:16  [Two small notes, a pause between them]
+
+0:22  [Piano resolves]
+
+Credits
+
+Design study and prototype by Damir Kotorić at Booking.com. The payment shown is a simulation.
+
+damirkotoric.com/decisions/testing-the-pay-button#film

@@ -26,7 +26,7 @@ import {
 const PASS_TYPE_ID = "pass.com.damirkotoric.card";
 const ROOT = process.cwd();
 const CERTS = join(ROOT, "certs");
-const AVATAR = join(ROOT, "public/images/damir.avif");
+const AVATAR = join(ROOT, "public/images/damir-contact.jpg");
 const OUTPUT = join(ROOT, "public/damir.pkpass");
 
 const BLACK = { r: 0, g: 0, b: 0 };
@@ -37,9 +37,9 @@ const rgb = ({ r, g, b }: Rgb) => `rgb(${r}, ${g}, ${b})`;
 
 // Read the brand highlight from the theme so it never drifts from the site.
 function themeHighlight(): Rgb {
-  const css = readFileSync(join(ROOT, "src/app/globals.css"), "utf-8");
-  const hex = css.match(/--highlight:\s*#([0-9a-f]{6})/i)?.[1];
-  if (!hex) throw new Error("--highlight not found in globals.css");
+  const css = readFileSync(join(ROOT, "src/app/practice.css"), "utf-8");
+  const hex = css.match(/--gold:\s*#([0-9a-f]{6})/i)?.[1];
+  if (!hex) throw new Error("--gold not found in practice.css");
   const n = parseInt(hex, 16);
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
@@ -103,8 +103,6 @@ async function main() {
         ],
         backFields: [
           { key: "email", label: "Email", value: EMAIL },
-          { key: "whatsapp", label: "WhatsApp", value: socials.whatsApp },
-          { key: "telegram", label: "Telegram", value: socials.telegram },
           { key: "linkedin", label: "LinkedIn", value: socials.linkedIn },
         ],
       },

@@ -1,23 +1,15 @@
 import type { ComponentPropsWithoutRef } from "react";
-import Link from "next/link";
+import Link from "@/components/route-link";
 import { Clip, Compare, Shot, Slot } from "@/components/blog-media";
-import { InlineHighlight } from "@/components/ui/highlighter";
+import { Listening } from "@/components/practice/listening";
 
 function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   const className = "underline transition-colors hover:text-muted-foreground";
 
   if (href.startsWith("/")) {
-    return <Link href={href} className={className} {...props} />;
+    return <Link nearby href={href} className={className} {...props} />;
   }
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-      {...props}
-    />
-  );
+  return <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...props} />;
 }
 
 /**
@@ -29,32 +21,22 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
  * of the post. scripts/check-posts.mjs enforces both the form and the count.
  */
 function Highlight({ children }: { children: React.ReactNode }) {
-  return (
-    <InlineHighlight isView>{children}</InlineHighlight>
-  );
+  return <mark>{children}</mark>;
 }
 
 export const mdxComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
-    <h2
-      className="mt-12 mb-3 text-3xl font-bold leading-[1.1] tracking-tight text-balance"
-      {...props}
-    />
+    <h2 className="mt-12 mb-3 text-3xl font-bold leading-[1.1] tracking-tight text-balance" {...props} />
   ),
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
     <h3 className="mt-10 mb-3 text-xl font-bold tracking-tight" {...props} />
   ),
-  p: (props: ComponentPropsWithoutRef<"p">) => (
-    <p className="mb-6 leading-relaxed text-pretty" {...props} />
-  ),
+  p: (props: ComponentPropsWithoutRef<"p">) => <p className="mb-6 leading-relaxed text-pretty" {...props} />,
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
     <ul className="mb-6 list-disc space-y-2 pl-6 leading-relaxed" {...props} />
   ),
   ol: (props: ComponentPropsWithoutRef<"ol">) => (
-    <ol
-      className="mb-6 list-decimal space-y-2 pl-6 leading-relaxed"
-      {...props}
-    />
+    <ol className="mb-6 list-decimal space-y-2 pl-6 leading-relaxed" {...props} />
   ),
   blockquote: (props: ComponentPropsWithoutRef<"blockquote">) => (
     <blockquote
@@ -63,10 +45,7 @@ export const mdxComponents = {
     />
   ),
   code: (props: ComponentPropsWithoutRef<"code">) => (
-    <code
-      className="rounded-sm bg-muted px-1.5 py-0.5 text-[0.9em]"
-      {...props}
-    />
+    <code className="rounded-sm bg-muted px-1.5 py-0.5 text-[0.9em]" {...props} />
   ),
   pre: (props: ComponentPropsWithoutRef<"pre">) => (
     <pre
@@ -81,4 +60,5 @@ export const mdxComponents = {
   Clip,
   Compare,
   Highlight,
+  PlayerDemo: () => <Listening detail />,
 };

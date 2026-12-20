@@ -1,0 +1,33 @@
+Damir Kotorić
+
+Nametag  ·  Three platforms. Two sets of components.
+
+Text version
+
+I was the only designer at Nametag. Even a single claim button could be available, waiting, busy, claimed or expired. I needed to design those states for three platforms.
+
+Web and Android shared a Material foundation in Figma. I kept a separate set of iOS components. I still designed the screens for each platform individually.
+
+To change the expired state, I had two components to update. The web and Android screens inherited one change. The other was specific to iOS.
+
+On screen
+
+Three screens fan out. Several states of a claim appear on an original design board. A diagram connects a Material component to web and Android. A separate branch connects an iOS component to the iPhone design. The button changes from Claim to Expired on the two branches.
+
+Sound
+
+0:00  [Three notes fan out]
+
+0:03  [Small clicks in quick succession]
+
+0:09  [Two ascending phrases]
+
+0:16  [A pair of taps, each followed by a chime]
+
+0:22  [A soft musical resolution]
+
+Credits
+
+Nametag design library. The claim example is simplified. The native apps were design explorations. The team ultimately focused on the web.
+
+damirkotoric.com/decisions/three-platforms-two-variants#film

@@ -1,3 +1,4 @@
+import { isPreview } from "@/lib/preview";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getAllPosts, type Post } from "@/lib/blog";
@@ -30,8 +31,10 @@ type SendablePost = Post & { id: string };
  * without sending anything; /api/newsletter/preview/<slug> shows the email.
  */
 export async function GET(request: Request) {
+  if (isPreview)
+    return NextResponse.json({ error: "Email is off in this private preview." }, { status: 403 });
   const secret = process.env.CRON_SECRET;
-  if (secret && request.headers.get("authorization") !== `Bearer ${secret}`) {
+  if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   }
 
@@ -40,6 +43,8 @@ export async function GET(request: Request) {
     return NextResponse.json({ skipped: "Only production sends." });
   }
 
+  if (!process.env.RESEND_API_KEY)
+    return NextResponse.json({ error: "Email is unavailable." }, { status: 503 });
   const cutoff = Date.now() - SEND_WINDOW_DAYS * 24 * 60 * 60 * 1000;
   const recent = (await getAllPosts())
     .filter((post): post is SendablePost => Boolean(post.id))
@@ -78,7 +83,7 @@ export async function GET(request: Request) {
     console.error("Newsletter send error:", error);
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Unknown error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

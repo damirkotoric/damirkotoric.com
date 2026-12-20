@@ -367,16 +367,16 @@ export const imageDimensions: Record<string, { width: number; height: number }> 
     "height": 1996
   },
   "/images/portfolio/donotstay/donotstay-1.jpg": {
-    "width": 2560,
-    "height": 1914
+    "width": 1600,
+    "height": 1000
   },
   "/images/portfolio/donotstay/donotstay-poster.avif": {
-    "width": 2880,
-    "height": 2160
+    "width": 1600,
+    "height": 1000
   },
   "/images/portfolio/donotstay/donotstay.mp4": {
-    "width": 2880,
-    "height": 2160
+    "width": 1600,
+    "height": 1000
   },
   "/images/portfolio/envato/_og.jpg": {
     "width": 1200,

@@ -91,6 +91,7 @@ export function Shot({
             alt={alt}
             width={w}
             height={h}
+            sizes="(max-width:1100px) 88vw, 1024px"
             className={cn(frame, "dark:hidden")}
           />
           <Image
@@ -98,6 +99,7 @@ export function Shot({
             alt={alt}
             width={w}
             height={h}
+            sizes="(max-width:1100px) 88vw, 1024px"
             className={cn(frame, "hidden dark:block")}
           />
         </>
@@ -107,7 +109,7 @@ export function Shot({
           alt={alt}
           width={w}
           height={h}
-          className={frame}
+          sizes="(max-width:1100px) 88vw,1024px" className={frame}
         />
       )}
       <Caption>{caption}</Caption>

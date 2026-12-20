@@ -1,0 +1,56 @@
+.dk-beyondwords-art {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: #111;
+  border: 1px solid #ffffff17;
+  border-radius: inherit;
+  box-shadow: 0 16px 30px -12px #0003;
+  perspective: 1200px;
+}
+.dk-beyondwords-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dk-beyondwords-art circle:first-child {transform: scale(.68);}
+.dk-beyondwords-art circle + circle {opacity: .45;}
+.dk-beyondwords-art > div {
+  width: 80%;
+  transform-style: preserve-3d;
+}
+.dk-beyondwords-art > div > div {
+  position: relative;
+  border-radius: 2% / 3.6%;
+  overflow: hidden;
+}
+.dk-beyondwords-art img {width: 100%;height: auto;}
+@media (prefers-reduced-motion: no-preference) {
+  .dk-beyondwords-art circle {
+    animation: dk-sound-wave 5s ease-out infinite paused;
+  }
+  .dk-beyondwords-art circle + circle {animation-delay: -2.5s;}
+  .dk-beyondwords-art[data-in-view] circle {animation-play-state: running;}
+  .dk-beyondwords-art[data-in-view] > div {animation: dk-editor-in .8s cubic-bezier(.25,.46,.45,.94);}
+  .dk-beyondwords-art > div > div {
+    --dx: var(--x, 0);
+    --dy: var(--y, 0);
+    transform: translate3d(calc(var(--dx) * 6px), calc(var(--dy) * -6px), 0)
+               rotateX(calc(var(--dy) * 2deg)) rotateY(calc(var(--dx) * -2deg));
+    transition: transform .45s var(--ease);
+  }
+  .dk-beyondwords-art:hover > div > div {transition-duration: .18s;}
+}
+@keyframes dk-sound-wave {
+  0% {transform: scale(.15);opacity: 0;}
+  10%, 80% {opacity: 1;}
+  100% {transform: scale(1);opacity: 0;}
+}
+@keyframes dk-editor-in {
+  from {transform: rotateX(12deg) rotateY(-8deg);opacity: 0;}
+  to {transform: none;opacity: 1;}
+}

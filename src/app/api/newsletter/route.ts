@@ -1,60 +1,48 @@
+import { isPreview } from "@/lib/preview";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { EMAIL } from "@/data/socials";
 import { EMAIL_REGEX } from "@/lib/email";
-import { getNewsletterSegmentId } from "@/lib/newsletter";
+import { getNewsletterSegmentId, NEWSLETTER_FROM } from "@/lib/newsletter";
 
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+const unavailable = () => fail("I couldn’t confirm your subscription. Please try again.", 503);
 export async function POST(request: Request) {
-  const { email } = await request.json();
-
-  if (typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
-    return NextResponse.json(
-      { error: "That email doesn't look right." },
-      { status: 400 }
-    );
-  }
-
-  const address = email.trim().toLowerCase();
+  if (isPreview) return fail("Email is off in this private preview.", 403);
+  if (!process.env.RESEND_API_KEY) return unavailable();
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json"))
+    return fail("Please use the subscription form.", 415);
+  if (Number(request.headers.get("content-length")) > 2048) return fail("Please check the address.", 413);
+  const body = await request.json().catch(() => null);
+  const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (email.length > 254 || !EMAIL_REGEX.test(email)) return fail("That email doesn’t look right.", 400);
   const resend = new Resend(process.env.RESEND_API_KEY);
-
-  // Broadcasts go to the newsletter segment, so a contact outside it would
-  // never hear about a post.
-  const segmentId = await getNewsletterSegmentId(resend).catch(() => null);
-
-  const { error } = await resend.contacts.create({
-    email: address,
-    segments: segmentId ? [{ id: segmentId }] : undefined,
-  });
-  if (!error && segmentId) return NextResponse.json({ success: true });
-
-  // A repeat signup is still a signup: make sure the contact is in the segment.
-  if (error && segmentId && /already exists/i.test(error.message)) {
-    const { error: segmentError } = await resend.contacts.segments.add({
-      email: address,
-      segmentId,
+  try {
+    const segmentId = await getNewsletterSegmentId(resend);
+    const created = await resend.contacts.create({ email, segments: [{ id: segmentId }] });
+    if (!created.error && created.data?.id) return NextResponse.json({ success: true });
+    if (created.error && /already exists/i.test(created.error.message)) {
+      const added = await resend.contacts.segments.add({ email, segmentId });
+      if (!added.error) return NextResponse.json({ success: true });
+      const member = await resend.contacts.segments.list({ email, limit: 100 });
+      if (member.data?.data.some((s) => s.id === segmentId)) return NextResponse.json({ success: true });
+    }
+  } catch {
+    // A pending request can still be forwarded to the owner below.
+  }
+  try {
+    // Keep the existing manual fallback distinct from confirmed membership.
+    const sent = await resend.emails.send({
+      from: NEWSLETTER_FROM,
+      to: EMAIL,
+      subject: "Newsletter signup needs review",
+      text:
+        email +
+        " requested a newsletter subscription. Confirm consent and check the Newsletter segment before adding this address manually.",
     });
-    if (!segmentError) return NextResponse.json({ success: true });
+    if (!sent.error && sent.data?.id) return NextResponse.json({ pending: true }, { status: 202 });
+  } catch {
+    /* Return an honest retry state. */
   }
-
-  const reason = error?.message ?? "the newsletter segment could not be found";
-
-  // If the API key can't manage contacts, don't lose the subscriber:
-  // send the address to me so it can be added by hand.
-  console.error("Newsletter contact error:", reason);
-  const { error: mailError } = await resend.emails.send({
-    from: "Newsletter <contact@damirkotoric.com>",
-    to: EMAIL,
-    subject: `New newsletter subscriber: ${address}`,
-    text: `${address} subscribed, but adding them to the newsletter in Resend failed: ${reason}`,
-  });
-
-  if (mailError) {
-    console.error("Newsletter fallback error:", mailError);
-    return NextResponse.json(
-      { error: "Something went wrong. Please try again." },
-      { status: 500 }
-    );
-  }
-
-  return NextResponse.json({ success: true });
+  return unavailable();
 }

@@ -1,0 +1,31 @@
+Damir Kotorić
+
+BeyondWords  ·  Which purple is this?
+
+Text version
+
+A Publish button and a link might start out the same purple. Suppose the button needs to darken on hover, and the link needs to stay as it is.
+
+At BeyondWords I documented a hierarchy. A value gets a place in the palette. The interface asks for a role, such as interactive. Related roles describe other states.
+
+Here the button changes on hover and again when pressed. When it is disabled it goes neutral. The link keeps its original colour.
+
+On screen
+
+Printed purple samples fan out from a rivet. A colour value, its palette name and its interaction role line up. The pointer moves over the Publish button and presses it. The adjacent text link stays the same shade of purple.
+
+Sound
+
+0:00  [Paper fans out with a soft rustle]
+
+0:03  [Low musical pulse and three clicks]
+
+0:10  [A click, a soft press and release]
+
+0:18  [A paper swish and closing piano notes]
+
+Credits
+
+BeyondWords colour system. The swatches and token mapping are illustrative. The design board shows the original documentation.
+
+damirkotoric.com/decisions/semantic-colours#film

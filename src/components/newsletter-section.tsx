@@ -1,83 +1,67 @@
 "use client";
-
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { EMAIL_REGEX } from "@/lib/email";
-
-type Status = "idle" | "loading" | "success" | "error";
+import { isPreview } from "@/lib/preview";
+import { ArrowRight } from "lucide-react";
 
 export function NewsletterSection() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState("");
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!EMAIL_REGEX.test(email.trim())) {
-      setStatus("error");
-      setError("That email doesn't look right.");
-      return;
-    }
-
-    setStatus("loading");
-    const res = await fetch("/api/newsletter", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    }).catch(() => null);
-
-    if (res?.ok) {
-      setStatus("success");
-      return;
-    }
-    const data = await res?.json().catch(() => null);
-    setStatus("error");
-    setError(data?.error ?? "Something went wrong. Please try again.");
-  }
-
+  const [state, set] = useState<"editing" | "loading" | "sent" | "error" | "pending">("editing");
   return (
-    <section className="relative bg-muted px-6 py-24 lg:py-32 lg:px-16 2xl:px-40 3xl:px-80">
-      <div className="mx-auto max-w-xl text-center">
-        <h2 className="mb-3 text-3xl font-bold leading-[1.1] sm:text-4xl tracking-tight">
-          Get the next post
-        </h2>
-        <p className="mb-8 text-lg text-muted-foreground">
-          New posts by email. Nothing else.
-        </p>
-
-        {status === "success" ? (
-          <p className="text-lg font-medium">
-            You&apos;re in. The next one lands in your inbox.
-          </p>
+    <section className="dk-mist">
+      <div className="dk-wrap dk-section-tight dk-subscribe">
+        <div>
+          <h2>New posts by email.</h2>
+          <p>I’ll write when I have something new to share.</p>
+        </div>
+        {isPreview ? (
+          <p>Subscriptions are off in this private preview.</p>
+        ) : state === "sent" ? (
+          <p role="status">Thanks for subscribing.</p>
+        ) : state === "pending" ? (
+          <p role="status">Your signup needs a manual check. I’ll review it before adding you.</p>
         ) : (
           <form
-            onSubmit={handleSubmit}
-            className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
-            noValidate
+            method="post"
+            action="/api/newsletter"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (state === "loading") return;
+              const email = new FormData(e.currentTarget).get("email");
+              set("loading");
+              try {
+                const result = await fetch("/api/newsletter", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ email }),
+                });
+                const body = await result.json();
+                set(
+                  result.ok && body.success
+                    ? "sent"
+                    : result.status === 202 && body.pending
+                      ? "pending"
+                      : "error",
+                );
+              } catch {
+                set("error");
+              }
+            }}
           >
-            <label htmlFor="newsletter-email" className="sr-only">
-              Email
-            </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (status === "error") setStatus("idle");
-              }}
-              placeholder="you@company.com"
-              autoComplete="email"
-              className="h-12 w-full flex-1 rounded-md border border-muted-foreground/50 bg-background px-4 text-base outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-primary"
-            />
-            <Button size="lg" type="submit" disabled={status === "loading"}>
-              {status === "loading" ? "Subscribing…" : "Subscribe"}
-            </Button>
+            <div>
+              <input
+                aria-label="Email to subscribe"
+                name="email"
+                type="email"
+                required
+                maxLength={254}
+                placeholder="you@company.com"
+                autoComplete="email"
+              />
+              <button className="dk-button" type="submit" disabled={state === "loading"}>
+                {state === "loading" ? "Subscribing…" : "Subscribe"} <ArrowRight />
+              </button>
+            </div>
+            {state === "error" && <p role="alert">I couldn’t confirm your subscription. Please try again.</p>}
           </form>
-        )}
-
-        {status === "error" && (
-          <p className="mt-3 text-sm text-destructive">{error}</p>
         )}
       </div>
     </section>

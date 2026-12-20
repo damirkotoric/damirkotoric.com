@@ -1,0 +1,145 @@
+import Link from "@/components/route-link";
+import { Artwork } from "@/components/practice/artwork";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { PreviewCard } from "./preview-card";
+import { BeyondWordsArt } from "./beyondwords-art";
+import type { ReactNode } from "react";
+import { poster, products, type ProductKey } from "@/data/products";
+import { cases } from "@/data/projects";
+import { getProjectBySlug } from "@/lib/portfolio-data";
+
+export function BookingArt() {
+  return (
+    <div className="dk-booking-art" aria-hidden="true">
+      {[1, 2, 3].map((index) => (
+        <div key={index} className={"dk-shot dk-shot-" + index}>
+          <Artwork
+            src={"/images/portfolio/booking/booking-ui-" + index + ".avif"}
+            sizes="(max-width: 755px) 31vw, (max-width: 1550px) 19vw, 280px"
+            width={800}
+            height={1750}
+            alt=""
+            fetchPriority="low"
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function BookingFeature() {
+  return (
+    <Link id="work-booking-com" className="dk-booking" href="/portfolio/booking-com" nearby>
+      <div className="dk-bk-copy">
+        <span
+          className="dk-logo logo-booking"
+          style={{ maskImage: "url(/images/logos/logo-booking.svg)" }}
+          role="img"
+          aria-label="Booking.com"
+        />
+        <h3>{cases["booking-com"].heading}</h3>
+        <p>
+          I led design across three teams at Booking.com. Together, our experiments had an estimated{" "}
+          <strong className="dk-brush">€35M in annual impact</strong>.
+        </p>
+        <span className="dk-text-link">
+          Read case study <ArrowRight />
+        </span>
+      </div>
+      <BookingArt />
+    </Link>
+  );
+}
+
+function Tile({ title, line, href, slug, children, preview = false }: {
+  title: string;
+  line: string;
+  href: string;
+  slug: string;
+  children: ReactNode;
+  preview?: boolean;
+}) {
+  const entry = (
+    <Link id={"work-" + slug} className={"dk-cover cover-" + slug} href={href} nearby>
+      <div className="dk-cover-visual">
+        {children}
+        {preview && <video data-src={"/media/selected/" + slug + ".mp4"} muted playsInline preload="none" aria-hidden="true" />}
+      </div>
+      <div className="dk-cover-info">
+        <div><h3>{title}</h3><p>{line}</p></div>
+        <span className="dk-round-link"><ArrowUpRight size={20} aria-hidden="true" /></span>
+      </div>
+    </Link>
+  );
+  return preview ? <PreviewCard label={title}>{entry}</PreviewCard> : entry;
+}
+
+function Still({ src }: { src: string }) {
+  return <Artwork className="dk-cover-screen" src={src} alt="" fill
+    sizes="(max-width:755px) 91vw, (max-width:2100px) 43vw, 890px" />;
+}
+
+export function Cover({ slug }: { slug: string }) {
+  const project = getProjectBySlug(slug);
+  if (!project) return null;
+  const giza = slug === "harvard";
+  const source = slug === "brokerengine"
+    ? "/images/portfolio/brokerengine/brokerengine-ui.avif"
+    : giza
+      ? "/images/portfolio/harvard/giza-hero.avif"
+      : project.ogImage.src;
+  return <Tile slug={slug} href={"/portfolio/" + slug} preview={giza}
+    title={giza ? "Harvard’s Giza Project" : project.title}
+    line={giza ? "Testing augmented reality inside a tomb in Giza." : cases[slug]?.subject ?? project.description}>
+    {slug === "beyondwords" ? <BeyondWordsArt /> : <Still src={source} />}
+  </Tile>;
+}
+
+const descriptions = {
+  beamy: "Start an audiobook on iPhone. Pick up on Mac.",
+  donotstay: "Find the hotel reviews that might change your booking.",
+  stylespin: "Turn a photo of an outfit into a fashion shoot.",
+  rankdat: "Compare countries and trace each number to its source.",
+};
+
+export function ProductCover({ slug }: { slug: ProductKey }) {
+  return (
+    <Tile slug={slug} title={products[slug].name} href={"/products/" + slug}
+      line={descriptions[slug]} preview={slug !== "beamy"}>
+      {slug === "beamy" ? (
+        <div className="dk-beamy-pair" aria-hidden="true">
+          <Artwork src="/images/studio/beamy-mac-library.jpg" width={2320} height={1516}
+            sizes="(max-width:755px) 68vw, (max-width:1700px) 32vw, 550px" alt="" />
+          <span>
+            <Artwork src="/images/studio/beamy-iphone-player.jpg" width={1206} height={2622}
+              sizes="(max-width:755px) 21vw, (max-width:1700px) 10vw, 165px" alt="" />
+          </span>
+        </div>
+      ) : <Still src={poster(slug)} />}
+    </Tile>
+  );
+}
+
+export function SelectedWork() {
+  return (
+    <section className="dk-wrap dk-section dk-selected" id="work" aria-labelledby="work-title">
+      <div className="dk-section-head">
+        <h2 id="work-title">Selected work</h2>
+      </div>
+      <div className="dk-duo">
+        <ProductCover slug="beamy" />
+        <ProductCover slug="donotstay" />
+      </div>
+      <BookingFeature />
+      <div className="dk-duo">
+        <ProductCover slug="stylespin" />
+        <Cover slug="harvard" />
+      </div>
+      <div className="dk-align-centre">
+        <Link nearby href="/portfolio" className="dk-button dk-secondary">
+          View all work <ArrowRight />
+        </Link>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,48 @@
+"use client";
+
+import { ArrowUpRight, Play } from "lucide-react";
+import { useState } from "react";
+import { Artwork } from "./artwork";
+
+type Props = { youtubeId: string; title: string; poster: string };
+
+export function ProjectFilm({ youtubeId, title, poster }: Props) {
+  const [playing, setPlaying] = useState(false);
+  const url = "https://www.youtube.com/watch?v=" + youtubeId;
+
+  // The poster works as a normal link without JS. Only contact YouTube on play.
+  if (!playing) return (
+    <a
+      className="dk-project-film"
+      href={url}
+      aria-label={"Play " + title + " on YouTube"}
+      onClick={(event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        setPlaying(true);
+      }}
+    >
+      <Artwork src={poster} alt="" loading="eager" fetchPriority="high" fill />
+      <span><Play fill="currentColor" aria-hidden="true" /></span>
+    </a>
+  );
+
+  return (
+    <figure className="dk-project-player">
+      <iframe
+        className="dk-project-film"
+        title={title}
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0`}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+        ref={(frame) => frame?.focus({ preventScroll: true })}
+      />
+      <figcaption>
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          Watch on YouTube <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </figcaption>
+    </figure>
+  );
+}

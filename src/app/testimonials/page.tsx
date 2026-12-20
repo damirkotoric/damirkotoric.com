@@ -1,97 +1,67 @@
-import type { Metadata } from "next";
+import Link from "@/components/route-link";
+import { ArrowRight } from "lucide-react";
+import { Frame } from "@/components/practice/frame";
+import { Byline, visibleQuotes } from "@/components/practice/quotes";
 import { pageMetadata } from "@/lib/page-metadata";
 import { FULL_NAME } from "@/data/socials";
-import { Breadcrumb } from "@/components/breadcrumb";
-import { Footer } from "@/components/footer";
-import { Button } from "@/components/ui/button";
-import { Testimonial } from "@/components/testimonial";
-import { CtaSection } from "@/components/cta-section";
-import { GlowingEffect } from "@/components/ui/glowing-effect";
-import { testimonials, getTestimonialByName } from "@/data/testimonials";
+import { portfolioProjects } from "@/lib/portfolio-data";
 
-export const metadata: Metadata = pageMetadata({
-  title: `Testimonials • ${FULL_NAME}`,
-  description: "What clients and former colleagues say about me.",
+export const metadata = pageMetadata({
+  title: "Client and colleague testimonials — " + FULL_NAME,
+  description:
+    "Founders, designers, engineers and product owners on working with me at BrokerEngine, Booking.com, BeyondWords, Envato and more.",
   path: "/testimonials",
+  image: {
+    url: "/images/share/testimonials.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Working with " + FULL_NAME,
+  },
 });
-
-export default function TestimonialsPage() {
-  const featured = getTestimonialByName("Chris Thelwell")!;
-  const rest = testimonials.filter((t) => !t.hidden && t.name !== featured.name);
-
+const first = [
+  "Craig Vaughan",
+  "Patrick O'Flaherty",
+  "Veniamin Kleshchenkov",
+  "Fiorella Rizzà",
+  "Bradley Zarich",
+  "John Corlett",
+];
+const ordered = [...visibleQuotes].sort((a, b) => {
+  const i = first.indexOf(a.name);
+  const j = first.indexOf(b.name);
+  return (i < 0 ? first.length : i) - (j < 0 ? first.length : j);
+});
+export default function Testimonials() {
   return (
-    <>
-      <main>
-        <header className="px-6 pt-16 pb-12 lg:px-16 lg:pt-20 lg:pb-16 2xl:px-40 3xl:px-80">
-          <Breadcrumb />
-          <h1 className="mb-2 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            Testimonials
-          </h1>
-          <p className="max-w-[520px] text-lg text-muted-foreground">
-            What clients and former colleagues say about me.
-          </p>
-          <Button asChild variant="outline" size="sm" className="mt-4">
-            <a
-              href="https://www.linkedin.com/in/damirkotoric/details/recommendations/?detailScreenTabIndex=0"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Verify on LinkedIn ↗
-            </a>
-          </Button>
-        </header>
-
-        <section className="px-6 pb-24 lg:px-16 lg:pb-32 2xl:px-40 3xl:px-80">
-          {/* Featured pull quote */}
-          <blockquote className="mb-16 max-w-3xl border-l-4 border-foreground p-6 md:mb-20">
-            <p className="text-2xl leading-relaxed font-medium sm:text-3xl lg:text-4xl lg:leading-snug">
-              &ldquo;{featured.quote}&rdquo;
-            </p>
-            <footer className="mt-6 flex items-center gap-3">
-              <div>
-                <div className="font-medium">
-                  {featured.linkedIn ? (
-                    <a
-                      href={featured.linkedIn}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:underline"
-                    >
-                      {featured.name} ↗
-                    </a>
-                  ) : (
-                    featured.name
-                  )}
-                </div>
-                <div className="text-sm text-muted-foreground">
-                  {featured.title}
-                </div>
-              </div>
-            </footer>
-          </blockquote>
-
-          {/* Remaining testimonials */}
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-            {rest.map((t) => (
-              <div key={t.name} className="relative mb-4 break-inside-avoid rounded-lg border border-border p-6" style={{ "--black": "var(--foreground)" } as React.CSSProperties}>
-                <GlowingEffect variant="white" disabled={false} spread={40} proximity={64} inactiveZone={0.01} glow />
-                <Testimonial
-                  quote={t.quote}
-                  name={t.name}
-                  title={t.title}
-                  image={t.image}
-                  linkedIn={t.linkedIn}
-                  variant="featured"
-                />
-              </div>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <CtaSection className="bg-muted px-6 py-24 lg:py-32 lg:px-16 2xl:px-40 3xl:px-80" />
-
-      <Footer />
-    </>
+    <Frame>
+      <header className="dk-wrap dk-pagehead">
+        <p className="dk-eyebrow">Testimonials</p>
+        <h1>In their words.</h1>
+        <p className="dk-body-lead">
+          {ordered.length} people I’ve worked with, from founders and product owners to designers and
+          engineers.
+        </p>
+      </header>
+      <section className="dk-wrap dk-voices" aria-label="Testimonials">
+        {ordered.map((p) => {
+          const project = portfolioProjects.find((t) => t.testimonialName === p.name);
+          return (
+            <figure key={p.name}>
+              <blockquote>
+                “{p.quote.split("*").map((text, i) => (i % 2 ? <em key={i}>{text}</em> : text))}”
+              </blockquote>
+              <figcaption>
+                <Byline person={p} />
+                {project && (
+                  <Link href={"/portfolio/" + project.slug} className="dk-text-link" nearby>
+                    {project.title} <ArrowRight />
+                  </Link>
+                )}
+              </figcaption>
+            </figure>
+          );
+        })}
+      </section>
+    </Frame>
   );
 }

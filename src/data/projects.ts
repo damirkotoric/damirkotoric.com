@@ -1,0 +1,138 @@
+import type { ServiceKey } from "./services";
+
+/* Headlines lead with the product decision. Figures come from Damir’s own
+ * case studies. Financing and acquisition are context for his role. */
+export type ProjectEdit = {
+  heading: string;
+  summary: string;
+  highlight: string;
+  subject: string;
+  outcome: string;
+  category: "Product design" | "Data" | "AI" | "Culture" | "Practice";
+  service: ServiceKey;
+};
+export const cases: Record<string, ProjectEdit> = {
+  "booking-com": {
+    heading: "When “Pay” didn’t mean pay.",
+    summary:
+      "In remote tests, people tapped Pay expecting one more chance to check the details. I led design across mobile payments, accessibility and performance at Booking.com.",
+    highlight: "one more chance",
+    subject: "Checkout, accessibility and experimentation",
+    outcome:
+      "Booking.com estimated the combined annual impact of our A/B tests across all three teams at €35M. Individual test results are confidential.",
+    category: "Product design",
+    service: "product",
+  },
+  brokerengine: {
+    heading: "One mortgage. Fifteen stages.",
+    summary:
+      "A broker might be looking after dozens of deals at once. I spent three years redesigning the product so they could see what needed attention without opening every file.",
+    highlight: "what needed attention",
+    subject: "A three-year redesign for mortgage brokers",
+    outcome:
+      "I redesigned deal tracking, tasks and communication. During the engagement, Australian Finance Group bought a 70% stake in BrokerEngine.",
+    category: "Product design",
+    service: "automation",
+  },
+  harvard: {
+    heading: "A window into ancient Giza.",
+    summary:
+      "What if you could hold a phone up to a tomb wall and see the original colours? Working with Harvard’s Giza Project through Archimedes Digital, I designed an augmented reality prototype and tested it with the team in Egypt.",
+    highlight: "original colours",
+    subject: "Testing augmented reality inside the tombs of Giza",
+    outcome:
+      "In 2020, as travel stopped, The Guardian featured the team’s 3D scan of Meresankh III’s tomb in a collection of virtual tours of Egypt.",
+    category: "Culture",
+    service: "mvp",
+  },
+  beyondwords: {
+    heading: "An editor for the spoken word.",
+    summary:
+      "Publishers turn articles into audio in BeyondWords. I designed the system behind the voice editor, the publishing flow and a dashboard for understanding what people listen to.",
+    highlight: "voice editor",
+    subject: "A voice editor and design system for AI publishing",
+    outcome:
+      "A single component library now connected the work of composing an article, publishing audio and understanding how it performed.",
+    category: "AI",
+    service: "ai",
+  },
+  nametag: {
+    heading: "From early alpha to 60,000 users.",
+    summary:
+      "As the sole designer, I took Nametag from an early prototype to a Chrome extension that put digital collections on social profiles. We made signing in and signing up one decision.",
+    highlight: "sole designer",
+    subject: "Taking a social product from alpha to launch",
+    outcome:
+      "Nametag raised a $2M seed round and reached 60,000 users. It held a 4.9-star Chrome Web Store rating before the service closed.",
+    category: "Product design",
+    service: "mvp",
+  },
+  "nsw-climate-data-portal": {
+    heading: "A small part of a very big dataset.",
+    summary:
+      "The NSW Government needed to share petabytes of climate data. Researchers, emergency services and residents each needed a way to find and download just the part that mattered to them.",
+    highlight: "petabytes",
+    subject: "Making climate data usable at regional scale",
+    outcome:
+      "I tested the structure and homepage remotely with 20 target users. The tree test returned 71% success and the click test averaged 80% task completion.",
+    category: "Data",
+    service: "data",
+  },
+  "gsq-open-data-portal": {
+    heading: "Geology at the scale of a field trip.",
+    summary:
+      "A field surveyor with a poor connection and a team in a city office need different ways into the same data. I designed a map, a search flow and a download manager for Queensland’s open data portal.",
+    highlight: "poor connection",
+    subject: "Finding and downloading geological data",
+    outcome:
+      "I took the design from stakeholder meetings to a clickable prototype in under 40 hours using Queensland’s existing design system.",
+    category: "Data",
+    service: "data",
+  },
+  envato: {
+    heading: "A week to put an idea to work.",
+    summary:
+      "Developers have built 30+ apps with the Envato Market API I redesigned. One sprint took me from paper sketches to a working prototype. In another, we shipped the Layers landing page.",
+    highlight: "30+ apps",
+    subject: "Design sprints and marketplace search",
+    outcome:
+      "The same sprint format let us tackle a different kind of product next, a new way to explore stock photography.",
+    category: "Practice",
+    service: "product",
+  },
+  "creative-ai": {
+    heading: "Designing with AI in 2016.",
+    summary:
+      "I joined a team in Berlin exploring how a few words could become a poster, a website or a starting point for a designer. We wanted the person using it to stay in control of the result.",
+    highlight: "stay in control",
+    subject: "An early text-to-design tool",
+    outcome: "Working prototypes made an unfamiliar kind of creative interaction concrete enough to test.",
+    category: "AI",
+    service: "ai",
+  },
+  "resell-calendar": {
+    heading: "A calendar people signed up for.",
+    summary:
+      "I worked with the founder and engineers at SapientPro to bring a resale community to life. Raffles needed to explain an opportunity just as clearly after the last entry was claimed.",
+    highlight: "after the last entry",
+    subject: "An information service for a resale community",
+    outcome: "Over 14,000 people signed up for the newsletter in the first year after launch.",
+    category: "Product design",
+    service: "mvp",
+  },
+};
+
+export const archiveCategories: Record<string, ProjectEdit["category"]> = {
+  "boston-north-end": "Culture",
+  "zhejiang-museum-ar": "Culture",
+  "teaching-at-general-assembly": "Practice",
+  orpheus: "Culture",
+};
+export const featuredSlugs = [
+  "booking-com",
+  "harvard",
+  "envato",
+  "beyondwords",
+  "nametag",
+  "nsw-climate-data-portal",
+];

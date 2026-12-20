@@ -1,0 +1,149 @@
+{
+  "evidence-in-ai-reviews": {
+    "text": [
+      "This seaside hotel has a 9.2 rating. You have an early flight. Will you get any sleep?",
+      "DoNotStay checks 126 reviews. Twelve mention the evening music. The summary tells you the trio plays until eleven.",
+      "I kept the original review one tap away. “The trio played until eleven. Our garden room was quiet.”",
+      "The second sentence changes the decision. You might keep the hotel and ask for a garden room."
+    ],
+    "visual": "On a hotel listing, the cursor clicks Check. A review rises out of a stack. DoNotStay opens beside the listing and flags live music until 11 pm. Expanding Evening music reveals the guest’s own words. A photo of a garden room appears.",
+    "credit": "Product footage from DoNotStay, designed and built by Damir Kotorić. The hotel and reviews are fictional. The timing is condensed.",
+    "description": "A hotel scores 9.2. Read the review behind an AI warning about evening music, then choose a room for an early night."
+  },
+  "testing-the-pay-button": {
+    "text": [
+      "They tapped Pay. Did they mean to?",
+      "In my prototype a traveller chose when to pay. A tap on Pay now took them to a paid state.",
+      "Some travellers expected one more chance to review the booking.",
+      "I’d pause the next test one moment before the tap. Which screen do you expect next? When will the money leave your account?"
+    ],
+    "visual": "Original Booking.com prototype footage appears inside the black phone. The cards and the split view illustrate the research finding. No participant footage or real charges appear.",
+    "credit": "Design study and prototype by Damir Kotorić at Booking.com. The payment shown is a simulation.",
+    "description": "The prototype showed a paid booking. Some travellers expected one more review screen. Watch the last tap, then see the two questions I’d ask."
+  },
+  "undo-audiobook-skips": {
+    "text": [
+      "An undo button for your ears. The Great Gatsby is playing.",
+      "“In my younger and more vulnerable years my father gave me some advice that I’ve…”",
+      "An accidental tap skips ahead more than a minute. “…when I realised by some unmistakable sign…”",
+      "Undo takes you back to your place at 0:04, then two seconds further. Listen for the words you recognise.",
+      "“…my father gave me some advice that I’ve been turning over in my mind ever since.”",
+      "Now you know you’re back."
+    ],
+    "visual": "An illustration with the original audiobook recording. The time display jumps from 0:04 to 1:07. Undo goes back to 0:04, then back two more seconds to 0:02. The first words you hear again are “my father”.",
+    "credit": "The Great Gatsby, Chapter I, by F. Scott Fitzgerald. Read by Kara Shallenberg for LibriVox. Cover by Francis Cugat.",
+    "description": "After an accidental skip, Beamy returns you to your old place and rewinds two extra seconds so you can hear the sentence pick up again."
+  },
+  "ar-inside-a-tomb": {
+    "text": [
+      "When someone has travelled all the way to Giza, how much of the visit should they spend looking at a phone?",
+      "I designed an augmented reality guide for the tombs. Hold the phone up to a carving to see how Egyptologists thought its colours might once have looked. Compare the interpretation with the stone around the screen.",
+      "With Archimedes Digital and Harvard’s Giza Project, we tested the prototype inside the tombs. I wanted the visitor to look back at the wall."
+    ],
+    "visual": "A hand holds a phone beside a carving. In footage from the tombs, people move a phone in front of walls and inscriptions. Colour appears on the phone while the stone remains visible around it. The closing shot widens to show the room.",
+    "credit": "Harvard’s Giza Project, through Archimedes Digital. Original prototype footage from the team’s on-site testing in Giza. The colours represent an Egyptological interpretation.",
+    "description": "Inside the tombs at Giza, a phone shows an interpretation of a carving’s lost colours. Watch the on-site prototype test."
+  },
+  "three-platforms-two-variants": {
+    "text": [
+      "I was the only designer at Nametag. Even a single claim button could be available, waiting, busy, claimed or expired. I needed to design those states for three platforms.",
+      "Web and Android shared a Material foundation in Figma. I kept a separate set of iOS components. I still designed the screens for each platform individually.",
+      "To change the expired state, I had two components to update. The web and Android screens inherited one change. The other was specific to iOS."
+    ],
+    "visual": "Three screens fan out. Several states of a claim appear on an original design board. A diagram connects a Material component to web and Android. A separate branch connects an iOS component to the iPhone design. The button changes from Claim to Expired on the two branches.",
+    "credit": "Nametag design library. The claim example is simplified. The native apps were design explorations. The team ultimately focused on the web.",
+    "description": "A change to one claim button travels through the Figma components for web, Android and iOS."
+  },
+  "percentage-points": {
+    "text": [
+      "In 2019, 57% of people aged 15 or older in Indonesia volunteered through organisations. The corresponding rate in New Zealand was 37%.",
+      "That is a gap of twenty percentage points. Divide twenty by thirty-seven. Indonesia’s rate was about 54% higher than New Zealand’s.",
+      "Switch the baseline. Divide twenty by fifty-seven. New Zealand’s rate was about 35% lower than Indonesia’s.",
+      "I keep both values on screen and show the gap in percentage points."
+    ],
+    "visual": "Two fields of a hundred dots show 57 filled in Indonesia and 37 in New Zealand. Twenty dots separate the two rates. Switching which country forms the baseline changes the percentage, while the gap in percentage points stays the same.",
+    "credit": "OECD via Rankdat. Share of people aged 15 and older volunteering through organisations in 2019.",
+    "description": "The same gap can mean 54% higher or 35% lower. Watch what changes when you reverse the comparison."
+  },
+  "filters-in-a-busy-workflow": {
+    "text": [
+      "I might find a mortgage on the board, then look up the tasks for that deal. Filtering on the board could mean choosing a colour. Filtering tasks could mean reading a saved set of conditions.",
+      "I kept different fields for the two jobs. A settlement date matters on the deal board. An assignee matters on the task list.",
+      "Each panel now shows the field on the left and its value on the right. Any means there’s no restriction on that field."
+    ],
+    "visual": "A grid of colour tags sits alongside a list of saved filters. The two designs give way to panels in the redesigned product. Both use pairs of fields and values. Two labels reading Any align vertically.",
+    "credit": "BrokerEngine redesign. The video combines original design screens with simplified examples of the filters.",
+    "description": "A broker switches from the deal board to a task list. A missing filter value turns into a small piece of shared language."
+  },
+  "camera-permission": {
+    "text": [
+      "Would you tap Allow? Imagine the first thing a museum guide asks for is your camera.",
+      "I showed the visitor what it was for. Point the phone at a painting. A numbered marker opens a note about a detail.",
+      "In the guide, the demonstration came before the request for camera access. The camera helps recognise the artwork.",
+      "Now you know what you’re saying yes to."
+    ],
+    "visual": "A visitor holds a phone up to a painted wall. An illustrated permission prompt gives way to the recorded prototype. Numbered points appear over the painting. A note identifies the door knockers in the scene. The last two screens are the original onboarding designs.",
+    "credit": "Prototype and onboarding designs for Zhejiang University Museum. Damir Kotorić and team.",
+    "description": "A museum guide needs your camera. A demonstration gives you a reason to grant access before the question appears."
+  },
+  "one-sign-in-flow": {
+    "text": [
+      "People often remember their email address even if they can’t remember signing up for a product. I replaced the choice between signing in and signing up with one way to start.",
+      "At Nametag a person could choose email, a social account, a wallet or a QR code. The next step depended on whether we recognised the authenticated account.",
+      "A new person went into onboarding and could complete their profile later. A returning collector could go straight to their collection."
+    ],
+    "visual": "A pointer hesitates between two raised keys labelled Sign in and Sign up. The keys join to form a single Continue key. An original design shows authentication options. The email option branches into onboarding or an existing collection.",
+    "credit": "Nametag authentication designs. The keys and the two paths are an illustration of the flow.",
+    "description": "Two keys become one. In Nametag, a new visitor and a returning collector can both start with the email address they know."
+  },
+  "semantic-colours": {
+    "text": [
+      "A Publish button and a link might start out the same purple. Suppose the button needs to darken on hover, and the link needs to stay as it is.",
+      "At BeyondWords I documented a hierarchy. A value gets a place in the palette. The interface asks for a role, such as interactive. Related roles describe other states.",
+      "Here the button changes on hover and again when pressed. When it is disabled it goes neutral. The link keeps its original colour."
+    ],
+    "visual": "Printed purple samples fan out from a rivet. A colour value, its palette name and its interaction role line up. The pointer moves over the Publish button and presses it. The adjacent text link stays the same shade of purple.",
+    "credit": "BeyondWords colour system. The swatches and token mapping are illustrative. The design board shows the original documentation.",
+    "description": "A fan of swatches becomes a button and a link. See how naming colour by role lets a team change one without changing the other."
+  },
+  "after-the-last-entry": {
+    "text": [
+      "The clock reaches zero. Entries are closed. Is the result ready? I expected the raffle to be processed instantly, but I had designed another screen just in case.",
+      "In the original handoff I wrote, “But in case you need it, there it is.”",
+      "While the draw is underway, participants learn to expect an email. Once the draw is complete, they can check their inbox. The deadline and the result are two different events."
+    ],
+    "visual": "A paper ticket counts down to zero. The original Figma handoff appears, with its last line singled out. Two drawings show what to tell someone waiting for the draw and what to tell them once the email has gone out.",
+    "credit": "Resell Calendar design handoff. The waiting state was a precaution in case processing took longer than expected.",
+    "description": "A countdown tells you when entries close. An extra screen in the handoff covers the moment before the raffle result is ready."
+  },
+  "tree-test-or-first-click": {
+    "text": [
+      "If someone can’t find a climate dataset, do they understand the words? Or are they looking in the wrong place? I ran two remote tests with 20 target users.",
+      "In a tree test, people navigate a hierarchy of words. The test returned 71% success. In a first-click test the layout is visible. It showed where people started. The click test averaged 80% task completion.",
+      "The methods ask different questions. The difference between the two numbers is not a nine-point improvement."
+    ],
+    "visual": "A cursor moves over a small version of a data portal. A diagram removes the layout and leaves only words. Recorded clicks appear on the real homepage. Separate readouts show 71% success in a tree test and 80% average task completion in a click test.",
+    "credit": "NSW Climate Data Portal. The tree illustration is simplified. The homepage click map and research report are from the remote studies.",
+    "description": "Compare the two remote tests I used to separate a problem with navigation labels from a problem with the homepage layout."
+  },
+  "right-to-left-layouts": {
+    "text": [
+      "I used the Noto family to cover multiple scripts in Orpheus. A typeface alone doesn’t tell us where the next record should be.",
+      "Watch the door in the photograph. The title and next arrow for English and Greek start on the left. In Arabic, the controls start on the right and the next arrow points left.",
+      "The door is still on the left. A collection can change reading direction while keeping the original photograph intact."
+    ],
+    "visual": "Three versions of a collection record use English, Greek and Arabic. The Arabic version moves the label to the right and points the next arrow to the left. A doorway in a photograph of the Red Monastery stays on the left throughout.",
+    "credit": "Orpheus, with Archimedes Digital. A simplified record uses photography from the Red Monastery Archive design. The final board shows the Mount Sinai Monastery collection designs.",
+    "description": "A digital archive changes from English to Greek to Arabic. Follow the next arrow and watch what happens to the door in the photograph."
+  },
+  "reel": {
+    "text": [
+      "I’m Damir Kotorić, a product designer who builds. At Booking.com I tested what travellers expected when they tapped Pay. Some expected one last review. I built StyleSpin to turn a clothing photo into a fashion shoot with AI.",
+      "With Archimedes Digital I designed an augmented reality guide for Harvard’s Giza Project. We tested the prototype inside the tombs. At Zhejiang University Museum we used the camera to help people look closer at a painting. At BeyondWords I built a shared design system.",
+      "I also design and build my own products. DoNotStay shows the evidence behind hotel review summaries. In Beamy, an undo button brings you back to the sentence you were listening to. I’ve worked remotely since 2018. You can reach me at mail@damirkotoric.com."
+    ],
+    "visual": "A book, colour samples, a pair of fashion photos and a payment card frame Damir’s name. Two prints slide into view with footage of Damir teaching UX and leading a workshop. A prototype button changes from Pay now to Paid. A flat lay of a jumper and jeans becomes a clip of a model wearing them. A phone adds colour to a carving in Giza. A museum guide identifies a detail on a painting. Purple samples fan out. A hotel’s 9.2 rating sits alongside a review about live music until eleven. A book and an audiobook player appear. The accent on the ć in Kotorić moves to a monogram.",
+    "credit": "Original designs, archive footage and product demonstrations from Damir Kotorić and collaborators. Giza and Zhejiang projects through Archimedes Digital. The Booking.com payment is a prototype. StyleSpin’s model is AI-generated. The DoNotStay listing is a sample.",
+    "description": "A short tour of my work, from testing a checkout at Booking.com to building an audiobook player of my own."
+  }
+}

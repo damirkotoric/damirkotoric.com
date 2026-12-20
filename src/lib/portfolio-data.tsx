@@ -23,6 +23,7 @@ export type PortfolioProject = {
   liveUrl?: string;
   ogImage: { src: string; alt: string };
   coverImage?: { src: string; alt: string };
+  coverFilm?: { youtubeId: string; title: string };
   cardImage?: string | null;
   featured?: boolean;
   testimonialName?: string;
@@ -189,8 +190,8 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "BrokerEngine",
     seoTitle: "BrokerEngine SaaS redesign case study",
     description:
-      "Redesigned the product over 3 years, leading to AFG buying a 70% stake.",
-    descriptionRich: <>Redesigned the product over 3 years, leading to AFG buying a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% stake</a>.</>,
+      "A three-year redesign of the pipeline, tasks and messaging in BrokerEngine, a mortgage broker platform.",
+    descriptionRich: <>I redesigned the product over three years. During that time AFG bought a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% stake</a>.</>,
     role: "Lead Product Designer",
     year: "2021–2024",
     client: "BrokerEngine",
@@ -370,7 +371,7 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "Outcome",
-        description: <>Australian Finance Group (AFG), one of the country's largest finance broking groups, bought a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% stake</a> in BrokerEngine during my tenure. The deal validated the product direction and the design investment — three years of deep, systematic product work.</>,
+        description: <>Australian Finance Group (AFG), one of the country’s largest finance broking groups, bought a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% stake</a> in BrokerEngine during my tenure.</>,
         imageBlocks: [],
       },
     ],
@@ -378,10 +379,10 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     slug: "nametag",
     title: "Nametag",
-    seoTitle: "Nametag: 0-to-1 product design, $2M seed round",
+    seoTitle: "Nametag from alpha to 60,000 users",
     description:
-      "Designed the product from scratch, helping secure a $2M seed round and 60K users.",
-    descriptionRich: <>Designed the product from scratch, helping secure a <a href="https://finance.yahoo.com/news/okx-ventures-gsrv-co-lead-032400725.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">$2M seed round</a> and 60K users.</>,
+      "How I designed the onboarding flow and component system for a browser extension that reached 60,000 users.",
+    descriptionRich: <>I designed the product from alpha to launch. The company secured a <a href="https://finance.yahoo.com/news/okx-ventures-gsrv-co-lead-032400725.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">$2M seed round</a> and 60K users.</>,
     role: "Lead Product Designer",
     year: "2022–2023",
     client: "Nametag",
@@ -580,7 +581,7 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "Outcome",
-        description: <>Nametag secured a <a href="https://finance.yahoo.com/news/okx-ventures-gsrv-co-lead-032400725.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">$2M seed round</a> co-led by OKX Ventures and GSRV as a direct result of this work. The product grew to 60,000 users with a 4.9-star rating on the Chrome Web Store before the service was eventually shut down. Alpha prototype to funded and shipped, as a solo designer, in under a year.</>,
+        description: <>Nametag secured a <a href="https://finance.yahoo.com/news/okx-ventures-gsrv-co-lead-032400725.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">$2M seed round</a> co-led by OKX Ventures and GSRV. The product grew to 60,000 users with a 4.9-star rating on the Chrome Web Store before the service was eventually shut down. Alpha prototype to funded and shipped, as a solo designer, in under a year.</>,
         imageBlocks: [],
       },
     ],
@@ -588,11 +589,11 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     slug: "booking-com",
     title: "Booking.com",
-    seoTitle: "Booking.com payment UX: €35M conversion boost",
+    seoTitle: "Booking.com mobile checkout and payment research",
     description:
-      "Led design across mobile payment, accessibility and performance teams, contributing to a €35M annual conversion boost.",
+      "What remote tests revealed about the last step in checkout, and how three teams at Booking.com measured the impact of their experiments.",
     role: "Product Designer",
-    year: "2018–2019",
+    year: "2017–2018",
     client: "Booking.com",
     liveUrl: "https://booking.com",
     featured: true,
@@ -624,8 +625,8 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/booking/payment-presentation.avif",
-                alt: "Presenting the redesign vision to all product teams",
-                caption: "Presenting the new payment vision to all product teams",
+                alt: "Damir presenting to colleagues at Booking.com",
+                caption: "Presenting the design work to colleagues at Booking.com",
                 zoomable: true,
               },
               {
@@ -1022,9 +1023,9 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "creative.ai",
     seoTitle: "creative.ai: AI design tool UX from 2016",
     description:
-      "Led design for a Berlin AI startup in 2016 — exploring text-to-design and AI-powered creative tools years before the industry caught up.",
+      "I designed a tool that turned text into graphics and a way to explore related ideas at creative.ai in Berlin in 2016 and 2017.",
     role: "Lead Product Designer",
-    year: "2016",
+    year: "2016–2017",
     client: "creative.ai",
     ogImage: {
       src: "/images/portfolio/creative-ai/_og.jpg",
@@ -1234,7 +1235,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Outcome",
         description:
-          "Neither product launched — the vision required ML capabilities that weren't mature enough in 2016. But the core thesis was right. Today, tools like Midjourney, DALL-E, and Stable Diffusion have validated everything creative.ai was reaching for.",
+          "Neither product launched. We could test the interaction with prototypes, but the models available in 2016 couldn’t yet produce the results we wanted.",
         imageBlocks: [],
       },
     ],
@@ -1252,10 +1253,7 @@ export const portfolioProjects: PortfolioProject[] = [
       src: "/images/portfolio/envato/_og.jpg",
       alt: "Envato — design sprints, API design, and user advocacy",
     },
-    coverImage: {
-      src: "https://www.youtube.com/watch?v=V431PtS6Wfw",
-      alt: "Envato — design sprints, API design, and user advocacy",
-    },
+    coverFilm: { youtubeId: "V431PtS6Wfw", title: "Design Sprint at Envato" },
     testimonialName: "Fiorella Rizzà",
     sections: [
       {
@@ -1384,7 +1382,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Harvard",
     seoTitle: "Harvard: AR and digital humanities design",
     description:
-      "Led design on a series of AR and digital humanities projects in collaboration with Harvard University, from the tombs of Giza to the Acropolis of Athens.",
+      "Designing and testing an augmented reality prototype in the tombs of Giza with Harvard’s Giza Project and Archimedes Digital.",
     role: "Lead Product Designer",
     year: "2018–2020",
     client: "Harvard University (via Archimedes Digital)",
@@ -1679,7 +1677,7 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "Outcome",
-        description: <>The Giza prototype secured subsequent projects including the Zhejiang University Museum AR app and the Parthenon concept. The Harvard Library AR app extended the wayfinding patterns we'd developed into Harvard's own campus. The 3D scan of Meresankh III's tomb was <a href="https://www.theguardian.com/travel/2020/apr/15/egyptian-tomb-ancient-wonders-open-for-virtual-tour-in-lockdown" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">featured in The Guardian</a> and remains publicly accessible via Matterport.</>,
+        description: <>The Giza prototype secured subsequent projects including the Zhejiang University Museum AR app and the Parthenon concept. The Harvard Library AR app extended the wayfinding patterns we’d developed into Harvard’s own campus. The 3D scan of Meresankh III’s tomb was <a href="https://www.theguardian.com/travel/2020/apr/15/egyptian-tomb-ancient-wonders-open-for-virtual-tour-in-lockdown" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">featured in The Guardian</a> and remains publicly accessible via Matterport.</>,
         imageBlocks: [],
       },
     ],
@@ -2160,7 +2158,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Strategy & Alignment",
         description:
-          <>I facilitated remote design sprint workshops to realign the team's strategy. A lean canvas clarified business goals and constraints. We narrowed the target audience to three personas: the <a href="https://www.youtube.com/watch?v=rOc2kWExEZs" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">tech-savvy archivist</a>, the <a href="https://www.youtube.com/watch?v=yKNbhMCB_3g" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">hardline traditionalist</a>, and the <a href="https://www.youtube.com/watch?v=ZI0dbx2qiHg" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">hobbyist collector</a>. The workshops ran with a distributed team of six across different locations and time zones.</>,
+          <>I facilitated remote design sprint workshops to realign the team’s strategy. A lean canvas clarified business goals and constraints. We narrowed the target audience to three personas: the <a href="https://www.youtube.com/watch?v=rOc2kWExEZs" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">tech-savvy archivist</a>, the <a href="https://www.youtube.com/watch?v=yKNbhMCB_3g" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">hardline traditionalist</a>, and the <a href="https://www.youtube.com/watch?v=ZI0dbx2qiHg" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">hobbyist collector</a>. The workshops ran with a distributed team of six across different locations and time zones.</>,
         imageBlocks: [
           {
             layout: "grid-2",

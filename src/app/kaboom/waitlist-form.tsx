@@ -1,5 +1,6 @@
 "use client";
 
+import { isPreview } from "@/lib/preview";
 import { useState, type FormEvent } from "react";
 import styles from "./tour.module.css";
 
@@ -43,6 +44,7 @@ export function WaitlistForm() {
     }
   }
 
+  if (isPreview) return <p className={styles.success}>Waitlist signups are off in this private preview.</p>;
   if (status === "success") {
     return (
       <p role="status" className={styles.success}>

@@ -1,0 +1,521 @@
+/**
+ * Read-only smoke test for a local production build.
+ * Set PREVIEW_PORT to the local port. No outgoing email or third-party requests.
+ */
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { PDFDocument, PDFName } from "pdf-lib";
+const port = Number(process.env.PREVIEW_PORT || 3000);
+assert(Number.isInteger(port) && port > 0 && port <= 65535, "Invalid PREVIEW_PORT");
+const host = "http://127.0.0.1:" + port;
+const base = "https://damirkotoric.com";
+const live = process.argv.includes("--live");
+async function get(path, status = 200) {
+  const target = new URL(path, host);
+  assert.equal(target.origin, host);
+  const response = await fetch(target, { redirect: "manual", signal: AbortSignal.timeout(15000) });
+  assert.equal(response.status, status, path + " returned " + response.status);
+  return response;
+}
+function attrs(html, tag) {
+  return Array.from(html.matchAll(new RegExp("<" + tag + "\\s+([^>]+)>", "gi")), (m) =>
+    Object.fromEntries(
+      Array.from(m[1].matchAll(/([\w:-]+)="([^"]*)"/g), ([, k, v]) => [k, v.replaceAll("&amp;", "&")]),
+    ),
+  );
+}
+// All indexable pages must ship as build artifacts. Catch a request-time
+// API (cookies, headers, dynamic searchParams) accidentally deopting a route.
+const { routes } = JSON.parse(await readFile(".next/prerender-manifest.json", "utf8"));
+const sitemap = await (await get("/sitemap.xml")).text();
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
+const paths = urls.map((u) => u.pathname);
+const automation = "/business-process-automation-services";
+assert(
+  urls.every((u) => u.origin === base && !u.search && !u.hash),
+  "Wrong sitemap origin or parameters",
+);
+assert.equal(new Set(paths).size, paths.length, "Duplicate URLs");
+// The sitemap should describe the same film as the page, without a new URL
+// for each orientation. Next serialises the nested video fields as XML.
+assert(sitemap.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'));
+const movieIndex = new Map();
+for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const clips = [...entry.matchAll(/<video:video>([\s\S]*?)<\/video:video>/g)];
+  if (!clips.length) continue;
+  const path = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
+  assert.equal(clips.length, 1, path);
+  assert(path === "/" || path.startsWith("/decisions/") || path.startsWith("/products/"), path);
+  const fields = Object.fromEntries(
+    [...clips[0][1].matchAll(/<video:(\w+)>([^<]+)<\/video:\1>/g)].map(([, key, value]) => [
+      key,
+      value.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&"),
+    ]),
+  );
+  movieIndex.set(path, fields);
+}
+assert.equal(
+  movieIndex.size,
+  1 + paths.filter((path) => path.startsWith("/decisions/") || path.startsWith("/products/")).length,
+);
+for (const route of [
+  "/",
+  "/about",
+  "/services",
+  "/services/week-one",
+  "/portfolio",
+  "/contact",
+  "/blog",
+  "/ai-integration-services",
+  "/mvp-development",
+  "/data-visualization-services",
+  automation,
+  "/product-redesign",
+  "/portfolio/brokerengine",
+  "/products/beamy",
+  "/decisions",
+  "/decisions/undo-audiobook-skips",
+]) {
+  assert(paths.includes(route), "Sitemap missing " + route);
+}
+const robots = await (await get("/robots.txt")).text();
+assert.equal(/^Disallow: \/\s*$/m.test(robots), !live);
+if (live) assert(robots.includes("Sitemap: " + base + "/sitemap.xml"));
+const titles = new Set();
+const images = new Set();
+const pages = new Map();
+for (const path of paths) {
+  const r = await get(path);
+  const html = await r.text();
+  const page = routes[path];
+  assert.equal(page?.initialRevalidateSeconds, false, "Page was not built ahead " + path);
+  assert(page.dataRoute?.endsWith(".rsc"), "Missing navigation payload on " + path);
+  const readable = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.doesNotMatch(readable, /\bWatch film\b/i, "Outdated video label on " + path);
+  assert(!/<a [^>]*>Start (?:a )?project/i.test(readable), "One-off project CTA on " + path);
+  const main = readable.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
+  const headingMarkup = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "";
+  const heading =
+    headingMarkup.replace(/<[^>]*>/g, "").trim() ||
+    attrs(headingMarkup, "svg").find((svg) => svg.role === "img")?.["aria-label"]?.trim();
+  assert(heading && attrs(main, "a").some((a) => a.href), "No heading or links before JavaScript on " + path);
+  if (path !== "/kaboom") {
+    const nav = readable.match(/<nav\b[^>]*aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
+    const hrefs = attrs(nav, "a").map((a) => a.href);
+    for (const url of ["/portfolio", "/decisions", "/services", "/about", "/blog"]) {
+      assert(hrefs.includes(url), "Missing server-rendered link to " + url + " on " + path);
+    }
+  }
+  pages.set(path, html);
+  const meta = attrs(html, "meta");
+  const links = attrs(html, "link");
+  const name = (key) => meta.find((m) => m.name === key)?.content;
+  const property = (key) => meta.find((m) => m.property === key)?.content;
+  const title = html.match(/<title>(.+?)<\/title>/s)?.[1];
+  assert(title && !titles.has(title), "Missing or repeated title on " + path);
+  titles.add(title);
+  assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, "Expected one main heading on " + path);
+  assert(name("description"), "Missing description on " + path);
+  assert.equal(new URL(links.find((l) => l.rel === "canonical")?.href).href, new URL(path, base).href);
+  assert.equal(new URL(property("og:url")).href, new URL(path, base).href);
+  const card = property("og:image");
+  assert(card && card === name("twitter:image"), "Missing or inconsistent social image on " + path);
+  assert(!images.has(card), "Duplicate share card on " + path);
+  const imageText = property("og:image:alt");
+  assert(imageText?.trim() && imageText === name("twitter:image:alt"), "Missing or inconsistent image description on " + path);
+  assert(imageText.length < 421, "Overlong image description on " + path);
+  images.add(card);
+  assert.equal(property("og:image:width"), "1200");
+  assert.equal(property("og:image:height"), "630");
+  assert.equal(new URL(card).origin, base);
+  const response = await get(new URL(card).pathname);
+  assert(response.headers.get("content-type")?.startsWith("image/"));
+  await response.body.cancel();
+  const hidden = (value) => /noindex/i.test(value || "");
+  assert.equal(hidden(name("robots")), !live, path + " robots meta");
+  assert.equal(hidden(r.headers.get("x-robots-tag")), !live, path + " robots header");
+  const entities = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+    .map((m) => JSON.parse(m[1]))
+    .flatMap((value) => value["@graph"] || value);
+  if (path === automation) {
+    assert(title.startsWith("Business process automation services"));
+    const service = entities.find((entry) => entry["@type"] === "Service");
+    assert.equal(service?.serviceType, "Business process automation");
+    assert.equal(service.offers.price, 10000);
+    assert.equal(service.offers.priceCurrency, "USD");
+    assert.equal(service.offers.addOn.priceSpecification.price, 3000);
+    assert.equal(service.offers.addOn.priceSpecification.unitText, "month");
+    assert.match(service.offers.addOn.name, /Optional/);
+    assert.doesNotMatch(main, /monthly retainer|three.month|three months|\$30,000|monthly fee|Invoice 1048/i);
+    assert.match(main, /One workflow\./);
+    assert.match(main, /One month\./);
+    assert.match(main, /two days of support each month/);
+    assert.equal(service.url, base + automation);
+    const industries = attrs(main, "article").map((item) => item["data-industry"]).filter(Boolean);
+    assert.deepEqual(industries, [
+      "logistics", "accounting", "ecommerce", "hospitality", "healthcare", "software",
+      "construction", "insurance", "legal", "manufacturing", "government", "mortgages",
+    ]);
+    assert(main.indexOf('id="ask"') > main.indexOf('data-industry="software"'));
+    assert(main.indexOf('id="ask"') < main.indexOf('data-industry="construction"'));
+    assert(!main.includes("filters-in-a-busy-workflow") && !main.includes("BrokerEngine"));
+    assert(main.includes("Time to check reviews for one hotel"));
+    assert.match(main, /<span>Before<\/span>\s*<strong>10–20 minutes<\/strong>/);
+    assert.match(main, /<span>Now<\/span>\s*<strong>10 seconds<\/strong>/);
+    const filmed = new Set(["logistics", "hospitality", "construction", "manufacturing"]);
+    for (const id of industries) {
+      const story = main.split('data-industry="' + id + '"')[1].split("</article>")[0];
+      assert(story.includes('id="' + id + '"') && story.includes("in staff time") && story.includes("back per month"), id);
+      assert(story.includes("to break even"), id + " needs the build payback");
+      if (id === "logistics") {
+        assert(story.includes("From 10 clerks to 1 coordinator.") && story.includes("--after:10%"));
+        assert(story.includes("10 people") && story.includes("1 person") && story.includes("$36,720"));
+      }
+      if (id === "software" || id === "ecommerce") {
+        assert(story.includes("--after:0%"), id + " should show a zero-length bar");
+        assert.match(story.replaceAll("<!-- -->", ""), /Automated<\/span><strong>0 min<\/strong>/);
+      }
+      const images = attrs(story, "img");
+      assert.equal(images.length, 1, id + " needs one poster or illustration");
+      const [image] = images;
+      const videos = attrs(story, "video");
+      assert.equal(videos.length, filmed.has(id) ? 1 : 0, id);
+      if (filmed.has(id)) {
+        const movie = "/videos/automation/" + id;
+        assert.equal(image.src, movie + ".webp");
+        assert.equal(videos[0]["data-src"], movie + ".mp4");
+        assert.equal(videos[0].src, undefined);
+        assert.equal(videos[0].preload, "none");
+        for (const attribute of ["muted", "playsInline", "loop"]) assert(attribute in videos[0], attribute);
+        const media = await get(movie + ".mp4");
+        assert(media.headers.get("content-type")?.includes("video/mp4"), id);
+        await media.body.cancel();
+      } else {
+        assert.equal(image.src, "/images/automation/ink-" + id + ".webp");
+        assert.equal(image.class, "dk-scenario-sketch");
+      }
+      assert.equal(image.alt, "");
+      assert.equal(image.loading, "lazy");
+      const art = await get(image.src);
+      assert(art.headers.get("content-type")?.includes("image/webp"), image.src);
+      await art.body.cancel();
+    }
+    const estimate = main.split('id="estimate"')[1]?.split("</section>")[0];
+    assert(estimate?.includes("When will it pay off?") && !estimate.includes("invoice example"));
+    assert(estimate.includes("200 hours") && estimate.includes("$6,800"));
+    assert(estimate.includes("Payback in 2 months of use.") && estimate.includes("$64,800"));
+    assert(estimate.includes("Include maintenance") && estimate.includes("$3,000"));
+    const toggle = attrs(estimate, "input").find((el) => el.role === "switch");
+    assert(toggle && !("checked" in toggle));
+    assert(estimate.includes("Get in touch") && attrs(estimate, "a").some((a) => a.href === "#ask"));
+    assert(main.includes("<figcaption>At 800 orders a month, your team could get 200 hours back.</figcaption>"));
+    assert.doesNotMatch(main, /2,000 invoices|333 hours|120 events a month|900 loan files/);
+    assert.equal(attrs(readable, "a").filter((a) => a.href === "/contact?service=automation").length, 3);
+    assert(attrs(main, "a").some((a) => a.href === "/products/donotstay"));
+  }
+  if (movieIndex.has(path)) {
+    const video = entities.find((e) => e["@type"] === "VideoObject") || entities.find((e) => e.video)?.video;
+    assert.equal(video?.["@type"], "VideoObject", path);
+    const record = movieIndex.get(path);
+    assert.equal(record.title, video.name);
+    assert.equal(record.description, video.description);
+    assert.equal(record.content_loc, video.contentUrl);
+    assert.equal(record.thumbnail_loc, video.thumbnailUrl);
+    assert.equal(record.publication_date, video.uploadDate);
+    assert.equal(Number(record.duration), Math.round(Number(video.duration.slice(2, -1))));
+    const id = path === "/" ? "reel" : path.split("/").at(-1);
+    if (path.startsWith("/products/")) {
+      const root = base + "/images/portfolio/" + id + "/" + id;
+      assert.equal(record.content_loc, root + ".mp4");
+      assert.equal(record.thumbnail_loc, root + "-poster." + (id === "beamy" ? "jpg" : "avif"));
+      assert(html.includes('id="tour"'));
+      assert.equal(video.hasPart.length, 4);
+      let current = 0;
+      for (const part of video.hasPart) {
+        assert.equal(part["@type"], "Clip");
+        assert.equal(part.startOffset, current);
+        assert(part.endOffset > part.startOffset);
+        assert.equal(part.url, base + path + "?t=" + current + "#tour");
+        assert(html.includes(part.name));
+        current = part.endOffset;
+      }
+      assert.equal(Math.round(current), Number(record.duration));
+    } else {
+      assert.equal(record.content_loc, base + "/films/" + id + "/film.mp4");
+      assert.equal(record.thumbnail_loc, base + "/films/" + id + "/poster.jpg");
+    }
+  }
+  if (!live) assert(!html.includes("/_vercel/insights/script.js"));
+}
+// Verify that someone can follow either path into the same work, even without
+// client-side JavaScript. Short decisions live once, inside a project.
+const linksOn = (path) => attrs(pages.get(path), "a");
+for (const from of ["/", "/services"]) {
+  assert(linksOn(from).some((a) => a.class === "dk-row" && a.href === automation));
+}
+assert(linksOn("/portfolio/brokerengine").filter((a) => a.href === automation).length >= 2);
+assert((await (await get("/llms.txt")).text()).includes(base + automation));
+assert(pages.get("/contact").includes('<option value="automation">Automate a workflow</option>'));
+// The PDF someone forwards should tell the same story as the service page.
+const sheets = [
+  ["/product-redesign", "Product-redesign", "testing-the-pay-button"],
+  ["/mvp-development", "MVP-development", "undo-audiobook-skips"],
+  ["/ai-integration-services", "AI-integration", "evidence-in-ai-reviews"],
+  ["/data-visualization-services", "Data-visualization", "percentage-points"],
+  [automation, "Business-process-automation", "evidence-in-ai-reviews"],
+  ["/services"],
+  ["/contact"],
+  ["/services/week-one"],
+];
+const pdfs = new Set();
+async function overviewLinks(bytes) {
+  const pdf = await PDFDocument.load(bytes);
+  assert.equal(pdf.getPageCount(), 1);
+  const links = pdf.getPage(0).node.Annots().asArray().map((entry) =>
+    pdf.context.lookup(entry).lookup(PDFName.of("A")).lookup(PDFName.of("URI")).decodeText(),
+  );
+  return links.filter((href) => !href.startsWith("mailto:"));
+}
+for (const [path, suffix, film] of sheets) {
+  const name = "Damir-Kotoric" + (suffix ? "-" + suffix : "") + ".pdf";
+  const expected = "/working-together/" + name;
+  const links = linksOn(path);
+  const files = links.filter((a) => a.href?.startsWith("/working-together/"));
+  assert.equal(files.length, 1, "Expected one overview on " + path);
+  assert.equal(files[0].href, expected);
+  assert.equal(files[0].download, name);
+  if (film) {
+    assert(
+      links.some((a) => a["data-film-play"] === film),
+      "Missing video for " + path,
+    );
+    assert(pages.get(path).includes("Watch video"), "Missing video label on " + path);
+    assert(
+      links.some((a) => a.href === "/decisions/" + film),
+      "Missing article on " + path,
+    );
+  }
+  if (!pdfs.has(name)) {
+    const response = await get(expected);
+    assert(response.headers.get("content-type")?.startsWith("application/pdf"));
+    const pdf = Buffer.from(await response.arrayBuffer());
+    assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+    const original = await readFile("public" + expected);
+    if (live) assert(pdf.equals(original), "The launch PDF changed on " + path);
+    const originalLinks = await overviewLinks(original);
+    const urls = await overviewLinks(pdf);
+    for (const href of originalLinks) assert.equal(new URL(href).origin, base, name);
+    const origin = live ? base : host;
+    assert.deepEqual(urls, originalLinks.map((href) => href.replace(base, origin)), name);
+    for (const href of new Set(urls)) {
+      const { pathname, hash } = new URL(href);
+      assert(pages.has(pathname), name + " links to a missing page " + pathname);
+      if (hash) assert(pages.get(pathname).includes('id="' + hash.slice(1) + '"'), href);
+    }
+    const movies = urls.filter((href) => /#(film|reel)$/.test(href));
+    assert.equal(movies.length, film ? 2 : 1, name + " video links");
+    const watch = film ? "/decisions/" + film : "/";
+    assert(movies.every((href) => new URL(href).pathname === watch), name + " film destination");
+    assert(linksOn(watch).some((a) => a["data-film-play"] === (film ?? "reel")), name + " film player");
+    pdfs.add(name);
+  }
+}
+assert(linksOn("/").some((a) => a.href === "/services/week-one"));
+const week = pages.get("/services/week-one");
+for (const id of ["audit", "prototype", "research", "system", "build", "handover"]) {
+  assert(week.includes('id="' + id + '"'), "Missing sample stage " + id);
+  if (["audit", "prototype", "build"].includes(id)) {
+    for (const from of ["/", "/services", "/about"]) {
+      assert(
+        linksOn(from).some((a) => a.href === "/services/week-one#" + id),
+        "Missing link from " + from + " to " + id,
+      );
+    }
+  }
+}
+const home = pages.get("/");
+const hero = home.split('class="dk-intro-copy"')[1]?.split("</section>")[0];
+assert(hero?.includes("apps for the web, iOS and Android."), "Missing core platforms in the hero");
+assert.equal(attrs(hero, "span").filter((el) => el.class?.includes("dk-float-label")).length, 4,
+  "Each product link needs a badge above the portrait");
+assert.match(hero, /<a [^>]*href="\/contact"[^>]*>Hire\s*</);
+assert(home.includes('id="work-with-me"') && home.includes("monthly retainer"));
+const strip = home.split('class="dk-clients"')[1]?.split("</nav>")[0];
+assert(strip, "Missing project logos");
+const logoLinks = attrs(strip, "a");
+assert.equal(new Set(logoLinks.map((a) => a.href)).size, 8);
+for (const link of logoLinks) {
+  assert(link["aria-label"] && link.href.startsWith("/portfolio/") && pages.has(link.href),
+    "Logo must link to a published project: " + link.href);
+}
+assert(linksOn("/about").some((a) => a.href === "https://www.toptal.com/designers/resume/damir-kotoric"));
+const contact = pages.get("/contact");
+const email = live ? "mail@damirkotoric.com" : "hi@damirkotoric.com";
+assert(home.includes(`aria-label="Copy email address ${email}"`));
+assert(contact.includes(`href="mailto:${email}"`));
+assert.match(contact, /<\/form>[\s\S]*class="dk-contact-or">or<\/span>[\s\S]*class="dk-direct">[\s\S]*Email me:/);
+assert(contact.includes("monthly retainer"));
+assert.match(contact, /<button [^>]*type="submit"[^>]*>Send message/);
+assert.doesNotMatch(contact, /Review brief|Copy brief|Review or copy your brief/);
+assert.equal(contact.includes("Private preview. Nothing is sent."), !live);
+assert.equal(contact.includes("You’ll get a copy by email."), live);
+const platforms = pages.get("/services").split('id="platforms"')[1]?.split("</section>")[0];
+assert(platforms, "Missing design platforms on Services");
+for (const platform of ["Web", "iOS", "Android", "macOS", "iPadOS", "tvOS", "watchOS", "CarPlay"]) {
+  assert(platforms.includes(">" + platform + "</li>"), "Missing platform " + platform);
+}
+// This image must be usable before hydration and if video playback never resumes.
+const portrait = attrs(home, "img").find((img) => img.src === "/images/damir.avif");
+assert.equal(portrait?.alt, "Damir Kotorić", "The hero needs a standalone portrait");
+assert.equal(portrait.loading, "eager");
+assert.equal(portrait.fetchPriority, "high");
+for (const path of ["/", "/about"]) {
+  const page = pages.get(path);
+  const figures = attrs(page, "svg").filter((svg) => svg.class === "dk-outcome-figure");
+  assert.deepEqual(figures.map((svg) => svg["aria-label"]), ["€35M", "70%", "$2M"]);
+  assert(!attrs(page, "html")[0].class.includes("scroll-smooth"), "Back must restore immediately");
+  const lights = attrs(page, "radialGradient").map((gradient) => gradient.id);
+  assert.equal(new Set(lights).size, lights.length, "Overlapping gradients on " + path);
+}
+const tools = pages.get("/about").split('id="toolbelt"')[1]?.split("</details>")[0];
+assert(tools && tools.includes("<summary>"), "Missing Toolbelt on About");
+assert(!tools.split("</summary>")[0].includes("tool-figma"), "Check the featured tools");
+assert.equal((tools.match(/<li>/g) || []).length, 44);
+for (const icon of new Set(attrs(tools, "img").map((img) => img.src))) {
+  assert(icon.startsWith("/images/tools/"));
+  const response = await get(icon);
+  assert(response.headers.get("content-type")?.startsWith("image/"));
+  await response.body?.cancel();
+}
+for (const path of ["/portfolio", "/ai-integration-services"]) {
+  const page = pages.get(path);
+  const card = page.split('id="work-beyondwords"')[1]?.split("</a>")[0];
+  assert(card?.includes('class="dk-beyondwords-art"') && card.includes('class="dk-cover-info"'));
+}
+const envato = pages.get("/portfolio/envato");
+const envatoIntro = envato.split('class="dk-wrap dk-study"')[1]?.split("</header>")[0];
+assert(envatoIntro?.includes("30+ apps") && envatoIntro.includes("Envato Market API"));
+const cover = attrs(envato, "a").find((a) => a.class === "dk-project-film");
+assert.equal(cover?.href, "https://www.youtube.com/watch?v=V431PtS6Wfw");
+assert.equal(attrs(envato, "a").filter((a) => a.href === cover.href).length, 1);
+assert(envato.includes('src="/images/portfolio/envato/_og.jpg"') && !envato.includes("<iframe"));
+for (const path of ["/", "/portfolio"]) {
+  const page = pages.get(path);
+  const beamy = page.split('id="work-beamy"')[1]?.split("</a>")[0];
+  assert(beamy?.includes('href="/products/beamy"'), "Missing Beamy link on " + path);
+  assert(beamy.includes("beamy-mac-library-") && beamy.includes("beamy-iphone-player-"));
+  assert(!beamy.includes("<video"), "Beamy should show both devices on " + path);
+}
+for (const product of ["donotstay", "stylespin", "harvard"]) {
+  const src = "/media/selected/" + product + ".mp4";
+  assert(home.includes('data-src="' + src + '"'), "Missing work preview " + product);
+  const clip = await get(src);
+  assert(clip.headers.get("content-type")?.startsWith("video/mp4"), "Missing clip " + src);
+  await clip.body?.cancel();
+}
+assert(pages.get("/decisions/undo-audiobook-skips").includes('id="try"'));
+console.log("Checked the sample project, work previews, " + sheets.filter(([, , film]) => film).length + " service films and " + pdfs.size + " PDFs.");
+const cardsOn = (path) =>
+  linksOn(path)
+    .filter((a) => a.class?.split(/\s+/).includes("dk-decision-card"))
+    .map((a) => a.href);
+const decisions = cardsOn("/decisions");
+const essays = paths.filter((p) => p.startsWith("/decisions/"));
+const projectPaths = paths.filter((p) => /^\/(?:products|portfolio)\//.test(p));
+const notes = decisions.filter((p) => p.includes("#decision-"));
+const unique = new Set(decisions);
+assert.equal(unique.size, decisions.length, "Duplicate decision cards");
+assert.equal(unique.size, 25, "Review the expected number of published design decisions");
+assert.equal(essays.length, 13, "Review the number of standalone decisions");
+assert.equal(essays.length + notes.length, decisions.length);
+assert(pages.get("/").includes('id="decisions"'));
+assert(cardsOn("/").length >= 3 && cardsOn("/").every((p) => unique.has(p)));
+assert(linksOn("/").some((a) => a.href === "/decisions/undo-audiobook-skips"));
+let decisionCount = 0;
+for (const path of projectPaths) {
+  const html = pages.get(path);
+  const decisionsInProject = attrs(html, "article").filter((a) => a.id?.startsWith("decision-"));
+  assert(
+    decisionsInProject.length > 0 && html.includes('id="decisions"'),
+    "Decisions section missing on " + path,
+  );
+  decisionCount += decisionsInProject.length;
+  const shown = html.replace(/<details\b[^>]*>.*?<\/details>/gs, "");
+  for (const d of decisionsInProject) {
+    assert(shown.includes('id="' + d.id + '"'), "Decision hidden behind disclosure on " + path);
+    const url = "/decisions/" + d.id.slice("decision-".length);
+    if (unique.has(url)) {
+      assert(pages.has(url) && linksOn(path).some((a) => a.href === url), "Missing detail link on " + path);
+      assert(
+        linksOn(url).some((a) => a.href === path),
+        "Missing project link on " + url,
+      );
+    } else {
+      assert(unique.has(path + "#" + d.id), "Unlisted note " + d.id + " on " + path);
+      assert(!pages.has(url), "Duplicate note page " + url);
+    }
+  }
+}
+assert.equal(decisionCount, unique.size, "Decision rows and cards disagree");
+for (const path of essays) {
+  assert(unique.has(path), "Missing from decision index " + path);
+  assert(
+    linksOn(path).some((a) => a.href === "/decisions"),
+    "No way back to index from " + path,
+  );
+  assert(
+    cardsOn(path).length > 0 && cardsOn(path).every((h) => h !== path && unique.has(h)),
+    "Bad related decision on " + path,
+  );
+}
+for (const href of notes) {
+  const [path, id] = href.split("#");
+  assert(pages.get(path)?.includes('id="' + id + '"'), "Broken short note " + href);
+}
+const badDecision = await get("/decisions/not-a-decision", 404);
+await badDecision.body?.cancel();
+console.log(
+  "Checked " +
+    essays.length +
+    " articles and " +
+    notes.length +
+    " notes across " +
+    projectPaths.length +
+    " projects.",
+);
+for (const path of ["/links", "/details", "/og-image", "/og-image/kaboom"]) {
+  assert(!paths.includes(path));
+  assert(
+    attrs(await (await get(path)).text(), "meta").some(
+      (m) => m.name === "robots" && /noindex/i.test(m.content),
+    ),
+  );
+}
+const posts = ["/blog/checkout-usability-test", "/blog/audiobook-undo"];
+for (const path of posts) {
+  const mdx = await readFile("content" + path + ".mdx", "utf8");
+  if (!/^draft:\s*true\s*$/m.test(mdx)) continue;
+  assert(!paths.includes(path));
+  const r = await get(path, live ? 404 : 200);
+  await r.body?.cancel();
+}
+const card = await (await get("/links/damir-kotoric.vcf")).text();
+assert(card.includes("FN:Damir Kotorić") && card.includes(`EMAIL;TYPE=INTERNET:${email}`));
+assert(
+  card.split("\r\n").every((line) => Buffer.byteLength(line) <= 75),
+  "vCard folding must respect bytes",
+);
+const unfolded = card.replaceAll("\r\n ", "");
+assert(unfolded.includes("TITLE:Product Designer"));
+assert(unfolded.includes("PHOTO;ENCODING=b;TYPE=JPEG:/9j/"));
+const notFound = await get("/no-such-portfolio-route-for-smoke-test", 404);
+await notFound.body?.cancel();
+console.log(
+  "Checked " +
+    paths.length +
+    " public URLs, " +
+    images.size +
+    " share images, private routes, draft visibility, the contact card and 404 handling in " +
+    (live ? "live" : "preview") +
+    " mode.",
+);

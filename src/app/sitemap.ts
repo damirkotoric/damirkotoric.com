@@ -1,70 +1,57 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { essays } from "@/data/decisions";
+import { tourSchema } from "@/lib/tour-schema";
+import { filmSchema } from "@/lib/film-schema";
 import { SITE_URL } from "@/data/socials";
+import { serviceKeys, services } from "@/data/services";
+import { productKeys } from "@/data/products";
 import { getAllPosts } from "@/lib/blog";
 import { getAllProjectSlugs } from "@/lib/portfolio-data";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
-  const posts = (await getAllPosts()).filter((post) => !post.draft);
+// Next writes these fields directly to XML. Keep the index and the JSON-LD on
+// each story in agreement, with one canonical full-length cut per page.
+function xml(s: string) {
+  return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
 
+function filmEntry(meta: ReturnType<typeof filmSchema> | ReturnType<typeof tourSchema>) {
+  return {
+    title: xml(meta.name),
+    description: xml(meta.description),
+    thumbnail_loc: xml(meta.thumbnailUrl),
+    content_loc: xml(meta.contentUrl),
+    duration: Math.round(Number(meta.duration.slice(2, -1))),
+    ...(meta.uploadDate && { publication_date: meta.uploadDate }),
+  };
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = (await getAllPosts()).filter((p) => !p.draft);
+  // A rebuild doesn't establish that text changed. Only supply dates we know.
+  const paths = [
+    "",
+    "/portfolio",
+    "/about",
+    "/decisions",
+    ...essays.map((d) => "/decisions/" + d.slug),
+    "/services",
+    "/services/week-one",
+    "/contact",
+    "/testimonials",
+    "/kaboom",
+    ...serviceKeys.map((key) => services[key].path),
+    ...getAllProjectSlugs().map((slug) => "/portfolio/" + slug),
+    ...productKeys.map((key) => "/products/" + key),
+    ...(posts.length ? ["/blog"] : []),
+  ];
+  const media = new Map<string, ReturnType<typeof filmEntry>>([["", filmEntry(filmSchema("reel"))]]);
+  for (const d of essays) media.set("/decisions/" + d.slug, filmEntry(filmSchema(d.slug)));
+  for (const key of productKeys) media.set("/products/" + key, filmEntry(tourSchema(key)));
   return [
-    {
-      url: SITE_URL,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/portfolio`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/mvp-development`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/ai-integration-services`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/kaboom`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/testimonials`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    ...getAllProjectSlugs().map((slug) => ({
-      url: `${SITE_URL}/portfolio/${slug}`,
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority: 0.7,
-    })),
-    ...(posts.length > 0
-      ? [
-          {
-            url: `${SITE_URL}/blog`,
-            lastModified,
-            changeFrequency: "weekly" as const,
-            priority: 0.7,
-          },
-        ]
-      : []),
-    ...posts.map((post) => ({
-      url: `${SITE_URL}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    ...paths.map((path) => {
+      const film = media.get(path);
+      return { url: SITE_URL + path, ...(film && { videos: [film] }) };
+    }),
+    ...posts.map((post) => ({ url: SITE_URL + "/blog/" + post.slug, lastModified: post.date })),
   ];
 }

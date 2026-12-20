@@ -1,0 +1,31 @@
+Damir Kotorić
+
+BrokerEngine  ·  One task. Two ways to filter.
+
+Text version
+
+I might find a mortgage on the board, then look up the tasks for that deal. Filtering on the board could mean choosing a colour. Filtering tasks could mean reading a saved set of conditions.
+
+I kept different fields for the two jobs. A settlement date matters on the deal board. An assignee matters on the task list.
+
+Each panel now shows the field on the left and its value on the right. Any means there’s no restriction on that field.
+
+On screen
+
+A grid of colour tags sits alongside a list of saved filters. The two designs give way to panels in the redesigned product. Both use pairs of fields and values. Two labels reading Any align vertically.
+
+Sound
+
+0:00  [Light, rhythmic clicks and piano]
+
+0:03  [A sequence of clicks moves from left to right]
+
+0:09  [A soft swish as the panels change]
+
+0:18  [Two notes sound together, then a chime]
+
+Credits
+
+BrokerEngine redesign. The video combines original design screens with simplified examples of the filters.
+
+damirkotoric.com/decisions/filters-in-a-busy-workflow#film

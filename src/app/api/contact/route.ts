@@ -1,55 +1,67 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
-import { EMAIL } from "@/data/socials";
-import { EMAIL_REGEX } from "@/lib/email";
+import { Resend, type CreateEmailOptions } from "resend";
+import { EMAIL, FULL_NAME } from "@/data/socials";
+import { isPreview } from "@/lib/preview";
+import { briefText, inquirySchema, questionSchema, questionText } from "@/lib/inquiry";
+
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+const offline = () => fail("I couldn’t send your message. Please email " + EMAIL + " directly.", 503);
+
+async function send(resend: Resend, message: CreateEmailOptions) {
+  // An unchanged retry after a timeout must not deliver either email twice.
+  const digest = createHash("sha256").update(JSON.stringify(message)).digest("hex");
+  try {
+    const { data, error } = await resend.emails.send(message, { idempotencyKey: "contact/" + digest });
+    return !error && !!data?.id;
+  } catch {
+    return false;
+  }
+}
 
 export async function POST(request: Request) {
+  if (isPreview) return fail("Email is off in this private preview.", 403);
+  if (!process.env.RESEND_API_KEY) return offline();
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json"))
+    return fail("Please use the contact form.", 415);
+  if (Number(request.headers.get("content-length")) > 16384) return fail("Please shorten the brief.", 413);
+  const raw = await request.text().catch(() => "");
+  if (raw.length > 16384) return fail("Please shorten the brief.", 413);
+  let input: unknown;
   try {
-    const { name, email, project, budget } = await request.json();
-
-    if (!name?.trim() || !email?.trim()) {
-      return NextResponse.json(
-        { error: "Name and email are required." },
-        { status: 400 }
-      );
-    }
-
-    if (!EMAIL_REGEX.test(email)) {
-      return NextResponse.json(
-        { error: "Invalid email address." },
-        { status: 400 }
-      );
-    }
-
-    const resend = new Resend(process.env.RESEND_API_KEY);
-
-    const { data, error } = await resend.emails.send({
-      from: "Contact Form <contact@damirkotoric.com>",
-      to: EMAIL,
-      replyTo: email,
-      subject: `New inquiry from ${name}`,
-      text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Project: ${project || "Not provided"}`,
-        `Budget: ${budget || "Not selected"}`,
-      ].join("\n\n"),
-    });
-
-    if (error || !data?.id) {
-      console.error("Contact form provider did not accept the message:", error?.name ?? "missing message ID");
-      return NextResponse.json(
-        { error: "Failed to send message. Please try again." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Contact form error:", error);
-    return NextResponse.json(
-      { error: "Failed to send message. Please try again." },
-      { status: 500 }
-    );
+    input = JSON.parse(raw);
+  } catch {
+    return fail("Please check your details.", 400);
   }
+  const result = inquirySchema.or(questionSchema).safeParse(input);
+  if (!result.success) return fail("Please check your name, work email and message.", 400);
+  const lead = result.data;
+  const question = "kind" in lead;
+  const details = question ? questionText(lead) : briefText(lead);
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const accepted = await send(resend, {
+    from: "Contact Form <contact@damirkotoric.com>",
+    to: EMAIL,
+    replyTo: lead.email,
+    subject: question
+      ? lead.topic === "automation" ? "Question about process automation" : "Question from your website"
+      : (lead.service === "automation" ? "Automation enquiry from " : "Retainer enquiry from ") + lead.name,
+    text: details + "\n\nSource — " + lead.source,
+  });
+  if (!accepted) return offline();
+
+  // The enquiry is already in. A failed receipt shouldn't prompt a second submission.
+  const confirmationSent = await send(resend, {
+    from: FULL_NAME + " <contact@damirkotoric.com>",
+    to: lead.email,
+    replyTo: EMAIL,
+    subject: (question ? "Your question for " : "Your enquiry to ") + FULL_NAME,
+    text: [
+      "Thanks for getting in touch. I’ve received your message and I’ll reply to this address.",
+      "Damir",
+      "Here’s a copy of what you sent through damirkotoric.com.",
+      details,
+    ].join("\n\n"),
+  });
+  return NextResponse.json({ success: true, confirmationSent });
 }

@@ -1,0 +1,62 @@
+import { ArrowUpRight, CirclePlay } from "lucide-react";
+import type { ImageBlock } from "@/lib/portfolio-data";
+import { getImageDimensions } from "@/lib/image-dimensions";
+import { ZoomImage } from "./zoom";
+
+export type Artifact = ImageBlock["images"][number];
+export function Artwork({ image, single, eager }: { image: Artifact; single?: boolean; eager?: boolean }) {
+  const { src, alt, caption } = image;
+  const { width, height } = getImageDimensions(src) || { width: 1600, height: 900 };
+  const file = src.split("?")[0];
+  if (file.startsWith("https://"))
+    return (
+      <a className="dk-video-link" href={src} target="_blank" rel="noopener noreferrer">
+        <CirclePlay />
+        {caption || alt}
+        <ArrowUpRight />
+      </a>
+    );
+  if (/\.(mp4|gif|webm)$/.test(file)) {
+    const key = file.split("/").slice(-2).join("-").split(".")[0];
+    const base = "/media/work/" + key;
+    return (
+      <figure className="dk-figure dk-motion-example">
+        <video
+          src={file.endsWith(".gif") ? base + ".mp4" : src}
+          title={alt}
+          aria-label={alt}
+          controls
+          playsInline
+          preload="none"
+          muted
+          poster={base + ".jpg"}
+          width={width}
+          height={height}
+        />
+        <figcaption>{caption || alt}</figcaption>
+      </figure>
+    );
+  }
+  return (
+    <ZoomImage
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      caption={caption}
+      single={single}
+      eager={eager}
+    />
+  );
+}
+export function Gallery({ images, eager = false }: { images: Artifact[]; eager?: boolean }) {
+  if (!images.length) return null;
+  const count = images.length;
+  return (
+    <div className={"dk-photo-grid" + (count === 3 ? " is-trio" : "")}>
+      {images.map((img, i) => (
+        <Artwork key={img.src} image={img} single={count === 1} eager={eager && i === 0} />
+      ))}
+    </div>
+  );
+}

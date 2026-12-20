@@ -1,0 +1,54 @@
+.dk-platforms {
+  display: grid;
+  grid-template-columns: 1.8fr 8fr;
+  align-items: center;
+  gap: clamp(24px, 3vw, 54px);
+  border-block: 1px solid var(--edge);
+  padding-block: clamp(32px, 3.3vw, 58px);
+  margin-bottom: var(--pad);
+}
+.dk-platforms h2 {
+  font-size: clamp(25px, 2vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.dk-platforms h2 span {
+  white-space: nowrap;
+}
+.dk-platforms ul {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 26px 6px;
+}
+.dk-platforms li {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+}
+.dk-platforms svg {
+  width: min(84%, 6.3vw, 102px);
+  color: var(--ink);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dk-platforms li:hover .dk-disc-shine {
+    animation: dk-record-turn 1.4s var(--ease);
+  }
+  @keyframes dk-record-turn {
+    to { transform: rotate(1turn); }
+  }
+}
+@media (max-width: 1060px) {
+  .dk-platforms {grid-template-columns: 1fr;}
+  .dk-platforms svg {width: min(84%, 76px);}
+}
+@media (max-width: 800px) {
+  .dk-platforms ul {grid-template-columns: repeat(4, minmax(0, 1fr));}
+  .dk-platforms li {gap: 8px;}
+}
+@media (max-width: 374px) {
+  .dk-platforms li {font-size: 13px;}
+}

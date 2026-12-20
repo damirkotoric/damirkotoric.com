@@ -1,0 +1,37 @@
+Damir Kotorić
+
+Zhejiang University Museum  ·  Show the magic before asking for the camera.
+
+Text version
+
+Would you tap Allow? Imagine the first thing a museum guide asks for is your camera.
+
+I showed the visitor what it was for. Point the phone at a painting. A numbered marker opens a note about a detail.
+
+In the guide, the demonstration came before the request for camera access. The camera helps recognise the artwork.
+
+Now you know what you’re saying yes to.
+
+On screen
+
+A visitor holds a phone up to a painted wall. An illustrated permission prompt gives way to the recorded prototype. Numbered points appear over the painting. A note identifies the door knockers in the scene. The last two screens are the original onboarding designs.
+
+Sound
+
+0:00  [Quiet room tone and soft strings]
+
+0:02  [A small pop]
+
+0:05  [Soft musical pulse]
+
+0:09  [Small chimes as the details appear]
+
+0:13  [A page turns]
+
+0:19  [The music resolves]
+
+Credits
+
+Prototype and onboarding designs for Zhejiang University Museum. Damir Kotorić and team.
+
+damirkotoric.com/decisions/camera-permission#film

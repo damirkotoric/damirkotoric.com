@@ -1,0 +1,33 @@
+Damir Kotorić
+
+Rankdat  ·  Twenty points or fifty-four per cent?
+
+Text version
+
+In 2019, 57% of people aged 15 or older in Indonesia volunteered through organisations. The corresponding rate in New Zealand was 37%.
+
+That is a gap of twenty percentage points. Divide twenty by thirty-seven. Indonesia’s rate was about 54% higher than New Zealand’s.
+
+Switch the baseline. Divide twenty by fifty-seven. New Zealand’s rate was about 35% lower than Indonesia’s.
+
+I keep both values on screen and show the gap in percentage points.
+
+On screen
+
+Two fields of a hundred dots show 57 filled in Indonesia and 37 in New Zealand. Twenty dots separate the two rates. Switching which country forms the baseline changes the percentage, while the gap in percentage points stays the same.
+
+Sound
+
+0:00  [A bright pattern of notes]
+
+0:03  [A scale rises as the dots light up]
+
+0:10  [Two sequences of percussive notes]
+
+0:19  [Soft piano and a closing chime]
+
+Credits
+
+OECD via Rankdat. Share of people aged 15 and older volunteering through organisations in 2019.
+
+damirkotoric.com/decisions/percentage-points#film

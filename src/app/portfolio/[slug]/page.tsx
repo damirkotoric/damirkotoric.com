@@ -1,95 +1,67 @@
+import { decisionRefs } from "@/lib/decision-links";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { notFound } from "next/navigation";
 import { PortfolioDetail } from "@/components/portfolio-detail";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
-import {
-  getProjectBySlug,
-  getNextProject,
-  getAllProjectSlugs,
-} from "@/lib/portfolio-data";
+import { getProjectBySlug, getNextProject, getAllProjectSlugs } from "@/lib/portfolio-data";
+import { StructuredData, author } from "@/lib/practice-schema";
+import { projectShareImage } from "@/lib/share-images";
+import { featuredSlugs } from "@/data/projects";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
-
-export async function generateStaticParams() {
-  const slugs = getAllProjectSlugs();
-  return slugs.map((slug) => ({ slug }));
+type Props = { params: Promise<{ slug: string }> };
+export function generateStaticParams() {
+  return getAllProjectSlugs().map((slug) => ({ slug }));
 }
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
-
-  if (!project) {
-    return {
-      title: "Project Not Found",
-    };
-  }
-
-  const title = `${project.seoTitle} • ${FULL_NAME}`;
-
+  const p = getProjectBySlug(slug);
+  if (!p) notFound();
   return pageMetadata({
-    title,
-    description: project.description,
-    path: `/portfolio/${project.slug}`,
-    image: {
-      url: project.ogImage.src,
-      width: 1200,
-      height: 680,
-      alt: project.ogImage.alt,
-    },
+    title: p.seoTitle + " — " + FULL_NAME,
+    description: p.description,
+    path: "/portfolio/" + slug,
+    image: projectShareImage(p),
   });
 }
 
 export default async function PortfolioProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
-
-  if (!project) {
-    notFound();
-  }
-
-  const nextProject = getNextProject(slug);
-  const url = `${SITE_URL}/portfolio/${project.slug}`;
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CreativeWork",
-        "@id": `${url}#case-study`,
-        name: project.title,
-        headline: project.seoTitle,
-        description: project.description,
-        url,
-        image: `${SITE_URL}${project.ogImage.src}`,
-        creator: { "@id": PERSON_ID },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Portfolio",
-            item: `${SITE_URL}/portfolio`,
-          },
-          { "@type": "ListItem", position: 3, name: project.title, item: url },
-        ],
-      },
-    ],
-  };
-
+  const p = getProjectBySlug(slug);
+  if (!p) notFound();
+  const url = SITE_URL + "/portfolio/" + slug;
+  const i = featuredSlugs.indexOf(slug);
+  const next = (i >= 0 ? getProjectBySlug(featuredSlugs[i + 1]) : undefined) ?? getNextProject(slug);
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            author,
+            {
+              "@type": "CreativeWork",
+              "@id": url + "#case-study",
+              name: p.title,
+              headline: p.seoTitle,
+              description: p.description,
+              url,
+              image: SITE_URL + projectShareImage(p).url,
+              subjectOf: decisionRefs(slug).length ? decisionRefs(slug) : undefined,
+              creator: { "@id": PERSON_ID },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                ["Home", SITE_URL],
+                ["Work", SITE_URL + "/portfolio"],
+                [p.title, url],
+              ].map(([name, item], index) => ({ "@type": "ListItem", position: index + 1, name, item })),
+            },
+          ],
+        }}
       />
-      <PortfolioDetail project={project} nextProject={nextProject} />
+      <PortfolioDetail project={p} nextProject={next} />
     </>
   );
 }

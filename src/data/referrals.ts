@@ -1,0 +1,22 @@
+// Shared by the tiny site-wide referral listener and the contact route.
+export const sources = [
+  "linkedin",
+  "github",
+  "x",
+  "dribbble",
+  "producthunt",
+  "indiehackers",
+  "beamy",
+  "donotstay",
+  "stylespin",
+  "rankdat",
+  "referral",
+  "signature",
+  "google",
+  "bing",
+  "chatgpt",
+  "newsletter",
+  "toptal",
+  "direct",
+  "other",
+] as const;

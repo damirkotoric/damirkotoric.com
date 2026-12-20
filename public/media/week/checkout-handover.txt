@@ -1,0 +1,63 @@
+The Courtyard
+Checkout release checklist
+
+From Damir Kotorić to product, engineering and support
+Sample project  ·  Friday, 18 April
+This example uses simulated charges and a fictional property.
+
+THE DECISION
+
+Let a guest check the dates, the card and the exact amount due before
+they commit. “Review booking” always opens a review. The only button that
+requests a charge shows the amount and says “now”.
+
+WHAT TO CHECK
+
+Two adults, 22–24 May, two nights, total €225.50.
+
+[ ] Pay in full
+    The review shows €225.50 due today. Pay €225.50 now. Confirmation
+    shows the same amount, dates and last four digits. No balance remains.
+
+[ ] Deposit
+    The review shows €45 due today and €180.50 due on 15 May.
+    Pay €45 now. Check that neither the receipt nor the bank statement
+    shows €225.50 charged today.
+
+[ ] Declined card
+    Choose Deposit and Decline first attempt. The card ending in 4444
+    fails. Keep all details. Switch to 8822 and ask for an explicit
+    confirmation of €45. Never submit the replacement card automatically.
+
+[ ] Edits
+    Return to the booking from review, change rate, then review again.
+    The new schedule and the payment button must agree.
+
+[ ] Duplicate taps and slow responses
+    Disable payment while waiting. Check that rapid taps cannot send a
+    second request. In production, use a unique payment key for each
+    attempt and verify its status before any retry.
+
+[ ] Keyboard and screen reader
+    Check focus order, announcement of the amount, processing, errors
+    and the final receipt. Test at 200% zoom on a narrow phone.
+
+BEFORE RELEASING
+
+The browser demo has no payment provider or account. Engineering still
+needs to connect a test environment, verify the total on the server and
+confirm settlement and refund behaviour with the provider. Treat unknown
+status separately from a definite decline.
+
+Ask guests what they expect to happen just before the final tap.
+Include both rates and vary which version each guest sees first.
+Listen for the amount, the date, and whether they expect another screen.
+
+If guests understand the charges, start with a small share of eligible
+bookings. Compare completion and payment-related support requests per
+1,000 bookings between versions. Monitor deposits separately. Pause
+if confusion increases. Stop immediately on an incorrect or duplicate
+charge, reconcile affected bookings and restore the previous flow.
+
+Next decision for the team
+Do guests understand both schedules well enough to run a live test?

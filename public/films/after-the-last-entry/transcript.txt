@@ -1,0 +1,35 @@
+Damir Kotorić
+
+Resell Calendar  ·  What happens at zero?
+
+Text version
+
+The clock reaches zero. Entries are closed. Is the result ready? I expected the raffle to be processed instantly, but I had designed another screen just in case.
+
+In the original handoff I wrote, “But in case you need it, there it is.”
+
+While the draw is underway, participants learn to expect an email. Once the draw is complete, they can check their inbox. The deadline and the result are two different events.
+
+On screen
+
+A paper ticket counts down to zero. The original Figma handoff appears, with its last line singled out. Two drawings show what to tell someone waiting for the draw and what to tell them once the email has gone out.
+
+Sound
+
+0:00  [A mechanical flap clicks once per second]
+
+0:04  [A low piano note hangs in the air]
+
+0:08  [Paper turns]
+
+0:14  [Soft ticks continue]
+
+0:17  [A short notification sound]
+
+0:21  [Piano and a closing chime]
+
+Credits
+
+Resell Calendar design handoff. The waiting state was a precaution in case processing took longer than expected.
+
+damirkotoric.com/decisions/after-the-last-entry#film

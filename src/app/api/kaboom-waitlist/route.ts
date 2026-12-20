@@ -1,3 +1,4 @@
+import { isPreview } from "@/lib/preview";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
@@ -44,6 +45,10 @@ async function subscribe(resend: Resend, email: string): Promise<void> {
 }
 
 export async function POST(request: Request) {
+  if (isPreview)
+    return NextResponse.json({ error: "Email is off in this private preview." }, { status: 403 });
+  if (!process.env.RESEND_API_KEY)
+    return NextResponse.json({ error: "Signups are temporarily unavailable." }, { status: 503 });
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > MAX_BODY_BYTES) {
     return NextResponse.json({ error: "Request too large." }, { status: 413 });
@@ -58,10 +63,7 @@ export async function POST(request: Request) {
 
   const parsed = signupSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: "That doesn't look like an email address." },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "That doesn't look like an email address." }, { status: 400 });
   }
 
   // A filled honeypot is a bot. Look like success so it doesn't adapt.
@@ -75,9 +77,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Kaboom waitlist error:", error);
-    return NextResponse.json(
-      { error: "Couldn't add you just now. Please try again." },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Couldn't add you just now. Please try again." }, { status: 500 });
   }
 }

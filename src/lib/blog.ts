@@ -1,3 +1,4 @@
+import { isPreview } from "@/lib/preview";
 import fs from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
@@ -38,8 +39,7 @@ export type Post = Frontmatter & {
 };
 // Drafts are visible locally and on Vercel preview deployments, so a post can
 // be reviewed on a real URL, and hidden on the production site.
-const showDrafts =
-  process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview";
+const showDrafts = isPreview;
 
 /**
  * Stops the build if a public post has no share image of its own. Whether the
@@ -50,17 +50,16 @@ const showDrafts =
 function assertShareImage(slug: string, ogImage: string | undefined) {
   if (!ogImage) {
     throw new Error(
-      `Blog post "${slug}" can't be published without its own share image. Add ogImage to its frontmatter.`
+      `Blog post "${slug}" can't be published without its own share image. Add ogImage to its frontmatter.`,
     );
   }
   if (ogImage === DEFAULT_OG_IMAGE) {
-    throw new Error(
-      `Blog post "${slug}" uses the site-wide share image. It needs one of its own.`
-    );
+    throw new Error(`Blog post "${slug}" uses the site-wide share image. It needs one of its own.`);
   }
 }
 
 async function readPost(slug: string): Promise<Post | null> {
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
   const file = path.join(BLOG_DIR, `${slug}.mdx`);
   if (!fs.existsSync(file)) return null;
 
@@ -106,6 +105,7 @@ export async function getAllPosts(): Promise<Post[]> {
 
 export function formatPostDate(date: string) {
   return new Date(date).toLocaleDateString("en-GB", {
+    timeZone: "UTC",
     day: "numeric",
     month: "long",
     year: "numeric",

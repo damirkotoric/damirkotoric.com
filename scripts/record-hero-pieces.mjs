@@ -76,7 +76,8 @@ ws.onmessage = (e) => {
   if (m.id && pending.has(m.id)) {
     const { res, rej } = pending.get(m.id);
     pending.delete(m.id);
-    m.error ? rej(new Error(JSON.stringify(m.error))) : res(m.result);
+    if (m.error) rej(new Error(JSON.stringify(m.error)));
+    else res(m.result);
   } else if (m.method === "Page.screencastFrame" && onFrame) {
     onFrame(m.params, m.sessionId);
   }

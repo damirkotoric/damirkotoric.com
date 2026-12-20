@@ -1,334 +1,196 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Breadcrumb } from "@/components/breadcrumb";
-import { Footer } from "@/components/footer";
-import { CtaSection } from "@/components/cta-section";
-import { Testimonial } from "@/components/testimonial";
-import { getTestimonialByName } from "@/data/testimonials";
-import { PortfolioCover } from "@/components/portfolio-cover";
-import { ZoomableImage } from "@/components/zoomable-image";
-import type { PortfolioProject, ImageBlock } from "@/lib/portfolio-data";
-import { getImageDimensions } from "@/lib/image-dimensions";
+import { extras } from "@/data/project-gallery";
+import { MarkedLead } from "@/components/practice/marked-lead";
+import { isPreview } from "@/lib/preview";
+import Link from "@/components/route-link";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { Frame } from "./practice/frame";
+import { ProjectDecisions } from "./practice/decisions";
+import { decisionsForProject } from "@/data/decisions";
+import { Endorsement } from "./practice/quotes";
+import { Comparison } from "./practice/compare";
+import { Gallery, type Artifact } from "./practice/artifacts";
+import { ProjectFilm } from "./practice/project-film";
+import type { PortfolioProject } from "@/lib/portfolio-data";
+import { stories } from "@/data/chapters";
+import { cases } from "@/data/projects";
+import { services } from "@/data/services";
 
-type PortfolioDetailProps = {
-  project: PortfolioProject;
-  nextProject: PortfolioProject;
-};
+function key({ src }: Artifact) {
+  return src.split("/").pop()!.split(".")[0];
+}
 
-export function PortfolioDetail({ project, nextProject }: PortfolioDetailProps) {
-  const testimonial = project.testimonialName
-    ? getTestimonialByName(project.testimonialName)
-    : undefined;
-
+function ProjectStory({ project: p }: { project: PortfolioProject }) {
+  const story = stories[p.slug];
+  const edit = cases[p.slug];
+  const images = p.sections.flatMap((block) => block.imageBlocks.flatMap((b) => b.images));
+  const used = new Set(story ? [story.cover, ...story.chapters.flatMap((c) => c.plates.flat())] : []);
+  const more = extras[p.slug];
+  const groups = p.sections
+    .map((section) => ({
+      heading: section.heading,
+      context: more?.notes[section.heading] ?? section.description,
+      media: section.imageBlocks.flatMap((b) => b.images).filter((img) => !used.has(key(img))),
+    }))
+    .filter((g) => g.media.length);
+  const count = groups.reduce((total, g) => total + g.media.length, 0);
+  const select = (keys: string[]) =>
+    keys.map((k) => images.find((i) => key(i) === k)).filter((v): v is Artifact => !!v);
+  const dedication = p.slug === "oracy" || p.slug === "teaching-at-general-assembly";
+  if (!story) {
+    return (
+      <>
+        {p.coverFilm ? (
+          <ProjectFilm {...p.coverFilm} poster={p.ogImage.src} />
+        ) : (
+          <Gallery images={[p.coverImage ?? p.ogImage]} eager />
+        )}
+        {p.sections.map((section, i) => (
+          <div key={section.heading}>
+            {dedication && i === p.sections.length - 1 && <ProjectDecisions project={p.slug} />}
+            <section className="dk-chapter">
+              <div className="dk-chapter-copy">
+                <h2>{section.heading}</h2>
+                <div>{section.description}</div>
+              </div>
+              {section.imageBlocks.map((block, index) => (
+                <Gallery images={block.images} key={index} />
+              ))}
+            </section>
+          </div>
+        ))}
+        {!dedication && <ProjectDecisions project={p.slug} />}
+      </>
+    );
+  }
   return (
     <>
-      <main>
-        {/* Breadcrumb + Header */}
-        <header className="px-6 pt-16 lg:px-16 lg:pt-20 2xl:px-40 3xl:px-80">
-          <Breadcrumb trail={[{ label: "Portfolio", href: "/portfolio" }]} />
-          <h1 className="mb-2 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            {project.title}
-          </h1>
-          <p className="mb-8 max-w-xl text-lg text-muted-foreground">
-            {project.descriptionRich ?? project.description}
-          </p>
-
-          {/* Meta row */}
-          <div className="flex flex-wrap gap-8 text-sm">
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground opacity-60">
-                Role
-              </span>
-              <span className="font-medium">{project.role}</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground opacity-60">
-                Year
-              </span>
-              <span className="font-medium">{project.year}</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground opacity-60">
-                Client
-              </span>
-              <span className="font-medium">{project.client}</span>
-            </div>
-            {project.liveUrl && (
-              <div className="flex flex-col gap-1">
-                <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground opacity-60">
-                  Website
-                </span>
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium transition hover:opacity-70"
-                >
-                  {new URL(project.liveUrl).hostname} ↗
-                </a>
-              </div>
+      {story.cover === "comparison" ? <Comparison /> : <Gallery images={select([story.cover])} eager />}
+      {story.chapters.map((c) => (
+        <section className="dk-chapter" key={c.title}>
+          <div className="dk-chapter-copy">
+            <h2>{c.title}</h2>
+            <p>{c.copy}</p>
+          </div>
+          {c.plates.map((keys) => (
+            <Gallery key={keys[0]} images={select(keys)} />
+          ))}
+        </section>
+      ))}
+      <section className="dk-conclusion">
+        <div className="dk-chapter-copy">
+          <h2>{story.resultTitle}</h2>
+          <div>
+            <p>{edit.outcome}</p>
+            {story.source && (
+              <a className="dk-text-link" href={story.source[1]} target="_blank" rel="noopener noreferrer">
+                {story.source[0]} <ArrowUpRight />
+              </a>
+            )}
+            {isPreview && p.slug === "booking-com" && (
+              <Link nearby className="dk-text-link" href="/blog/checkout-usability-test">
+                How I’d test your checkout <ArrowRight />
+              </Link>
             )}
           </div>
-        </header>
-
-        {/* Cover */}
-        <section className="px-6 py-12 lg:px-16 2xl:px-40 3xl:px-80">
-          <PortfolioCover slug={project.slug} coverImage={project.coverImage} />
-        </section>
-
-        {/* Testimonial */}
-        {testimonial && (
-          <section className="px-6 py-12 lg:px-16 2xl:px-40 3xl:px-80">
-            <div className="pb-12">
-              <Testimonial
-                quote={testimonial.quote}
-                name={testimonial.name}
-                title={testimonial.title}
-                image={testimonial.image}
-                linkedIn={testimonial.linkedIn}
-                variant="featured"
-              />
-            </div>
-          </section>
-        )}
-
-        {/* Content Sections */}
-        {project.sections.map((section, index) => (
-          <section
-            key={section.heading}
-            className="px-6 py-16 lg:px-16 lg:py-20 2xl:px-40 3xl:px-80"
-          >
-            <div
-              className={
-                index < project.sections.length - 1
-                  ? "border-b border-border pb-16 lg:pb-20"
-                  : ""
-              }
-            >
-              <h2 className="mb-4 text-2xl font-bold tracking-tight">
-                {section.heading}
-              </h2>
-              <p className="mb-8 max-w-xl text-muted-foreground leading-relaxed">
-                {section.description}
-              </p>
-              <div className="flex flex-col gap-4">
-                {section.imageBlocks.map((block, blockIndex) => (
-                  <ImageBlockRenderer key={blockIndex} block={block} />
+        </div>
+      </section>
+      <ProjectDecisions project={p.slug} />
+      {count > 0 && (
+        <details className="dk-appendix dk-group-gallery">
+          <summary>
+            <span>
+              <small>{"Project gallery · " + count + (count === 1 ? " item" : " items")}</small>
+              {more?.label ?? "Additional screens"}
+            </span>
+            <Plus aria-hidden="true" />
+          </summary>
+          {groups.map((g) => (
+            <section className="dk-gallery-part" key={g.heading}>
+              <div className="dk-chapter-copy">
+                <h2>{g.heading}</h2>
+                <div>{g.context}</div>
+              </div>
+              <div className="dk-gallery-art">
+                {g.media.map((i) => (
+                  <Gallery images={[i]} key={i.src} />
                 ))}
               </div>
-            </div>
-          </section>
-        ))}
-
-        {/* Next Project */}
-        <section className="px-6 py-16 lg:px-16 lg:py-20 2xl:px-40 3xl:px-80">
-          <div className="border-t border-border pt-16 lg:pt-20">
-            <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground opacity-60 mb-2">
-              Next project
-            </div>
-            <Link
-              href={`/portfolio/${nextProject.slug}`}
-              className="group inline-flex items-center gap-3 text-2xl font-bold tracking-tight transition-opacity hover:opacity-70 sm:text-3xl" style={{ fontFamily: "var(--font-general-sans)" }}
-            >
-              {nextProject.title}
-              <span className="text-xl transition-transform duration-200 group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <CtaSection className="mx-6 rounded-xl bg-muted px-6 py-24 text-center lg:mx-16 lg:py-32 2xl:mx-40 3xl:mx-80" />
-      </main>
-
-      <Footer />
+            </section>
+          ))}
+        </details>
+      )}
     </>
   );
 }
 
-function isVideo(src: string) {
-  return /\.(mp4|webm|mov)(\?.*)?$/i.test(src);
-}
-
-function getYouTubeId(src: string): string | null {
-  const match = src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
-  return match ? match[1] : null;
-}
-
-function MediaItem({ image, width }: { image: { src: string; alt: string; caption?: string }; width: number }) {
-  const youtubeId = getYouTubeId(image.src);
-  if (youtubeId) {
-    return (
-      <div className="relative overflow-hidden rounded-lg border border-border bg-muted">
-        <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
-          <iframe
-            src={`https://www.youtube.com/embed/${youtubeId}?rel=0`}
-            title={image.alt}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 w-full h-full"
-          />
-        </div>
-      </div>
-    );
-  }
-
-  if (isVideo(image.src)) {
-    return (
-      <div className="relative overflow-hidden rounded-lg border border-border bg-muted">
-        {image.caption && (
-          <span className="absolute top-0 left-0 m-3 z-10 text-xs font-medium bg-white/70 text-black px-2 py-1 rounded backdrop-blur-sm border border-black/10">
-            {image.caption}
-          </span>
-        )}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-auto"
-        >
-          <source src={image.src} type={`video/${image.src.split('.').pop()?.split('?')[0]}`} />
-        </video>
-      </div>
-    );
-  }
-
-  const dims = getImageDimensions(image.src);
+export function PortfolioDetail({
+  project: p,
+  nextProject: next,
+}: {
+  project: PortfolioProject;
+  nextProject: PortfolioProject;
+}) {
+  const edit = cases[p.slug];
+  const service = services[edit?.service ?? "product"];
+  const tribute = p.slug === "oracy";
+  const number = decisionsForProject(p.slug).length;
   return (
-    <div className="relative overflow-hidden rounded-lg border border-border bg-muted">
-      {image.caption && (
-        <span className="absolute top-0 left-0 m-3 text-xs font-medium bg-white/70 text-black px-2 py-1 rounded backdrop-blur-sm border border-black/10">
-          {image.caption}
-        </span>
+    <Frame invite={!tribute} entry={{ type: "case_opened", item: p.slug }}>
+      <article className="dk-wrap dk-study">
+        <header className="dk-pagehead">
+          <div className="dk-eyebrow">
+            <Link nearby href="/portfolio">Work</Link>
+            <span>/</span>
+            {p.title}
+          </div>
+          <h1>{edit?.heading ?? p.title}</h1>
+          <p className="dk-body-lead">
+            {edit ? <MarkedLead text={edit.summary} phrase={edit.highlight} /> : p.description}
+          </p>
+          <dl className="dk-project-meta">
+            <div>
+              <dt>{/Project/.test(p.client) ? "Project" : "Client"}</dt>
+              <dd>{p.client}</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>{p.role}</dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd>{p.year}</dd>
+            </div>
+            {!!number && (
+              <div className="dk-choices-jump">
+                <dt>In this project</dt>
+                <dd>
+                  <Link href="#decisions">
+                    {number} design {number === 1 ? "decision" : "decisions"} <ArrowRight size={17} />
+                  </Link>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </header>
+        <ProjectStory project={p} />
+      </article>
+      {p.testimonialName && <Endorsement name={p.testimonialName} />}
+      {!tribute && (
+        <nav className="dk-wrap dk-next" aria-label="Continue exploring">
+          <Link nearby href={service.path}>
+            <span>How I work</span>
+            <strong>
+              {service.name} <ArrowRight />
+            </strong>
+          </Link>
+          <Link href={"/portfolio/" + next.slug} nearby>
+            <span>Next project</span>
+            <strong>
+              {next.title} <ArrowRight />
+            </strong>
+          </Link>
+        </nav>
       )}
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={dims?.width ?? width}
-        height={dims?.height ?? 0}
-        quality={100}
-        className="w-full h-auto"
-      />
-    </div>
+    </Frame>
   );
-}
-
-function ImageBlockRenderer({ block }: { block: ImageBlock }) {
-  if (block.layout === "full") {
-    return (
-      <div className="flex flex-col gap-4">
-        {block.images.map((image, index) => (
-          <MediaItem key={index} image={image} width={1600} />
-        ))}
-      </div>
-    );
-  }
-
-  if (block.layout === "grid-2") {
-    return (
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {block.images.map((image, index) => {
-          if (isVideo(image.src) || getYouTubeId(image.src) || !image.zoomable) {
-            return <MediaItem key={index} image={image} width={600} />;
-          }
-          const dims = getImageDimensions(image.src);
-          return (
-            <ZoomableImage
-              key={index}
-              src={image.src}
-              alt={image.alt}
-              width={dims?.width ?? 600}
-              height={dims?.height}
-              caption={image.caption}
-            />
-          );
-        })}
-      </div>
-    );
-  }
-
-  if (block.layout === "grid-2-fluid") {
-    return (
-      <div className="flex flex-col gap-4 md:flex-row">
-        {block.images.map((image, index) => {
-          const dims = getImageDimensions(image.src);
-          const aspect = dims ? dims.width / dims.height : 1;
-          if (isVideo(image.src) || getYouTubeId(image.src) || !image.zoomable) {
-            return (
-              <div key={index} className="min-w-0 basis-0" style={{ flexGrow: aspect }}>
-                <MediaItem image={image} width={600} />
-              </div>
-            );
-          }
-          return (
-            <div key={index} className="min-w-0 basis-0" style={{ flexGrow: aspect }}>
-              <ZoomableImage
-                src={image.src}
-                alt={image.alt}
-                width={dims?.width ?? 600}
-                height={dims?.height}
-                caption={image.caption}
-              />
-            </div>
-          );
-        })}
-      </div>
-    );
-  }
-
-  if (block.layout === "grid-3") {
-    return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-        {block.images.map((image, index) => {
-          if (isVideo(image.src) || getYouTubeId(image.src) || !image.zoomable) {
-            return <MediaItem key={index} image={image} width={400} />;
-          }
-          const dims = getImageDimensions(image.src);
-          return (
-            <ZoomableImage
-              key={index}
-              src={image.src}
-              alt={image.alt}
-              width={dims?.width ?? 400}
-              height={dims?.height}
-              caption={image.caption}
-            />
-          );
-        })}
-      </div>
-    );
-  }
-
-  if (block.layout === "grid-3-fluid") {
-    return (
-      <div className="flex flex-col gap-4 md:flex-row">
-        {block.images.map((image, index) => {
-          const dims = getImageDimensions(image.src);
-          const aspect = dims ? dims.width / dims.height : 1;
-          if (isVideo(image.src) || getYouTubeId(image.src) || !image.zoomable) {
-            return (
-              <div key={index} className="min-w-0 basis-0" style={{ flexGrow: aspect }}>
-                <MediaItem image={image} width={400} />
-              </div>
-            );
-          }
-          return (
-            <div key={index} className="min-w-0 basis-0" style={{ flexGrow: aspect }}>
-              <ZoomableImage
-                src={image.src}
-                alt={image.alt}
-                width={dims?.width ?? 400}
-                height={dims?.height}
-                caption={image.caption}
-              />
-            </div>
-          );
-        })}
-      </div>
-    );
-  }
-
-  return null;
 }

@@ -1,0 +1,47 @@
+Damir Kotorić
+
+Beamy  ·  An undo button for your ears.
+
+Text version
+
+An undo button for your ears. The Great Gatsby is playing.
+
+“In my younger and more vulnerable years my father gave me some advice that I’ve…”
+
+An accidental tap skips ahead more than a minute. “…when I realised by some unmistakable sign…”
+
+Undo takes you back to your place at 0:04, then two seconds further. Listen for the words you recognise.
+
+“…my father gave me some advice that I’ve been turning over in my mind ever since.”
+
+Now you know you’re back.
+
+On screen
+
+An illustration with the original audiobook recording. The time display jumps from 0:04 to 1:07. Undo goes back to 0:04, then back two more seconds to 0:02. The first words you hear again are “my father”.
+
+Sound
+
+0:00  [A soft chord rises]
+
+0:02  In my younger and
+more vulnerable years
+
+0:05  my father gave me some advice that I’ve…
+
+0:07  [Skip] …when I realised by some
+unmistakable sign…
+
+0:10  [Undo returns to 0:04, then rewinds two more seconds]
+
+0:14  …my father gave me some advice that I’ve
+
+0:16  been turning over in my mind ever since.
+
+0:19  [The opening notes return]
+
+Credits
+
+The Great Gatsby, Chapter I, by F. Scott Fitzgerald. Read by Kara Shallenberg for LibriVox. Cover by Francis Cugat.
+
+damirkotoric.com/decisions/undo-audiobook-skips#film

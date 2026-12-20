@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { describeShareImage } from "@/lib/share-images";
 import { FULL_NAME, ROLE } from "@/data/socials";
 
-export const DEFAULT_OG_IMAGE = "/images/og.jpg";
+export const DEFAULT_OG_IMAGE = "/images/share/home.jpg";
 
 type PageMetadataInput = {
   title: string;
@@ -20,23 +21,33 @@ type PageMetadataInput = {
  * Every page goes through here so that cannot happen again.
  */
 export function pageMetadata({ title, description, path, image }: PageMetadataInput): Metadata {
-  const ogImage = image ?? {
+  const source = image ?? {
     url: DEFAULT_OG_IMAGE,
     width: 1200,
     height: 630,
     alt: `${FULL_NAME} - ${ROLE}`,
   };
 
+  const ogImage = { ...source, alt: describeShareImage(source.url, source.alt) };
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, images: [ogImage] },
-    twitter: {
-      card: "summary_large_image",
+    openGraph: {
       title,
       description,
-      images: [ogImage.url],
+      url: path,
+      images: [ogImage],
+      siteName: FULL_NAME,
+      type: "website",
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      creator: "@damirkotoric",
+      title,
+      description,
+      images: [{ url: ogImage.url, alt: ogImage.alt }],
     },
   };
 }

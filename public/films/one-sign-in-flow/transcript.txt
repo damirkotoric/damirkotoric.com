@@ -1,0 +1,33 @@
+Damir Kotorić
+
+Nametag  ·  Do I already have an account?
+
+Text version
+
+People often remember their email address even if they can’t remember signing up for a product. I replaced the choice between signing in and signing up with one way to start.
+
+At Nametag a person could choose email, a social account, a wallet or a QR code. The next step depended on whether we recognised the authenticated account.
+
+A new person went into onboarding and could complete their profile later. A returning collector could go straight to their collection.
+
+On screen
+
+A pointer hesitates between two raised keys labelled Sign in and Sign up. The keys join to form a single Continue key. An original design shows authentication options. The email option branches into onboarding or an existing collection.
+
+Sound
+
+0:00  [Two alternating notes]
+
+0:03  [A key clicks into place]
+
+0:07  [Gentle pulsing music]
+
+0:12  [A click and two short phrases]
+
+0:18  [Soft piano and a closing chime]
+
+Credits
+
+Nametag authentication designs. The keys and the two paths are an illustration of the flow.
+
+damirkotoric.com/decisions/one-sign-in-flow#film

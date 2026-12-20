@@ -50,6 +50,7 @@ export const testimonials: TestimonialData[] = [
     title: "Senior Software Engineer at Miro",
     image: "/images/testimonials/cipriano.avif",
     linkedIn: "https://www.linkedin.com/in/ciprianofreitas/",
+    hidden: true,
   },
   {
     summary:

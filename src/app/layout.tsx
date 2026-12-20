@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/react";
+import { SiteAnalytics } from "@/components/practice/track";
+import { AssistantProvider } from "@/components/practice/assistant";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ContactFormProvider } from "@/components/contact-form/contact-form-provider";
-import { FULL_NAME, ROLE, SITE_DESCRIPTION, SITE_URL } from "@/data/socials";
+import { describeShareImage } from "@/lib/share-images";
+import { isPreview } from "@/lib/preview";
+import "./practice.css";
+import "./decisions.css";
+import "./cinema.css";
+import "./signature.css";
+import "./details.css";
+import { FULL_NAME, SITE_DESCRIPTION, SITE_URL } from "@/data/socials";
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/Inter-latin.woff2",
+  weight: "100 900",
+  display: "swap",
   variable: "--font-inter",
-  subsets: ["latin"],
 });
 
 const generalSans = localFont({
@@ -19,19 +27,18 @@ const generalSans = localFont({
       style: "normal",
       weight: "200 700",
     },
-    {
-      path: "./fonts/GeneralSans-VariableItalic.woff2",
-      style: "italic",
-      weight: "200 700",
-    },
   ],
   variable: "--font-general-sans",
   display: "swap",
 });
 
-const title = `${FULL_NAME} • ${ROLE}`;
+const title = `${FULL_NAME} — Product Designer Who Builds`;
+
+const portrait = "/images/share/home.jpg";
+const portraitAlt = describeShareImage(portrait, title);
 
 export const metadata: Metadata = {
+  robots: isPreview ? { index: false, follow: false } : undefined,
   metadataBase: new URL(SITE_URL),
   title,
   description: SITE_DESCRIPTION,
@@ -44,10 +51,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og.jpg",
+        url: portrait,
         width: 1200,
         height: 630,
-        alt: `${FULL_NAME} - ${ROLE}`,
+        alt: portraitAlt,
       },
     ],
   },
@@ -55,7 +62,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description: SITE_DESCRIPTION,
-    images: ["/images/og.jpg"],
+    creator: "@damirkotoric",
+    images: [{ url: portrait, alt: portraitAlt }],
   },
   // Proves ownership of the site to Bing Webmaster Tools and ChatGPT's Business Hub; removing either drops that verification.
   verification: {
@@ -72,14 +80,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className="scroll-smooth overflow-x-clip">
-      <body className={`${inter.variable} ${generalSans.variable} antialiased overflow-x-clip`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${generalSans.variable} overflow-x-clip`}
+    >
+      <body className="antialiased overflow-x-clip">
+        {!isPreview && <SiteAnalytics />}
         <ThemeProvider>
-          <ContactFormProvider>
-            <main>{children}</main>
-          </ContactFormProvider>
+          <AssistantProvider>{children}</AssistantProvider>
         </ThemeProvider>
-        <Analytics />
       </body>
     </html>
   );

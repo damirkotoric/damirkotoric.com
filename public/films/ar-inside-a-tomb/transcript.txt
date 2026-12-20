@@ -1,0 +1,33 @@
+Damir Kotorić
+
+Harvard’s Giza Project  ·  A wall is a difficult screen.
+
+Text version
+
+When someone has travelled all the way to Giza, how much of the visit should they spend looking at a phone?
+
+I designed an augmented reality guide for the tombs. Hold the phone up to a carving to see how Egyptologists thought its colours might once have looked. Compare the interpretation with the stone around the screen.
+
+With Archimedes Digital and Harvard’s Giza Project, we tested the prototype inside the tombs. I wanted the visitor to look back at the wall.
+
+On screen
+
+A hand holds a phone beside a carving. In footage from the tombs, people move a phone in front of walls and inscriptions. Colour appears on the phone while the stone remains visible around it. The closing shot widens to show the room.
+
+Sound
+
+0:00  [Soft air and a low, sustained chord]
+
+0:06  [A short phrase echoes over the music]
+
+0:13  [Quiet piano and a soft pulse]
+
+0:24  [The sustained notes fade]
+
+0:30  [A closing chime]
+
+Credits
+
+Harvard’s Giza Project, through Archimedes Digital. Original prototype footage from the team’s on-site testing in Giza. The colours represent an Egyptological interpretation.
+
+damirkotoric.com/decisions/ar-inside-a-tomb#film

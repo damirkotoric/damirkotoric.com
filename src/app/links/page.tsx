@@ -1,75 +1,77 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  EnvelopeSimple,
-  Globe,
-  LinkedinLogo,
-  TelegramLogo,
-  UserPlus,
-  WhatsappLogo,
-} from "@phosphor-icons/react/dist/ssr";
-import { Button } from "@/components/ui/button";
-import {
-  CONTACT_CARD_PATH,
-  FULL_NAME,
-  ROLE,
-  SITE_URL,
-  socials,
-} from "@/data/socials";
+import { HIRE_LABEL } from "@/data/offer";
+import Link from "@/components/route-link";
+import { ArrowUpRight, ArrowRight, UserPlus } from "lucide-react";
+import { CONTACT_CARD_PATH, FULL_NAME, ROLE, socials } from "@/data/socials";
+import { ThemeButton } from "@/components/practice/navigation";
+import { AssistantButton } from "@/components/practice/assistant";
+import { Monogram } from "@/components/practice/identity";
+import { ContactCode } from "@/components/practice/contact-code";
+import { Visit } from "@/components/practice/track";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: `Links • ${FULL_NAME}`,
+export const metadata = {
+  ...pageMetadata({
+    title: "Links — " + FULL_NAME,
+    description: ROLE + " · Work, contact and public profiles",
+    path: "/links",
+  }),
   robots: { index: false, follow: false },
 };
-
 const links = [
-  { label: "Website", href: SITE_URL, Icon: Globe },
-  { label: "Email", href: socials.email, Icon: EnvelopeSimple },
-  { label: "WhatsApp", href: socials.whatsApp, Icon: WhatsappLogo },
-  { label: "Telegram", href: socials.telegram, Icon: TelegramLogo },
-  { label: "LinkedIn", href: socials.linkedIn, Icon: LinkedinLogo },
-];
-
-export default function LinksPage() {
+  ["Website", "/"],
+  ["Selected work", "/portfolio"],
+  ["Watch the reel · 47 seconds", "/#reel"],
+  ["Design decisions", "/decisions"],
+  ["Services & pricing", "/services"],
+  ["Writing", "/blog"],
+  ["Email", socials.email],
+  ["LinkedIn", socials.linkedIn],
+  ["GitHub", socials.gitHub],
+  ["X", socials.x],
+  ["Dribbble", socials.dribbble],
+  ["Product Hunt", socials.productHunt],
+] as const;
+export default function Links() {
   return (
-    <div className="mx-auto flex min-h-svh max-w-sm flex-col items-center justify-center px-6 py-16 text-center">
-      <Image
-        src="/images/damir.avif"
-        alt={FULL_NAME}
-        width={112}
-        height={112}
-        priority
-        className="mb-5 size-28 rounded-full bg-black object-cover shadow-layered dark:ring-1 dark:ring-border"
-      />
-      <h1 className="text-3xl font-bold tracking-tight">{FULL_NAME}</h1>
-      <p className="mb-8 text-lg font-semibold text-muted-foreground">{ROLE}</p>
-      <ul className="flex w-full flex-col gap-3">
-        {links.map(({ label, href, Icon }) => (
-          <li key={label}>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="w-full"
-              leadingIcon={<Icon weight="fill" className="size-5" />}
-            >
-              <a href={href} target="_blank" rel="noopener noreferrer">
-                {label}
-              </a>
-            </Button>
-          </li>
-        ))}
-      </ul>
-      <Button
-        asChild
-        size="lg"
-        className="mt-6 w-full"
-        leadingIcon={<UserPlus weight="fill" className="size-5" />}
-      >
-        <a href={CONTACT_CARD_PATH}>
-          Save contact
-        </a>
-      </Button>
+    <div className="dk">
+      <Visit />
+      <header className="dk-wrap dk-header-inner">
+        <Monogram />
+        <AssistantButton />
+        <ThemeButton />
+      </header>
+      <main className="dk-links dk-wrap">
+        <Image src="/images/damir-contact.jpg" unoptimized alt="" width={128} height={128} loading="eager" />
+        <h1>{FULL_NAME}</h1>
+        <p>{ROLE}</p>
+        <div className="dk-actions">
+          <Link href="/contact" className="dk-button">
+            {HIRE_LABEL} <ArrowUpRight />
+          </Link>
+          <a className="dk-button dk-secondary" href={CONTACT_CARD_PATH}>
+            Save contact <UserPlus />
+          </a>
+        </div>
+        <ContactCode />
+        <ul>
+          {links.map(([name, url]) => (
+            <li key={url}>
+              {url.startsWith("/") ? (
+                <Link href={url}>
+                  {name}
+                  <ArrowRight size={19} />
+                </Link>
+              ) : (
+                <a href={url} target="_blank" rel="noopener noreferrer">
+                  {name}
+                  <ArrowUpRight size={19} />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </main>
     </div>
   );
 }

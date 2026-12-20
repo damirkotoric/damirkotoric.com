@@ -1,0 +1,37 @@
+Damir Kotorić
+
+DoNotStay  ·  How noisy is “noisy”?
+
+Text version
+
+This seaside hotel has a 9.2 rating. You have an early flight. Will you get any sleep?
+
+DoNotStay checks 126 reviews. Twelve mention the evening music. The summary tells you the trio plays until eleven.
+
+I kept the original review one tap away. “The trio played until eleven. Our garden room was quiet.”
+
+The second sentence changes the decision. You might keep the hotel and ask for a garden room.
+
+On screen
+
+On a hotel listing, the cursor clicks Check. A review rises out of a stack. DoNotStay opens beside the listing and flags live music until 11 pm. Expanding Evening music reveals the guest’s own words. A photo of a garden room appears.
+
+Sound
+
+0:00  [Soft piano and bass]
+
+0:04  [A click and a short chime]
+
+0:05  [A flurry of paper over the music]
+
+0:09  [The piano picks out a phrase]
+
+0:12  [Click. A note rings out]
+
+0:15  [Piano and bass resolve together]
+
+Credits
+
+Product footage from DoNotStay, designed and built by Damir Kotorić. The hotel and reviews are fictional. The timing is condensed.
+
+damirkotoric.com/decisions/evidence-in-ai-reviews#film

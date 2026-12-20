@@ -1,0 +1,143 @@
+import type { EssayKey } from "./decisions";
+
+export type FilmId = EssayKey | "reel";
+type FilmMeta = { project: string; title: string; duration: number };
+
+// Keep this intentionally small. Captions and transcripts load separately.
+export const films = {
+  "evidence-in-ai-reviews": {
+    "project": "DoNotStay",
+    "title": "How noisy is “noisy”?",
+    "duration": 22
+  },
+  "testing-the-pay-button": {
+    "project": "Booking.com",
+    "title": "The question behind a tap on Pay.",
+    "duration": 25.4
+  },
+  "undo-audiobook-skips": {
+    "project": "Beamy",
+    "title": "An undo button for your ears.",
+    "duration": 24.4
+  },
+  "ar-inside-a-tomb": {
+    "project": "Harvard’s Giza Project",
+    "title": "A wall is a difficult screen.",
+    "duration": 33.4
+  },
+  "three-platforms-two-variants": {
+    "project": "Nametag",
+    "title": "Three platforms. Two sets of components.",
+    "duration": 25.9
+  },
+  "percentage-points": {
+    "project": "Rankdat",
+    "title": "Twenty points or fifty-four per cent?",
+    "duration": 26.4
+  },
+  "filters-in-a-busy-workflow": {
+    "project": "BrokerEngine",
+    "title": "One task. Two ways to filter.",
+    "duration": 25.6
+  },
+  "camera-permission": {
+    "project": "Zhejiang University Museum",
+    "title": "Show the magic before asking for the camera.",
+    "duration": 24.6
+  },
+  "one-sign-in-flow": {
+    "project": "Nametag",
+    "title": "Do I already have an account?",
+    "duration": 22.6
+  },
+  "semantic-colours": {
+    "project": "BeyondWords",
+    "title": "Which purple is this?",
+    "duration": 24.5
+  },
+  "after-the-last-entry": {
+    "project": "Resell Calendar",
+    "title": "What happens at zero?",
+    "duration": 25.5
+  },
+  "tree-test-or-first-click": {
+    "project": "NSW Climate Data Portal",
+    "title": "Was it the label or the layout?",
+    "duration": 26.7
+  },
+  "right-to-left-layouts": {
+    "project": "Orpheus",
+    "title": "Which way is next?",
+    "duration": 24.2
+  },
+  "reel": {
+    "project": "Damir Kotorić",
+    "title": "Product design & engineering",
+    "duration": 47.0
+  }
+} as const satisfies Record<FilmId, FilmMeta>;
+export const chapters = [
+  {
+    "time": 0,
+    "label": "Damir Kotorić",
+    "href": "/about"
+  },
+  {
+    "time": 4,
+    "label": "Booking.com",
+    "href": "/portfolio/booking-com"
+  },
+  {
+    "time": 10,
+    "label": "StyleSpin",
+    "href": "/products/stylespin"
+  },
+  {
+    "time": 16,
+    "label": "Harvard’s Giza Project",
+    "href": "/portfolio/harvard"
+  },
+  {
+    "time": 22,
+    "label": "Zhejiang University Museum",
+    "href": "/portfolio/zhejiang-museum-ar"
+  },
+  {
+    "time": 25.5,
+    "label": "BeyondWords",
+    "href": "/portfolio/beyondwords"
+  },
+  {
+    "time": 29.5,
+    "label": "DoNotStay",
+    "href": "/products/donotstay"
+  },
+  {
+    "time": 35.5,
+    "label": "Beamy",
+    "href": "/products/beamy"
+  },
+  {
+    "time": 40.5,
+    "label": "Work together",
+    "href": "/contact"
+  }
+] as const;
+
+export const programme = (Object.keys(films) as FilmId[]).filter((id): id is EssayKey => id !== "reel");
+export function hasFilm(id: string | undefined): id is FilmId {
+  return !!id && Object.hasOwn(films, id);
+}
+export function filmTime(t: number) {
+  const n = Math.max(0, Math.round(t));
+  return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+}
+export function filmPath(slug: FilmId) {
+  return slug === "reel" ? "/#reel" : "/decisions/" + slug + "#film";
+}
+export function filmAsset(slug: FilmId, file: string) {
+  return "/films/" + slug + "/" + file;
+}
+export function filmSource(slug: FilmId, portrait = false) {
+  return filmAsset(slug, portrait ? "mobile.mp4" : "film.mp4");
+}

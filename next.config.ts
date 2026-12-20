@@ -1,16 +1,46 @@
 import type { NextConfig } from "next";
 
+// Only the production branch goes live automatically. An inherited "live"
+// override must never enable email or indexing in a branch preview.
+const live = process.env.VERCEL_ENV
+  ? process.env.VERCEL_ENV === "production" && process.env.NEXT_PUBLIC_SITE_MODE !== "preview"
+  : process.env.NEXT_PUBLIC_SITE_MODE === "live";
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_EFFECTIVE_SITE_MODE: live ? "live" : "preview" },
   // The newsletter routes read the posts at request time, so the files have to
   // ship with those functions. Pages don't need this: they are built ahead.
   outputFileTracingIncludes: {
     "/api/newsletter/**": ["./content/blog/**/*"],
+    "/api/preview-overview/**": ["./public/working-together/*.pdf"],
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Keep the native AVIF originals. Use the faster encoder for resized copies.
+    formats: ["image/webp"],
+  },
+  devIndicators: false,
+  poweredByHeader: false,
+  async rewrites() {
+    // In a private build the linked films only exist on the preview itself.
+    // Keep the actual launch PDFs static and identical to the files on disk.
+    return {
+      beforeFiles: live ? [] : [
+        { source: "/working-together/:file.pdf", destination: "/api/preview-overview/:file.pdf" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async headers() {
     return [
+      ...(!live
+        ? [
+            {
+              source: "/:path*",
+              headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+            },
+          ]
+        : []),
       {
         source: "/:file*.pkpass",
         headers: [{ key: "Content-Type", value: "application/vnd.apple.pkpass" }],
@@ -27,11 +57,6 @@ const nextConfig: NextConfig = {
       {
         source: "/portfolio/twipsum",
         destination: "/portfolio",
-        permanent: true,
-      },
-      {
-        source: "/contact",
-        destination: "/",
         permanent: true,
       },
       {

@@ -1,15 +1,23 @@
-import Link from "next/link";
-
+import Link from "@/components/route-link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Frame } from "@/components/practice/frame";
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center">
-      <h1 className="text-2xl font-semibold">This page doesn&apos;t exist.</h1>
-      <Link
-        href="/"
-        className="mt-4 text-muted-foreground underline-offset-4 hover:underline hover:text-foreground transition-colors"
-      >
-        Back to home
-      </Link>
-    </div>
+    <Frame invite={false}>
+      <section className="dk-wrap dk-pagehead">
+        <p className="dk-eyebrow">404</p>
+        <h1>That page is missing.</h1>
+        <p className="dk-body-lead">You can find all my projects in the work index.</p>
+        <div className="dk-actions">
+          <Link nearby className="dk-button" href="/portfolio#index">
+            Browse work <ArrowRight />
+          </Link>
+          <Link nearby className="dk-button dk-secondary" href="/">
+            <ArrowLeft />
+            Home
+          </Link>
+        </div>
+      </section>
+    </Frame>
   );
 }

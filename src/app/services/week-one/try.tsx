@@ -1,0 +1,250 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { Check, Copy, RotateCcw, ArrowLeft, ArrowRight, TicketCheck } from "lucide-react";
+import { useHydrated } from "@/hooks/use-hydrated";
+import { track } from "@/lib/analytics";
+
+type Version = "A" | "B";
+type Screen = "booking" | "confirm" | "done";
+
+export function Checkout() {
+  const [version, setVersion] = useState<Version>("A");
+  const [screen, setScreen] = useState<Screen>("booking");
+  const [seen, setSeen] = useState<Partial<Record<Version, boolean>>>({});
+  const [announced, announce] = useState("");
+  const ready = useHydrated();
+  const go = useRef<HTMLButtonElement>(null);
+  const review = screen === "confirm";
+  const done = screen === "done";
+  const both = !!seen.A && !!seen.B;
+  const other = version === "A" ? "B" : "A";
+  const buttonText = review ? "Pay €225.50 now" : version === "A" ? "Pay now" : "Review booking";
+
+  function begin(v: Version, focus = false) {
+    setVersion(v);
+    setScreen("booking");
+    announce("Version " + v + ". A two-night stay for two adults. Total €225.50.");
+    if (focus) go.current?.focus({ preventScroll: true });
+  }
+
+  function step() {
+    if (done) return begin(both ? version : other);
+    track("demo_used", { item: "week_one_checkout" });
+    if (version === "B" && !review) {
+      setScreen("confirm");
+      announce("Review your booking. A two-night stay for two adults. €225.50 due today. No payment yet.");
+    } else {
+      setScreen("done");
+      setSeen((prev) => ({ ...prev, [version]: true }));
+      announce("Booking confirmed in the prototype. This would charge €225.50 now. No money has moved.");
+    }
+  }
+  return (
+    <section className="dk-week-checkout" aria-label="Try two checkout prototypes">
+      <div
+        className="dk-week-switch"
+        role="group"
+        aria-label="Checkout version"
+        data-second={version === "B" || undefined}
+      >
+        {(["A", "B"] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            disabled={!ready}
+            aria-pressed={version === v}
+            onClick={() => begin(v)}
+          >
+            {v === "A" ? "A · Original" : "B · Review first"}
+            {seen[v] && <Check aria-label="Tried" size={15} />}
+          </button>
+        ))}
+      </div>
+      <div className="dk-week-booking">
+        <div className="dk-week-booking-body" key={version + screen}>
+          {done ? (
+            <div className="dk-week-booked">
+              <span>
+                <TicketCheck size={32} strokeWidth={1.8} />
+              </span>
+              <h2>Booking confirmed</h2>
+              <p>
+                That tap would charge <b>€225.50</b> to your card straight away.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="dk-week-booking-head">
+                <h2>{review ? "Review & pay" : "Your booking"}</h2>
+                {review && (
+                  <button type="button" aria-label="Back to booking" onClick={() => begin(version, true)}>
+                    <ArrowLeft size={19} />
+                  </button>
+                )}
+              </div>
+              <div className="dk-week-stay">
+                <Image src="/media/week/stay.webp" width={79} height={79} alt="" unoptimized />
+                <p>
+                  <strong>The Courtyard</strong>Split, Croatia
+                </p>
+              </div>
+              <dl>
+                <div>
+                  <dt>Stay</dt>
+                  <dd>22–24 May</dd>
+                </div>
+                <div>
+                  <dt>Guests</dt>
+                  <dd>2 adults</dd>
+                </div>
+                <div>
+                  <dt>Card</dt>
+                  <dd>•••• 4444</dd>
+                </div>
+              </dl>
+            </>
+          )}
+        </div>
+        <div className="dk-week-booking-end">
+          {!done ? (
+            <div>
+              <span>{review ? "Due today" : "Total"}</span>
+              <strong>€225.50</strong>
+            </div>
+          ) : (
+            <div className="dk-week-booked-msg">
+              {both ? "You’ve tried both endings." : "Was that what you expected?"}
+            </div>
+          )}
+          <button type="button" ref={go} onClick={step} disabled={!ready}>
+            {done ? (
+              both ? (
+                <>
+                  <RotateCcw size={17} />
+                  Try again
+                </>
+              ) : (
+                <>
+                  Try version {other}
+                  <ArrowRight size={18} />
+                </>
+              )
+            ) : (
+              buttonText
+            )}
+          </button>
+        </div>
+      </div>
+      <p className="dk-week-trial-safety">Prototype only. No booking or charge.</p>
+      <span role="status" className="sr-only">
+        {announced}
+      </span>
+      <noscript>
+        <p>
+          In version A, tapping Pay now would charge the card immediately. Version B adds a review screen and
+          shows the amount on the final button.
+        </p>
+      </noscript>
+    </section>
+  );
+}
+
+const studies = [
+  {
+    label: "Pay in full",
+    task: "Book two nights for two people. You have €250 for the hotel.",
+    question: "“At what point do you expect money to leave your account?”",
+    signal: "Can travellers identify the last step and the full charge before they commit?",
+    watch: "Completed bookings and questions about unexpected charges per 1,000 bookings.",
+  },
+  {
+    label: "Deposit",
+    task: "Book two nights. You have €60 today and can pay the rest next month.",
+    question: "“What would you see on your bank statement today? And next month?”",
+    signal: "Can travellers explain the €45 deposit and when the remaining €180.50 is due?",
+    watch: "Completed bookings and questions about the timing of the balance per 1,000 bookings.",
+  },
+] as const;
+
+function lines(index: number) {
+  const spec = studies[index];
+  return [
+    ["Give them a task", spec.task],
+    ["Ask after the first attempt", spec.question],
+    ["Listen for", spec.signal],
+    ["If we test at scale", spec.watch],
+  ];
+}
+
+export function Study() {
+  const ready = useHydrated();
+  const [index, choose] = useState(0);
+  const [status, setStatus] = useState<"ready" | "copied" | "manual">("ready");
+  const fallback = useRef<HTMLTextAreaElement>(null);
+  const experiment = [
+    "Checkout study · " + studies[index].label,
+    "Use a prototype with a test card. Give each traveller one version first, alternating the order. Avoid mentioning payment until they’ve tried it.",
+    ...lines(index).map(([key, body]) => key + "\n" + body),
+    "If the rate of questions about charges rises, pause the rollout and investigate, even if more people book.",
+    "Adapted from Damir Kotorić’s project update · damirkotoric.com/services/week-one",
+  ].join("\n\n");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(experiment);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+      requestAnimationFrame(() => {
+        fallback.current?.focus();
+        fallback.current?.select();
+      });
+    }
+  }
+  return (
+    <section className="dk-week-experiment" aria-label="Sample research plan">
+      <div
+        className="dk-week-switch"
+        role="group"
+        aria-label="Type of booking"
+        data-second={index === 1 || undefined}
+      >
+        {studies.map(({ label }, i) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={i === index}
+            disabled={!ready}
+            onClick={() => {
+              choose(i);
+              setStatus("ready");
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <dl aria-live="polite" aria-atomic="true">
+        {lines(index).map(([label, body]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{body}</dd>
+          </div>
+        ))}
+      </dl>
+      {ready && (
+        <button type="button" onClick={copy} className="dk-text-link" aria-live="polite">
+          {status === "copied" ? <Check /> : <Copy />}
+          {status === "copied" ? "Test plan copied" : "Copy test plan"}
+        </button>
+      )}
+      {status === "manual" && (
+        <label>
+          Copy the selected text
+          <textarea readOnly value={experiment} rows={6} ref={fallback} />
+        </label>
+      )}
+    </section>
+  );
+}

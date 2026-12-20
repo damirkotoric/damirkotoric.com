@@ -1,27 +1,29 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import {
-  EMAIL,
-  FULL_NAME,
-  HANDLE,
-  NAME,
-  ROLE,
-  SITE_URL,
-  socials,
-} from "@/data/socials";
+import { EMAIL, FULL_NAME, HANDLE, NAME, ROLE, SITE_URL, socials } from "@/data/socials";
 
 export const dynamic = "force-static";
 
 // vCard 3.0 requires lines folded at 75 octets, continuations start with a space.
 function fold(line: string): string {
-  const chunks = line.match(/.{1,74}/g) ?? [line];
-  return chunks.join("\r\n ");
+  const parts: string[] = [];
+  let part = "";
+  let bytes = 0;
+  for (const char of line) {
+    const size = Buffer.byteLength(char, "utf8");
+    if (bytes + size > 75) {
+      parts.push(part);
+      part = " ";
+      bytes = 1;
+    }
+    part += char;
+    bytes += size;
+  }
+  return [...parts, part].join("\r\n");
 }
 
 export async function GET() {
-  const photo = await readFile(
-    path.join(process.cwd(), "public/images/damir-contact.jpg"),
-  );
+  const photo = await readFile(path.join(process.cwd(), "public/images/damir-contact.jpg"));
 
   const card = [
     "BEGIN:VCARD",
@@ -32,8 +34,6 @@ export async function GET() {
     `EMAIL;TYPE=INTERNET:${EMAIL}`,
     `URL:${SITE_URL}`,
     `X-SOCIALPROFILE;type=linkedin;x-user=${HANDLE}:${socials.linkedIn}`,
-    `X-SOCIALPROFILE;type=whatsapp;x-user=${HANDLE}:${socials.whatsApp}`,
-    `X-SOCIALPROFILE;type=telegram;x-user=${HANDLE}:${socials.telegram}`,
     `PHOTO;ENCODING=b;TYPE=JPEG:${photo.toString("base64")}`,
     "END:VCARD",
   ]

@@ -1,0 +1,158 @@
+import { DetailProvider } from "./detail-dialog";
+import { Cinema } from "./cinema";
+import { Visit, type EntryEvent } from "./track";
+import { type ReactNode } from "react";
+import { HIRE_LABEL } from "@/data/offer";
+import Link, { RestorePosition } from "@/components/route-link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { GitHubMark, LinkedInMark, XMark } from "./profile-marks";
+import { SiteNav, CopyEmail, CopyrightYear, ThemeChoices } from "./navigation";
+import { Availability } from "./identity";
+import { Signature } from "./signature";
+import { FULL_NAME, socials } from "@/data/socials";
+import { productKeys, products } from "@/data/products";
+import { services, serviceKeys, type ServiceKey } from "@/data/services";
+
+export function Frame({
+  children,
+  invite = true,
+  inviteService,
+  entry,
+  className = "",
+}: {
+  children: ReactNode;
+  invite?: boolean;
+  inviteService?: ServiceKey;
+  entry?: EntryEvent;
+  className?: string;
+}) {
+  return (
+    <div className={"dk " + className}>
+      <RestorePosition />
+      <DetailProvider>
+        <Visit entry={entry} />
+        <SiteNav />
+        <main tabIndex={-1} id="main">
+          {children}
+        </main>
+        {invite && <Invitation service={inviteService} />}
+        <SiteFooter />
+        <Cinema />
+      </DetailProvider>
+    </div>
+  );
+}
+
+export function Invitation({ service }: { service?: ServiceKey }) {
+  return (
+    <section className="dk-invite" aria-labelledby="invite">
+      <div className="dk-wrap">
+        <Availability />
+        <h2 id="invite">{service === "automation" ? "What would you automate?" : "What are you building?"}</h2>
+        <Link nearby className="dk-button" href={service ? "/contact?service=" + service : "/contact"}>
+          {HIRE_LABEL} <ArrowUpRight />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+const profiles = [
+  { name: "LinkedIn", url: socials.linkedIn, Icon: LinkedInMark },
+  { name: "GitHub", url: socials.gitHub, Icon: GitHubMark },
+  { name: "X", url: socials.x, Icon: XMark },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="dk-footer" id="footer">
+      <div className="dk-wrap">
+        <div className="dk-footer-grid">
+          <div className="dk-footer-id">
+            <Signature />
+            <div>
+              <p>
+                Product designer who builds.
+                <br />
+                Working remotely since 2018.
+              </p>
+              <CopyEmail small />
+              <div className="dk-profiles">
+                {profiles.map(({ name, url, Icon }) => (
+                  <a key={name} href={url} target="_blank" rel="noopener noreferrer"
+                    title={name} aria-label={name + " (opens in a new tab)"}>
+                    <Icon />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+          <nav aria-label="Explore">
+            <strong>Explore</strong>
+            <Link href="/decisions">
+              Design decisions
+            </Link>
+            <Link href="/about">
+              About
+            </Link>
+            <Link href="/testimonials">
+              Testimonials
+            </Link>
+            <Link href="/blog">
+              Writing
+            </Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+          <nav aria-label="Services">
+            <strong>Services</strong>
+            <Link href="/services">
+              Overview &amp; pricing
+            </Link>
+            {serviceKeys.map((key) => (
+              <Link key={key} href={services[key].path}>{services[key].name}</Link>
+            ))}
+          </nav>
+          <nav aria-label="Work">
+            <strong>Work</strong>
+            <Link href="/portfolio/booking-com">Booking.com</Link>
+            <Link href="/portfolio/beyondwords">BeyondWords</Link>
+            <Link href="/portfolio/brokerengine">BrokerEngine</Link>
+            <Link href="/portfolio/nametag">Nametag</Link>
+            <Link href="/portfolio">All work</Link>
+          </nav>
+          <nav aria-label="Products">
+            <strong>Products</strong>
+            {productKeys.map((key) => {
+              const { url, name } = products[key];
+              return (
+                <a key={key} href={url} target="_blank" rel="noopener noreferrer">
+                  {name} <ArrowUpRight aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+        <div className="dk-footnote">
+          <span>
+            © <CopyrightYear initial={new Date().getFullYear()} /> {FULL_NAME}
+          </span>
+          <ThemeChoices />
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function SectionHead({ title, more, href }: { title: string; more?: string; href?: string }) {
+  return (
+    <div className="dk-section-head">
+      <h2>{title}</h2>
+      {more && href && (
+        <Link nearby className="dk-text-link" href={href}>
+          {more} <ArrowRight />
+        </Link>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,271 @@
+import { DetailLink } from "./detail-link";
+import Link from "@/components/route-link";
+import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
+import { services, serviceKeys, type ServiceKey } from "@/data/services";
+import { BUILD_PRICE, MAINTENANCE_PRICE, HIRE_LABEL, PRICE, PRICE_USD, REFUND, DAYS, MINIMUM, TRIAL_TERMS, RETAINER_TERMS } from "@/data/offer";
+import { SectionHead } from "./frame";
+import { ProjectPreview } from "./project-messages";
+import { TeamOverview } from "./overview";
+import { AskInContext } from "./assistant";
+import { Artwork } from "./artwork";
+import { Availability } from "./identity";
+
+function ServiceArt({ service }: { service: ServiceKey }) {
+  const shots = {
+    product: (
+      <>
+        <Artwork src="/images/portfolio/booking/booking-ui-1.avif" alt="" width={800} height={1750} sizes="80px" />
+        <Artwork src="/images/portfolio/booking/booking-ui-2.avif" alt="" width={800} height={1750} sizes="90px" />
+      </>
+    ),
+    mvp: <Artwork src="/images/studio/beamy-iphone-player.jpg" alt="" width={1206} height={2622} sizes="100px" />,
+    ai: (
+      <>
+        <Artwork src="/images/studio/stylespin-flatlay-1.jpg" alt="" width={292} height={368} sizes="95px" />
+        <Artwork src="/images/studio/stylespin-output.jpg" alt="" width={292} height={368} sizes="95px" />
+      </>
+    ),
+    data: <Artwork src="/images/hero/rankdat-insight.avif" alt="" width={420} height={428} sizes="128px" />,
+    automation: (
+      <svg viewBox="0 0 156 102" fill="none">
+        <g transform="rotate(-9,78,55)">
+          <rect x="32" y="14" width="84" height="108" rx="4" fill="#173B2C" opacity=".13" />
+          <rect x="32" y="11" width="84" height="108" rx="4" fill="white" />
+          <path d="M42 32l4-11h3l-4 11zm5 0 4-11h3l-4 11zm5 0 3-8 3 8z" fill="#182F27" />
+          <path d="M64 27h28" stroke="#182F27" strokeWidth="4" />
+          <path d="M42 41h64M42 54h64" stroke="#D4DDDB" />
+          <path d="M42 47h28m18 0h18M42 81h44M42 88h51M42 95h37" stroke="#B6C3BF" strokeWidth="2.5"/>
+          <path d="M41 67h40" stroke="#FFDF37" strokeWidth="11" />
+          <path d="M44 67h33" stroke="#142D23" strokeWidth="3" />
+        </g>
+        <g className="dk-paper-check">
+          <circle cx="111" cy="66" r="23" fill="#168456" stroke="#fff" strokeWidth="3" />
+          <path d="m101 66 7 7 13-15" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" />
+        </g>
+      </svg>
+    ),
+  };
+  return <span aria-hidden="true" className={"dk-service-art dk-art-" + service}>{shots[service]}</span>;
+}
+
+export function ServiceList({ home = false }: { home?: boolean }) {
+  return (
+    <section className={"dk-wrap dk-offers" + (home ? " dk-section" : "")}>
+      {home ? (
+        <div className="dk-hire" id="work-with-me">
+          <div>
+            <h2>Work with me</h2>
+            <p className="dk-body-lead">
+              I join your team remotely {DAYS} on a monthly retainer. Every week you get <strong className="dk-brush">a build you can try</strong> and a short Slack update on what changed.
+            </p>
+            <div className="dk-actions">
+              <Link nearby href="/services/week-one" className="dk-button">
+                See week one <ArrowRight />
+              </Link>
+              <Link nearby href="/services" className="dk-text-link">
+                Services &amp; pricing <ArrowRight />
+              </Link>
+            </div>
+          </div>
+          <ProjectPreview />
+        </div>
+      ) : (
+        <SectionHead title="How I can help" />
+      )}
+      <div className="dk-offer-rows">
+        {serviceKeys.map((key) => {
+          const s = services[key];
+          return (
+            <Link href={s.path} className="dk-row" key={key} nearby>
+              <ServiceArt service={key} />
+              <h3>{s.action}</h3>
+              <p>{s.line}</p>
+              <span className="dk-round-link">
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+      {home && (
+        <div className="dk-scope" id="trial">
+          <span>
+            Product retainer <strong>{PRICE} USD per month</strong> · {MINIMUM}
+          </span>
+          <DetailLink detail="trial" className="dk-text-link">
+            How the trial works <Plus aria-hidden="true" />
+          </DetailLink>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function AutomationPricing() {
+  return (
+    <section id="pricing" className="dk-wrap dk-section dk-build-price" aria-labelledby="price-title">
+      <Availability />
+      <h2 id="price-title">One workflow. <span className="dk-brush">One month.</span></h2>
+      <div className="dk-build-plans">
+        <article>
+          <h3>The build</h3>
+          <p><strong>{BUILD_PRICE}</strong> USD once</p>
+          <p>We’ll agree on one workflow and the tools it needs to connect. I’ll build it and show your team how to run it.</p>
+          <ul>
+            <li><Check />A working prototype in week one</li>
+            <li><Check />A test with your team to measure time saved</li>
+            <li><Check />A walkthrough and a written guide</li>
+          </ul>
+          <p>Pay once up front. Stop after week one and I’ll refund {REFUND} that day.</p>
+        </article>
+        <article>
+          <h3>Maintenance <span>Optional</span></h3>
+          <p><strong>{MAINTENANCE_PRICE}</strong> USD / month</p>
+          <p>Want me to look after it? I’ll check for errors and keep the workflow running when your tools change.</p>
+          <ul>
+            <li><Check />Monitoring and fixes for the workflow I built</li>
+            <li><Check />A reply within one working day</li>
+            <li><Check />Up to two days of support each month</li>
+          </ul>
+          <p>Opt in after launch. Cancel any time. I’ll quote new features separately.</p>
+          <AskInContext prompt="Do we need maintenance?" />
+        </article>
+      </div>
+      <div className="dk-actions">
+        <Link nearby className="dk-button" href="/contact?service=automation">
+          Get in touch <ArrowUpRight />
+        </Link>
+        <TeamOverview service="automation" />
+      </div>
+    </section>
+  );
+}
+
+export function Retainer({ service }: { service?: ServiceKey }) {
+  if (service === "automation") return <AutomationPricing />;
+  const price = "$" + PRICE_USD.toLocaleString("en-US");
+  return (
+    <section id="pricing" className="dk-wrap dk-price dk-section" aria-labelledby="price-title">
+      <div className="dk-price-intro">
+        <Availability />
+        <h2 id="price-title">{service ? "One monthly retainer." : "Ongoing product work."}</h2>
+        <p className="dk-body-lead">
+          I reserve <strong className="dk-brush">{DAYS}</strong> for your team.{" "}
+          We’ll use that time to design, build and test the parts of your product that matter most.
+        </p>
+        <Link
+          nearby
+          className="dk-button"
+          href={service ? "/contact?service=" + service : "/contact"}
+        >
+          {HIRE_LABEL} <ArrowUpRight />
+        </Link>
+        <TeamOverview service={service} />
+      </div>
+      <div className="dk-price-detail">
+        <p>
+          <strong>{price}</strong> USD / month
+        </p>
+        <dl>
+          <div>
+            <dt>The first week</dt>
+            <dd>You pay for the first month up front and we start on real work. {TRIAL_TERMS}</dd>
+          </div>
+          <div>
+            <dt>The commitment</dt>
+            <dd>
+              Three months if we continue after the trial. That’s{" "}
+              {(PRICE_USD * 3).toLocaleString("en-US", {
+                style: "currency",
+                currency: "USD",
+                maximumFractionDigits: 0,
+              })}{" "}
+              USD over the initial term. {RETAINER_TERMS}
+            </dd>
+          </div>
+          <div>
+            <dt>How we stay in sync</dt>
+            <dd>
+              You get a build to try each week and a short written update covering what changed, what I learnt
+              and where I need a decision.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+export function CommonQuestions({ service }: { service?: ServiceKey }) {
+  const entries = [
+    ...(service === "automation" ? [[
+      "Which business processes are worth automating?",
+      "Ask your team where an order gets stuck, what they have to enter twice and what gets left off the bill. I’d start where fixing one of those problems could cut overtime, clear a backlog or help you take on more work.",
+    ]] : []),
+    ...(service ? [[services[service].question, services[service].answer]] : []),
+    ...(service === "automation" ? [
+      [
+        "Can you automate an entire job?",
+        "Yes, if the whole job is moving data between systems. In the freight billing example, 10 clerks each spend six hours a day entering delivery notes. A direct link removes that job. One coordinator checks the deliveries that need a second look. I’d test your busiest days and plan for absences before changing the team.",
+      ],
+      [
+        "Can we keep our old software?",
+        "Usually. I’ll check whether it can import a file or connect to your other tools. We’ll test one example with the people who use it. If the connection is too fragile, I’ll show you where a simpler change would help.",
+      ],
+      [
+        "Do I need maintenance?",
+        "If invoices stopped syncing tomorrow, who would spot it and fix it? With optional maintenance, I monitor the workflow I built, fix issues and answer questions. If you have someone in-house, the build includes a walkthrough and a written guide for them.",
+      ],
+      [
+        "What counts as a fix?",
+        "If your accounting software changes and invoices stop syncing, I’ll get them moving again. Connecting a second accounting system is a new project. I’ll ask before doing any work beyond the two days included each month.",
+      ],
+      [
+        "Are there any other costs?",
+        "You pay for any software subscriptions and AI usage directly. We’ll check those costs together before you commit.",
+      ],
+    ] : []),
+    [
+      "How do we work across time zones?",
+      "I’ve worked remotely since 2018. Before we start, we’ll agree on a window for live conversations. I document decisions and share working builds so progress doesn’t rely on everyone being online at once.",
+    ],
+    [
+      "Will you work with our engineers?",
+      "Yes. I work with your design system and use AI to build features your team can try. Your engineers and I review the changes together before release.",
+    ],
+    service === "automation" ? [
+      "What if the first week doesn’t work out?",
+      "You pay " + BUILD_PRICE + " USD up front. If you decide to stop at the end of week one, I’ll return " + REFUND + " that day. There’s no further commitment.",
+    ] : [
+      "Can we book just a week?",
+      (service
+        ? "Product work starts with a three-month commitment."
+        : "I build a single automation in one month. Ongoing product work starts with a three-month commitment.") +
+        " The first week lets us test the fit on a real task. If you decide to stop at the end of that week, I return " +
+        REFUND +
+        " of the first month.",
+    ],
+    [
+      "What should I send you?",
+      service === "automation"
+        ? "Tell me which task keeps coming back, how often you do it and which tools you use. Rough numbers are enough. Please leave out customer details and documents."
+        : "A sentence about who uses the product, what’s getting in their way and what you need to change. A public link or an existing brief helps. Please leave out anything confidential.",
+    ],
+  ];
+  return (
+    <section className="dk-wrap dk-faq dk-section">
+      <h2>Questions</h2>
+      <div>
+        {entries.map(([title, answer]) => (
+          <details key={title}>
+            <summary>
+              {title}
+              <Plus size={22} aria-hidden="true" />
+            </summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}

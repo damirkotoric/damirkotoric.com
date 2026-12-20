@@ -3,13 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npx tsx scripts/generate-image-dimensions.ts --watch & next dev",
-    "prebuild": "npx tsx scripts/generate-image-dimensions.ts",
+    "dev": "tsx scripts/prepare-art.ts && (tsx scripts/generate-image-dimensions.ts --watch & next dev)",
+    "prebuild": "tsx scripts/generate-image-dimensions.ts && tsx scripts/prepare-art.ts",
     "build": "node scripts/check-posts.mjs && next build",
     "start": "next start",
     "lint": "eslint",
-    "gen:images": "npx tsx scripts/generate-image-dimensions.ts",
-    "gen:pass": "npx tsx scripts/build-wallet-pass.ts"
+    "gen:images": "tsx scripts/generate-image-dimensions.ts && tsx scripts/prepare-art.ts",
+    "gen:pass": "tsx scripts/build-wallet-pass.ts",
+    "typecheck": "tsc --noEmit",
+    "check:preview": "node scripts/verify-preview.mjs",
+    "check:films": "tsx scripts/verify-films.ts",
+    "check:assistant": "tsx scripts/verify-assistant.ts",
+    "check:forms": "tsx scripts/verify-forms.ts"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -17,16 +22,14 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.563.0",
-    "motion": "^12.33.0",
     "next": "16.1.6",
     "next-mdx-remote": "^6.0.0",
     "next-themes": "^0.4.6",
+    "pdf-lib": "1.17.1",
     "radix-ui": "^1.4.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "react-fast-marquee": "^1.6.5",
     "resend": "^6.9.2",
-    "rough-notation": "^0.5.1",
     "tailwind-merge": "^3.4.0",
     "zod": "^4.3.6"
   },
@@ -40,6 +43,7 @@
     "image-size": "^2.0.2",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
+    "tsx": "4.21.0",
     "tw-animate-css": "^1.4.0",
     "typescript": "^5"
   },

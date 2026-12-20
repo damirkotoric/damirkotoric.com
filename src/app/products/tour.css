@@ -1,0 +1,281 @@
+/* Product films and their descriptive text share a time line. All four
+   chapter summaries stay visible, even without a media decoder or JS. */
+.dk-tour {
+  display: grid;
+  grid-template-columns: minmax(0, 1.73fr) minmax(340px, 1fr);
+  gap: clamp(32px, 5.3vw, 96px);
+  align-items: center;
+  scroll-margin-top: clamp(32px, 7.1vw, 114px);
+}
+.dk-tour-page {
+  min-width: 0;
+}
+.dk-tour-media {
+  position: relative;
+  border-radius: var(--round);
+  background: #15161a;
+  isolation: isolate;
+  aspect-ratio: 4/3;
+}
+.dk-tour-media[data-product="donotstay"] { aspect-ratio: 8/5; }
+.dk-tour-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.dk-tour-media video:focus-visible {
+  outline-offset: 5px;
+}
+.dk-tour-play {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(17px, 2vw, 36px);
+  background: linear-gradient(0deg, #08090a52, transparent 28%);
+}
+.dk-tour-play > span {
+  background: #101114ed;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(14px, 1.12vw, 17px);
+  font-weight: 565;
+  border-radius: 99px;
+  letter-spacing: -0.015em;
+  padding: 0 clamp(18px, 1.63vw, 29px);
+  height: clamp(48px, 3.9vw, 62px);
+  box-shadow:
+    0 0 0 1px #ffffff25,
+    0 4px 28px #0001;
+  backdrop-filter: blur(12px);
+  transition:
+    background 0.24s,
+    transform 0.24s var(--ease);
+}
+.dk-tour-play > span > span {
+  font-weight: 450;
+  color: #d2d4da;
+  font-size: 0.9em;
+}
+.dk-tour-desc {
+  color: var(--sub);
+  max-width: 72ch;
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.46;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+}
+.dk-tour-desc a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.dk-tour-progress {
+  height: 3px;
+  margin: 14px 2px 11px;
+  border-radius: 3px;
+  background: var(--edge);
+  overflow: hidden;
+}
+.dk-tour-progress i {
+  display: block;
+  background: var(--gold);
+  height: 100%;
+  transform: scaleX(var(--position, 0));
+  transform-origin: 0 50%;
+}
+.dk-tour-menu > p {
+  color: var(--sub);
+  font-size: clamp(14px, 1.14vw, 17px);
+  font-weight: 500;
+  letter-spacing: -0.013em;
+}
+.dk-tour-menu > p span {
+  margin-inline: 4px;
+}
+.dk-tour-menu h2 {
+  font-size: clamp(36px, 3.36vw, 57px);
+  line-height: 1.03;
+  letter-spacing: -0.043em;
+  margin: 12px 0 clamp(21px, 2vw, 38px);
+}
+.dk-tour-menu ol {
+  list-style: none;
+  padding: 0;
+}
+.dk-tour-menu li {
+  position: relative;
+  border-top: 1px solid var(--edge);
+  padding-block: clamp(13px, 1.4vw, 23px);
+  --stamp: 64px;
+  --gap: clamp(13px, 1.22vw, 22px);
+}
+.dk-tour-menu li:last-child {
+  padding-bottom: 0;
+}
+.dk-tour-menu a {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+.dk-tour-menu a:after {
+  content: "";
+  position: absolute;
+  inset: 1px 0;
+}
+.dk-tour-menu .dk-tour-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--mist);
+  border-radius: 90px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 545;
+  min-height: 28px;
+  width: var(--stamp);
+  flex: none;
+  line-height: 1;
+  transition:
+    color 0.23s,
+    background 0.23s;
+}
+.dk-tour-menu .dk-tour-point {
+  font: 580 clamp(19px, 1.48vw, 26px)/1.17 var(--display);
+  letter-spacing: -0.025em;
+}
+.dk-tour-menu a[aria-current] .dk-tour-time {
+  background: var(--gold);
+  color: #111214;
+}
+.dk-tour-menu li p {
+  margin: 6px 0 0 calc(var(--stamp) + var(--gap));
+  font-size: clamp(14px, 1.1vw, 17px);
+  color: var(--sub);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.dk-tour + #demo .dk-chapter-copy {
+  margin-bottom: clamp(42px, 4vw, 68px);
+}
+@media (hover: hover) {
+  .dk-tour-play:hover > span {
+    background: #08080a;
+    transform: scale(1.038);
+  }
+  .dk-tour-menu a:not([aria-current]):hover .dk-tour-time {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+@media (max-width: 1170px) {
+  .dk-tour {
+    gap: 4.3vw;
+    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  }
+  .dk-tour-menu li {
+    padding-block: 13px;
+    --stamp: 58px;
+    --gap: 13px;
+  }
+  .dk-tour-menu .dk-tour-time {
+    font-size: 12px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1050px) {
+  .dk-tour-page {
+    align-self: start;
+    position: sticky;
+    top: 40px;
+  }
+}
+@media (max-width: 850px) {
+  .dk-tour {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 37px;
+    scroll-margin-top: 22px;
+  }
+  .dk-tour-menu > p {
+    font-size: 14px;
+  }
+  .dk-tour-menu h2 {
+    font-size: clamp(33px, 6vw, 50px);
+  }
+  .dk-tour-menu ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 25px;
+  }
+  .dk-tour-menu li {
+    padding-block: 19px;
+  }
+  .dk-tour-menu li p {
+    font-size: 15px;
+  }
+  .dk-tour-desc {
+    font-size: 14px;
+    max-width: 62ch;
+  }
+}
+@media (max-width: 660px) {
+  .dk-tour {
+    gap: 28px;
+  }
+  .dk-tour-menu li p {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  .dk-tour-menu ol {
+    display: block;
+  }
+  .dk-tour-menu li {
+    padding-block: 15px;
+  }
+  .dk-tour-menu h2 {
+    margin: 7px 0 22px;
+    font-size: clamp(32px, 8.4vw, 49px);
+  }
+  .dk-tour-play {
+    padding: 15px;
+  }
+  .dk-tour-play > span {
+    height: 45px;
+    gap: 7px;
+    font-size: 14px;
+  }
+  .dk-tour-desc {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .dk-tour-progress {
+    margin: 11px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk-tour *,
+  .dk-tour-play > span,
+  .dk-tour-menu .dk-tour-time {
+    transition: none;
+  }
+  .dk-tour-play:hover > span {
+    transform: none;
+  }
+}
+
+/* The two photos move as a pair. No pointer precision is required. */
+.dk-product-decisions#demo {
+  margin-top: var(--pad);
+}
+.dk-illustrated-note {
+  scroll-margin-block: 10vh;
+}
+.dk-illustrated-note:target h3 {
+  text-decoration: underline var(--gold) 0.09em;
+  text-underline-offset: 0.12em;
+}
