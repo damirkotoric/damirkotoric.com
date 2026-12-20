@@ -172,9 +172,6 @@ export default function Craft() {
               I pair automated checks with keyboard tests and zoom. I check contrast in both themes and make
               sure the message still makes sense without colour or motion.
             </p>
-            <Link href="/decisions/semantic-colours" className="dk-text-link">
-              How we named colours at BeyondWords <ArrowRight />
-            </Link>
           </div>
           <Ticket />
         </section>
