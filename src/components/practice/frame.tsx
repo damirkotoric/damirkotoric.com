@@ -89,6 +89,7 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Explore">
             <strong>Explore</strong>
+            <Link href="/craft">Craft</Link>
             <Link href="/decisions">
               Design decisions
             </Link>

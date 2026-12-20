@@ -16,6 +16,7 @@ import { hasFilm } from "@/data/films";
 import { Watch } from "./watch";
 import { Listening } from "./listening";
 import { DecisionFilter } from "./decision-filter";
+import { CraftLink } from "./craft-link";
 
 const decisionSizes = {
   strip: "(max-width: 760px) 30vw, (max-width: 1550px) 28vw, 438px",
@@ -117,6 +118,7 @@ export function HomeDecisions() {
       <DecisionTitle />
       <Listening feature />
       <DecisionStrip ids={["camera-permission", "three-platforms-two-variants", "evidence-in-ai-reviews"]} />
+      <CraftLink />
     </section>
   );
 }

@@ -51,6 +51,7 @@ const examples: Record<string, string> = {
   donotstay: "DoNotStay", stylespin: "StyleSpin", beamy: "Beamy",
 };
 const interests: Record<string, string> = {
+  speed: "how you measure page speed", access: "how you test accessibility", discovery: "SEO and link previews",
   legacy: "keeping our existing software", staffing: "how the work would change for our team",
   judgement: "which decisions still need a person", cash: "how to measure the financial return",
   platforms: "which platforms you can build for", tools: "what we’d pay for AI tools",

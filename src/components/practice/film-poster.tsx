@@ -11,7 +11,7 @@ export function FilmPoster({ id, from, lazy = false }: { id: FilmId; from?: "rig
       href={filmSource(id)}
       data-film-play={id}
       className="dk-featured-play"
-      aria-label={"Watch video. " + movie.title + " " + Math.round(movie.duration) + " seconds"}
+      aria-label={"Watch video " + filmTime(movie.duration) + ". " + movie.title}
       aria-haspopup="dialog"
     >
       {/* Sizes are generated together with the other static artwork. */}
@@ -33,7 +33,7 @@ export function FilmPoster({ id, from, lazy = false }: { id: FilmId; from?: "rig
         <span className="dk-watch-icon" aria-hidden="true">
           <Play size={14} fill="currentColor" />
         </span>
-        <span>Watch video</span>
+        <span>Watch video</span>{" "}
         <span className="dk-time">{filmTime(movie.duration)}</span>
       </span>
     </a>

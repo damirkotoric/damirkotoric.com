@@ -27,7 +27,7 @@ export type Page = { service?: ServiceKey; hint?: ServiceKey; example?: string; 
 const sections = new Map([
   ["/", "Home"], ["/portfolio", "Work"], ["/decisions", "Design decisions"], ["/services", "Services"],
   ["/about", "About"], ["/contact", "Contact"], ["/blog", "Writing"], ["/testimonials", "Testimonials"],
-  ["/links", "Links"], ["/kaboom", "Kaboom!!"],
+  ["/links", "Links"], ["/kaboom", "Kaboom!!"], ["/craft", "Craft"],
 ]);
 
 // Allowlisted topics only. Never collect URLs, referrers, form fields, cursor
@@ -69,6 +69,12 @@ const openers: Record<ServiceKey, string> = {
   mvp: "What’s the first thing someone should be able to do with your product?",
 };
 
+const craftTopics = {
+  speed: ["Can he guarantee four 100s?", "Scores vary by device and connection. Damir’s homepage reached 100 in all four Google Lighthouse categories in one run. For your site he’d start with the slowest step your customers actually use and measure it before and after the change."],
+  access: ["How does he check accessibility?", "Damir pairs automated checks with keyboard navigation, larger text, contrast and reduced motion. A perfect automated score still leaves things for people to test, like whether you can finish a purchase without a mouse."],
+  discovery: ["Does he handle SEO?", "Yes. Damir looks at what people search for, writes page titles and descriptions, and checks what search engines can crawl. He also designs a separate image for each page so shared links are easy to tell apart."],
+} as const;
+
 const starters: Record<ServiceKey, string> = {
   automation: "What should we automate first?",
   product: "Can he improve an existing app?",
@@ -81,6 +87,10 @@ export function welcome(page: Page, interest?: ServiceKey, hasFigures = false): 
   if (page.path === "/kaboom") {
     return { text: "What would you like to know about the game?", choices: ["How do you play?", "Which devices?", "When can I play?"] };
   }
+  if (page.path === "/craft") return {
+    text: "What would you like to know about the way Damir builds products?",
+    choices: Object.values(craftTopics).map(([prompt]) => prompt),
+  };
   if (page.example) return { text: "What would you like to know about this project?", choices: [showExample, reuse, pricing] };
   if (page.service === "automation") {
     return { text: openers.automation, choices: [oldSystems, hasFigures ? "Use my numbers" : "Estimate my savings", "How much does it cost?"] };
@@ -126,6 +136,12 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
       text: recent + "I use those topics, our chat and any figures you try here. Refreshing clears that context.\n\n" + lead,
       choices: [recall, interest ? starters[interest] : why],
     };
+  }
+  if (page.path === "/craft" && !/price|cost|how much|hire|available/i.test(text)) {
+    const key = /lighthouse|four 100s|page ?speed/i.test(text) ? "speed"
+      : /accessib|wcag|screen reader/i.test(text) ? "access"
+      : /\bseo\b|open graph|search engines/i.test(text) ? "discovery" : undefined;
+    if (key) return { subject: key, text: craftTopics[key][1] };
   }
   if (page.path === "/kaboom" || /\bkaboom\b/i.test(text)) {
     if (/when.*(?:play|game|coming)|launch date|release|waitlist|sign up|game available/i.test(text)) {

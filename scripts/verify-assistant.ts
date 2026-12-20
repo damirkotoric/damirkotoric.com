@@ -230,7 +230,7 @@ assert.match(contextualReply("What changes for our team?", {}, other)?.text ?? "
 assert.match(chat("Can we do this without cutting headcount?").text, /\$910 a month/);
 const casePage = pageContext("/portfolio/booking-com");
 assert(contextualReply(showExample, {}, casePage)?.text.includes("Damir"));
-for (const path of ["/", "/contact", "/services", "/kaboom", "/about", "/portfolio", "/decisions", "/products/donotstay", ...serviceKeys.map(key => services[key].path)]) {
+for (const path of ["/", "/contact", "/services", "/kaboom", "/about", "/portfolio", "/decisions", "/craft", "/products/donotstay", ...serviceKeys.map(key => services[key].path)]) {
   const page = pageContext(path);
   for (const question of welcome(page).choices ?? []) {
     const reply = contextualReply(question, {}, page) ?? answer(question, {}, match, page.service === "automation");

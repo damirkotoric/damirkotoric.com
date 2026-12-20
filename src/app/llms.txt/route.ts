@@ -40,7 +40,8 @@ export async function GET() {
     portfolioProjects.map((p) => entry(p.title, "/portfolio/" + p.slug, p.description)).join("\n"),
     "## Independent products",
     productKeys.map((k) => entry(products[k].name, "/products/" + k, products[k].line)).join("\n"),
-    "## Design decisions",
+    "## Craft",
+    entry("Little big details", "/craft", "Homepage Lighthouse scores, accessibility, SEO, link previews and interactive examples of interface states."),
     entry(
       "Design decisions",
       "/decisions",

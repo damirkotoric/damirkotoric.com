@@ -73,6 +73,7 @@ for (const route of [
   "/product-redesign",
   "/portfolio/brokerengine",
   "/products/beamy",
+  "/craft",
   "/decisions",
   "/decisions/undo-audiobook-skips",
 ]) {
@@ -103,7 +104,7 @@ for (const path of paths) {
   if (path !== "/kaboom") {
     const nav = readable.match(/<nav\b[^>]*aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
     const hrefs = attrs(nav, "a").map((a) => a.href);
-    for (const url of ["/portfolio", "/decisions", "/services", "/about", "/blog"]) {
+    for (const url of ["/portfolio", "/craft", "/services", "/about", "/blog"]) {
       assert(hrefs.includes(url), "Missing server-rendered link to " + url + " on " + path);
     }
   }
@@ -421,6 +422,11 @@ const cardsOn = (path) =>
     .filter((a) => a.class?.split(/\s+/).includes("dk-decision-card"))
     .map((a) => a.href);
 const decisions = cardsOn("/decisions");
+for (const [from, to] of [["/", "/craft"], ["/craft", "/decisions"], ["/decisions", "/craft"]]) {
+  const main = pages.get(from).split("<main")[1].split("</main>")[0];
+  assert(attrs(main, "a").some(a => a.href === to), "Missing link from " + from + " to " + to);
+}
+assert.equal((pages.get("/craft").match(/<dd>100<\/dd>/g) || []).length, 4);
 const essays = paths.filter((p) => p.startsWith("/decisions/"));
 const projectPaths = paths.filter((p) => /^\/(?:products|portfolio)\//.test(p));
 const notes = decisions.filter((p) => p.includes("#decision-"));

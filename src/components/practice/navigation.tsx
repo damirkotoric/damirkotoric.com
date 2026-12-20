@@ -45,7 +45,7 @@ export function CopyrightYear({ initial }: { initial: number }) {
 
 const links = [
   ["/portfolio", "Work"],
-  ["/decisions", "Decisions"],
+  ["/craft", "Craft"],
   ["/services", "Services"],
   ["/about", "About"],
   ["/blog", "Writing"],
@@ -53,6 +53,7 @@ const links = [
 
 function isActive(href: string, path: string) {
   if (path === href || path.startsWith(href + "/")) return true;
+  if (href === "/craft") return path === "/decisions" || path.startsWith("/decisions/");
   if (href === "/portfolio") return path.startsWith("/products/");
   if (href === "/services")
     return [

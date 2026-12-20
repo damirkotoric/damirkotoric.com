@@ -9,7 +9,7 @@ import { useHydrated } from "@/hooks/use-hydrated";
 
 /** Changing the programme cover only loads a still. Even on a fast connection,
  * no player or competing soundtrack is created until someone picks a film. */
-export function FeaturedFilm() {
+export function FeaturedFilm({ lazy = false }: { lazy?: boolean }) {
   const ready = useHydrated();
   const [position, set] = useState(0);
   const [swipe, move] = useState(1);
@@ -44,7 +44,7 @@ export function FeaturedFilm() {
         }
       }}
     >
-      <FilmPoster id={id} from={swipe > 0 ? "right" : "left"} />
+      <FilmPoster lazy={lazy} id={id} from={swipe > 0 ? "right" : "left"} />
       <div className="dk-featured-control">
         <DetailLink detail={id} className="dk-featured-caption" aria-live="polite" aria-atomic="true">
           <strong>{movie.project}</strong>
