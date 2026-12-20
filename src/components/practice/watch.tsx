@@ -22,14 +22,14 @@ export function Watch({
       href={filmSource(slug)}
       data-film-play={slug}
       aria-label={
-        (reel ? "Watch reel" : "Watch video. " + film.title) + " " + Math.round(film.duration) + " seconds"
+        (reel ? "Watch reel " : "Watch video ") + filmTime(film.duration) + (reel ? "" : ". " + film.title)
       }
       aria-haspopup="dialog"
     >
       <span className="dk-watch-icon" aria-hidden="true">
         <Play size={reel ? 12 : 13} strokeWidth={1.8} fill="currentColor" />
       </span>
-      {!compact && <span>{reel ? "Watch reel" : "Watch video"}</span>}
+      {!compact && <span>{reel ? "Watch reel" : "Watch video"}</span>}{" "}
       <span className="dk-time">{filmTime(film.duration)}</span>
     </a>
   );
