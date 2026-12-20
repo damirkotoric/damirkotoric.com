@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { answer, enquiryDraft, makeIndex, refreshDraft, withFigures, type Conversation } from "../src/lib/assistant";
+import { answer, summariseEnquiry, makeIndex, refreshDraft, withFigures, type Conversation, type EnquirySummary } from "../src/lib/assistant";
 import { topics } from "../src/data/answers";
 import { automationReturn, MONTHS_IN_USE } from "../src/lib/automation";
 import { billing, dailyStaffing, dollars, freight, invoice as invoiceExample, monthlySaving, number, workflows } from "../src/data/workflows";
@@ -247,12 +247,55 @@ assert.match(contextualReply("What do you recommend?", {}, other, "ai")?.text ??
 // A visitor may open the form early, continue chatting, then open it again.
 // Check the full exchange with and without the optional local model.
 for (const index of [match, makeIndex()]) {
+  function handoff(messages: string[], path = "/") {
+    let prior: Conversation = {};
+    let summary: EnquirySummary | undefined;
+    const page = pageContext(path);
+    for (const message of messages) {
+      const local = contextualReply(message, prior, page, undefined, [], summary?.topics);
+      const next = local ? prior : answer(message, prior, index, page.service === "automation").state;
+      summary = summariseEnquiry(summary, message, prior, next, local);
+      prior = next;
+    }
+    return summary?.message ?? "";
+  }
+  const sequence = ["What does it cost?", "What would I get in week one?", "Can we work remotely?"];
+  const full = handoff(sequence);
+  assert.match(full, /^Hi Damir,/);
+  for (const fact of ["$10K monthly retainer", "three days a week", "three months", "week one", "remotely", "time zones"]) {
+    assert(full.includes(fact), full);
+  }
+  assert.doesNotMatch(full, /Damir has|You get|The number is|Can we work remotely|What would I get/);
+  assert.equal(handoff([sequence.join(" ")]), full);
+  assert.equal(handoff([...sequence, ...sequence, "Where were we?", "Thanks", "Who are you?"]), full);
+  const recap = contextualReply("Where were we?", {}, other, undefined, [], ["retainer", "first", "remote"]);
+  assert.match(recap?.text ?? "", /retainer.*week one.*working remotely/);
+  assert(!recap?.choices?.includes("What does it cost?"));
+  assert.match(handoff(["Can he build an MVP?", "We’re based in London.", ...sequence]), /London[\s\S]*first version of my product[\s\S]*retainer/);
+  assert.equal(handoff([...sequence, "My password is private", "What pages have I visited?"]), full);
+  assert.equal(handoff([sequence[0], ...Array(35).fill("Thanks"), ...sequence.slice(1)]), full);
+  const remote = handoff(["We run a bakery and want a wholesale portal", "We're based in London", ...sequence, "Can we book a call?"]);
+  assert.match(remote, /bakery.*London[\s\S]*retainer[\s\S]*week one[\s\S]*remotely[\s\S]*schedule a call/);
+  const custom = handoff(["We are a startup. We need someone to build a mobile app.", "Can he sign an NDA?", ...sequence]);
+  assert.match(custom, /startup.*mobile app/);
+  assert.match(custom, /Can you sign an NDA/);
+  assert.match(custom, /time zones/);
+  assert.match(handoff(["What does it cost?", "What happens in week one?", "Can we work remotely?"], services.mvp.path), /monthly retainer[\s\S]*week one[\s\S]*remotely/);
+  const automation = handoff(["Can we keep our old software?", "What does it cost?", "What does maintenance cover?", "Can we work remotely?"], services.automation.path);
+  assert.match(automation, /\$10,000 automation build/);
+  assert.match(automation, /\$3,000 monthly maintenance/);
+  assert.match(automation, /existing software/);
+  assert.match(automation, /remotely/);
+  assert.doesNotMatch(automation, /retainer|three-month/);
+  assert.equal(handoff(["Could you automate invoices?"]), "Could you automate invoices?");
   let state: Conversation = {};
+  let notes: EnquirySummary | undefined;
   let draft = "";
   function ask(visitor: string) {
     const turn = answer(visitor, state, index);
+    notes = summariseEnquiry(notes, visitor, state, turn.state);
     state = turn.state;
-    draft = enquiryDraft(state, visitor, draft);
+    draft = notes.message;
     return turn;
   }
   const first = ask("Is he available?");
@@ -290,6 +333,7 @@ for (const index of [match, makeIndex()]) {
   assert.equal(refreshDraft(original, original + note, original), original + note);
   ask("Actually 800 viewings per month");
   const updated = refreshDraft(original, original + note, draft);
+  assert.equal(refreshDraft(original, original + " We use Calendly.", draft), updated);
   assert.match(updated, /800 viewings.*\$18,000/);
   assert(updated.endsWith(note));
   assert.doesNotMatch(updated, /\$22,500|1,000 viewings/);
@@ -302,7 +346,7 @@ for (const index of [match, makeIndex()]) {
   assert(answer("I'm interested in hiring Damir", {}, index).handoff);
   assert(!answer("Is that worth the fee?", small.state, index).handoff);
   assert(!answer("Is that worth the fee?", fromCalc, index).handoff);
-  assert.doesNotMatch(enquiryDraft(fromCalc, "Use my numbers"), /800|6,800|200 hours/);
+  assert.doesNotMatch(summariseEnquiry(undefined, "Use my numbers", {}, fromCalc).message, /800|6,800|200 hours/);
   const start = answer("Estimate my savings", {}, index);
   assert.match(start.text, /which task/i);
   assert.match(answer("checking tenant references", start.state, index).text, /checking tenant references/);
@@ -310,7 +354,7 @@ for (const index of [match, makeIndex()]) {
   assert.match(countFirst.text, /what task/i);
   assert.match(answer("Arrange viewings", countFirst.state, index).text, /1,000 viewings.*minutes/);
   assert.match(answer("next Monday", first.state, index).text, /Monday/);
-  assert(!enquiryDraft({}, "My password is private"));
+  assert(!handoff(["My password is private"]));
 }
 assert.equal(issues, 0);
-console.log("Verified conversational estimates, 12 industries, service facts, prompts and fallback handoff.");
+console.log("Verified conversational estimates, 12 industries, service facts, prompts and full conversation handoffs.");

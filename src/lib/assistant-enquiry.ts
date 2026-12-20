@@ -1,5 +1,4 @@
-import { BUILD_PRICE } from "@/data/offer";
-import { dollars, formatHours, monthlySaving, number, workflows } from "@/data/workflows";
+import { workflows } from "@/data/workflows";
 import type { Conversation } from "./assistant";
 
 export type Task = { task: string; unit?: string; question?: string; freeform?: boolean };
@@ -88,68 +87,3 @@ export const projectNames: Record<string, string> = {
   mvp: "a first version of my product", product: "a product redesign", data: "a data visualisation project",
   ai: "an AI integration", automation: "automating a workflow",
 };
-
-// An untouched prefill should never become a stale draft. Keep a visitor's
-// own words when an answer adds context or changes an earlier estimate.
-export function refreshDraft(basis: string, value: string, latest: string) {
-  if (basis === latest) return value;
-  if (value === basis || !value.trim()) return latest;
-  const original = new Set(basis.split("\n").filter(Boolean));
-  const notes = value.split("\n").filter(line => line.trim() && !original.has(line) && !latest.includes(line));
-  if (!notes.length) return latest;
-  const added = notes.join("\n");
-  const room = 1800 - added.length - 2;
-  return room > 0 ? [latest.slice(0, room).trimEnd(), added].filter(Boolean).join("\n\n") : added;
-}
-
-// Use only information raised in chat. A page visit isn't a project brief
-// and a calculator example isn't the visitor's own forecast.
-export function enquiryDraft(state: Conversation, visitor: string, previous = "") {
-  const item = state.sample ? undefined : currentTask(state);
-  const e = state.sample ? undefined : state.estimate;
-  const topic = state.topic ?? "";
-  const safe = !restricted.test(visitor) && !/@|https?:|[\r\n]/i.test(visitor);
-  const single = !previous && !state.timing && !state.call && !state.business && !e && !state.project;
-  if (single && safe && /^(?:can|could|would|will|do) you\b.*\?$/i.test(visitor)) return visitor;
-  const scope = state.project ?? projectNames[topic];
-  const intro = state.business ? "I work in " + state.business + ". " : "";
-  const parts: string[] = [];
-  if (item) {
-    parts.push(intro + (item.freeform ? "We’d like help with “" + item.task + "”. Could you automate that?" : "Could you help us automate " + item.task + "?"));
-  } else if (scope) {
-    parts.push(intro + "I’d like to discuss " + scope + ".");
-  } else if (state.business || e || state.sample) {
-    parts.push(intro + "I’d like to see which part of our workflow would be worth automating.");
-  }
-  if (e?.volume) {
-    const count = number.format(e.volume);
-    const quantity = item?.unit && e.volume !== 1 ? (item.unit === "viewings" ? "We arrange " : "We handle ") + count + " " + item.unit : "The task comes up " + (e.volume === 1 ? "once" : count + " times");
-    let details = quantity + " a month.";
-    if (e.minutes && e.minutes > 0) {
-      const { hours, value } = monthlySaving(e.volume, e.minutes, e.rate ?? 0);
-      details += " Saving " + number.format(e.minutes) + " min each time would free up " + (hours < 1 ? "under an hour" : "about " + formatHours(hours)) + " a month";
-      details += e.rate ? ", worth " + dollars.format(value) + " in staff time at $" + number.format(e.rate) + "/hr." : ".";
-    } else if (e.rate) {
-      details += " Staff time costs $" + number.format(e.rate) + "/hr.";
-    }
-    parts.push(details);
-  }
-  if (state.support?.owner) parts.push(state.support.owner === "team" ? "We have someone who can look after it." : "Nobody on our team owns the fixes yet.");
-  const ask = [];
-  if (state.discussedFee && e?.volume && e.minutes && e.rate) {
-    ask.push("Do those estimates look realistic for the " + BUILD_PRICE + " build" + (state.maintenance ? " with maintenance" : "") + "?");
-  } else if (topic === "maintenance") ask.push("What support would you recommend after launch?");
-  else if (topic === "price") ask.push("What would you charge and what’s included?");
-  else if (topic === "trial") ask.push("How would the trial work for us?");
-  else if (topic === "first") ask.push("What could you do in the first week?");
-  if (state.timing) ask.push(state.timing === "flexible" ? "I’m flexible on timing." : "I’d like to start " + state.timing + ".");
-  if (state.call) ask.push("Could we schedule a call?");
-  else if (state.timing || topic === "available") ask.push("What’s your availability?");
-  else if (topic === "contact" && !ask.length) ask.push("Could we discuss next steps?");
-  if (!parts.length && !ask.length) {
-    if (!safe || /^(?:hi|hey|hello|thanks|thank you|yes|no|ok|recap|where were we)[ !?.]*$/i.test(visitor)) return previous;
-    return visitor.replace(/\b(?:does (?:damir|he))\b/ig, "do you").replace(/\b(can|could|would|will) (?:damir|he)\b/ig, "$1 you");
-  }
-  if (ask.length) parts.push(ask.join(" "));
-  return ("Hi Damir,\n\n" + parts.join("\n\n")).slice(0, 1800);
-}

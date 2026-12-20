@@ -106,7 +106,17 @@ export function followUps(page: Page, last: Reply | undefined, state: Conversati
   return last.choices;
 }
 
-export function contextualReply(text: string, state: Conversation, page: Page, interest?: ServiceKey, visited: string[] = []): Reply | undefined {
+// The general conversation state is unchanged by a page-specific answer.
+// Tag only subjects the visitor actually asked to discuss.
+type ContextualReply = Reply & { subject?: string };
+const discussed: Record<string, string> = {
+  retainer: "the " + PRICE + " monthly retainer", build: "the one-off " + BUILD_PRICE + " build",
+  trial: "the trial and refund", first: "what you could test in week one", remote: "working remotely across time zones",
+  available: "Damir’s availability", maintenance: "optional maintenance", legacy: "keeping your existing software",
+  mvp: "building a first version of your product", product: "redesigning your product", data: "data visualisation", ai: "AI integration",
+};
+export function contextualReply(text: string, state: Conversation, page: Page, interest?: ServiceKey,
+  visited: string[] = [], topics: string[] = []): ContextualReply | undefined {
   const service = page.service ?? page.hint ?? (state.automation ? "automation" : interest);
   if (/what (?:pages|.*(?:looked at|visited|browsed)|do you know about me)|where have (?:i|we) been|browsing history|tracking me|what (?:are you tracking|can you see)/i.test(text)) {
     const recent = visited.length ? "Recent pages in this tab include " + new Intl.ListFormat("en").format(visited.map(name => "“" + name + "”")) + ". " : "";
@@ -128,10 +138,10 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
     }
   }
   if (page.example && /^(?:what did (?:damir|he|you) do (?:here|on this project)|tell me about (?:this|this project|this page)|what(?:’s|'s| is) this (?:project|about)|explain this(?: project| page)?)[?.!]*$/i.test(text)) {
-    return { text: page.example, choices: [reuse, launch] };
+    return { text: page.example, subject: "clients", choices: [reuse, launch] };
   }
   if (text === reuse && service) return {
-    text: "Here’s how Damir would start.\n\n“" + services[service].steps[0][1] + "”", choices: [launch, pricing],
+    text: "Here’s how Damir would start.\n\n“" + services[service].steps[0][1] + "”", subject: service, choices: [launch, pricing],
   };
   if (/^(?:what (?:do you remember|are we talking about|have (?:i|we) (?:looked at|discussed|talked about)|did we (?:talk about|discuss)|was i looking at)|where were we|recap|summari[sz]e (?:our|the) (?:chat|conversation))[?.!]*$/i.test(text)) {
     const item = workflows.find(w => w.id === state.workflow) ?? state.task;
@@ -146,25 +156,31 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
     }
     if (state.support?.owner) lines.push(state.support.owner === "team" ? "Your team can look after the workflow." : "Nobody owns the fixes yet.");
     if (state.support?.impact) lines.push(state.support.impact === "high" ? "A day offline would put work at risk." : "You can work around a day offline.");
+    const subjects = topics.map(t => discussed[t]).filter(Boolean);
+    if (subjects.length) lines.push("We talked about " + new Intl.ListFormat("en").format(subjects) + ".");
     if (!lines.length && service) lines.push("We can pick up with " + services[service].name + ". " + openers[service]);
-    return { text: lines.join(" ") || "We haven’t picked a project yet. What are you working on?", choices: e?.volume ? ["Use my numbers", impact] : [launch, pricing] };
+    const choices = [];
+    if (!topics.includes("first")) choices.push(launch);
+    if (!topics.includes(state.automation ? "build" : "retainer")) choices.push(pricing);
+    if (!topics.includes("available")) choices.push("Is he available?");
+    return { text: lines.join(" ") || "We haven’t picked a project yet. What are you working on?", choices: e?.volume ? ["Use my numbers", impact] : choices.slice(0, 2) };
   }
   if (/old software|legacy|outdated|ancient (?:software|system)|dinosaur|no api|old (?:tools?|system|erp)|replace (?:our|the) (?:system|software)|doesn.t have an api/i.test(text)) {
     return {
       text: "If the old system still does its job, keep it. Look for an export, an import or a supported connection first. Damir can test one real handoff with sample data before you commit.\n\nWhich two tools make someone type the same thing twice?",
-      choices: ["We copy data from email to Excel", "We use a CRM", impact],
+      subject: "legacy", choices: ["We copy data from email to Excel", "We use a CRM", impact],
     };
   }
   if (/what changes for our team|too many (?:cooks|people)|handoffs?|avoid hiring/i.test(text)) {
     return {
       text: "Some jobs disappear. A live list of open bugs can replace four daily reports. Other jobs get smaller. Standard orders book themselves and your team handles the exceptions.\n\nWhat would stop happening if you switched off one of your spreadsheets tomorrow?",
-      choices: ["Can you automate an entire job?", oldSystems, "How does that help our bottom line?"],
+      subject: "staffing", choices: ["Can you automate an entire job?", oldSystems, "How does that help our bottom line?"],
     };
   }
   if (text === comparison || /build (?:vs\.?|or) retainer|which (?:offer|service|package)|difference.*retainer/i.test(text)) {
     return {
       text: "One repeatable process in your existing tools? The automation build is " + BUILD_PRICE + " once, with optional monitoring and fixes after launch for " + MAINTENANCE_PRICE + " a month.\n\nDesigning and building a product together? The retainer is " + PRICE + " a month, with a " + MINIMUM + " after the trial week.",
-      choices: [starters.automation, starters.mvp],
+      subject: "comparison", choices: [starters.automation, starters.mvp],
     };
   }
   if (text === "What about my project?" || /^(?:what (?:do you think i.m interested in|(?:might|would|could) (?:interest me|you recommend)|do you (?:suggest|recommend))|based on (?:what|my|the pages).*(?:recommend|suggest)|what (?:should|would) (?:i|we) (?:look at|explore) next)[?.!]*$/i.test(text)) {
@@ -172,9 +188,9 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
     return { text: pick ? "A good starting point is " + services[pick].name + ". " + openers[pick] : "Are you building something new or trying to fix a bottleneck in something you already have?", choices: pick ? [starters[pick], pricing] : [starters.mvp, starters.automation] };
   }
   if (/^what (?:happens|would (?:you|he|damir) do) in week (?:one|1)/i.test(text) && service && service !== "automation") {
-    return { text: "For " + services[service].name + ", here’s Damir’s plan.\n\n“" + services[service].steps[0][1] + "”\n\nYou get a build to try and a written update.", choices: [pricing, "How does the trial work?"] };
+    return { subject: "first", text: "For " + services[service].name + ", here’s Damir’s plan.\n\n“" + services[service].steps[0][1] + "”\n\nYou get a build to try and a written update.", choices: [pricing, "How does the trial work?"] };
   }
-  if (text === "Who has he worked with?") return { text: "At Booking.com, Damir led design across mobile payments, accessibility and performance. At Envato, he helped redesign the developer API. Which one interests you?", choices: ["Booking.com", "Envato"] };
+  if (text === "Who has he worked with?") return { subject: "clients", text: "At Booking.com, Damir led design across mobile payments, accessibility and performance. At Envato, he helped redesign the developer API. Which one interests you?", choices: ["Booking.com", "Envato"] };
 }
 
 export function visitorService(text: string): ServiceKey | undefined {

@@ -3,7 +3,7 @@ import { automationReturn, firstYearCost, MONTHS_IN_USE } from "@/lib/automation
 import { dollars, formatHours, monthlySaving, number, workflows } from "@/data/workflows";
 import { adviseOnSupport, asksAboutSupport, planIntro, type Support } from "./maintenance";
 import { currentTask, describedTask, namedTask, projectNames, propertyBusiness, propertyTasks, readyToTalk, requestedStart, restricted, type Enquiry } from "./assistant-enquiry";
-export { enquiryDraft, refreshDraft } from "./assistant-enquiry";
+export { summariseEnquiry, refreshDraft, type EnquirySummary } from "./assistant-summary";
 
 const stop = new Set(("a about am an and are as at be but by can could damir damirs do does for from he her him his i id if in into is it its just like me my of on or our please tell that the their them there this to us we what when who will with would you your has a have get lot run help need").split(" "));
 const terms = (s: string) => Array.from(new Set(

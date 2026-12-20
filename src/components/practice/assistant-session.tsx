@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { usePathname } from "next/navigation";
 import type { Reply } from "@/data/answers";
 import type { ServiceKey } from "@/data/services";
-import type { Calculation, Conversation } from "@/lib/assistant";
+import type { Calculation, Conversation, EnquirySummary } from "@/lib/assistant";
 import { contextualReply, followUps, interestFor, pageContext, visit, visitorService, welcome, type Interest } from "@/lib/assistant-visit";
 
 type Exchange = { visitor: string; answer: Reply };
@@ -51,7 +51,8 @@ function useSession() {
   const [partial, setPartial] = useState("");
   const [open, setOpen] = useState(false);
   const [human, setHuman] = useState(false);
-  const [summary, setSummary] = useState("");
+  const [enquiry, setEnquiry] = useState<EnquirySummary>();
+  const summary = enquiry?.message ?? "";
   const [edited, setEdited] = useState<{ basis: string; value: string }>();
   const origin = useRef<HTMLElement | null>(null);
   const lock = useRef(false);
@@ -93,10 +94,10 @@ function useSession() {
     let next = state;
 
     try {
-      const { loadIndex, answer, withFigures, enquiryDraft, refreshDraft } = await import("@/lib/assistant");
+      const { loadIndex, answer, withFigures, summariseEnquiry, refreshDraft } = await import("@/lib/assistant");
       const base = snapshot ? withFigures(state, snapshot) : state;
       const context = { ...base, automation: selected ? selected === "automation" : base.automation };
-      const local = contextualReply(visitor, context, page, suggested ?? selected, thread.visited);
+      const local = contextualReply(visitor, context, page, suggested ?? selected, thread.visited, enquiry?.topics);
       if (local) {
         reply = local;
         next = context;
@@ -105,8 +106,9 @@ function useSession() {
         next = result.state;
         reply = { text: result.text, choices: result.choices, handoff: result.handoff };
       }
-      const updated = enquiryDraft(next, visitor, summary);
-      setSummary(updated);
+      const updatedEnquiry = summariseEnquiry(enquiry, visitor, context, next, local);
+      setEnquiry(updatedEnquiry);
+      const updated = updatedEnquiry.message;
       setEdited(old => {
         if (!old || old.basis === updated) return old;
         const value = refreshDraft(old.basis, old.value, updated);
