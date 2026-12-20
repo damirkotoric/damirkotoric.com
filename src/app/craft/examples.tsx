@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useTheme } from "next-themes";
+import { useHydrated } from "@/hooks/use-hydrated";
 import Link from "@/components/route-link";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -180,17 +182,8 @@ export function Previews({ projects }: { projects: Project[] }) {
 
 export function Ticket() {
   const [size, resize] = useState(100);
-  const [dark, change] = useState(false);
   return (
     <div className="craft-demo train-demo">
-      <div className="craft-options" role="group" aria-label="Ticket appearance">
-        <button type="button" aria-pressed={!dark} onClick={() => change(false)}>
-          Light
-        </button>
-        <button type="button" aria-pressed={dark} onClick={() => change(true)}>
-          Dark
-        </button>
-      </div>
       <label className="ticket-size">
         Text size
         <input
@@ -206,7 +199,6 @@ export function Ticket() {
       </label>
       <div
         className="train-ticket"
-        data-night={dark}
         style={{ fontSize: size + "%" }}
         role="group"
         aria-label="Example train ticket"
@@ -235,6 +227,52 @@ export function Ticket() {
           Platform changed from <s>4</s> to <b>12</b>
         </p>
       </div>
+    </div>
+  );
+}
+
+function PageSample() {
+  return (
+    <svg viewBox="0 0 136 112" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="10" r="2" />
+      <circle cx="19" cy="10" r="2" />
+      <circle cx="26" cy="10" r="2" />
+      <path opacity=".13" d="M0 19h136v1H0z" />
+      <rect x="14" y="32" width="68" height="8" rx="2" />
+      <path fill="#ffde36" d="M12 45l49-2 1 12-50 2z" />
+      <rect x="14" y="47" width="44" height="6" rx="1" fill="#131416" />
+      <g opacity=".48">
+        <rect x="14" y="68" width="104" height="4" rx="2" />
+        <rect x="14" y="77" width="78" height="4" rx="2" />
+      </g>
+      <rect x="14" y="90" width="32" height="11" rx="5.5" />
+    </svg>
+  );
+}
+
+export function Appearance() {
+  const ready = useHydrated();
+  const { theme, setTheme } = useTheme();
+  return (
+    <div className="craft-demo site-appearance" role="group" aria-label="Site colour scheme">
+      {["Light", "Dark", "System"].map((name) => {
+        const value = name.toLowerCase();
+        return (
+          <button
+            type="button"
+            key={value}
+            disabled={!ready}
+            aria-pressed={(ready ? theme : "system") === value}
+            onClick={() => setTheme(value)}
+          >
+            <span className="page-sample" data-scheme={value}>
+              <PageSample />
+              {value === "system" && <PageSample />}
+            </span>
+            {name}
+          </button>
+        );
+      })}
     </div>
   );
 }
