@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { answer, makeIndex, withFigures } from "../src/lib/assistant";
+import { answer, enquiryDraft, makeIndex, refreshDraft, withFigures, type Conversation } from "../src/lib/assistant";
 import { topics } from "../src/data/answers";
 import { automationReturn, MONTHS_IN_USE } from "../src/lib/automation";
 import { billing, dailyStaffing, dollars, freight, invoice as invoiceExample, monthlySaving, number, workflows } from "../src/data/workflows";
@@ -243,5 +243,74 @@ const history = contextualReply("What pages have I visited?", {}, other, "automa
 assert.match(history, /DoNotStay.*Process automation.*Contact/);
 assert.doesNotMatch(history, /private-team-note/);
 assert.match(contextualReply("What do you recommend?", {}, other, "ai")?.text ?? "", /AI integration/);
+
+// A visitor may open the form early, continue chatting, then open it again.
+// Check the full exchange with and without the optional local model.
+for (const index of [match, makeIndex()]) {
+  let state: Conversation = {};
+  let draft = "";
+  function ask(visitor: string) {
+    const turn = answer(visitor, state, index);
+    state = turn.state;
+    draft = enquiryDraft(state, visitor, draft);
+    return turn;
+  }
+  const first = ask("Is he available?");
+  const asap = ask("ok I'd like to start asap");
+  assert.notEqual(first.text, asap.text);
+  assert(asap.handoff);
+  assert.match(asap.text, /earliest start date/);
+  const earlyDraft = draft;
+  assert.match(earlyDraft, /as soon as possible/);
+  const business = ask("I've a real estate business and we wanna automate our workflow");
+  assert.match(business.text, /viewings/);
+  assert.doesNotMatch(JSON.stringify(business), /favourite|referrals?|invoices?/i);
+  const task = ask("Estimate my savings");
+  assert.match(task.text, /part of your real estate work/);
+  assert.doesNotMatch(task.text, /do this|how many times/i);
+  for (const choice of task.choices ?? []) {
+    const selected = answer(choice, state, index);
+    assert.match(selected.text, /How many .*each month/i, choice);
+    assert(selected.state.task);
+  }
+  assert.match(ask("We schedule viewings").text, /how many property viewings/i);
+  assert.match(ask("1,000").text, /1,000 viewings/);
+  assert.match(ask("30").text, /500 hours/);
+  assert.match(ask("45").text, /\$22,500/);
+  const decision = ask("Is that worth the fee?");
+  assert.match(decision.text, /first month of use.*\$237,500/);
+  assert(decision.handoff && !decision.choices);
+  assert.equal(followUps(other, decision, state, true), undefined);
+  for (const fact of ["real estate", "scheduling property viewings", "1,000", "30 min", "500 hours", "$45", "$22,500", "as soon as possible", "$10,000"]) assert(draft.includes(fact), fact);
+  assert.notEqual(draft, earlyDraft);
+  assert.doesNotMatch(draft, /Is that worth the fee|Damir can|You asked|Assistant replied/);
+  assert.match(contextualReply(recall, state, other)?.text ?? "", /real estate.*as soon as possible.*viewings.*\$22,500/);
+  const original = draft;
+  const note = "\nWe use Calendly.";
+  assert.equal(refreshDraft(original, original + note, original), original + note);
+  ask("Actually 800 viewings per month");
+  const updated = refreshDraft(original, original + note, draft);
+  assert.match(updated, /800 viewings.*\$18,000/);
+  assert(updated.endsWith(note));
+  assert.doesNotMatch(updated, /\$22,500|1,000 viewings/);
+  assert(ask("Can we book a call?").handoff);
+  assert.match(draft, /schedule a call/i);
+  assert.match(draft, /800 viewings/);
+  assert(ask("I’m sold").handoff);
+  assert(!ask("I'm not ready to book a call").handoff);
+  assert(!answer("I'm in property management", {}, index).handoff);
+  assert(answer("I'm interested in hiring Damir", {}, index).handoff);
+  assert(!answer("Is that worth the fee?", small.state, index).handoff);
+  assert(!answer("Is that worth the fee?", fromCalc, index).handoff);
+  assert.doesNotMatch(enquiryDraft(fromCalc, "Use my numbers"), /800|6,800|200 hours/);
+  const start = answer("Estimate my savings", {}, index);
+  assert.match(start.text, /which task/i);
+  assert.match(answer("checking tenant references", start.state, index).text, /checking tenant references/);
+  const countFirst = answer("1000", start.state, index);
+  assert.match(countFirst.text, /what task/i);
+  assert.match(answer("Arrange viewings", countFirst.state, index).text, /1,000 viewings.*minutes/);
+  assert.match(answer("next Monday", first.state, index).text, /Monday/);
+  assert(!enquiryDraft({}, "My password is private"));
+}
 assert.equal(issues, 0);
 console.log("Verified conversational estimates, 12 industries, service facts, prompts and fallback handoff.");

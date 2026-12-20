@@ -2,8 +2,8 @@ import { automationAnswers, topics, type Reply } from "@/data/answers";
 import { automationReturn, firstYearCost, MONTHS_IN_USE } from "@/lib/automation";
 import { dollars, formatHours, monthlySaving, number, workflows } from "@/data/workflows";
 import { adviseOnSupport, asksAboutSupport, planIntro, type Support } from "./maintenance";
-import { currentTask, describedTask, namedTask, propertyBusiness, propertyTasks, readyToTalk, requestedStart, restricted, type Enquiry } from "./assistant-enquiry";
-export { enquiryDraft } from "./assistant-enquiry";
+import { currentTask, describedTask, namedTask, projectNames, propertyBusiness, propertyTasks, readyToTalk, requestedStart, restricted, type Enquiry } from "./assistant-enquiry";
+export { enquiryDraft, refreshDraft } from "./assistant-enquiry";
 
 const stop = new Set(("a about am an and are as at be but by can could damir damirs do does for from he her him his i id if in into is it its just like me my of on or our please tell that the their them there this to us we what when who will with would you your has a have get lot run help need").split(" "));
 const terms = (s: string) => Array.from(new Set(
@@ -77,17 +77,17 @@ export type Turn = Reply & { state: Conversation };
 function estimateReply(n: Estimate, context: Conversation): Turn {
   const state = { ...context, topic: "estimate", estimate: n, automation: true };
   const workflow = currentTask(state);
-  if (!workflow && !n.volume) {
+  if (!workflow && !(n.volume && n.minutes && n.rate)) {
     return {
       state,
-      text: state.business
+      text: n.volume ? "What task does your team do " + number.format(n.volume) + " times a month?" : state.business
         ? "Which part of your " + state.business + " work should we estimate? Pick a task or describe one in your own words."
         : "Which task would you like to automate? Give me one specific thing your team does repeatedly.",
       choices: state.business ? propertyTasks : undefined,
     };
   }
   if (n.volume === undefined) {
-    return { state, text: workflow?.question ?? "Roughly how many " + workflow?.unit + " does your team handle each month?" };
+    return { state, text: workflow?.question ?? "Roughly how many " + (workflow?.unit ?? "tasks") + " does your team handle each month?" };
   }
   if (n.minutes === undefined) {
     const count = n.volume === 1 ? "Once" : number.format(n.volume) + " " + (workflow?.unit ?? "times");
@@ -106,7 +106,7 @@ function estimateReply(n: Estimate, context: Conversation): Turn {
       " min each time. Staff time costs $" + number.format(n.rate) + " USD an hour. How would you test whether that’s realistic?",
     text: total + "At $" + number.format(n.rate) + "/hr that’s " + dollars.format(value) +
       " in staff time per month, before fees and running costs.",
-    choices: ["Is that worth the fee?", "What happens in week one?"],
+    choices: ["Is that worth the fee?"],
   };
 }
 
@@ -125,13 +125,14 @@ function evaluateEstimate(state: Conversation, maintenance = false, half = false
   const question = estimateReply(n, state).estimateQuestion;
   const handoff = !state.sample && !half && result.balance > 0;
   const decision = maintenance ? "With maintenance, the first year costs " : "The one-time build costs ";
+  const payback = result.roundedMonths === 1 ? "The time saved would cover it in the first month of use." : result.payback;
   return {
     state: { ...state, topic: "estimate", automation: true, maintenance, discussedFee: true },
     estimateQuestion: state.sample ? undefined : question,
     ...(handoff ? {
       handoff: true,
-      text: "Yes, on your figures. " + decision + dollars.format(result.yearCost) + ". " + result.payback + " " + result.summary +
-        " That assumes one month to build and excludes software costs.\n\nDamir can check the estimate against a real example and confirm when he could start.",
+      text: "Yes, on your figures. " + decision + dollars.format(result.yearCost) + ". " + payback + " " + result.summary +
+        " That assumes a month to build and excludes software costs.\n\nDamir can check the estimate against a real example and confirm when he could start.",
     } : {
     text: trial + "\n\n" + plan + ", you’d pay " + dollars.format(result.yearCost) + " in year one. " + result.payback +
       " " + result.summary + " That assumes one month to build and excludes software costs.",
@@ -282,6 +283,10 @@ export function answer(text: string, state: Conversation, match: ReturnType<type
   const timing = requestedStart(text, state);
   const wantsContact = readyToTalk(text);
   const task = namedTask(text, business);
+  if (/\b(?:not ready|not interested|just (?:looking|browsing|exploring)|don.t want to (?:book|talk|contact|hire))\b/i.test(text) && !identified?.match(/^(price|value|term)$/)) {
+    return { state: { ...state, timing: undefined, call: false, topic: "explore" },
+      text: "Of course. What would you like to figure out first?" };
+  }
   if (timing || wantsContact) {
     const call = state.call || /\b(call|meeting)\b/i.test(text);
     const workflow = workflows.find(w => w.id === namedWorkflow)?.id;
@@ -295,8 +300,10 @@ export function answer(text: string, state: Conversation, match: ReturnType<type
       ? " What would you like him to work on?"
       : " You can edit the message before you send it.") };
   }
-  if (identified === "available" && state.timing) {
-    return { state, handoff: true, text: "Only Damir can confirm a date. Your preferred timing is in the message for him." };
+  if (identified === "available" && state.topic === "available") {
+    return { state, handoff: true, text: state.timing
+      ? "Only Damir can confirm a date. Your preferred timing is in the message for him."
+      : "Damir has room for one new client. He’ll need to confirm the exact date with you." };
   }
   const product = /\b(mvp|product (?:redesign|retainer)|redesign|ai integration|data visuali[sz]ation|mobile app)\b/i.test(text);
   const automated = support || buildOnly || /\b(automat(?:e|ing|ion)|workflows?)\b/i.test(text) ||
@@ -343,7 +350,7 @@ export function answer(text: string, state: Conversation, match: ReturnType<type
   const hard = buildOnly ? "term"
     : payback ? "value"
     : /included in the build/i.test(text) ? "first" : identified;
-  const waitingForTask = !!state.estimate && !state.estimate.volume && !currentTask(state);
+  const waitingForTask = !!state.estimate && !currentTask(state) && !state.estimate.rate;
   const custom = task ?? (waitingForTask && !hard && !namedWorkflow && !business?.includes(text.toLowerCase())
     ? describedTask(text) : undefined);
   const result = hard ?? namedWorkflow ?? (custom ? "automation" : undefined) ?? match(text) ??
@@ -355,13 +362,14 @@ export function answer(text: string, state: Conversation, match: ReturnType<type
   // A different workflow does need its own figures.
   const changed = industry ? industry.id !== state.workflow : custom && custom.task !== state.task?.task;
   const workflow = industry?.id ?? (custom ? undefined : state.workflow);
-  const prior = changed ? { timing: state.timing, call: state.call } : state;
+  const prior = changed ? { timing: state.timing, call: state.call, estimate: waitingForTask ? state.estimate : undefined } : state;
   const base: Conversation = { ...prior, business, task: workflow ? undefined : custom ?? prior.task, workflow, automation,
+    project: projectNames[result ?? ""] ?? prior.project,
     support: prior.support && { ...prior.support, asking: undefined } };
-  if (!hard || hard === "price") {
+  if (!hard || hard === "price" || hard === "leads") {
     const estimate = calculate(text, base);
     if (estimate) return { ...estimate, state: { ...estimate.state, sample: false } };
-    if (waitingForTask && currentTask(base)) return estimateReply({}, base);
+    if (waitingForTask && currentTask(base)) return estimateReply(base.estimate ?? {}, base);
     if (!hard && business && !workflow && (propertyBusiness.test(text) || custom || result === "automation")) {
       if (custom) return estimateReply({}, base);
       return { state: { ...base, topic: "automation", automation: true },
@@ -378,6 +386,12 @@ export function answer(text: string, state: Conversation, match: ReturnType<type
   const offer = automation && result ? automationAnswers[result] : undefined;
   if (offer) return { ...offer, state: { ...base, topic: result } };
   const found = topic(result);
+  if (!found && waitingForTask) {
+    return { state, text: state.business
+      ? "Think of the last property enquiry you handled. What did you have to type, send or chase by hand?"
+      : "Think back to yesterday. What did someone on your team have to copy, check or send more than once?",
+      choices: state.business ? propertyTasks : ["Check invoices", "Follow up with leads", "Collect documents"] };
+  }
   if (!found && state.estimate && (!state.estimate.volume || !state.estimate.minutes || !state.estimate.rate)) {
     const prompt = estimateReply(state.estimate, state);
     return { ...prompt, state, text: "A rough estimate is fine. " + prompt.text };

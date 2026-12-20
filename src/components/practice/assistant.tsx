@@ -20,18 +20,20 @@ function Orb() {
 
 function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: string; onEdit: (value: string) => void }) {
   const [outcome, setOutcome] = useState<"sending" | "failed" | "invalid" | "sent" | "noCopy" | "ready">("ready");
+  const [submitted, setSubmitted] = useState<string>();
   const lock = useRef(false);
   const ready = useHydrated();
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!ready || lock.current) return;
+    if (!ready || lock.current || (submitted === initial && (outcome === "sent" || outcome === "noCopy"))) return;
     const request = questionSchema.safeParse({
       ...Object.fromEntries(new FormData(e.currentTarget)),
       kind: "question", topic, source: attribution(),
     });
     if (!request.success) return setOutcome("invalid");
-    lock.current = true;
+    setSubmitted(initial);
     if (isPreview) return setOutcome("sent");
+    lock.current = true;
     setOutcome("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -44,11 +46,12 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
       if (!res.ok || result.success !== true) throw Error();
       setOutcome(result.confirmationSent === true ? "sent" : "noCopy");
     } catch {
-      lock.current = false;
       setOutcome("failed");
+    } finally {
+      lock.current = false;
     }
   }
-  if (outcome === "sent" || outcome === "noCopy") {
+  if (submitted === initial && (outcome === "sent" || outcome === "noCopy")) {
     return (
       <p role="status" className="dk-question-receipt">
         {isPreview ? "Private preview. No email was sent. On the live site, Damir gets your question and you get a copy."
@@ -67,6 +70,7 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
           rows={initial.length > 140 ? 8 : 3}
           required
           maxLength={1800}
+          readOnly={outcome === "sending"}
           value={initial}
           onChange={(e) => onEdit(e.target.value)}
           placeholder={topic === "automation" ? "We spend two hours a day copying orders into our CRM. Could you automate that?" : "What would you like to ask Damir?"}
@@ -354,12 +358,16 @@ export function AskInContext({ prompt, figures }: { prompt: string; figures?: Ca
 export function EstimateContact({ message }: { message: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [question, setQuestion] = useState<string | null>(null);
+  const [previous, setPrevious] = useState(message);
   const ready = useHydrated();
   if (!ready) return <a className="dk-button" href="#ask">Get in touch <ArrowUpRight /></a>;
   return (
     <>
       <button type="button" className="dk-button" aria-haspopup="dialog" onClick={() => {
-        setQuestion(question ?? message);
+        if (previous !== message || question === null) {
+          setPrevious(message);
+          setQuestion(message);
+        }
         dialog.current?.showModal();
       }}>
         Get in touch <ArrowUpRight aria-hidden="true" />

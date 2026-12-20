@@ -93,7 +93,7 @@ function useSession() {
     let next = state;
 
     try {
-      const { loadIndex, answer, withFigures, enquiryDraft } = await import("@/lib/assistant");
+      const { loadIndex, answer, withFigures, enquiryDraft, refreshDraft } = await import("@/lib/assistant");
       const base = snapshot ? withFigures(state, snapshot) : state;
       const context = { ...base, automation: selected ? selected === "automation" : base.automation };
       const local = contextualReply(visitor, context, page, suggested ?? selected, thread.visited);
@@ -105,7 +105,13 @@ function useSession() {
         next = result.state;
         reply = { text: result.text, choices: result.choices, handoff: result.handoff };
       }
-      setSummary(enquiryDraft(next, visitor, summary));
+      const updated = enquiryDraft(next, visitor, summary);
+      setSummary(updated);
+      setEdited(old => {
+        if (!old || old.basis === updated) return old;
+        const value = refreshDraft(old.basis, old.value, updated);
+        return value === updated ? undefined : { basis: updated, value };
+      });
     } catch {
       reply = { text: "I couldn’t open the assistant. You can still ask Damir a question here." };
     }
