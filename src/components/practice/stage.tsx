@@ -4,7 +4,7 @@ import { Artwork } from "./artwork";
 import { artSet } from "@/lib/art";
 import Link from "@/components/route-link";
 import { useRef, useEffect, useState, type ReactNode } from "react";
-import { Pause, Play, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { Flourish } from "./identity";
@@ -131,7 +131,7 @@ function Portrait({ animate }: { animate: boolean }) {
     interruptions.forEach((event) => player.addEventListener(event, showStill));
     player.addEventListener("playing", onPlaying);
 
-    // Give the first still, type and controls priority on first load.
+    // Give the first still and type priority on first load.
     let cancelStart: (() => void) | undefined;
     if (player.getAttribute("src") === movie) {
       playWhenReady();
@@ -192,30 +192,21 @@ function Piece({ slug, label, children }: { slug: string; label: string; childre
 
 export function Stage() {
   const stage = useRef<HTMLDivElement>(null);
-  const ready = useHydrated();
-  const [active, setActive] = useState(false);
-  const [reduce, setReduce] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const moving = active && !paused && !reduce;
+  const [moving, setMoving] = useState(false);
   useEffect(() => {
     const node = stage.current;
     if (!node) return;
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
-    ).connection;
-    let initial = true;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const hover = matchMedia("(hover: hover) and (pointer: fine)");
     let inView = false;
     const sync = () => {
-      setReduce(motion.matches);
-      setActive(inView && !document.hidden && !document.querySelector("dialog[open]"));
+      setMoving(!motion.matches && inView && !document.hidden && !document.querySelector("dialog[open]"));
+      if (motion.matches) {
+        node.style.removeProperty("--sx");
+        node.style.removeProperty("--sy");
+      }
     };
     const observer = new IntersectionObserver((entries) => {
-      // On constrained mobile links keep the portrait still until requested.
-      if (initial && (connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType ?? "")))
-        setPaused(true);
-      initial = false;
       // A rapid resize can report leaving and re-entering the viewport together.
       inView = entries[entries.length - 1].isIntersecting;
       sync();
@@ -225,7 +216,7 @@ export function Stage() {
     dialogObserver.observe(document.body, { subtree: true, attributeFilter: ["open"] });
     motion.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
-    const suspend = () => setActive(false);
+    const suspend = () => setMoving(false);
     window.addEventListener("pagehide", suspend);
     window.addEventListener("pageshow", sync);
     const point = (e: PointerEvent) => {
@@ -305,17 +296,6 @@ export function Stage() {
         <Portrait animate={moving} />
         <Flourish />
       </div>
-      {ready && !reduce && (
-        <button
-          className="dk-stage-toggle"
-          type="button"
-          aria-label={paused ? "Play portrait motion" : "Pause portrait motion"}
-          title={paused ? "Play motion" : "Pause motion"}
-          onClick={() => setPaused((p) => !p)}
-        >
-          {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
-        </button>
-      )}
     </div>
   );
 }

@@ -862,25 +862,6 @@ body:has(.dk) {
   --depth: 34px;
   --delay: -3s;
 }
-.dk-stage-toggle {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  top: 8px;
-  right: max(-4.7vw, -75px);
-  z-index: 6;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--paper) 85%, transparent);
-  backdrop-filter: blur(16px);
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  transition: transform 0.3s var(--ease);
-  color: var(--ink);
-}
-.dk-stage-toggle:hover {
-  transform: scale(1.09);
-}
 /* Lift just the screen above the other screens and keep the badge on top. */
 .dk-float:focus-visible .dk-float-inner { z-index: 2; }
 .dk-float:focus-visible .dk-float-layer {
@@ -985,9 +966,6 @@ body:has(.dk) {
     width: 117cqw;
     left: 53%;
   }
-  .dk-stage-toggle {
-    right: -4vw;
-  }
 }
 @media (max-width: 859px) {
   .dk-split {
@@ -1072,11 +1050,6 @@ body:has(.dk) {
   .dk-intro-copy .dk-button {
     padding-inline: 21px;
     gap: 10px;
-  }
-  .dk-stage-toggle {
-    right: max(9px, 2vw);
-    width: 36px;
-    height: 36px;
   }
   .dk-clients .dk-wrap {
     --wordmark-min: clamp(86px, 27vw, 130px);
@@ -1379,7 +1352,6 @@ body:has(.dk) {
   .dk-home .dk-donotstay { left: 77%; width: 22.5%; }
   .dk-home .dk-stylespin { left: 67%; width: 33.5%; top: 6.5%; --angle: 5deg; --depth: 12px; }
   .dk-home .dk-beamy { top: 4.5%; left: 8%; width: 16.2%; --angle: -7deg; }
-  .dk-home .dk-stage-toggle { right: -4.3vw; }
   .dk-home .dk-clients .dk-wrap { min-height: clamp(100px, 6.85vw, 142px); }
 }
 @media (min-width: 1061px) and (max-width: 1230px) {
