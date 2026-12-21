@@ -227,14 +227,14 @@ function compose(state: Conversation, notes: Omit<EnquirySummary, "message">) {
   const ask: string[] = [];
   const compare = has("comparison") || (has("retainer") && has("build"));
   if (compare) {
-    ask.push("Would the one-off " + BUILD_PRICE + " automation build or the " + PRICE + " monthly product retainer suit us better?");
+    ask.push("Would automation at " + BUILD_PRICE + " a month or the " + PRICE + " monthly product retainer suit us better?");
   } else if (has("retainer")) {
     const price = "I’m looking at your " + PRICE + " monthly retainer for " + DAYS + ", billed " + BILLING + " with " + NOTICE + " after week one.";
     parts.push(price + (has("first") ? " What could we test in week one?" : ""));
   } else if (has("build") && !quote) {
-    parts.push("I’m looking at the one-off " + BUILD_PRICE + " automation build.");
+    parts.push("I’m considering automation at " + BUILD_PRICE + " a month.");
   }
-  if (quote) ask.push("Do those estimates look realistic for the " + BUILD_PRICE + " build" + (state.maintenance ? " with maintenance" : "") + "?");
+  if (quote) ask.push("Do those estimates look realistic for one month of development at " + BUILD_PRICE + (state.maintenance ? " with maintenance" : "") + "?");
   if (has("conservative") && e?.volume) ask.push("Would it still pay off if we saved half as much time?");
   if (has("inclusion") && !has("maintenance")) ask.push("How would the figures change with optional maintenance?");
   if (has("buildOnly")) ask.push("Could we take the handover and handle maintenance ourselves?");

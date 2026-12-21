@@ -121,7 +121,7 @@ export function followUps(page: Page, last: Reply | undefined, state: Conversati
 // Tag only subjects the visitor actually asked to discuss.
 type ContextualReply = Reply & { subject?: string };
 const discussed: Record<string, string> = {
-  retainer: "the " + PRICE + " monthly retainer", build: "the one-off " + BUILD_PRICE + " build",
+  retainer: "the " + PRICE + " monthly retainer", build: "automation at " + BUILD_PRICE + " a month",
   trial: "the trial and refund", first: "what you could test in week one", remote: "working remotely across time zones",
   rankdat: "Rankdat’s spreadsheet imports", weeklyReport: "the weekly traffic report",
   available: "Damir’s availability", maintenance: "optional maintenance", legacy: "keeping your existing software",
@@ -197,7 +197,7 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
   }
   if (text === comparison || /build (?:vs\.?|or) retainer|which (?:offer|service|package)|difference.*retainer/i.test(text)) {
     return {
-      text: "One repeatable process in your existing tools? The automation build is " + BUILD_PRICE + " once, with optional monitoring and fixes after launch for " + MAINTENANCE_PRICE + " a month.\n\nDesigning and building a product together? The retainer is " + PRICE + " a month. " + RETAINER_TERMS,
+      text: "One repeatable process in your existing tools? The automation build is " + BUILD_PRICE + " a month, with optional monitoring and fixes after launch for " + MAINTENANCE_PRICE + " a month.\n\nDesigning and building a product together? The retainer is " + PRICE + " a month. " + RETAINER_TERMS,
       subject: "comparison", choices: [starters.automation, starters.mvp],
     };
   }

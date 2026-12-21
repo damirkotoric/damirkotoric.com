@@ -5,7 +5,7 @@ import { services, serviceKeys } from "@/data/services";
 
 export function rateConfirmation(service: Brief["service"]) {
   return service === "automation"
-    ? "The one-time " + BUILD_PRICE + " USD build works for us."
+    ? BUILD_PRICE + " USD a month for the build works for us."
     : PRICE + " USD a month works for us.";
 }
 

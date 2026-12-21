@@ -25,7 +25,7 @@ export async function GET() {
       " End the engagement after the trial week for a refund of " +
       REFUND +
       " of that month.",
-    `Process automation costs ${BUILD_PRICE} USD once for one workflow in one month. Maintenance is optional after launch at ${MAINTENANCE_PRICE} USD per month.`,
+    `Process automation costs ${BUILD_PRICE} USD per month of development. Maintenance is optional after launch at ${MAINTENANCE_PRICE} USD per month.`,
     [
       entry("Services", "/services", "Scope, trial and rates"),
       entry(

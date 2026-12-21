@@ -74,7 +74,7 @@ const reportingExample = answer("Show me the weekly traffic report", rankingExam
 assert.match(reportingExample.text, /Vercel, Google and Bing/);
 for (const example of [rankingExample, reportingExample]) {
   assert.match(answer("How much time did that save?", example.state, match).text, /hasn’t published/);
-  assert.match(answer("What does a build cost?", example.state, match).text, /paid once/);
+  assert.match(answer("What does a build cost?", example.state, match).text, /\$10,000 USD a month/);
 }
 assert.match(chat("How much time does DoNotStay save?").text, /10 seconds/);
 let issues = 0;
@@ -88,7 +88,7 @@ for (const {id, task, volume, before, after, rate} of workflows) {
   const { hours, value } = monthlySaving(volume, before - after, rate);
   assert(before > after && after >= 0, task + " must save staff time");
   const build = automationReturn(value);
-  assert(build.balance > 0 && build.roundedMonths <= MONTHS_IN_USE, task + " should cover the one-time build in year one");
+  assert(build.balance > 0 && build.roundedMonths <= MONTHS_IN_USE, task + " should cover one month of development in year one");
   assert.equal(build.roundedMonths, Math.ceil(build.yearCost / value), task);
   assert(reply.text.includes(number.format(Math.round(hours)) + " hours"), task + " hours should match the card");
   assert(reply.text.includes(dollars.format(value)), task + " should match the card");
@@ -160,7 +160,7 @@ assert.match(answer("Is that worth the fee?", worth.state, match).text, /first m
 const invoice = chat("Could you automate invoices?");
 assert.match(answer("roughly 2k", invoice.state, match).text, /2,000 invoices a month/);
 assert.match(answer("about 2,000", invoice.state, match).text, /2,000 invoices a month/);
-// The one-time payment and recurring work have different break-even points.
+// Development alone and development with ongoing maintenance have different break-even points.
 assert.equal(automationReturn(20_000).yearCost, 10_000);
 assert.equal(automationReturn(20_000, true).yearCost, 43_000);
 assert.equal(automationReturn(20_000, true).balance, 177_000);
@@ -173,17 +173,17 @@ assert.equal(automationReturn(0).months, Infinity);
 assert.equal(automationReturn(5000, true).months, 5);
 assert.match(automationReturn(10000 / 30).payback, /30 months/);
 const quote = answer("How much does it cost?", {}, match, true);
-assert.match(quote.text, /\$10,000 USD, paid once[\s\S]*\$3,000 USD a month/);
+assert.match(quote.text, /\$10,000 USD a month[\s\S]*\$3,000 USD a month/);
 assert.match(answer("What does maintenance cover?", quote.state, match).text, /optional[\s\S]*two days[\s\S]*one working day/i);
 assert.match(answer("Do I need maintenance?", quote.state, match).text, /Maintenance is optional/);
-assert.match(answer("Is that $10K a month?", {}, match, true).text, /paid once/);
+assert.match(answer("Is that $10K a month?", {}, match, true).text, /\$10,000 USD a month/);
 assert.match(answer("How much would I pay in year one?", quote.state, match).text, /\$10,000.*optional.*11 months.*\$43,000/);
 assert.match(answer("When will it pay for itself?", small.state, match).text, /30 months of use/);
 assert.match(answer("When would I break even with maintenance?", small.state, match).text, /No payback/);
 assert.match(answer("How does the trial work?", quote.state, match).text, /\$8,000/);
-assert.match(answer("What is the minimum commitment?", quote.state, match).text, /One month/);
-assert.match(chat("What does automation cost?").text, /paid once/);
-assert.match(answer("What does it cost?", invoice.state, match).text, /paid once/);
+assert.match(answer("What is the minimum commitment?", quote.state, match).text, /month to month/);
+assert.match(chat("What does automation cost?").text, /\$10,000 USD a month/);
+assert.match(answer("What does it cost?", invoice.state, match).text, /\$10,000 USD a month/);
 assert.match(chat("What does it cost?").text, /month to month/);
 const supported = answer("What if I add maintenance?", revised.state, match);
 assert.match(supported.text, /\$43,000.*\$177,000/);
@@ -239,7 +239,7 @@ assert(followUps(other, scenario, scenario.state, true)?.includes(recall));
 assert.match(contextualReply("Our old ERP has no API", {}, other)?.text ?? "", /supported connection/);
 const staffing = chat("Will you replace our team?");
 assert.match(staffing.text, /10 clerks.*eliminate that role.*one coordinator[\s\S]*busiest day.*12 hours/);
-assert.match(answer("How much does it cost?", staffing.state, match).text, /paid once/);
+assert.match(answer("How much does it cost?", staffing.state, match).text, /\$10,000 USD a month/);
 assert.match(contextualReply("What changes for our team?", {}, other)?.text ?? "", /disappear.*team handles/);
 assert.match(chat("Can we do this without cutting headcount?").text, /\$910 a month/);
 const casePage = pageContext("/portfolio/booking-com");
@@ -298,7 +298,7 @@ for (const index of [match, makeIndex()]) {
   assert.match(custom, /time zones/);
   assert.match(handoff(["What does it cost?", "What happens in week one?", "Can we work remotely?"], services.mvp.path), /monthly retainer[\s\S]*week one[\s\S]*remotely/);
   const automation = handoff(["Can we keep our old software?", "What does it cost?", "What does maintenance cover?", "Can we work remotely?"], services.automation.path);
-  assert.match(automation, /\$10,000 automation build/);
+  assert.match(automation, /automation at \$10,000 a month/);
   assert.match(automation, /\$3,000 monthly maintenance/);
   assert.match(automation, /existing software/);
   assert.match(automation, /remotely/);

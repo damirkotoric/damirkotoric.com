@@ -105,18 +105,18 @@ function AutomationPricing() {
   return (
     <section id="pricing" className="dk-wrap dk-section dk-build-price" aria-labelledby="price-title">
       <Availability />
-      <h2 id="price-title">One workflow. <span className="dk-brush">One month.</span></h2>
+      <h2 id="price-title">Automation <span className="dk-brush">by the month.</span></h2>
       <div className="dk-build-plans">
         <article>
           <h3>The build</h3>
-          <p><strong>{BUILD_PRICE}</strong> USD once</p>
-          <p>We’ll agree on one workflow and the tools it needs to connect. I’ll build it and show your team how to run it.</p>
+          <p><strong>{BUILD_PRICE}</strong> USD / month</p>
+          <p>We’ll pick the first workflow together. I’ll estimate how long it’ll take before we start. You pay for each month of development.</p>
           <ul>
             <li><Check />A working prototype in week one</li>
             <li><Check />A test with your team to measure time saved</li>
             <li><Check />A walkthrough and a written guide</li>
           </ul>
-          <p>Pay once up front. Stop after week one and I’ll refund {REFUND} that day.</p>
+          <p>Pay for the first month up front. Stop after week one and I’ll refund {REFUND} that day.</p>
         </article>
         <article>
           <h3>Maintenance <span>Optional</span></h3>
@@ -149,8 +149,8 @@ export function Retainer({ service }: { service?: ServiceKey }) {
       {!service && (
         <div className="dk-price-options">
           <div>
-            <h2>One workflow</h2>
-            <p>{BUILD_PRICE} USD once. Optional maintenance is {MAINTENANCE_PRICE} a month after launch.</p>
+            <h2>Workflow automation</h2>
+            <p>{BUILD_PRICE} USD a month during the build. Optional maintenance is {MAINTENANCE_PRICE} a month after launch.</p>
           </div>
           <Link className="dk-text-link" href={services.automation.path + "#pricing"}>
             See the automation build <ArrowRight />
@@ -238,7 +238,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
     ],
     service === "automation" ? [
       "What if the first week doesn’t work out?",
-      "You pay " + BUILD_PRICE + " USD up front. If you decide to stop at the end of week one, I’ll return " + REFUND + " that day. There’s no further commitment.",
+      "You pay " + BUILD_PRICE + " USD for the first month up front. If you decide to stop at the end of week one, I’ll return " + REFUND + " that day. There’s no further commitment.",
     ] : [
       "Can we book just a week?",
       "I book product work by the month. You pay for the first month up front. " + TRIAL_TERMS,

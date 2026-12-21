@@ -265,7 +265,7 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
             </details>
           </fieldset>
           <div className="dk-calc-plan">
-            <p>One-time build <strong>{BUILD_PRICE}</strong></p>
+            <p>Build (assumes 1 month) <strong>{BUILD_PRICE}/month</strong></p>
             <div className="dk-maintenance">
               <label htmlFor={planId}>Include maintenance <strong>{MAINTENANCE_PRICE}/month</strong></label>
               <MaintenanceHelp />
@@ -325,10 +325,10 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
             ? "This assumes the entire manual step goes away."
             : "After automation, you’d spend " + formatHours(volume * after / 60) + " a month on it, including any checks."}</p>
           {item.review && <p>At {number.format(Number(values.reviewPercent))}%, your team checks {number.format(volume / workdays * Number(values.reviewPercent) / 100)} deliveries per day at {values.after} minutes each. Staffing assumes {item.review.hoursPerPerson} hours per person per day and {workdays} working days per month, rounded up to whole people. The estimate counts only hours worked.</p>}
-          <p>Allow one month to build and {MONTHS_IN_USE} months of use. Payback counts full months from launch. {result.summary}</p>
+          <p>This estimate assumes one month of development and {MONTHS_IN_USE} months of use. Each additional month of development costs {BUILD_PRICE} and delays payback. Payback counts full months from launch. {result.summary}</p>
           <dl>
             <div><dt>{hours < 0 ? "Extra work" : "Time saved"} over {MONTHS_IN_USE} months</dt><dd>{money(result.yearValue)}</dd></div>
-            <div><dt>One-time build</dt><dd>−{BUILD_PRICE}</dd></div>
+            <div><dt>Build for 1 month</dt><dd>−{BUILD_PRICE}</dd></div>
             <div><dt>Maintenance{maintenance && " for " + MONTHS_IN_USE + " months"}</dt><dd>{maintenance && "−"}{dollars.format(result.monthlyFee * MONTHS_IN_USE)}</dd></div>
             <div><dt>Year one after fees</dt><dd>{money(result.balance)}</dd></div>
           </dl>

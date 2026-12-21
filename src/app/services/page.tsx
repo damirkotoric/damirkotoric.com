@@ -14,7 +14,7 @@ import { automationOffer, DAYS, HIRE_LABEL, offerSchema } from "@/data/offer";
 export const metadata = pageMetadata({
   title: "Product design and app development services — " + FULL_NAME,
   description:
-    "Hire Damir Kotorić for ongoing product design and development, or automate one workflow for a fixed price.",
+    "Hire Damir Kotorić by the month for product design, development and workflow automation.",
   path: "/services",
   image: {
     url: "/images/share/services.jpg",

@@ -146,14 +146,17 @@ for (const path of paths) {
     assert(title.startsWith("Business process automation services"));
     const service = entities.find((entry) => entry["@type"] === "Service");
     assert.equal(service?.serviceType, "Business process automation");
-    assert.equal(service.offers.price, 10000);
+    assert.equal(service.offers.priceSpecification.price, 10000);
+    assert.equal(service.offers.priceSpecification.unitText, "month");
+    assert.equal(service.offers.price, undefined);
     assert.equal(service.offers.priceCurrency, "USD");
     assert.equal(service.offers.addOn.priceSpecification.price, 3000);
     assert.equal(service.offers.addOn.priceSpecification.unitText, "month");
     assert.match(service.offers.addOn.name, /Optional/);
     assert.doesNotMatch(main, /monthly retainer|three.month|three months|\$30,000|monthly fee|Invoice 1048/i);
-    assert.match(main, /One workflow\./);
-    assert.match(main, /One month\./);
+    assert.doesNotMatch(main, /one.time build|pay once|USD once|one workflow\.\s*one month/i);
+    assert.match(main, /by the month\./);
+    assert.match(main, /\$10,000<\/strong>\s*USD \/ month/);
     assert.match(main, /two days of support each month/);
     assert.equal(service.url, base + automation);
     const industries = attrs(main, "article").map((item) => item["data-industry"]).filter(Boolean);
@@ -216,6 +219,7 @@ for (const path of paths) {
     assert(estimate?.includes("How much could you save?") && !estimate.includes("invoice example"));
     assert.match(estimate, /Estimated monthly savings.*class="dk-calc-savings"[^>]*>\$6,800<.*Time saved per month.*200 hours.*Payback after launch.*2 months/s);
     assert(estimate.includes("$64,800"));
+    assert(estimate.includes("Build (assumes 1 month)") && estimate.replaceAll("<!-- -->", "").includes("$10,000/month"));
     assert.equal(estimate.match(/<select\b/g)?.length, 1);
     assert.equal(attrs(estimate, "option").length, 13);
     assert(!estimate.includes('type="range"') && estimate.includes("Freight billing"));

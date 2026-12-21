@@ -114,7 +114,7 @@ async function main() {
   assert.match(String(calls.at(-2)?.body.subject), /Automation enquiry/);
   for (const { body } of calls.slice(-2)) {
     assert.doesNotMatch(String(body.text), /retainer|maintenance|a month works/i);
-    for (const part of ["Automate a workflow", "The one-time $10,000 USD build works for us.", "What would you like to automate?", workflow.project]) {
+    for (const part of ["Automate a workflow", "$10,000 USD a month for the build works for us.", "What would you like to automate?", workflow.project]) {
       assert(String(body.text).includes(part));
     }
   }

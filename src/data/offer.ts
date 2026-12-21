@@ -1,4 +1,4 @@
-// Product work uses the retainer. A single automation has its own fixed price.
+// Product work and automation builds are both billed by the month.
 export const HIRE_LABEL = "Hire";
 export const PRICE = "$10K";
 export const PRICE_USD = 10000;
@@ -14,9 +14,14 @@ export const BUILD_PRICE = "$" + BUILD_USD.toLocaleString("en-US");
 export const MAINTENANCE_PRICE = "$" + MAINTENANCE_USD.toLocaleString("en-US");
 export const automationOffer = {
   "@type": "Offer",
-  name: "One workflow",
-  description: "A one-time fee to build and hand over one automation in a month.",
-  price: BUILD_USD,
+  name: "Workflow automation",
+  description: "Billed monthly during development. The total depends on how long the build takes.",
+  priceSpecification: {
+    "@type": "UnitPriceSpecification",
+    priceCurrency: "USD",
+    price: BUILD_USD,
+    unitText: "month",
+  },
   priceCurrency: "USD",
   addOn: {
     "@type": "Offer",
@@ -58,7 +63,7 @@ export const offerFaqs = [
   {
     question: "Can you take on a one-off project?",
     answer:
-      "I can build a single automation in a month for " + BUILD_PRICE + " USD. Product work runs month to month. " + RETAINER_TERMS,
+      "I bill by the month, even for a single workflow. Automation costs " + BUILD_PRICE + " USD per month. For product work, the retainer runs month to month. " + RETAINER_TERMS,
   },
   {
     question: "What does it cost?",

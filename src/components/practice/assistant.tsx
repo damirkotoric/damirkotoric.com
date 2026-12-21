@@ -395,7 +395,7 @@ export function AskSection() {
     <section id="ask" className="dk-ask-section dk-section" aria-labelledby="ask-title">
       <div className="dk-ask-intro">
         <h2 id="ask-title">What’s taking too long?</h2>
-        <p>Which two systems make your team type the same thing twice? I’ll tell you what I’d connect first and whether the time saved could cover the {BUILD_PRICE} build.</p>
+        <p>Which two systems make your team type the same thing twice? I’ll tell you what I’d connect first and whether the time saved could cover a month of development at {BUILD_PRICE}.</p>
         <a className="dk-text-link" href={"mailto:" + EMAIL}><Mail size={20} aria-hidden="true" />{EMAIL}</a>
       </div>
       {ready ? <InlineQuestions /> : <noscript>Email me directly to ask.</noscript>}

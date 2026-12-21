@@ -814,7 +814,7 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
   .dk-report-switch label:has(:checked) { outline: 2px solid Highlight; }
 }
 
-/* The workflow is the purchase. Support is a choice at handover. */
+/* Monthly development and optional support after handover. */
 .dk-build-price { text-align: center; max-width: 1300px; }
 .dk-build-price h2 {
   margin: 24px 0 clamp(38px,4.3vw,64px);

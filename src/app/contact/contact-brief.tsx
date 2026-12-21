@@ -38,7 +38,7 @@ export function ContactBrief() {
         <h1>Let’s work together.</h1>
         <p className="dk-body-lead">
           {automation ? (
-            <>Tell me which task takes up your team’s time. I’ll tell you what I can automate in <strong className="dk-brush">one month</strong>.</>
+            <>Tell me which task takes up your team’s time. I’ll tell you <strong className="dk-brush">where I’d start</strong> and how long I think it’ll take.</>
           ) : (
             <>I join your team on a <strong className="dk-brush">monthly retainer</strong>. Send me a few lines about your product and I’ll tell you where I’d start.</>
           )}
@@ -46,7 +46,7 @@ export function ContactBrief() {
         <div className="dk-contact-terms">
           {automation ? (
             <p>
-              <strong>{BUILD_PRICE}</strong> USD once
+              <strong>{BUILD_PRICE}</strong> USD per month
               <span>Optional maintenance is {MAINTENANCE_PRICE} USD a month after launch.</span>
             </p>
           ) : (

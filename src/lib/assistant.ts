@@ -1,6 +1,6 @@
 import { automationAnswers, topics, type Reply } from "@/data/answers";
 import { asksStart, newProject, productService, projectOpening, projectQuestion } from "./assistant-project";
-import { BUILD_PRICE, MAINTENANCE_PRICE, PRICE, RETAINER_TERMS } from "@/data/offer";
+import { BUILD_PRICE, BUILD_USD, MAINTENANCE_PRICE, PRICE, RETAINER_TERMS } from "@/data/offer";
 import { automationReturn, firstYearCost, MONTHS_IN_USE } from "@/lib/automation";
 import { dollars, formatHours, monthlySaving, number, workflows } from "@/data/workflows";
 import { adviseOnSupport, asksAboutSupport, planIntro, type Support } from "./maintenance";
@@ -129,7 +129,7 @@ function evaluateEstimate(state: Conversation, maintenance = false, half = false
   const subject = half ? "At half the time saved" : state.sample ? "In this example" : "On your figures";
   const trial = subject + ", that’s " + formatHours(hours).replace("<1 hour", "under an hour") +
     " a month, worth " + dollars.format(value) + " in staff time.";
-  const plan = maintenance ? planIntro + " With " + MONTHS_IN_USE + " months of maintenance" : "For the build alone";
+  const plan = maintenance ? planIntro + " With " + MONTHS_IN_USE + " months of maintenance" : "For one month of development";
   const question = estimateReply(n, state).estimateQuestion;
   const handoff = !state.sample && !half && result.balance > 0;
   const marginal = result.roundedMonths === MONTHS_IN_USE && result.balance > 0;
@@ -140,7 +140,7 @@ function evaluateEstimate(state: Conversation, maintenance = false, half = false
         " a month in extra profit or avoided costs for " + MONTHS_IN_USE + " months, plus software. Could you cut paid overtime or take on more orders with those hours?",
     };
   }
-  const decision = maintenance ? "With maintenance, the first year costs " : "The one-time build costs ";
+  const decision = maintenance ? "With maintenance, the first year costs " : "One month of development costs ";
   const payback = result.roundedMonths === 1 ? "The time saved would cover it in the first month of use." : result.payback;
   return {
     state: { ...state, topic: "estimate", automation: true, maintenance, half, discussedFee: true },
@@ -236,6 +236,8 @@ function identify(text: string) {
   if (/\bbroker ?engine\b/.test(t)) return "broker";
   if (/booking\.com/.test(t)) return "booking";
   if (/\b(should|would|can).*(avoid|never) automat|leave to a human|ai (gets?|got) it wrong|trust (the )?ai/.test(t)) return "judgement";
+  // A question about covering the whole job is about price, not staffing.
+  if (/\b(?:10(?:,?000|k)|price|fee)\b.*\b(?:cover|total|whole|entire|monthly|per project)\b/.test(t)) return "price";
   if (
     /\b(headcount|layoffs?|fewer (people|staff)|(?:lose|losing) (?:their |my |our )?jobs?)\b/.test(t) ||
     /\b(whole|entire) (role|job|team|department|workflow|process)\b|\bend[ -]to[ -]end automation\b/.test(t) ||
@@ -393,6 +395,18 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
   const automated = support || buildOnly || /\b(automat(?:e|ing|ion)|workflows?)\b/i.test(text) ||
     workflows.some((item) => item.id === namedWorkflow) ||
     (!product && (automationPage || !!state.automation));
+  if (automated && !support && !payback) {
+    const duration = text.toLowerCase().match(/\b(?:it|this|that|the (?:build|project|automation)) (?:takes?|lasts?) (\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) months?\b/);
+    if (duration) {
+      const words = "one two three four five six seven eight nine ten eleven twelve".split(" ");
+      const months = Number(duration[1]) || words.indexOf(duration[1]) + 1;
+      if (months) return {
+        state: { ...state, automation: true, topic: "price" },
+        text: "At " + BUILD_PRICE + " USD a month, " + months + (months === 1 ? " month" : " months") +
+          " of development would cost " + dollars.format(months * BUILD_USD) + " before software and optional maintenance.",
+      };
+    }
+  }
   if (service && state.timing && !text.includes("?") && !["price", "term"].includes(intent ?? "")) {
     return { state: { ...state, topic: "contact" }, handoff: true,
       text: "That gives Damir a starting point. He can review the project and confirm the timing by email." };
@@ -400,7 +414,7 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
   if (/\b(?:buy|book|try|hire|do|pay for) (?:you |him |damir )?(?:for )?(?:just |only )?(?:the first|a|one|1) week\b|\bweek (?:only|on its own)\b/i.test(text)) {
     const trial = automated ? automationAnswers.trial : topic("trial")!;
     return { state: { ...state, automation: automated, topic: "term" },
-      text: (automated ? "The build is booked as one project. " : "Damir books product work by the month. ") + trial.text };
+      text: (automated ? "Damir books automation work by the month. " : "Damir books product work by the month. ") + trial.text };
   }
   if (service && identified === service) {
     const opening = projectOpening(text, state);
@@ -409,7 +423,7 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
   if (support && /(?:\b(?:does|did|do)\b.*\b(?:include|cover) (?:the )?(?:maintenance|support)|\b(?:is|was) (?:the )?(?:maintenance|support) (?:included|covered))/i.test(text)) {
     const included = state.discussedFee && state.maintenance;
     return { state: { ...state, topic: "inclusion" },
-      text: (included ? "Yes. That estimate includes maintenance." : "No. The " + BUILD_PRICE + " build includes handover. Maintenance is optional at " + MAINTENANCE_PRICE + " a month after launch.") +
+      text: (included ? "Yes. That estimate includes maintenance." : "No. Development costs " + BUILD_PRICE + " a month and includes handover. Maintenance is optional at " + MAINTENANCE_PRICE + " a month after launch.") +
         (state.half ? " The last calculation assumed half the time saved." : ""),
       choices: state.estimate?.rate ? [included ? "What about the build alone?" : "What if I add maintenance?"] : ["What does maintenance cover?"] };
   }
@@ -420,7 +434,7 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
     return {
       state: { ...state, automation: true, topic: "cash", maintenance: plan },
       text: "An empty inbox is lovely. Your accountant will want a second number.\n\n" +
-        "To cover " + dollars.format(yearCost) + (plan ? " for the build and maintenance" : " for the build") +
+        "To cover " + dollars.format(yearCost) + (plan ? " for one month of development and maintenance after launch" : " for one month of development") +
         " in year one, you’d need " + target + " a month in extra profit or avoided costs for " + MONTHS_IN_USE + " months, before software. " +
         "Could you drop a contractor fee, cut paid overtime or take on more orders? Count only costs you’d actually stop paying or new profit you’d earn.",
       choices: ["Estimate my savings", "What’s included in the build?"],
@@ -429,7 +443,7 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
   if (automated && /\b(first year|year (?:one|1)|annual cost|per year|annually)\b/i.test(text) && /\b(pay|costs?|fees?|price|total|how much)\b/i.test(text)) {
     return {
       state: { ...state, automation: true, topic: "price" },
-      text: "The build alone costs " + dollars.format(firstYearCost(false)) + " USD. Allow one month to build it. Add optional maintenance for the next " +
+      text: "Development costs " + BUILD_PRICE + " USD a month. If the build takes one month, add optional maintenance for the next " +
         MONTHS_IN_USE + " months and the first year comes to " + dollars.format(firstYearCost(true)) + " USD. Software costs extra.",
       choices: ["What does maintenance cover?", "Estimate my savings"],
     };
@@ -438,7 +452,7 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
     const verdict = evaluateEstimate(state, !buildOnly, half || !!state.half);
     if (verdict) return verdict;
     if (buildOnly) return { state: { ...state, topic: "buildOnly", automation: true, maintenance: false }, handoff: true,
-      text: "Yes. The " + BUILD_PRICE + " build is a one-time payment. Your team gets a walkthrough and written instructions. There’s no obligation to buy maintenance." };
+      text: "Yes. The build costs " + BUILD_PRICE + " a month. Your team gets a walkthrough and written instructions. There’s no obligation to buy maintenance." };
   }
   if (!buildOnly && !product && !payback && !check && !half) {
     const advice = adviseOnSupport(text, state.support, state.topic === "maintenance");
@@ -454,7 +468,7 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
     if (check || half || state.estimate) return estimateReply(state.estimate ?? {}, state);
   }
   if (!automated && identified === "price" && /\b(?:once|one[- ]time|one[- ]off)\b/i.test(text)) {
-    return { state: { ...state, topic: "price" }, text: "The one-off " + BUILD_PRICE + " fee is for a single automation. Product work costs " + PRICE + " a month. " + RETAINER_TERMS };
+    return { state: { ...state, topic: "price" }, text: "Automation costs " + BUILD_PRICE + " a month. Product work costs " + PRICE + " a month. " + RETAINER_TERMS };
   }
   const hard = buildOnly ? "term"
     : payback ? "value"

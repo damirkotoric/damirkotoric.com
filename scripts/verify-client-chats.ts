@@ -28,6 +28,12 @@ function client(path: string, index: ReturnType<typeof makeIndex>) {
 
 export function verifyClientChats(index: ReturnType<typeof makeIndex>) {
   // Buyer journeys. Check the handoff as well as the visible response.
+  const pricing = client("/business-process-automation-services", index);
+  assert.match(pricing.ask("Does $10K cover the whole job?").text, /\$10,000 USD a month.*how long/);
+  assert.match(pricing.ask("What if it takes two months?").text, /\$20,000 before software/);
+  assert.match(pricing.ask("What if the build takes 3 months?").text, /\$30,000 before software/);
+  assert.match(pricing.draft, /\$10,000 a month/);
+
   const leases = client("/business-process-automation-services", index);
   assert.match(leases.ask("We manage 120 leases a month. Is the $3k maintenance compulsory?").text, /optional.*[\s\S]*who/i);
   leases.ask("Could you work with our existing property software? It has no API.");
@@ -137,7 +143,7 @@ export function verifyClientChats(index: ReturnType<typeof makeIndex>) {
     assert.match(c.ask("Do we need maintenance?").text, /someone on your team/);
     assert.match(c.ask("We have an internal IT team.").text, /down for a day/);
     assert.match(c.ask("We can work around it for a day.").text, /take the handover/);
-    assert.match(c.ask("Can we just pay for the build?").text, /one-time payment.*no obligation/);
+    assert.match(c.ask("Can we just pay for the build?").text, /\$10,000 a month.*no obligation/);
     for (const part of ["Excel", "handle maintenance ourselves"]) assert(c.draft.includes(part), c.draft);
     assert.doesNotMatch(c.draft, /recommend the optional/i);
   }
@@ -166,10 +172,10 @@ export function verifyClientChats(index: ReturnType<typeof makeIndex>) {
   // Insurance broker
   {
     const c = client("/", index);
-    assert.match(c.ask("How much to automate claims paperwork?").text, /paid once/);
+    assert.match(c.ask("How much to automate claims paperwork?").text, /\$10,000 USD a month/);
     assert.match(c.ask("How much would I pay in year one with maintenance?").text, /\$43,000/);
     assert.match(c.ask("Different project. Can he build an MVP for our brokers?").text, /feature/);
-    assert.match(c.ask("Is that also $10k once?").text, /single automation.*\$10K a month/);
+    assert.match(c.ask("Is that also $10k once?").text, /Automation costs \$10,000 a month.*\$10K a month/);
     assert.match(c.ask("Where were we?").text, /first version.*monthly retainer/);
     for (const part of ["MVP", "monthly retainer"]) assert(c.draft.includes(part), c.draft);
     assert.doesNotMatch(c.draft, /automate claims paperwork/i);

@@ -13,22 +13,22 @@ export type Topic = Reply & { id: string; examples: string[] };
 
 export const automationAnswers: Record<string, Reply> = {
   price: {
-    text: "One workflow costs " + BUILD_PRICE + " USD, paid once. Damir builds it in a month and shows your team how to run it.\n\nAfter launch, optional maintenance is " + MAINTENANCE_PRICE + " USD a month. Damir watches for errors and fixes the workflow if a tool changes.",
+    text: "Damir charges " + BUILD_PRICE + " USD a month for automation. The total depends on how long the build takes.\n\nAfter launch, optional maintenance is " + MAINTENANCE_PRICE + " USD a month. Damir watches for errors and fixes the workflow if a tool changes.",
     choices: ["What does maintenance cover?", "Estimate my savings", "How does the trial work?"],
   },
   trial: {
-    text: "You pay " + BUILD_PRICE + " USD up front. Try a prototype with your own sample data in week one. Stop at the end of that week and Damir refunds " + dollars.format(BUILD_USD * REFUND_PERCENT / 100) + " that day. Your cost is " + dollars.format(BUILD_USD * (100 - REFUND_PERCENT) / 100) + ".",
+    text: "You pay " + BUILD_PRICE + " USD for the first month up front. Try a prototype with your own sample data in week one. Stop at the end of that week and Damir refunds " + dollars.format(BUILD_USD * REFUND_PERCENT / 100) + " that day. Your cost is " + dollars.format(BUILD_USD * (100 - REFUND_PERCENT) / 100) + ".",
   },
   term: {
-    text: "One month, one workflow, " + BUILD_PRICE + " USD. Your team can run it on its own after handover. Maintenance is optional and you can cancel before any renewal.",
+    text: "Damir charges " + BUILD_PRICE + " USD a month. The build runs month to month. You can stop after week one for an " + REFUND + " refund. Confirm the timeline and notice period with him before you start.",
     choices: ["How does the trial work?", "What does maintenance cover?"],
   },
   first: {
-    text: "Pick one job the team keeps doing by hand. Damir times it, builds a prototype in week one and tests it with your team. By the end of the month you have the workflow in your own tools, a walkthrough and written instructions.",
+    text: "Pick one job the team keeps doing by hand. Damir times it, builds a prototype in week one and tests it with your team. At handover you get the workflow in your own tools, a walkthrough and written instructions.",
     choices: ["How much does it cost?", "What does maintenance cover?"],
   },
   value: {
-    text: "Say you get 50 hours back every month at $50 an hour. That’s $2,500 of staff time. Four months of use would cover the " + BUILD_PRICE + " build before software costs. How often does your team do the task?",
+    text: "Say you get 50 hours back every month at $50 an hour. That’s $2,500 of staff time. Four months of use would cover one month of development at " + BUILD_PRICE + ", before software costs. How often does your team do the task?",
     choices: ["Estimate my savings", "What does maintenance cover?"],
   },
 };

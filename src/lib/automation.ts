@@ -1,7 +1,7 @@
 import { BUILD_USD, MAINTENANCE_USD } from "@/data/offer";
 import { dollars, number } from "@/data/workflows";
 
-// The client buys a month of development. Both savings and optional support
+// The example assumes one month of development. Both savings and optional support
 // start at handover. Only the display rounds dollars and hours.
 export const MONTHS_IN_USE = 11;
 
