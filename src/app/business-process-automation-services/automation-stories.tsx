@@ -59,9 +59,9 @@ function HotelStory() {
   return (
     <section className="dk-automation-story" id="hotel-reviews" aria-labelledby="hotel-title">
       <div>
-        <p className="dk-eyebrow"><Link nearby href="/products/donotstay">DoNotStay <ArrowRight size={16} /></Link></p>
+        <p className="dk-eyebrow">AI that scans hotel reviews for red flags</p>
         <h2 id="hotel-title">Would you stay here?</h2>
-        <p>I built DoNotStay to read hotel reviews for me. One click gives me a verdict. If it flags a problem like late-night music, I can check what the guest actually said.</p>
+        <p>I built <Link nearby href="/products/donotstay">DoNotStay</Link> to read hotel reviews for me. One click gives me a verdict. If it flags a problem like late-night music, I can check what the guest actually said.</p>
         <div className="dk-review-time">
           <p>Time to check reviews for one hotel</p>
           <span>Before</span><strong>10–20 minutes</strong>

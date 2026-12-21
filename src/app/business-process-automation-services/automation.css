@@ -622,6 +622,12 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
 }
 .dk-automation-story h2 { margin-bottom: 24px; max-width: 11em; }
 .dk-automation-story .dk-actions { margin-top: 32px; gap: 12px 28px; }
+.dk-automation-story p:not(.dk-eyebrow) a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  text-decoration-thickness: 1px;
+}
 #rankdat .dk-text-link { margin-top: 24px; }
 .dk-report-demo {
   container-type: inline-size;
