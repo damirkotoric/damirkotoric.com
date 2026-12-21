@@ -185,7 +185,7 @@ for (const path of paths) {
       assert(story.includes("to break even"), id + " needs the build payback");
       if (id === "logistics") {
         assert(story.includes("From 10 clerks to 1 coordinator.") && story.includes("--after:10%"));
-        assert(story.includes("10 people") && story.includes("1 person") && story.includes("$36,720"));
+        assert(story.includes("10 people") && story.includes("1 person") && story.includes("$37,800"));
       }
       if (id === "software" || id === "ecommerce") {
         assert(story.includes("--after:0%"), id + " should show a zero-length bar");
@@ -218,8 +218,8 @@ for (const path of paths) {
     }
     const estimate = main.split('id="estimate"')[1]?.split("</section>")[0];
     assert(estimate?.includes("How much could you save?") && !estimate.includes("invoice example"));
-    assert.match(estimate, /Estimated monthly savings.*class="dk-calc-savings"[^>]*>\$6,800<.*Time saved per month.*200 hours.*Payback after launch.*2 months/s);
-    assert(estimate.includes("$64,800"));
+    assert.match(estimate, /Estimated monthly savings.*class="dk-calc-savings"[^>]*>\$7,000<.*Time saved per month.*200 hours.*Payback after launch.*2 months/s);
+    assert(estimate.includes("$67,000"));
     assert(estimate.includes("Build (assumes 1 month)") && estimate.replaceAll("<!-- -->", "").includes("$10,000/month"));
     assert.equal(estimate.match(/<select\b/g)?.length, 1);
     assert.equal(attrs(estimate, "option").length, 13);

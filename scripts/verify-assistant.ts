@@ -83,6 +83,7 @@ for (const [question, expected] of Object.entries(prompts)) {
   if (got !== expected) { console.log(question, { got, expected }); issues++; }
 }
 for (const {id, task, volume, before, after, rate} of workflows) {
+  assert.equal(rate % 5, 0, task + " sample rate should be rounded to the nearest $5");
   const reply = chat(task);
   if (reply.state.topic !== id) { console.log(task, reply.state.topic); issues++; }
   const { hours, value } = monthlySaving(volume, before - after, rate);
@@ -95,7 +96,9 @@ for (const {id, task, volume, before, after, rate} of workflows) {
 }
 assert.match(chat("600 orders a month, 10 to 1 minutes at $50/hr").text, /90 hours.*\$4,500/);
 assert.match(chat("Daily reports").text, /scrap all four reports.*\n\n.*40 hours.*\$1,800/);
-assert.match(chat("Return confirmations").text, /75 hours.*\$2,175/);
+assert.match(chat("Return confirmations").text, /75 hours.*\$2,250/);
+assert.match(chat("Claims paperwork").text, /40 hours.*\$2,000.*\$50\/hr/);
+assert.deepEqual(monthlySaving(160, 15, 51), { hours: 40, value: 2040 });
 const noReport = chat("80 reports a month, 30 to 0 minutes at $45/hr");
 assert.match(noReport.text, /40 hours.*\$1,800/);
 assert.match(answer("Is it worth the fee?", noReport.state, match).text, /6 months of use.*\$9,800/);
@@ -107,16 +110,16 @@ assert.deepEqual(dailyStaffing(volume, before, after * 2, review.hoursPerPerson)
   { hoursBefore: 60, hoursAfter: 12, peopleBefore: 10, peopleAfter: 2 });
 assert.equal(dailyStaffing(volume, before, 0, review.hoursPerPerson).peopleAfter, 0);
 assert.equal(dailyStaffing(volume + 1, before, after, review.hoursPerPerson).peopleAfter, 2);
-assert.deepEqual(monthlySaving(volume, before - after, rate), { hours: 1080, value: 36720 });
-assert.match(chat("Freight billing").text, /10 clerks.*342 deliveries.*18[\s\S]*1,080 hours.*\$36,720/);
-assert.deepEqual(dispatch, { hours: 200, value: 6800 });
-assert.equal(automationReturn(dispatch.value, true).balance, 31800);
+assert.deepEqual(monthlySaving(volume, before - after, rate), { hours: 1080, value: 37800 });
+assert.match(chat("Freight billing").text, /10 clerks.*342 deliveries.*18[\s\S]*1,080 hours.*\$37,800/);
+assert.deepEqual(dispatch, { hours: 200, value: 7000 });
+assert.equal(automationReturn(dispatch.value, true).balance, 34000);
 assert.equal(automationReturn(dispatch.value, true).roundedMonths, 3);
 const example = monthlySaving(invoiceExample.volume, invoiceExample.before - invoiceExample.after, invoiceExample.rate);
-assert.deepEqual(example, { hours: 280, value: 9240 });
-assert.equal(automationReturn(example.value).balance, 91640);
+assert.deepEqual(example, { hours: 280, value: 9800 });
+assert.equal(automationReturn(example.value).balance, 97800);
 assert.equal(automationReturn(example.value, true).roundedMonths, 2);
-assert.equal(automationReturn(example.value, true).balance, 58640);
+assert.equal(automationReturn(example.value, true).balance, 64800);
 for (const q of new Set(topics.flatMap((t) => t.choices ?? []))) {
   if (!chat(q).state.topic && !chat(q).state.estimate) { console.log("Missed suggestion", q); issues++; }
 }
@@ -213,19 +216,19 @@ assert.match(answer("$5k", unsupported.state, match).text, /\$5,000.*lost or jus
 assert.match(answer("Nobody owns it and we’d miss payments", maintenance.state, match).text, /shortlist/);
 assert.match(answer("Do we need maintenance? Our team handles it. It's not a big deal.", {}, match).text, /handover/);
 assert.match(automationReturn(40 * 35 / 60 * 40).summary, /\$25 a month/);
-assert.equal(automationReturn(6800).monthlySavings, 6800);
-assert.equal(automationReturn(6800, true).monthlySavings, 3800);
+assert.equal(automationReturn(7000).monthlySavings, 7000);
+assert.equal(automationReturn(7000, true).monthlySavings, 4000);
 assert.equal(automationReturn(3000, true).monthlySavings, 0);
-assert.equal(automationReturn(6800).cashTarget, 910);
-assert.equal(automationReturn(6800, true).cashTarget, 3910);
+assert.equal(automationReturn(7000).cashTarget, 910);
+assert.equal(automationReturn(7000, true).cashTarget, 3910);
 assert.match(answer("How does that help our bottom line?", small.state, match).text, /\$910 a month.*extra profit/);
 assert.match(answer("Can we keep our staff?", costs.state, match).text, /\$3,910 a month/);
-const fromCalc = withFigures({}, { workflow: freight.id, volume: 800, minutes: 15, rate: 34, maintenance: true, sample: true });
+const fromCalc = withFigures({}, { workflow: freight.id, volume: 800, minutes: 15, rate: freight.rate, maintenance: true, sample: true });
 const scenario = answer("Is this worth it for us?", fromCalc, match);
 assert.match(answer("Is that worth the fee?", scenario.state, match).text, /\$3,910 a month/);
-assert.match(scenario.text, /example.*200 hours[\s\S]*\$43,000.*\$31,800/);
-assert.match(answer("What if we save half as much?", scenario.state, match).text, /100 hours.*\$3,400/);
-assert.match(answer("What about the build alone?", scenario.state, match).text, /\$64,800/);
+assert.match(scenario.text, /example.*200 hours[\s\S]*\$43,000.*\$34,000/);
+assert.match(answer("What if we save half as much?", scenario.state, match).text, /100 hours.*\$3,500/);
+assert.match(answer("What about the build alone?", scenario.state, match).text, /\$67,000/);
 assert.equal(answer("What if I automate referrals?", exposed.state, match).state.support, undefined);
 const firstPrice = answer("How much does it cost?", count.state, match);
 assert.equal(answer("10 minutes", firstPrice.state, match).state.estimate?.volume, 2000);
@@ -234,7 +237,7 @@ assert.equal(interestFor([{service: "mvp", weight: 3}, {service: "ai", weight: 1
 assert.equal(interestFor([{service: "mvp", weight: 1}, {service: "ai", weight: 1}]), "ai");
 assert.equal(pageContext("/contact", "automation").service, "automation");
 assert(!pageContext("/blog/unknown").service);
-assert.match(contextualReply(recall, scenario.state, other)?.text ?? "", /freight orders.*800 orders.*\$6,800/i);
+assert.match(contextualReply(recall, scenario.state, other)?.text ?? "", /freight orders.*800 orders.*\$7,000/i);
 assert(followUps(other, scenario, scenario.state, true)?.includes(recall));
 assert.match(contextualReply("Our old ERP has no API", {}, other)?.text ?? "", /supported connection/);
 const staffing = chat("Will you replace our team?");
@@ -362,7 +365,7 @@ for (const index of [match, makeIndex()]) {
   assert(answer("I'm interested in hiring Damir", {}, index).handoff);
   assert(!answer("Is that worth the fee?", small.state, index).handoff);
   assert(!answer("Is that worth the fee?", fromCalc, index).handoff);
-  assert.doesNotMatch(summariseEnquiry(undefined, "Use my numbers", {}, fromCalc).message, /800|6,800|200 hours/);
+  assert.doesNotMatch(summariseEnquiry(undefined, "Use my numbers", {}, fromCalc).message, /800|7,000|200 hours/);
   const start = answer("Estimate my savings", {}, index);
   assert.match(start.text, /which task/i);
   assert.match(answer("checking tenant references", start.state, index).text, /checking tenant references/);

@@ -4,6 +4,7 @@
 // point, with the Sept 2026 BLS compensation-to-wage ratio for 1–49 workers.
 // https://www.bls.gov/oes/tables.htm and https://www.bls.gov/news.release/ecec.t06.htm
 // The municipal example uses state/local office support costs from ECEC table 3.
+// Round these sample rates to the nearest $5 before calculating savings.
 export type Workflow = {
   id: string;
   industry: string;
@@ -26,7 +27,7 @@ export const freight: Workflow = {
   id: "freight", industry: "Logistics", task: "Freight orders",
   title: "Book the load once.",
   action: "A depot gets 40 orders a day. The 32 standard orders go straight into dispatch. Eight need a 15-minute check. That averages 3 minutes per order.",
-  unit: "orders", volume: 40 * workdays, before: 18, after: 3, rate: 34,
+  unit: "orders", volume: 40 * workdays, before: 18, after: 3, rate: 35,
 };
 
 const review = { percent: 5, minutes: 20, hoursPerPerson: 6 };
@@ -36,7 +37,7 @@ export const billing = {
   title: "From 10 clerks to 1 coordinator.",
   action: "Each day, 10 clerks copy 360 delivery notes from dispatch into billing. With a direct link, 342 deliveries could go straight onto invoices. One coordinator checks the other 18 for missing signatures or rate changes.",
   unit: "deliveries", volume: 360 * workdays, before: 10, after: review.percent * review.minutes / 100,
-  rate: 34, film: true, review,
+  rate: 35, film: true, review,
 } satisfies Workflow;
 
 // Count people needed to clear an average day. Value only the hours worked,
@@ -53,7 +54,7 @@ export const invoice: Workflow = {
   id: "accounting", industry: "Accounting", task: "Invoice matching",
   title: "Pay for what arrived.",
   action: "Finance checks 60 bills a day against orders and delivery records. Match all three and flag short shipments or duplicate invoices. A person approves payment.",
-  unit: "invoices", volume: 60 * workdays, before: 20, after: 6, rate: 33,
+  unit: "invoices", volume: 60 * workdays, before: 20, after: 6, rate: 35,
 };
 
 export const changes: Workflow = {
@@ -78,7 +79,7 @@ export const industryExamples: Workflow[] = [
     id: "ecommerce", industry: "Ecommerce", task: "Return confirmations",
     title: "One scan, no typing.",
     action: "A shop already scans 50 returns a day. Connect the warehouse system to the online store so each scan updates the order and emails the customer.",
-    unit: "confirmations", volume: 50 * days, before: 3, after: 0, rate: 29,
+    unit: "confirmations", volume: 50 * days, before: 3, after: 0, rate: 30,
   },
   {
     id: "hospitality", industry: "Hospitality", task: "Group bookings",
@@ -99,26 +100,26 @@ export const industryExamples: Workflow[] = [
     id: "insurance", industry: "Insurance", task: "Claims paperwork",
     title: "Ask for missing evidence once.",
     action: "Two adjusters each open four claims a day. Check each file against the policy and draft a single request for missing photos and receipts. The adjuster approves it.",
-    unit: "claims", volume: 2 * 4 * workdays, before: 20, after: 5, rate: 51,
+    unit: "claims", volume: 2 * 4 * workdays, before: 20, after: 5, rate: 50,
   },
   {
     id: "legal", industry: "Legal services", task: "Lease deadlines",
     title: "Pull deadlines out of the fine print.",
     action: "A small law firm reviews 30 commercial leases a month. Find renewal dates and notice periods, show the clauses to a lawyer and schedule reminders once approved.",
-    unit: "leases", volume: 30, before: 40, after: 10, rate: 104,
+    unit: "leases", volume: 30, before: 40, after: 10, rate: 105,
   },
   {
     id: "manufacturing", industry: "Manufacturing", task: "Batch traceability",
     title: "Ship the parts with the paperwork.",
     action: "At 20 shipments a day, inspectors spend hours matching PDFs to rows in an old inventory system. Pull each batch’s test results and supplier certificates into one file for sign-off.",
-    unit: "shipments", volume: 20 * workdays, before: 30, after: 6, rate: 32,
+    unit: "shipments", volume: 20 * workdays, before: 30, after: 6, rate: 30,
     film: true,
   },
   {
     id: "government", industry: "Government", task: "Permit applications",
     title: "Catch missing plans before submission.",
     action: "A small council gets six applications a day. Check addresses, drawings and signatures as people apply. Staff can review the file without chasing attachments.",
-    unit: "applications", volume: 6 * workdays, before: 20, after: 8, rate: 48,
+    unit: "applications", volume: 6 * workdays, before: 20, after: 8, rate: 50,
   },
   {
     id: "mortgages", industry: "Mortgages", task: "Borrower documents",
