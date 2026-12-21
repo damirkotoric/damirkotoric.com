@@ -171,6 +171,7 @@ for (const path of paths) {
     assert.equal(attrs(stories, "th").filter((cell) => cell.scope === "row").length, 39);
     assert(stories.includes("recycling-rate") && stories.includes("Read the review"));
     assert(stories.includes("Time to check reviews for one hotel"));
+    assert.match(stories, /dk-stay-gauge.*Questionable.*68<.*dk-stay-severity">Medium<.*<blockquote>/s);
     assert.match(main, /<span>Before<\/span>\s*<strong>10–20 minutes<\/strong>/);
     assert.match(main, /<span>Now<\/span>\s*<strong class="dk-brush">10 seconds<\/strong>/);
     const filmed = new Set(["logistics", "hospitality", "construction", "manufacturing"]);

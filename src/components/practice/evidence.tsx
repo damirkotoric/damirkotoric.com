@@ -1,4 +1,5 @@
-import { ChevronDown, Flag, Hand } from "lucide-react";
+import { CaretDownIcon, FlagPennantIcon, HandPalmIcon } from "@phosphor-icons/react/dist/ssr";
+import { Verdict } from "./verdict";
 import { Artwork } from "./artwork";
 import "./evidence.css";
 
@@ -27,6 +28,8 @@ export function Evidence() {
   );
 }
 
+const score = 68;
+
 export function ReviewEvidence({ showBrand = true }: { showBrand?: boolean }) {
   return (
     <div className="dk-inspector">
@@ -34,23 +37,32 @@ export function ReviewEvidence({ showBrand = true }: { showBrand?: boolean }) {
         <Artwork src="/media/donotstay-mark.png" alt="" width={24} height={24} />
         DoNotStay
       </div>}
-      <div className="dk-stay-verdict">
+      <Verdict score={score}>
+        <div className="dk-stay-gauge" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="10">
+            <circle cx="50" cy="50" r="45" opacity=".15" />
+            <circle cx="50" cy="50" r="45" pathLength="100" strokeLinecap="round" transform="rotate(-90 50 50)" />
+          </svg>
+          <HandPalmIcon weight="fill" />
+        </div>
         <div>
-          <b>Questionable · 68/100</b>
+          <b>Questionable · <span className="sr-only">{score}</span><span className="dk-stay-score" aria-hidden="true" />/100</b>
           <h4>Live music until 11 pm</h4>
           <span>Based on 126 detailed reviews.</span>
         </div>
-        <Hand aria-hidden="true" size={34} strokeWidth={1.7} />
-      </div>
+      </Verdict>
       <p>Guests loved the view and the evening jazz. If you’re an early sleeper, ask for a garden room away from the terrace.</p>
-      <h4 className="dk-stay-flags"><Flag size={18} fill="currentColor" /> Red Flags</h4>
+      <h4 className="dk-stay-flags"><FlagPennantIcon weight="fill" size={20} aria-hidden="true" /> Red Flags</h4>
       <details>
         <summary>
-          <b>Evening music</b>
-          <span>Mentioned 12 times, last 5 days ago</span>
+          <span className="dk-stay-issue">
+            <b>Evening music <CaretDownIcon weight="bold" size={15} aria-hidden="true" /></b>
+            <span className="dk-stay-severity">Medium</span>
+          </span>
+          <span className="dk-stay-count">Mentioned 12 times, last 5 days ago</span>
+          <em>“The trio played until eleven.”</em>
           <span className="dk-read-review">Read the review</span>
           <span className="dk-close-review">Hide the review</span>
-          <ChevronDown aria-hidden="true" size={18} />
         </summary>
         <blockquote>“<mark>The trio played until eleven.</mark> Our garden room was quiet.”</blockquote>
       </details>

@@ -42,7 +42,7 @@
   font-size:19px;
   flex:none;
 }
-.dk-stay-heading span, .dk-stay-room span, .dk-stay-verdict span, .dk-inspector small {
+.dk-stay-heading span, .dk-stay-room span, .dk-stay-verdict div > span, .dk-inspector small {
   display:block;
   color:#555962;
   font-size:.88em;
@@ -73,20 +73,60 @@
 }
 .dk-inspector { border-left:1px solid #dcdce1; }
 .dk-inspector-brand { display:flex; align-items:center; gap:8px; font-weight:730; letter-spacing:-.034em; font-size:1.1em; }
+/* DoNotStay’s Questionable verdict. The ring and counter share one clock. */
+@property --dk-score {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+.dk-inspector { container-type:inline-size; }
 .dk-stay-verdict {
   display:flex;
-  gap:15px;
   align-items:center;
-  justify-content:space-between;
-  padding:20px;
+  gap:16px;
+  padding:clamp(14px,5cqw,24px);
   margin:21px 0 17px;
-  background:#f8f8fa;
+  background:oklch(.98 .002 265);
   border:1px solid #e2e3e6;
-  border-radius:14px;
+  box-shadow:0 4px 6px -1px #00000018,0 2px 4px -2px #00000017;
+  border-radius:16px;
 }
-.dk-stay-verdict b { font-weight:620; font-size:.9em; color:#454a52; }
-.dk-stay-verdict svg { color:#666b74; flex:none; }
-.dk-stay-verdict h4 { font-size:clamp(22px,2.3cqw,27px); }
+.dk-stay-gauge {
+  width:clamp(56px,19cqw,80px);
+  flex:none;
+  display:grid;
+  place-items:center;
+  color:oklch(.551 .014 265);
+}
+.dk-stay-gauge svg { grid-area:1/1; width:100%; height:auto; }
+.dk-stay-gauge circle:last-child { stroke-dasharray:var(--dk-score) 100; }
+.dk-stay-gauge svg:last-child { width:40%; }
+.dk-stay-verdict b { font-weight:700; font-size:.88em; color:#454a52; }
+.dk-stay-score::before { counter-reset:score var(--dk-score); content:counter(score); font-variant-numeric:tabular-nums; }
+.dk-stay-verdict h4 { font-size:clamp(20px,5.6cqw,27px); font-weight:850; margin-top:2px; }
+.dk-stay-verdict div > span { font-size:clamp(13px,3.3cqw,15px); }
+@media (prefers-reduced-motion:no-preference) {
+  .dk-stay-verdict[data-reveal] { animation:dk-score-in .7s cubic-bezier(.65,0,.35,1); }
+  .dk-stay-verdict[data-reveal] .dk-stay-gauge svg:last-child { animation:dk-palm-in .48s .42s backwards; }
+  .dk-stay-verdict[data-reveal] b { animation:dk-label-shine .7s .56s; }
+  @keyframes dk-score-in { from { --dk-score:0; } }
+  @keyframes dk-palm-in {
+    from { transform:scale(0) rotate(-20deg); }
+    58% { transform:scale(1.16) rotate(4deg); }
+    82% { transform:scale(.96); }
+    to { transform:scale(1); }
+  }
+  @keyframes dk-label-shine {
+    from, to {
+      background-image:linear-gradient(110deg,#454a52 40%,#d6d7da 50%,#454a52 60%);
+      background-size:300% 100%;
+      background-clip:text;
+      color:transparent;
+    }
+    from { background-position:100% 0; }
+    to { background-position:0 0; }
+  }
+}
 .dk-inspector p { color:#444851; text-wrap:pretty; max-width:42ch; }
 .dk-inspector h4.dk-stay-flags {
   display:flex;align-items:center;gap:8px;
@@ -95,31 +135,38 @@
   color:#bd1f33;
   margin-block:22px 13px;
 }
-.dk-inspector details {
-  border-radius:12px;
-  border:1px solid #d4d6dc;
-  padding-inline:17px;
-}
-.dk-inspector summary {
-  list-style:none;
-  padding:15px 30px 15px 0;
-  position:relative;
-  border-radius:5px;
-}
+.dk-inspector details { border:1px solid #dedee2; border-radius:10px; }
+.dk-inspector summary { list-style:none; padding:16px; border-radius:inherit; }
 .dk-inspector summary::-webkit-details-marker { display:none; }
-.dk-inspector summary b { font-weight:620; }
-.dk-inspector summary span { display:block; font-size:.88em; color:#585d66; }
-.dk-inspector summary span[class] { margin-top:10px; font-weight:580; color:#164e87; }
-.dk-inspector summary:hover span[class] { text-decoration:underline; text-underline-offset:3px; }
-.dk-inspector summary svg {position:absolute;right:0;top:18px;}
+.dk-stay-issue { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.dk-stay-issue b { display:flex; align-items:center; gap:7px; font-weight:620; }
+.dk-stay-issue svg { color:#60636b; flex:none; }
+.dk-stay-severity {
+  border:1px solid #70737a;
+  color:#595e68;
+  padding:2px 8px;
+  font-size:11px;
+  line-height:1.4;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  border-radius:4px;
+  font-weight:620;
+}
+.dk-stay-count, .dk-inspector summary em { display:block; color:#585d66; font-size:.86em; margin-top:5px; }
+.dk-inspector summary em { margin-top:10px; font-size:.94em; }
+.dk-read-review, .dk-close-review { display:block; font-size:.88em; margin-top:10px; font-weight:580; color:#164e87; }
+.dk-inspector summary:hover :is(.dk-read-review,.dk-close-review) { text-decoration:underline; text-underline-offset:3px; }
 .dk-inspector details[open] svg { transform:rotate(180deg); }
-.dk-inspector details[open] .dk-read-review, .dk-inspector details:not([open]) .dk-close-review { display:none; }
+.dk-inspector details[open] :is(.dk-read-review,em), .dk-inspector details:not([open]) .dk-close-review { display:none; }
+.dk-inspector details[open], .dk-inspector summary:hover { background:#f8f8fa; }
 .dk-inspector details blockquote {
   font:italic 440 1em/1.48 var(--text);
   color:#36363e;
   text-wrap:pretty;
   letter-spacing:-.01em;
-  padding-bottom:17px;
+  margin-inline:16px;
+  border-top:1px solid #dedee2;
+  padding:12px 0 17px;
 }
 .dk-inspector mark { color:inherit; background:#fff0b9; }
 .dk-inspector small { font-size:13px; margin-top:18px; }
@@ -130,8 +177,15 @@
   .dk-stay-heading h3 { font-size:clamp(20px,5.9cqw,28px); }
   .dk-stay-heading strong { font-size:16px; width:40px; height:40px; }
   .dk-inspector { border-left:none; border-top:1px solid #dcdce1; }
-  .dk-stay-verdict { padding:14px; margin-top:14px; }
-  .dk-stay-verdict svg { display:none; }
-  .dk-inspector details { padding-inline:14px; }
+}
+@container (max-width:360px) {
+  .dk-stay-verdict { gap:10px; padding:12px; margin-top:14px; }
+  .dk-stay-verdict b { font-size:13px; }
+  .dk-inspector summary { padding:12px; }
+  .dk-stay-issue { font-size:15px; }
+}
+@container (max-width:262px) {
+  .dk-stay-verdict { flex-direction:column; align-items:flex-start; }
+
 }
 @media (max-width:420px) { .dk-example-stage.example-donotstay { padding:15px; } }
