@@ -5,64 +5,65 @@
   height:auto;
   overflow:visible;
 }
+/* The accent takes off at 21% and lands at 67%, just after the name opens. */
 @keyframes dk-reveal-initial {
-  0%,17% { transform:translate(0,-25px) scale(1.57) }
-  68%,100% { transform:none }
+  0%,23% { transform:translate(0,-25px) scale(1.57) }
+  63%,100% { transform:none }
 }
 @keyframes dk-reveal-k {
-  0%,17% { transform:translate(0,-25px) scale(1.57) }
-  69%,100% { transform:translate(196.5px,0) }
+  0%,23% { transform:translate(0,-25px) scale(1.57) }
+  64%,100% { transform:translate(196.5px,0) }
 }
 @keyframes dk-ink-tip {
-  0%,29% {opacity:0}
+  0%,32% {opacity:0}
   47%,100% {opacity:1}
 }
 /* The acute takes its colour only while travelling from the K to the ć. */
 @keyframes dk-tip-colour {
-  0%, 11%, 100% {fill:currentColor}
-  23%, 80% {fill:#ffdd33}
+  0%, 15.5%, 100% {fill:currentColor}
+  27.5%, 77% {fill:#ffdd33}
 }
 @keyframes dk-travel {
-  0%,11% { transform:translate(0,-25px) scale(1.57) }
-  15% { transform:translate(-3px,-21px) scale(1.57) }
-  17.48% { transform:translate(12.73px,-38.33px) scale(1.566) }
-  19.96% { transform:translate(30.50px,-53.02px) scale(1.554) }
-  22.43% { transform:translate(50.06px,-65.22px) scale(1.535) }
-  24.91% { transform:translate(71.12px,-75.06px) scale(1.510) }
-  27.39% { transform:translate(93.44px,-82.68px) scale(1.479) }
-  29.87% { transform:translate(116.75px,-88.22px) scale(1.444) }
-  32.35% { transform:translate(140.80px,-91.80px) scale(1.404) }
-  34.83% { transform:translate(165.33px,-93.55px) scale(1.361) }
-  37.30% { transform:translate(190.11px,-93.61px) scale(1.316) }
-  39.78% { transform:translate(214.90px,-92.11px) scale(1.268) }
-  42.26% { transform:translate(239.48px,-89.16px) scale(1.220) }
-  44.74% { transform:translate(263.62px,-84.91px) scale(1.171) }
-  47.22% { transform:translate(287.10px,-79.47px) scale(1.123) }
-  49.70% { transform:translate(309.72px,-72.98px) scale(1.075) }
-  52.17% { transform:translate(331.29px,-65.55px) scale(1.030) }
-  54.65% { transform:translate(351.61px,-57.32px) scale(0.987) }
-  57.13% { transform:translate(370.49px,-48.42px) scale(0.947) }
-  59.61% { transform:translate(387.78px,-38.99px) scale(0.912) }
-  62.09% { transform:translate(403.30px,-29.18px) scale(0.881) }
-  64.57% { transform:translate(416.91px,-19.16px) scale(0.856) }
-  67.04% { transform:translate(428.43px,-9.16px) scale(0.837) }
-  69.52% { transform:translate(437.68px,0.50px) scale(0.825) }
-  72% { transform:translate(444.074px,8.74px) scale(0.821) }
-  81% { transform:translate(444.074px,3.04px) scale(0.821) }
-  89%,100% { transform:translate(444.074px,4.74px) scale(0.821) }
+  0%,15.5% { transform:translate(0,-25px) scale(1.57) }
+  21% { transform:translate(-3px,-21px) scale(1.57) }
+  23% { transform:translate(12.73px,-38.33px) scale(1.566) }
+  25% { transform:translate(30.50px,-53.02px) scale(1.554) }
+  27% { transform:translate(50.06px,-65.22px) scale(1.535) }
+  29% { transform:translate(71.12px,-75.06px) scale(1.510) }
+  31% { transform:translate(93.44px,-82.68px) scale(1.479) }
+  33% { transform:translate(116.75px,-88.22px) scale(1.444) }
+  35% { transform:translate(140.80px,-91.80px) scale(1.404) }
+  37% { transform:translate(165.33px,-93.55px) scale(1.361) }
+  39% { transform:translate(190.11px,-93.61px) scale(1.316) }
+  41% { transform:translate(214.90px,-92.11px) scale(1.268) }
+  43% { transform:translate(239.48px,-89.16px) scale(1.220) }
+  45% { transform:translate(263.62px,-84.91px) scale(1.171) }
+  47% { transform:translate(287.10px,-79.47px) scale(1.123) }
+  49% { transform:translate(309.72px,-72.98px) scale(1.075) }
+  51% { transform:translate(331.29px,-65.55px) scale(1.030) }
+  53% { transform:translate(351.61px,-57.32px) scale(0.987) }
+  55% { transform:translate(370.49px,-48.42px) scale(0.947) }
+  57% { transform:translate(387.78px,-38.99px) scale(0.912) }
+  59% { transform:translate(403.30px,-29.18px) scale(0.881) }
+  61% { transform:translate(416.91px,-19.16px) scale(0.856) }
+  63% { transform:translate(428.43px,-9.16px) scale(0.837) }
+  65% { transform:translate(437.68px,0.50px) scale(0.825) }
+  67% { transform:translate(444.074px,8.74px) scale(0.821) }
+  79% { transform:translate(444.074px,3.04px) scale(0.821) }
+  90%,100% { transform:translate(444.074px,4.74px) scale(0.821) }
 }
 @keyframes dk-first-name {
   0%,45% {opacity:0;transform:translate(8px,10px)}
-  63%,100% {opacity:1;transform:translate(0,0)}
+  60%,100% {opacity:1;transform:translate(0,0)}
 }
 @keyframes dk-last-name {
-  0%,51% {opacity:0;transform:translate(13px,9px)}
-  69%,100% {opacity:1;transform:translate(0,0)}
+  0%,50% {opacity:0;transform:translate(13px,9px)}
+  64%,100% {opacity:1;transform:translate(0,0)}
 }
 @media(prefers-reduced-motion:no-preference) {
  .dk-sign[data-writing] .dk-hand>g,
  .dk-sign[data-writing] .dk-stem {
-  animation-duration:1.57s;
+  animation-duration:1.12s;
   animation-iteration-count:1;
   animation-fill-mode:both;
   animation-timing-function:cubic-bezier(.47,0,.2,1);
