@@ -3,6 +3,7 @@
   text-align: center;
   color: var(--ink);
 }
+.dk-illustrated-note > .dk-wrist { margin-top: clamp(32px, 3.7vw, 62px); }
 .dw-stage {
   overflow: hidden;
   display: grid;
@@ -65,28 +66,16 @@
   align-items: center;
 }
 .dw-top {
-  inset: .8em .87em auto;
-  font-size: 1.56em;
+  inset: 1.3em 1.3em auto;
   align-items: flex-start;
 }
-.dw-top span, .dw-player svg {
-  display: grid;
-  place-items: center;
+.dw-top span { font-size: 1.56em; }
+.dw-top svg, .dw-player svg {
+  width: 3.6em;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(160deg,#fff3,#ffffff10);
-  box-shadow: inset 0 0 0 .065em #ffffff30;
-}
-.dw-top span {
-  font-size: 1.46em;
-  font-weight: 400;
-  width: 1.58em;
-  height: 1.58em;
-}
-.dw-top span:last-child {
-  font-size: .81em;
-  letter-spacing: .03em;
-  width: 2.85em;
-  height: 2.85em;
+  background: #ffffff21;
+  box-shadow: inset 0 0 0 .08em #ffffff36;
 }
 .dk-wrist button { cursor: pointer; }
 .dw-face .dw-book {
@@ -103,7 +92,8 @@
   -webkit-touch-callout: none;
   -webkit-user-select: none;
 }
-.dw-book:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.dw-face .dw-book:focus-visible { outline: none; }
+.dw-book:focus-visible img { outline: 2px solid white; outline-offset: 3px; }
 .dw-book img {
   height: 9.6em;
   width: auto;
@@ -115,8 +105,8 @@
 .dw-player svg { width: 4.2em; }
 .dw-player svg:nth-child(2) {
   width: 5.5em;
-  background: #ffffff30;
-  box-shadow: inset 0 0 0 .3em #ffffff24;
+  background: #ffffff36;
+  box-shadow: inset 0 0 0 .25em #ffffff36;
 }
 .dw-caption {
   position: absolute;
@@ -130,20 +120,30 @@
 }
 .dw-caption strong { font-size: 1.12em; }
 .dw-caption span { font-size: .92em; font-weight: 500; color: #ddd; }
-.dw-mark, .dw-touch {
+.dw-mark, .dw-book::after {
   position: absolute;
   pointer-events: none;
 }
-.dw-touch {
-  top: 6.4em;
-  left: 8.4em;
-  width: 4em;
-  height: 4em;
-  border: .14em solid white;
+/* The pressing hand approaches from the opposite side of the wrist. */
+.dw-book::after {
+  content: "";
+  width: 10em;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-34%, -50%);
   border-radius: 50%;
-  background: #ffffff5c;
-  box-shadow: 0 .15em .4em #0006;
+  background: rgba(12, 13, 16, .92);
+  box-shadow: inset 0 0 0 .13em #ffffff59, 0 .35em .85em #0005;
+  opacity: 0;
+  transition: opacity 80ms;
 }
+[data-wrist="right"] .dw-book::after { transform: translate(-66%, -50%); }
+@media (hover: hover) and (pointer: fine) {
+  [data-phase="idle"] .dw-book:hover::after { opacity: 1; }
+}
+[data-phase="holding"] .dw-book::after,
+[data-phase="filled"] .dw-book::after { opacity: 1; }
 .dw-mark {
   top: 7em;
   left: 2.08em;
@@ -175,6 +175,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   [data-phase="flying"] .dw-mark { animation: none; }
+  .dw-book::after { transition: none; }
 }
 .dw-options {
   display: inline-flex;

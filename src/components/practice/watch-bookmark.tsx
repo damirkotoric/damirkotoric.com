@@ -9,13 +9,14 @@ const hold = 550;
 
 function Skip({ seconds }: { seconds: 15 | 30 }) {
   return (
-    <svg viewBox="0 0 40 40">
+    <svg viewBox="0 0 42 42">
       <path
-        d="M20 7a13 13 0 1 1-10 4m14-8-5 4 5 4"
-        transform={seconds === 30 ? "translate(40) scale(-1 1)" : undefined}
-        fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"
+        d="M18 11.7H21a10 10 0 1 1-8.45 4.65M21.3 8.45l-3.55 3.25 3.55 3.15"
+        transform={seconds === 30 ? "translate(42) scale(-1 1)" : undefined}
+        fill="none" stroke="currentColor" strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round"
       />
-      <text x="20" y="24.5" fill="currentColor" textAnchor="middle" fontSize="12" fontWeight="650">{seconds}</text>
+      <text x={seconds === 15 ? 20.6 : 21} y="25.2" textAnchor="middle"
+        fill="currentColor" fontSize="9.8" fontWeight="700" letterSpacing="-.045em">{seconds}</text>
     </svg>
   );
 }
@@ -23,7 +24,6 @@ function Skip({ seconds }: { seconds: 15 | 30 }) {
 export function WatchBookmark() {
   const [wrist, setWrist] = useState<"left" | "right">("left");
   const [phase, setPhase] = useState<Phase>("idle");
-  const [preview, setPreview] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const pointer = useRef<number | null>(null);
   const started = useRef(0);
@@ -32,7 +32,6 @@ export function WatchBookmark() {
   function reset() {
     window.clearTimeout(timer.current);
     pointer.current = null;
-    setPreview(false);
     setPhase("idle");
   }
 
@@ -49,7 +48,6 @@ export function WatchBookmark() {
     reset();
     pointer.current = id;
     started.current = performance.now();
-    setPreview(id === null);
     setPhase("holding");
     timer.current = window.setTimeout(() => {
       setPhase("filled");
@@ -64,7 +62,15 @@ export function WatchBookmark() {
         <div className="dw-case">
           <div className="dw-face">
             <div className="dw-top" aria-hidden="true">
-              <span>×</span>9:41<span>•••</span>
+              <svg viewBox="0 0 36 36">
+                <path d="M12 12l12 12m0-12L12 24" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+              <span>9:41</span>
+              <svg viewBox="0 0 36 36" fill="currentColor">
+                <circle cx="11" cy="18" r="1.9" />
+                <circle cx="18" cy="18" r="1.9" />
+                <circle cx="25" cy="18" r="1.9" />
+              </svg>
             </div>
             <button
               className="dw-book" type="button"
@@ -87,7 +93,6 @@ export function WatchBookmark() {
             >
               <Image unoptimized src="/images/studio/gatsby.jpg" alt="" width={469} height={688} draggable={false} />
             </button>
-            {preview && <span className="dw-touch" aria-hidden="true" />}
             <span className="dw-mark" aria-hidden="true" style={{ "--hold": hold + "ms" } as React.CSSProperties} />
             <div className="dw-caption" role="status">
               {saved ? "Bookmark added" : phase === "idle" ? (
@@ -96,10 +101,11 @@ export function WatchBookmark() {
             </div>
             <div className="dw-player" aria-hidden="true">
               <Skip seconds={15} />
-              <svg viewBox="0 0 54 54">
-                <circle cx="27" cy="27" r="25.5" stroke="currentColor" fill="none" strokeWidth="3"
-                  transform="rotate(-90 27 27)" pathLength="100" strokeDasharray="31 69" strokeLinecap="round" />
-                <path fill="currentColor" d="M21 17h3a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V18a1 1 0 0 1 1-1m9 0h3a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V18a1 1 0 0 1 1-1"/>
+              <svg viewBox="0 0 55 55" fill="currentColor">
+                <circle cx="27.5" cy="27.5" r="26.25" stroke="currentColor" fill="none" strokeWidth="2.5"
+                  transform="rotate(-90 27.5 27.5)" pathLength="100" strokeDasharray="31 69" strokeLinecap="round" />
+                <rect x="19" y="17.5" width="6.2" height="20" rx="2" />
+                <rect x="29.8" y="17.5" width="6.2" height="20" rx="2" />
               </svg>
               <Skip seconds={30} />
             </div>

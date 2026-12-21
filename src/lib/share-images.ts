@@ -48,7 +48,7 @@ const captions = new Map<string, string>([
   ["ai-integration-services", "What if the model gets it wrong? A hotel terrace and a DoNotStay warning about live music."],
   ["data-visualization-services", "What does this chart tell you? A comparison of volunteering in Indonesia and New Zealand."],
   ["business-process-automation-services", "One order. Three systems. In this example a freight order takes 18 minutes by hand and 3 with automation."],
-  ["beamy", "Beamy. Your books, right where you left them. The Great Gatsby in the audiobook player."],
+  ["beamy", "Beamy. Your audiobooks, beautifully kept. Alice’s Adventures in Wonderland in the audiobook player."],
   ["donotstay", "DoNotStay. Would you book this room? A hotel terrace and an evening music warning based on 126 reviews."],
   ["rankdat", "Rankdat. Where does your country stand? A chart of volunteering in Indonesia and New Zealand."],
   ["stylespin", "StyleSpin. From a hanger to a shop window. A flat lay beside a generated image of the outfit."],

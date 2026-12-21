@@ -21,7 +21,7 @@ export const products = {
     name: "Beamy",
     line: "An audiobook player for the files you own",
     title: "Beamy, an audiobook player for Apple devices",
-    headline: "Your books, right where you left them.",
+    headline: "Your audiobooks, beautifully kept.",
     summary:
       "I built an audiobook player for iPhone, iPad, Mac, Apple TV and CarPlay. The files are yours. Your place in each book syncs through your own iCloud.",
     highlight: "your own iCloud",
