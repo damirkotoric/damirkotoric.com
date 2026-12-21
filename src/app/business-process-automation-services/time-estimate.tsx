@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { CircleCheck, CircleMinus, Plus, RotateCcw, X } from "lucide-react";
+import { ChevronDown, CircleHelp, Plus, X } from "lucide-react";
 import { AskInContext, EstimateContact } from "@/components/practice/assistant";
 import { useAssistantInputs } from "@/components/practice/assistant-session";
 import { reviewFigures } from "@/lib/assistant-visit";
@@ -10,8 +10,8 @@ import { automationReturn, MONTHS_IN_USE } from "@/lib/automation";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { track } from "@/lib/analytics";
 import {
-  billing, freight, invoice, changes, dailyReports, dailyStaffing, dollars, formatHours,
-  formatPeople, industryExamples, monthlySaving, number, workdays, type Workflow,
+  freight, dailyStaffing, dollars, formatHours,
+  industryExamples, monthlySaving, number, workdays, workflows, type Workflow,
 } from "@/data/workflows";
 
 // Older links selected a slide. Preserve them as links straight to the story.
@@ -32,12 +32,34 @@ export function LegacyIndustryLink() {
   return null;
 }
 
-const fields = [
-  ["volume", "Monthly volume", 1_000_000],
-  ["before", "Minutes now", 1_440],
-  ["after", "Minutes after", 1_440],
-  ["rate", "Hourly cost (USD)", 10_000],
-] as const;
+const fields = {
+  volume: ["Monthly volume", 1_000_000],
+  rate: ["Hourly cost (USD)", 10_000],
+  before: ["Minutes now", 1_440],
+  after: ["Minutes after", 1_440],
+  reviewPercent: ["Deliveries to check (%)", 100],
+} as const;
+
+type Field = keyof typeof fields;
+type Inputs = Record<Field, string>;
+
+function defaults(item: Workflow): Inputs {
+  return {
+    volume: String(item.volume),
+    rate: String(item.rate),
+    before: String(item.before),
+    after: String(item.review?.minutes ?? item.after),
+    reviewPercent: String(item.review?.percent ?? 100),
+  };
+}
+
+function invalidField(values: Inputs) {
+  return (Object.keys(fields) as Field[]).find(key => {
+    const value = Number(values[key]);
+    return !values[key] || !Number.isFinite(value) || value < 0 || value > fields[key][1] ||
+      (key === "volume" && !Number.isInteger(value));
+  });
+}
 
 function money(amount: number) {
   if (amount === 0) return "$0";
@@ -45,93 +67,97 @@ function money(amount: number) {
   return dollars.format(amount);
 }
 
-type Inputs = Record<(typeof fields)[number][0], string> & { reviewPercent?: number };
-
 function averageMinutes(input: Inputs) {
-  const minutes = Number(input.after);
-  return input.reviewPercent === undefined ? minutes : minutes * input.reviewPercent / 100;
+  const percent = Number(input.reviewPercent);
+  return percent === 100 ? Number(input.after) : Number(input.after) * percent / 100;
 }
 
-function ReviewLoad({ values, hoursPerPerson, onChange }: {
-  values: Inputs;
-  hoursPerPerson: number;
-  onChange: (values: Inputs) => void;
-}) {
-  const percent = values.reviewPercent;
-  const volume = Number(values.volume);
-  const staffing = dailyStaffing(volume, Number(values.before), averageMinutes(values), hoursPerPerson);
-  const checks = volume / workdays * (percent ?? 100) / 100;
-  const daily = (n: number) => n > 0 && n < .01 ? "<0.01" : number.format(n);
+function MaintenanceHelp() {
+  const id = useId();
+  const help = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState<"preview" | "pinned" | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!help.current?.contains(event.target as Node)) setOpen(null);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        // Leave the industry calculator open when dismissing its tooltip.
+        event.preventDefault();
+        setOpen(null);
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
   return (
-    <div className="dk-check-load">
-      <label>
-        <span>Deliveries to check <strong>{percent}%</strong></span>
-        <input
-          type="range" min={0} max={100} step={1} value={percent}
-          aria-label="Percentage of deliveries to check" aria-valuetext={percent + "%"}
-          onChange={event => onChange({ ...values, reviewPercent: event.target.valueAsNumber })}
-        />
-      </label>
-      {!invalidField(values) && (
-        <p aria-live="polite" aria-atomic="true">
-          <strong>{formatPeople(staffing.peopleBefore)} before, {number.format(staffing.peopleAfter)} after</strong>
-          {daily(checks)} {checks === 1 ? "check" : "checks"} a day, {daily(staffing.hoursAfter)} {staffing.hoursAfter === 1 ? "hour" : "hours"} of work
-        </p>
-      )}
+    <div
+      className="dk-maintenance-help"
+      ref={help}
+      onPointerEnter={event => {
+        if (event.pointerType === "mouse" && !open) setOpen("preview");
+      }}
+      onPointerLeave={() => {
+        if (open === "preview" && !help.current?.matches(":has(:focus-visible)")) setOpen(null);
+      }}
+    >
+      <button
+        type="button"
+        aria-label="What does maintenance cover?"
+        aria-describedby={id}
+        aria-expanded={!!open}
+        onFocus={event => {
+          if (event.currentTarget.matches(":focus-visible")) setOpen("preview");
+        }}
+        onBlur={() => setOpen(null)}
+        onClick={() => setOpen(open === "pinned" ? null : "pinned")}
+      >
+        <CircleHelp size={20} aria-hidden="true" />
+      </button>
+      <div role="tooltip" id={id} hidden={!open}>
+        Optional after launch. I spend up to two days a month monitoring your automation, fixing problems and answering questions. New features cost extra. Cancel anytime.
+      </div>
     </div>
   );
 }
 
-const billingHint = "Dispatch sends delivery notes straight to billing. How many still need a person to check them? Allow six hours per person a day, 20 days a month.";
-
-function fieldLabel([key, label]: (typeof fields)[number], item: Workflow) {
-  if (key === "volume") return item.unit[0].toUpperCase() + item.unit.slice(1) + " per month";
-  if (key === "after" && item.review) return "Minutes per check";
-  return label;
-}
-
-function invalidField(values: Inputs) {
-  return fields.find(([key, , max]) => {
-    const value = Number(values[key]);
-    return !values[key] || !Number.isFinite(value) || value < 0 || value > max ||
-      (key === "volume" && !Number.isInteger(value));
-  });
-}
-
-function Calculator({ item }: { item: Workflow }) {
+function Calculator({ workflow }: { workflow?: Workflow }) {
   const ready = useHydrated();
   const { remember } = useAssistantInputs();
   const errorId = useId();
-  const example: Inputs = {
-    volume: String(item.volume),
-    before: String(item.before),
-    after: String(item.review?.minutes ?? item.after),
-    reviewPercent: item.review?.percent,
-    rate: String(item.rate),
-  };
-  const [values, setValues] = useState(example);
+  const planId = useId();
+  const [item, setItem] = useState(workflow ?? freight);
+  const [values, setValues] = useState(() => defaults(item));
   const [maintenance, setMaintenance] = useState(false);
   const used = useRef(false);
   const volume = Number(values.volume);
   const rate = Number(values.rate);
-  const minutes = Number(values.before) - averageMinutes(values);
+  const before = Number(values.before);
+  const after = averageMinutes(values);
+  const minutes = before - after;
   const invalid = invalidField(values);
-  function figures(input: Inputs, plan: boolean) {
+
+  function figures(input: Inputs, plan: boolean, example = item) {
+    const original = defaults(example);
     return {
       volume: Number(input.volume), rate: Number(input.rate), maintenance: plan,
       minutes: Number(input.before) - averageMinutes(input),
-      sample: input.reviewPercent === example.reviewPercent && fields.every(([key]) => input[key] === example[key]),
-      workflow: item.id,
+      sample: (Object.keys(fields) as Field[]).every(key => Number(input[key]) === Number(original[key])),
+      workflow: example.id,
     };
   }
-  const { hours, value } = monthlySaving(volume, Math.abs(minutes), rate);
-  const before = formatHours(volume * Number(values.before) / 60);
-  const after = formatHours(volume * averageMinutes(values) / 60);
-  const loss = hours > 0 && minutes < 0;
-  const cost = money(value);
-  const time = formatHours(hours);
-  const length = Math.max(cost.length, time.length);
-  const result = automationReturn(loss ? -value : value, maintenance);
+
+  const { hours, value } = monthlySaving(volume, minutes, rate);
+  const result = automationReturn(value, maintenance);
+  const time = formatHours(Math.abs(hours));
+  const cost = money(Math.abs(value));
   const plan = maintenance ? "the build with maintenance" : "the build on its own";
   const frequency = volume === 1 ? "once" : number.format(volume) + " times";
   const sample = figures(values, maintenance).sample;
@@ -139,7 +165,7 @@ function Calculator({ item }: { item: Workflow }) {
     ? "I’m looking at the " + item.task.toLowerCase() + " example. It assumes " + number.format(volume) + " " + item.unit + " a month."
     : "I’m looking into " + item.task.toLowerCase() + ". We handle this " + frequency + " a month.";
   const question = "Hi Damir, " + context + " " +
-    (loss || !hours
+    (hours <= 0
       ? "It looks like automation wouldn’t save us any time. Is there a better place to start?"
       : (sample ? "The example saves " : "We could save ") + time.replace("<", "under ") + " a month (" + cost.replace("<", "under ") +
         " in staff time). Could you check whether " + plan + " makes sense for us?");
@@ -151,133 +177,174 @@ function Calculator({ item }: { item: Workflow }) {
     used.current = true;
   }
 
-  function edit(next: Inputs) {
-    setValues(next);
-    recordUse(next, maintenance);
+  function label(key: Field) {
+    if (key === "volume") return item.unit[0].toUpperCase() + item.unit.slice(1) + " per month";
+    if (key === "after" && item.review) return "Minutes per check";
+    return fields[key][0];
   }
 
+  function field(key: Field) {
+    return (
+      <label>
+        {label(key)}
+        <input
+          type="number"
+          inputMode={key === "volume" ? "numeric" : "decimal"}
+          min={0}
+          max={fields[key][1]}
+          step={key === "volume" ? 1 : "any"}
+          value={values[key]}
+          aria-invalid={invalid === key}
+          aria-describedby={invalid === key ? errorId : undefined}
+          onChange={event => {
+            const next = { ...values, [key]: event.target.value };
+            setValues(next);
+            recordUse(next, maintenance);
+          }}
+        />
+      </label>
+    );
+  }
+
+  const staffing = item.review && dailyStaffing(volume, before, after, item.review.hoursPerPerson);
+  const unit = item.review ? "delivery" : item.unit.replace(/s$/, "");
+  const duration = result.months > 120 ? "Over 10 years" :
+    result.roundedMonths === 1 ? "1 month" : number.format(result.roundedMonths) + " months";
+  const noReturn = !Number.isFinite(result.months);
+  const noSaving = hours <= 0;
+  const checkRate = number.format(Number(values.reviewPercent)) + "%";
+  const invalidTime = invalid === "before" || invalid === "after" || invalid === "reviewPercent";
+  const reason = !volume ? "Enter your monthly volume to estimate the payback."
+    : noSaving && item.review ? "Checking " + checkRate + " of deliveries takes an average of " + number.format(after) + " min per delivery. Today it takes " + number.format(before) + " min."
+    : noSaving ? "The task takes " + number.format(before) + " min now and " + number.format(after) + " min after automation. It needs to take less time to cover the build."
+    : !rate ? "Enter an hourly cost to estimate the value of the time saved."
+    : "The time saved is worth " + cost + " a month. It would all go towards the " + MAINTENANCE_PRICE + " monthly maintenance fee.";
+
   return (
-    <div className="dk-calc" data-fit={invalid ? undefined : result.balance > 0 ? "above" : "below"}>
-      <fieldset disabled={!ready}>
-        <legend className="sr-only">Estimate the value of staff time</legend>
-        {fields.map((field) => {
-          const [key, , max] = field;
-          return (
-            <label key={key}>
-              {fieldLabel(field, item)}
+    <div className="dk-calc">
+      <div className="dk-calc-layout">
+        <div className="dk-calc-inputs">
+          <fieldset disabled={!ready}>
+            <legend className="sr-only">Estimate the value of staff time</legend>
+            {!workflow && (
+              <label className="dk-calc-picker">
+                Example workflow
+                <select value={item.id} onChange={event => {
+                  const next = workflows.find(w => w.id === event.target.value)!;
+                  const inputs = defaults(next);
+                  setItem(next);
+                  setValues(inputs);
+                  used.current = false;
+                  remember(figures(inputs, maintenance, next));
+                }}>
+                  {workflows.map(w => <option key={w.id} value={w.id}>{w.task}</option>)}
+                </select>
+                <ChevronDown size={20} aria-hidden="true" />
+              </label>
+            )}
+            {field("volume")}
+            {field("rate")}
+            <details className="dk-calc-time">
+              <summary>
+                Time per {unit}
+                <span>{invalidTime ? "Check times" :
+                  number.format(before) + " min → " + number.format(after) + " min"} <ChevronDown size={17} aria-hidden="true" /></span>
+                {item.review && !invalidTime && (
+                  <small>{checkRate} of deliveries need a {number.format(Number(values.after))}-minute check.</small>
+                )}
+              </summary>
+              <div>
+                {field("before")}
+                {field("after")}
+                {item.review && field("reviewPercent")}
+              </div>
+              <p>{item.review
+                ? "Only flagged deliveries need a person. The time after automation is the average across all deliveries."
+                : "Count everyone’s time, including checks. Enter 0 if the whole step goes away."}</p>
+            </details>
+          </fieldset>
+          <div className="dk-calc-plan">
+            <p>One-time build <strong>{BUILD_PRICE}</strong></p>
+            <div className="dk-maintenance">
+              <label htmlFor={planId}>Include maintenance <strong>{MAINTENANCE_PRICE}/month</strong></label>
+              <MaintenanceHelp />
               <input
-                type="number"
-                inputMode={key === "volume" ? "numeric" : "decimal"}
-                min={0}
-                max={max}
-                step={key === "volume" ? 1 : "any"}
-                value={values[key]}
-                aria-invalid={invalid?.[0] === key}
-                aria-describedby={invalid?.[0] === key ? errorId : undefined}
-                onChange={(event) => edit({ ...values, [key]: event.target.value })}
+                id={planId}
+                type="checkbox"
+                role="switch"
+                checked={maintenance}
+                disabled={!ready}
+                onChange={event => {
+                  setMaintenance(event.target.checked);
+                  recordUse(values, event.target.checked);
+                }}
               />
-            </label>
-          );
-        })}
-      </fieldset>
-      {item.review && <ReviewLoad values={values} hoursPerPerson={item.review.hoursPerPerson} onChange={edit} />}
-      <output aria-live="polite" aria-atomic="true" className={length > 14 ? "dk-huge-sum" : length > 11 ? "dk-big-sum" : ""}>
-        {invalid ? (
-          <span id={errorId} className="dk-calc-warning">
-            {fieldLabel(invalid, item)} needs {invalid[0] === "volume" ? "a whole number" : "a number"} between 0 and {number.format(invalid[2])}.
-          </span>
-        ) : (
-          <>
-            <span><strong>{time}</strong>{loss ? "extra work each month" : "saved each month"}</span>
-            <span><strong>{cost}</strong>{loss ? "in extra staff time" : "in staff time each month"}</span>
-          </>
-        )}
-      </output>
-      <div className="dk-payback">
-        <div className="dk-calc-plan">
-          <p>One-time build <strong>{BUILD_PRICE}</strong></p>
-          <label>
-            <span>Include maintenance <strong>{MAINTENANCE_PRICE}/month</strong></span>
-            <input
-              type="checkbox"
-              role="switch"
-              checked={maintenance}
-              disabled={!ready}
-              onChange={(event) => {
-                setMaintenance(event.target.checked);
-                recordUse(values, event.target.checked);
-              }}
-            />
-          </label>
-        </div>
-        {!invalid && (
-          <div className="dk-calc-verdict">
-            <div role="status" aria-atomic="true">
-              <p>
-                {result.balance > 0 ? <CircleCheck aria-hidden="true" /> : <CircleMinus aria-hidden="true" />}
-                {result.payback}
-              </p>
-              <p>{result.summary}</p>
             </div>
-            <EstimateContact key={question} message={question} />
           </div>
-        )}
+        </div>
+        <div className="dk-payback">
+          <div role="status" aria-atomic="true">
+            {invalid ? (
+              <p id={errorId}>{label(invalid)} needs {invalid === "volume" ? "a whole number" : "a number"} between 0 and {number.format(fields[invalid][1])}.</p>
+            ) : (
+              <>
+                {noReturn ? (
+                  <>
+                    <p className="dk-calc-warning">{!volume || !rate ? "One more detail" : noSaving ? "No time saved" : "Maintenance uses up the savings"}</p>
+                    <p>{reason}</p>
+                  </>
+                ) : (
+                  <>
+                    <p>Estimated payback after launch</p>
+                    <p className="dk-calc-duration">{duration}</p>
+                  </>
+                )}
+                {!noSaving && (
+                  <dl>
+                    {staffing && <div><dt>People needed</dt><dd>{number.format(staffing.peopleBefore)} → {number.format(staffing.peopleAfter)}</dd></div>}
+                    <div><dt>Time saved per month</dt><dd>{time}</dd></div>
+                    <div><dt>Value of that time</dt><dd>{cost}</dd></div>
+                  </dl>
+                )}
+              </>
+            )}
+          </div>
+          {!invalid && (
+            <div className="dk-actions">
+              <EstimateContact key={question} message={question} />
+              <AskInContext prompt={reviewFigures} figures={figures(values, maintenance)} />
+            </div>
+          )}
+        </div>
       </div>
       {!invalid && (
-        <div className="dk-calc-questions">
-          <AskInContext prompt={reviewFigures} figures={figures(values, maintenance)} />
-          <details className="dk-breakdown">
-            <summary>How the first year adds up <Plus size={17} aria-hidden="true" /></summary>
-            <p>Across your team, this work takes {before} a month now. {averageMinutes(values) === 0
-              ? "This assumes the entire manual step goes away. If a few cases still need attention, include that time in the average."
-              : "After automation, you’d spend " + after + " a month on it, including any checks."}</p>
-            {item.review && <p>Staffing assumes {item.review.hoursPerPerson} hours per person on an average day, rounded up to whole people. I’d check peak volumes and cover for absences before changing shifts. The dollar estimate counts only the hours saved.</p>}
-            <p>Allow one month to build and {MONTHS_IN_USE} months of use. My fees total {dollars.format(result.yearCost)} for that year. Payback counts full months from launch, using your unrounded figures.</p>
-            <dl>
-              <div><dt>{loss ? "Extra work" : "Time saved"} over {MONTHS_IN_USE} months</dt><dd>{money(result.yearValue)}</dd></div>
-              <div><dt>One-time build</dt><dd>−{BUILD_PRICE}</dd></div>
-              <div><dt>Maintenance{maintenance && " for " + MONTHS_IN_USE + " months"}</dt><dd>{maintenance && "−"}{dollars.format(result.monthlyFee * MONTHS_IN_USE)}</dd></div>
-              <div><dt>Year one after fees</dt><dd>{money(result.balance)}</dd></div>
-            </dl>
-            <p>To cover my fees in cash, you’d need {money(result.cashTarget)} a month in extra profit or avoided costs for {MONTHS_IN_USE} months. That could mean taking on more orders or paying less overtime.</p>
-          </details>
-        </div>
+        <details className="dk-breakdown">
+          <summary>How the first year adds up <Plus size={17} aria-hidden="true" /></summary>
+          <p>Across your team, this work takes {formatHours(volume * before / 60)} a month now. {after === 0
+            ? "This assumes the entire manual step goes away."
+            : "After automation, you’d spend " + formatHours(volume * after / 60) + " a month on it, including any checks."}</p>
+          {item.review && <p>At {number.format(Number(values.reviewPercent))}%, your team checks {number.format(volume / workdays * Number(values.reviewPercent) / 100)} deliveries per day at {values.after} minutes each. Staffing assumes {item.review.hoursPerPerson} hours per person per day and {workdays} working days per month, rounded up to whole people. The estimate counts only hours worked.</p>}
+          <p>Allow one month to build and {MONTHS_IN_USE} months of use. Payback counts full months from launch. {result.summary}</p>
+          <dl>
+            <div><dt>{hours < 0 ? "Extra work" : "Time saved"} over {MONTHS_IN_USE} months</dt><dd>{money(result.yearValue)}</dd></div>
+            <div><dt>One-time build</dt><dd>−{BUILD_PRICE}</dd></div>
+            <div><dt>Maintenance{maintenance && " for " + MONTHS_IN_USE + " months"}</dt><dd>{maintenance && "−"}{dollars.format(result.monthlyFee * MONTHS_IN_USE)}</dd></div>
+            <div><dt>Year one after fees</dt><dd>{money(result.balance)}</dd></div>
+          </dl>
+          <p>To cover my fees in cash, you’d need {money(result.cashTarget)} a month in extra profit or avoided costs for {MONTHS_IN_USE} months. That could mean taking on more orders or paying less overtime.</p>
+        </details>
       )}
-      <div className="dk-calc-footer">
-        <p>Estimates are in USD before software costs. Hours saved don’t always reduce payroll.</p>
-        {ready ? (
-          <button type="button" onClick={() => { setValues(example); setMaintenance(false); remember(); }}>
-            <RotateCcw size={15} aria-hidden="true" /> Reset
-          </button>
-        ) : <noscript>Enable JavaScript to use your numbers.</noscript>}
-      </div>
+      <p className="dk-calc-footer">Estimates are in USD before software costs. Hours saved don’t always reduce payroll.</p>
+      <noscript>Enable JavaScript to use your numbers.</noscript>
     </div>
   );
 }
 
 export function TimeEstimate() {
-  const ready = useHydrated();
-  const { remember } = useAssistantInputs();
-  const [item, setItem] = useState(freight);
   return (
     <section id="estimate" className="dk-wrap dk-section dk-estimate" aria-labelledby="estimate-title">
       <h2 id="estimate-title">When will it pay off?</h2>
-      <p>{item.review ? billingHint : item === dailyReports
-        ? "Four team leads each spend 30 minutes on a daily report. A live view of the tickets replaces all four reports."
-        : "Try your own numbers. Count everyone’s time per case, including exceptions. Enter 0 under “Minutes after” if the task disappears."}</p>
-      {ready && (
-        <div className="dk-estimate-choices" role="group" aria-label="Example workflows">
-          {[freight, invoice, changes, dailyReports, billing].map((example) => (
-            <button type="button" key={example.id} aria-pressed={item.id === example.id} onClick={() => {
-              if (example.id === item.id) return;
-              setItem(example);
-              remember({ workflow: example.id, sample: true, volume: example.volume,
-                minutes: example.before - example.after, rate: example.rate, maintenance: false });
-            }}>{example.review ? "Freight billing (10 to 1)" : example.task}</button>
-          ))}
-        </div>
-      )}
-      <Calculator key={item.id} item={item} />
+      <Calculator />
     </section>
   );
 }
@@ -314,10 +381,7 @@ export function EstimateButton({ item }: { item: Workflow }) {
         <div>
           <button className="dk-calc-close" aria-label="Close calculator" onClick={() => dialog.current?.close()}><X size={20} /></button>
           <h3 id={titleId}>{item.task}</h3>
-          <p>{item.review ? billingHint : item.after === 0
-            ? "This example removes the whole manual step. If any cases need checking, enter the average time per case."
-            : "Count everyone’s time on one case, including any checks after automation."}</p>
-          {opened && <Calculator item={item} />}
+          {opened && <Calculator workflow={item} />}
         </div>
       </dialog>
     </>

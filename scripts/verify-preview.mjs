@@ -166,7 +166,9 @@ for (const path of paths) {
     assert(!main.includes("filters-in-a-busy-workflow") && !main.includes("BrokerEngine"));
     const stories = main.split('id="case-studies"')[1]?.split('id="example"')[0];
     assert(stories && !stories.includes("data-industry="));
-    assert.match(stories, /id="rankdat".*26<.*1,846<.*id="weekly-report".*id="hotel-reviews"/s);
+    assert.match(stories, /id="rankdat".*recycling-map.svg#SVN.*id="weekly-report".*id="hotel-reviews"/s);
+    assert.doesNotMatch(stories, /Published rankings|Country entries/);
+    assert.equal(attrs(stories, "th").filter((cell) => cell.scope === "row").length, 39);
     assert(stories.includes("recycling-rate") && stories.includes("Read the review"));
     assert(stories.includes("Time to check reviews for one hotel"));
     assert.match(main, /<span>Before<\/span>\s*<strong>10–20 minutes<\/strong>/);
@@ -212,7 +214,11 @@ for (const path of paths) {
     const estimate = main.split('id="estimate"')[1]?.split("</section>")[0];
     assert(estimate?.includes("When will it pay off?") && !estimate.includes("invoice example"));
     assert(estimate.includes("200 hours") && estimate.includes("$6,800"));
-    assert(estimate.includes("Payback in 2 months of use.") && estimate.includes("$64,800"));
+    assert(estimate.includes("Estimated payback after launch") && estimate.includes("2 months") && estimate.includes("$64,800"));
+    assert.equal(estimate.match(/<select\b/g)?.length, 1);
+    assert.equal(attrs(estimate, "option").length, 13);
+    assert(!estimate.includes('type="range"') && estimate.includes("Freight billing"));
+    assert(estimate.includes('role="tooltip"') && estimate.includes("What does maintenance cover?"));
     assert(estimate.includes("Include maintenance") && estimate.includes("$3,000"));
     const toggle = attrs(estimate, "input").find((el) => el.role === "switch");
     assert(toggle && !("checked" in toggle));

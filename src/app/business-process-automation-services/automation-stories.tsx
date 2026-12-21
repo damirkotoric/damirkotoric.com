@@ -1,20 +1,10 @@
-import { ArrowRight, ArrowUpRight, ChartNoAxesColumn, FileText, Play, Table2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, Play } from "lucide-react";
 import Link from "@/components/route-link";
 import { Artwork } from "@/components/practice/artwork";
 import { ReviewEvidence } from "@/components/practice/evidence";
 import { filmSource, films, filmTime } from "@/data/films";
 import { products } from "@/data/products";
-
-// Top five of 39, from Rankdat's published OECD recycling series.
-// The year of observation differs from the site's update date.
-const recycling = [
-  { code: "AUT", name: "Austria", rate: 59.03783 },
-  { code: "DEU", name: "Germany", rate: 66.65406 },
-  { code: "KOR", name: "South Korea", rate: 59.717825 },
-  { code: "NLD", name: "Netherlands", rate: 56.89303 },
-  { code: "SVN", name: "Slovenia", rate: 71.73706 },
-];
-const ranked = [...recycling].sort((a, b) => b.rate - a.rate);
+import { RecyclingChart } from "./recycling-chart";
 
 function RankdatStory() {
   return (
@@ -22,41 +12,12 @@ function RankdatStory() {
       <div>
         <p className="dk-eyebrow"><Link nearby href="/products/rankdat">Rankdat <ArrowRight size={16} /></Link></p>
         <h2 id="rankdat-title">From spreadsheet to ranking.</h2>
-        <p>My first version of Rankdat needed a list of countries already in order. Now I upload a spreadsheet. Rankdat checks the figures, ranks the countries and flags any names it can’t match before I publish.</p>
-        <dl className="dk-ranking-totals">
-          <div><dt>Published rankings</dt><dd>26</dd></div>
-          <div><dt>Country entries</dt><dd>1,846</dd></div>
-        </dl>
-      </div>
-      <figure className="dk-report-demo dk-recycling">
-        <figcaption>Recycling rate</figcaption>
-        <p>Top 5 of 39 countries · 2019</p>
-        <fieldset>
-          <legend className="sr-only">View recycling rates as</legend>
-          <div className="dk-report-switch">
-            <label><input type="radio" name="recycling" value="data" /><Table2 size={17} />Data</label>
-            <label><input type="radio" name="recycling" value="ranking" defaultChecked /><ChartNoAxesColumn size={17} />Ranking</label>
-          </div>
-          <ol>
-            {ranked.map(({ code, name, rate }) => (
-              <li key={code}>
-                <span>{name}</span>
-                <i aria-hidden="true" style={{ width: rate + "%" }} />
-                <strong>{rate.toFixed(1)}%</strong>
-              </li>
-            ))}
-          </ol>
-          <table>
-            <thead><tr><th>Country code</th><th>Recycling rate (%)</th></tr></thead>
-            <tbody>{recycling.map(({ code, rate }) => (
-              <tr key={code}><th scope="row">{code}</th><td>{rate}</td></tr>
-            ))}</tbody>
-          </table>
-        </fieldset>
+        <p>Rankdat used to need a list of countries already in order. Now I upload a spreadsheet. Rankdat checks the figures, flags any countries it can’t match and builds an interactive ranking.</p>
         <a className="dk-text-link" target="_blank" rel="noopener noreferrer" href={products.rankdat.url + "recycling-rate"}>
-          OECD data on Rankdat <ArrowUpRight />
+          See the full report on Rankdat <ArrowUpRight />
         </a>
-      </figure>
+      </div>
+      <RecyclingChart />
     </section>
   );
 }
