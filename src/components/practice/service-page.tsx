@@ -82,8 +82,6 @@ export function ServicePage(props: Props) {
               offers: key === "automation" ? { ...automationOffer, url: url + "#pricing" } : {
                 ...offerSchema,
                 url: url + "#pricing",
-                description:
-                  "Three days each week. Three-month initial term with an optional exit after week one.",
               },
             },
           ],

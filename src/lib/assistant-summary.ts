@@ -1,4 +1,4 @@
-import { BUILD_PRICE, DAYS, MAINTENANCE_PRICE, MINIMUM, PRICE } from "@/data/offer";
+import { BUILD_PRICE, DAYS, MAINTENANCE_PRICE, BILLING, NOTICE, PRICE } from "@/data/offer";
 import { dollars, formatHours, monthlySaving, number } from "@/data/workflows";
 import type { Conversation } from "./assistant";
 import { currentTask, projectNames, propertyBusiness, restricted } from "./assistant-enquiry";
@@ -23,6 +23,11 @@ function estimateDetails(state: Conversation) {
   const e = state.estimate;
   if (e?.volume) {
     const count = number.format(e.volume);
+    if (state.sample && state.discussedFee && item && e.minutes && e.rate) {
+      const { value } = monthlySaving(e.volume, e.minutes, e.rate);
+      return "The " + item.task + " example uses " + count + " " + (item.unit ?? "cases") +
+        " a month and estimates " + dollars.format(value) + " in monthly staff time. Could we check that against our numbers?";
+    }
     const quantity = item?.unit && e.volume !== 1 ? (item.unit === "viewings" ? "We arrange " : "We handle ") + count + " " + item.unit : "The task comes up " + (e.volume === 1 ? "once" : count + " times");
     let details = quantity + " a month.";
     if (e.minutes && e.minutes > 0) {
@@ -61,10 +66,10 @@ const interests: Record<string, string> = {
 const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 const safe = (text: string) => !restricted.test(text) && !/@|https?:|www\.|\d(?:[ ().-]*\d){8}|[\r\n]/i.test(text);
 const firstPerson = /^(?:i|we|my|our)\b/i;
-const interrogative = /^(?:what|why|where|who|how|can|could|would|when|does|do|is|will|are|which)\b/i;
+const interrogative = /^(?:what|why|where|who|how|can|could|would|when|does|do|is|will|are|which|has|have)\b/i;
 
 function asQuestion(text: string) {
-  return text.replace(/\bdoes (?:damir|he)\b/ig, "do you").replace(/\b(can|could|would|will) (?:damir|he)\b/ig, "$1 you")
+  return text.replace(/\bhas (?:damir|he)\b/ig, "have you").replace(/\bdoes (?:damir|he)\b/ig, "do you").replace(/\b(can|could|would|will) (?:damir|he)\b/ig, "$1 you")
     .replace(/\b(is|are) (?:damir|he)\b/ig, "are you").replace(/\b(?:damir[’']s|his)\b/ig, "your")
     .replace(/^[a-z]/, c => c.toUpperCase()).replace(/[.?!]*$/, "?");
 }
@@ -84,7 +89,8 @@ function projectDetail(sentence: string, subject: string | undefined, state: Con
   if (/\b(?:asap|start|call|hire|book a meeting|talk to damir|not ready)\b/i.test(sentence)) return false;
   if (state.business && propertyBusiness.test(sentence) && subject === "automation" && !/\bin |based|\d/i.test(sentence)) return false;
   if (subject === "estimate" && /\d|per (?:hour|month)|each month/i.test(sentence)) return false;
-  return subject !== "maintenance" && subject !== "explore";
+  if (subject === "maintenance") return /\b(?:\d+|support|coverage|weekend|software|system|API)\b/i.test(sentence);
+  return subject !== "explore";
 }
 
 export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: string, before: Conversation,
@@ -125,8 +131,13 @@ export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: 
     topics.delete("platforms");
   }
   if (subject && approvalQuestions[subject]) {
-    const question = interrogative.test(clean) && clean.length <= 180 ? asQuestion(clean) : approvalQuestions[subject];
+    const request = clean.split(/(?<=[.!?])\s+/).find(s => interrogative.test(s) && s.length <= 180);
+    const question = request ? asQuestion(request) : approvalQuestions[subject];
     questions = withDetail(questions, question);
+  }
+  if (subject === "legacy" && /\b(?:no api|doesn.t have an api|without an api)\b/i.test(clean) && !/\b(?:what if|suppose|assuming)\b/i.test(clean)) {
+    questions = withDetail(questions, "Can we keep our existing software even without an API?");
+    topics.delete("legacy");
   }
   if (subject === "hours" && clean.length <= 120) details = withDetail(details, "My preferred hours are " + clean.replace(/[.!]+$/, "") + ".");
   if (subject === "orderFields") details = withDetail(details, "Repeat customers need to change " +
@@ -147,9 +158,21 @@ export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: 
     // several questions together.
     if (interrogative.test(sentence)) {
       if (/\b(?:remote(?:ly)?|time ?zones?)\b/i.test(sentence)) topics.add("remote");
-      if (/\b(?:first week|week (?:one|1))\b/i.test(sentence)) topics.add("first");
+      if (subject === "term" && sentence.length <= 180) questions = withDetail(questions, asQuestion(sentence));
+      else if (subject !== "trial" && /\b(?:first week|week (?:one|1))\b/i.test(sentence)) topics.add("first");
+      if (subject && ["approval", "engineers", "conversion", "freightProof", "climate"].includes(subject) && sentence.length <= 220) {
+        questions = withDetail(questions, asQuestion(sentence));
+      }
     }
-    if (subject === "hours" || subject === "budget" || subject === "monthlyBudget") continue;
+    if (subject === "hours") continue;
+    if ((subject === "budget" || subject === "monthlyBudget") && /\$|\bbudget\b/i.test(sentence)) {
+      if (/\b(?:mvp|app|portal|platform|dashboard)\b/i.test(sentence) && firstPerson.test(sentence) && !sentence.includes("?")) {
+        const goal = sentence.match(/\bto ((?:launch|build|develop|redesign|ship) .{2,160})$/i);
+        details = withDetail(details, goal ? "I’d like to " + goal[1].replace(/[.!]*$/, ".") :
+          sentence.replace(/\$[\d,.]+\s*k?\s*(?:total\s*)?/i, "a budget ").trim());
+      }
+      continue;
+    }
     if (projectDetail(sentence, subject, state)) {
       details = withDetail(details, sentence.replace(/^[a-z]/, c => c.toUpperCase()).replace(/[.!]*$/, "."));
     } else if ((!subject || (subject === "platforms" && !platforms) || ((projectNames[subject] || subject === "checkout") && sentence.split(" ").length >= 8))
@@ -179,6 +202,9 @@ function compose(state: Conversation, notes: Omit<EnquirySummary, "message">) {
   const background = details.join(" ");
   const intro = state.business && !propertyBusiness.test(background) ? "I work in " + state.business + ". " : "";
   if (background) parts.push(background);
+  if (state.service && (state.call || state.email) && !background && !has(state.service)) {
+    parts.push("I’d like to discuss " + projectNames[state.service] + ".");
+  }
   const projects = topics.filter(t => t !== "automation" && projectNames[t]).map(t => projectNames[t]);
   if (item && safe(item.task)) {
     parts.push(intro + (item.freeform ? "We’d like help with “" + item.task + "”. Could you automate that?" : "Could you help us automate " + item.task + "?"));
@@ -186,10 +212,10 @@ function compose(state: Conversation, notes: Omit<EnquirySummary, "message">) {
     parts.push(intro + "I’d like to discuss " + list.format(projects) + ".");
   } else if (state.project && safe(state.project) && !Object.values(projectNames).includes(state.project) && !background.includes(state.project)) {
     parts.push(intro + "I’d like to discuss " + state.project.replace(/^(A|An|The) /, s => s.toLowerCase()) + ".");
-  } else if (state.business || e || state.sample || has("automation")) {
+  } else if (!background && !questions.length && (state.business || e || (state.sample && !state.discussedFee) || has("automation"))) {
     parts.push(intro + "I’d like to see which part of our workflow would be worth automating.");
   }
-  const figures = !state.sample && estimateDetails(state);
+  const figures = (!state.sample || state.discussedFee) && estimateDetails(state);
   if (figures) parts.push(figures);
   const support = state.support;
   const risk = [];
@@ -203,9 +229,8 @@ function compose(state: Conversation, notes: Omit<EnquirySummary, "message">) {
   if (compare) {
     ask.push("Would the one-off " + BUILD_PRICE + " automation build or the " + PRICE + " monthly product retainer suit us better?");
   } else if (has("retainer")) {
-    const price = "I’m looking at your " + PRICE + " monthly retainer for " + DAYS + ".";
-    parts.push(price + (has("first") ? " What could we test in week one before committing to three months?"
-      : " I understand there’s a " + MINIMUM + " if we continue after the trial."));
+    const price = "I’m looking at your " + PRICE + " monthly retainer for " + DAYS + ", billed " + BILLING + " with " + NOTICE + " after week one.";
+    parts.push(price + (has("first") ? " What could we test in week one?" : ""));
   } else if (has("build") && !quote) {
     parts.push("I’m looking at the one-off " + BUILD_PRICE + " automation build.");
   }

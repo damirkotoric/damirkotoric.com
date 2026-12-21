@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type Reac
 import { usePathname } from "next/navigation";
 import { ArrowRight, X } from "lucide-react";
 import Link from "@/components/route-link";
-import { HIRE_LABEL, PRICE_USD, REFUND, REFUND_PERCENT } from "@/data/offer";
+import { HIRE_LABEL, RETAINER_TERMS, PRICE_USD, REFUND, REFUND_PERCENT } from "@/data/offer";
 import { track } from "@/lib/analytics";
 import { attribution } from "./track";
 import { DetailContext, type Detail } from "./detail-link";
@@ -36,8 +36,7 @@ function Trial() {
         </div>
         <div>
           <dt>If we continue</dt>
-          <dd>That week counts towards the three-month minimum. The total is {dollars(PRICE_USD * 3)} USD.
-            After that, we go month to month with 30 days’ notice.</dd>
+          <dd>Week one is part of your first month. {RETAINER_TERMS}</dd>
         </div>
       </dl>
       <div className="dk-actions">

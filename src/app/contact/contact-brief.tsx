@@ -11,7 +11,7 @@ import { ProjectBrief } from "@/components/practice/brief";
 import { AssistantButton } from "@/components/practice/assistant";
 import { useAssistantInputs } from "@/components/practice/assistant-session";
 import { CopyEmail } from "@/components/practice/navigation";
-import { BUILD_PRICE, MAINTENANCE_PRICE, PRICE, DAYS, MINIMUM } from "@/data/offer";
+import { BUILD_PRICE, MAINTENANCE_PRICE, PRICE, DAYS, NOTICE } from "@/data/offer";
 
 // A client-side navigation can render the form just before the URL changes.
 // Read it again after navigation while keeping the form in the static HTML.
@@ -52,14 +52,14 @@ export function ContactBrief() {
           ) : (
             <p>
               <strong>{PRICE}</strong> USD per month
-              <span>{DAYS}, {MINIMUM}.</span>
+              <span>{DAYS}. After week one, {NOTICE}.</span>
             </p>
           )}
           <div className="dk-contact-resources">
             {automation
               ? <Link href={services.automation.path + "#pricing"}>What’s included</Link>
               : <DetailLink detail="trial">Trial terms</DetailLink>}
-            <TeamOverview compact service={automation ? "automation" : undefined} />
+            <TeamOverview compact service={isServiceKey(selected) ? selected : undefined} />
           </div>
           <AssistantButton contact />
         </div>

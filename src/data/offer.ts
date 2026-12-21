@@ -3,7 +3,8 @@ export const HIRE_LABEL = "Hire";
 export const PRICE = "$10K";
 export const PRICE_USD = 10000;
 export const DAYS = "three days a week";
-export const MINIMUM = "three-month minimum";
+export const BILLING = "month to month";
+export const NOTICE = "30 days’ notice";
 export const REFUND_PERCENT = 80;
 export const REFUND = REFUND_PERCENT + "%";
 
@@ -32,11 +33,12 @@ export const automationOffer = {
 
 export const TRIAL_TERMS = `If it isn't a fit after the first week, tell me and I send back ${REFUND} of that month the same day.`;
 export const RETAINER_TERMS =
-  "After three months it runs month to month, and either of us can end it with 30 days' notice.";
+  `After the trial, either side can end the retainer with ${NOTICE}. That can take you into the next billing cycle.`;
 
 /** The price as schema.org structured data, for a Service's `offers`. */
 export const offerSchema = {
   "@type": "Offer",
+  description: `Three days each week, billed month to month. Stop after week one for an ${REFUND} refund. ${RETAINER_TERMS}`,
   priceCurrency: "USD",
   priceSpecification: {
     "@type": "UnitPriceSpecification",
@@ -56,10 +58,10 @@ export const offerFaqs = [
   {
     question: "Can you take on a one-off project?",
     answer:
-      "I can build a single automation in a month for " + BUILD_PRICE + " USD. The product retainer starts at three months and can cover one project or several.",
+      "I can build a single automation in a month for " + BUILD_PRICE + " USD. Product work runs month to month. " + RETAINER_TERMS,
   },
   {
     question: "What does it cost?",
-    answer: `${PRICE} USD a month for ${DAYS}, with a ${MINIMUM}. The first week is a trial: if it isn't working for you, I refund ${REFUND} of the first month.`,
+    answer: `${PRICE} USD a month for ${DAYS}, billed ${BILLING}. ${TRIAL_TERMS} ${RETAINER_TERMS}`,
   },
 ];

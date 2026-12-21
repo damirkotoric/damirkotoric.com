@@ -27,6 +27,9 @@ export function automationReturn(monthlyValue: number, maintenance = false) {
     roundedMonths === 1 ? "Pays off in the first month of use." :
     "Payback in " + number.format(roundedMonths) + " months of use.";
   const summary =
+    balance > 0 && roundedMonths === MONTHS_IN_USE
+      ? "Only " + amount + " of staff time remains after fees in year one. Software costing " +
+        dollars.format(Math.ceil(balance / MONTHS_IN_USE)) + " a month would use up that margin." :
     balance > 0 ? "That leaves " + amount + " in staff time after fees in year one." :
     balance === 0 ? "The time saved exactly covers the first year’s fees." :
     monthlyValue < 0 ? "This would take more time than it does today." :

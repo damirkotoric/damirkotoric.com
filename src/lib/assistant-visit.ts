@@ -1,5 +1,5 @@
 import type { Reply } from "@/data/answers";
-import { BUILD_PRICE, MAINTENANCE_PRICE, PRICE, MINIMUM } from "@/data/offer";
+import { BUILD_PRICE, MAINTENANCE_PRICE, PRICE, RETAINER_TERMS } from "@/data/offer";
 import { decisionFor, decisionsForProject } from "@/data/decisions";
 import { cases } from "@/data/projects";
 import { products, isProductKey } from "@/data/products";
@@ -196,7 +196,7 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
   }
   if (text === comparison || /build (?:vs\.?|or) retainer|which (?:offer|service|package)|difference.*retainer/i.test(text)) {
     return {
-      text: "One repeatable process in your existing tools? The automation build is " + BUILD_PRICE + " once, with optional monitoring and fixes after launch for " + MAINTENANCE_PRICE + " a month.\n\nDesigning and building a product together? The retainer is " + PRICE + " a month, with a " + MINIMUM + " after the trial week.",
+      text: "One repeatable process in your existing tools? The automation build is " + BUILD_PRICE + " once, with optional monitoring and fixes after launch for " + MAINTENANCE_PRICE + " a month.\n\nDesigning and building a product together? The retainer is " + PRICE + " a month. " + RETAINER_TERMS,
       subject: "comparison", choices: [starters.automation, starters.mvp],
     };
   }

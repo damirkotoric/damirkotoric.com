@@ -26,17 +26,18 @@ export function Frame({
   entry?: EntryEvent;
   className?: string;
 }) {
+  const contact = inviteService ? "/contact?service=" + inviteService : "/contact";
   return (
     <div className={"dk " + className}>
       <RestorePosition />
       <DetailProvider>
         <Visit entry={entry} />
-        <SiteNav />
+        <SiteNav contact={contact} />
         <main tabIndex={-1} id="main">
           {children}
         </main>
         {invite && <Invitation service={inviteService} />}
-        <SiteFooter />
+        <SiteFooter contact={contact} />
         <Cinema />
       </DetailProvider>
     </div>
@@ -63,7 +64,7 @@ const profiles = [
   { name: "X", url: socials.x, Icon: XMark },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ contact }: { contact: string }) {
   return (
     <footer className="dk-footer" id="footer">
       <div className="dk-wrap">
@@ -102,7 +103,7 @@ export function SiteFooter() {
             <Link href="/blog">
               Writing
             </Link>
-            <Link href="/contact">Contact</Link>
+            <Link href={contact}>Contact</Link>
           </nav>
           <nav aria-label="Services">
             <strong>Services</strong>

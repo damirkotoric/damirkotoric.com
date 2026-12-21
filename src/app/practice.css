@@ -2364,8 +2364,25 @@ a.dk-byline:hover strong {
 .dk-price {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8%;
+  gap: 48px 8%;
   align-items: center;
+}
+.dk-price-options {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 36px;
+}
+.dk-price-options h2 {
+  font-size: clamp(24px, 2.3vw, 36px);
+}
+.dk-price-options p {
+  margin-top: 8px;
+  color: var(--sub);
 }
 .dk-price-intro h2 {
   margin: 25px 0;

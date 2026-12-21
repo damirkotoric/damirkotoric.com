@@ -1,4 +1,4 @@
-import { PRICE, PRICE_USD } from "@/data/offer";
+import { PRICE, PRICE_USD, RETAINER_TERMS } from "@/data/offer";
 import { dollars } from "@/data/workflows";
 import type { Conversation, Turn } from "./assistant";
 
@@ -47,10 +47,15 @@ export function projectQuestion(text: string, state: Conversation): Turn | undef
   const reply = (topic: string, message: string, handoff = false): Turn =>
     ({ state: { ...state, topic }, text: message, handoff });
   // Do not infer commitments from a similar portfolio example.
+  if (/\b(?:engineers?|developers?|engineering team|dev team)\b/i.test(text) && /\b(?:collaborate|work with|review|hand ?over|handoff)\b/i.test(text)) {
+    const code = /\b(?:code|files|rights|ownership)\b/i.test(text);
+    return reply("engineers", "Yes. Damir works with your design system and reviews changes with your engineers before release." +
+      (code ? " Ask him to confirm in writing which source code, design files and licences transfer to you." : ""), code);
+  }
   if (/\b(?:nda|non[- ]disclosure|confidentiality agreement)\b/i.test(text)) {
     return reply("agreement", "Damir would need to review the agreement first. You can ask him to do that by email and keep the project details out of this chat.", true);
   }
-  if (/\b(?:who owns?|ownership|ip rights|intellectual property|rights to the (?:code|design))\b/i.test(text) && /\b(?:code|design|ip|rights|product|files|work|intellectual property)\b/i.test(text)) {
+  if (/\b(?:who owns?|ownership|hand (?:over|off)|ip rights|intellectual property|rights to the (?:code|design))\b/i.test(text) && /\b(?:code|design|ip|rights|product|files|work|intellectual property)\b/i.test(text)) {
     return reply("ownership", "The published terms don’t specify ownership. Ask Damir to confirm what transfers to you, including source code, design files and any third-party licences, in writing before you start.", true);
   }
   if (/\b(?:hipaa|gdpr|soc ?2|compliance|compliant)\b/i.test(text)) {
@@ -78,7 +83,13 @@ export function projectQuestion(text: string, state: Conversation): Turn | undef
   if (/\b(?:overlap|working hours|time difference)\b/i.test(text) && !/\b(?:save|saved|saving|savings)\b/i.test(text)) {
     return reply("remote", "Damir needs to confirm a specific time. What hours suit you in your local time? He can check the overlap and agree on a regular window for calls.", true);
   }
-  if (/\b(?:similar (?:work|project|experience)|done (?:anything|something|this) (?:like|similar)|worked on anything like)\b/i.test(text)) {
+  if (/\b(?:guarantee\w*|promise|replicate|expect the same)\b/i.test(text) && /\b(?:booking\.com|conversion|checkout|lift|uplift|revenue)\b/i.test(text)) {
+    return reply("conversion", "No one can guarantee a lift. Booking.com estimated €35M in annual impact across three teams’ experiments. For your checkout, Damir would find where shoppers drop out and test one change against completed purchases.");
+  }
+  if (/\b(?:climate|environmental|public sector|government)\b/i.test(text) && /\b(?:dashboards?|portals?|data|relevant work|examples?|similar)\b/i.test(text)) {
+    return reply("climate", "Damir designed the NSW Climate Data Portal for the NSW Government. Researchers, emergency services and residents could select just the region they needed to download. For an accessible dashboard, he’d also test the same task by keyboard and at high zoom.");
+  }
+  if (/\b(?:relevant work|similar (?:work|project|experience)|done (?:anything|something|this) (?:like|similar)|worked on anything like)\b/i.test(text)) {
     const example = state.service === "product" ? "At Booking.com he worked on mobile payments, accessibility and performance. For a checkout, he’d look at where customers drop out and test one change against completed purchases."
       : state.service === "data" ? "Damir has worked on data visualisations for the NSW and Queensland governments. What decision does your team need to make?"
       : state.service === "ai" ? "In DoNotStay, Damir paired each AI verdict with the original reviews so people could check the evidence."
@@ -90,27 +101,33 @@ export function projectQuestion(text: string, state: Conversation): Turn | undef
     if (/\b(?:pay|paying|payment|payments|card)\b/i.test(text)) return reply("payment", "Start by separating declined cards from people who leave before submitting. Damir can test how easy it is to recover from an error on mobile.", true);
     if (/\b(?:address|shipping|delivery)\b/i.test(text)) return reply("delivery", "Compare exits before and after the delivery price appears. Then test a shorter address form and earlier delivery costs separately.", true);
   }
-  if (state.service === "mvp" && /\b(?:go live|live in|ship|launch|ready by|deadline|deliver|how long|timeline)\b/i.test(text) && !/\b(?:cost|price|after launch|start)\b/i.test(text)) {
-    return reply("timeline", "You can test a working version in week one. A launch date depends on scope. What’s the one thing a customer must be able to finish on day one?");
-  }
   const budget = text.match(/\b(?:budget(?: is| of)?|can (?:spend|afford)|have|up to|limit is)\s*(?:about |around )?\$\s*([\d,]+(?:\.\d+)?)\s*(k)?\b/i);
-  if (budget && state.service && !state.automation) {
+  if (budget && !state.automation) {
     const amount = Number(budget[1].replace(/,/g, "")) * (budget[2] ? 1000 : 1);
     if (amount > 0 && Number.isFinite(amount) && /(?:\bmonthly|per month|a month|\/mo)\b/i.test(text)) return monthlyBudget(amount);
-    if (amount > 0 && amount < PRICE_USD * 3) {
-      const result = reply("budget", "If " + dollars.format(amount) + " is your total budget, it falls " + dollars.format(PRICE_USD * 3 - amount) +
-        " short of the " + dollars.format(PRICE_USD * 3) + " product commitment. It’s " + PRICE + " a month for three months if you continue after the trial. Is that a total cap or a monthly budget?");
+    if (Number.isFinite(amount)) {
+      const months = Math.floor(amount / PRICE_USD);
+      const coverage = months === 0
+        ? "That’s " + dollars.format(PRICE_USD - amount) + " below the " + PRICE + " upfront fee for one month."
+        : dollars.format(amount) + " covers " + (months === 1 ? "one month" : months + " full months") +
+          " at " + PRICE + " per month. " + RETAINER_TERMS;
+      const result = reply("budget", coverage + (months
+        ? " Ask Damir to check the scope and final bill against your cap before counting on a launch."
+        : " Could you test demand with a smaller manual version first?"), months > 0);
       result.state.budget = amount;
       return result;
     }
   }
   function monthlyBudget(amount: number) {
     const result = reply("monthlyBudget", "At " + dollars.format(amount) + " a month, " +
-      (amount >= PRICE_USD ? "you’d cover the " : "you’d be below the ") + PRICE + " monthly fee. The three-month commitment comes to " + dollars.format(PRICE_USD * 3) + " if you continue after the trial week.", amount >= PRICE_USD);
+      (amount >= PRICE_USD ? "you’d cover the " : "you’d be below the ") + PRICE + " monthly fee. " + RETAINER_TERMS, amount >= PRICE_USD);
     result.state.budget = amount;
     return result;
   }
   if (state.topic === "budget" && state.budget && /\b(?:monthly|a month|per month)\b/i.test(text)) return monthlyBudget(state.budget);
+  if (state.service === "mvp" && /\b(?:go live|live in|ship|launch|ready by|deadline|deliver|how long|timeline)\b/i.test(text) && !/\b(?:cost|price|after launch|start)\b/i.test(text)) {
+    return reply("timeline", "You can test a working version in week one. A launch date depends on scope. What’s the one thing a customer must be able to finish on day one?");
+  }
   if (state.topic === "budget" && /\b(?:instead|alternative|total|cap|other option|recommend|suggest)\b/i.test(text)) {
     return reply("alternative", "With a fixed cap, try the core task with a few customers using tools you already have. " +
       (state.ordering ? "For orders, try a form, a shared order list and a manual confirmation." : "A simple form and a manual response can tell you whether people want the service before you fund a custom build."));

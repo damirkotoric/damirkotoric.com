@@ -57,7 +57,7 @@ export function WorkflowExamples({ children }: { children?: ReactNode }) {
       <InkFilter />
       <div className="dk-industry-heading">
         <h2 id="workflow-heading">Where does work pile up?</h2>
-        <p>Try these 12 examples with your own numbers. See how much work disappears, who you still need and when the time saved could cover the {BUILD_PRICE} build.</p>
+        <p>I modelled 12 common workflows using sample figures. Try your own numbers to see when the time saved could cover the {BUILD_PRICE} build.</p>
       </div>
       <div className="dk-scenarios">
         {industryExamples.slice(0, 6).map((item) => <CaseStudy key={item.id} item={item} />)}

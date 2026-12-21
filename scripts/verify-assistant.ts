@@ -175,7 +175,7 @@ assert.match(answer("How does the trial work?", quote.state, match).text, /\$8,0
 assert.match(answer("What is the minimum commitment?", quote.state, match).text, /One month/);
 assert.match(chat("What does automation cost?").text, /paid once/);
 assert.match(answer("What does it cost?", invoice.state, match).text, /paid once/);
-assert.match(chat("What does it cost?").text, /three-month minimum/);
+assert.match(chat("What does it cost?").text, /month to month/);
 const supported = answer("What if I add maintenance?", revised.state, match);
 assert.match(supported.text, /\$43,000.*\$177,000/);
 assert.match(answer("What about the build alone?", supported.state, match).text, /\$210,000/);
@@ -203,12 +203,14 @@ assert.match(answer("Can you fix it 24/7?", introduced.state, match).text, /repl
 assert.match(answer("$5k", unsupported.state, match).text, /\$5,000.*lost or just delayed/);
 assert.match(answer("Nobody owns it and we’d miss payments", maintenance.state, match).text, /shortlist/);
 assert.match(answer("Do we need maintenance? Our team handles it. It's not a big deal.", {}, match).text, /handover/);
+assert.match(automationReturn(40 * 35 / 60 * 40).summary, /\$25 a month/);
 assert.equal(automationReturn(6800).cashTarget, 910);
 assert.equal(automationReturn(6800, true).cashTarget, 3910);
 assert.match(answer("How does that help our bottom line?", small.state, match).text, /\$910 a month.*extra profit/);
 assert.match(answer("Can we keep our staff?", costs.state, match).text, /\$3,910 a month/);
 const fromCalc = withFigures({}, { workflow: freight.id, volume: 800, minutes: 15, rate: 34, maintenance: true, sample: true });
 const scenario = answer("Is this worth it for us?", fromCalc, match);
+assert.match(answer("Is that worth the fee?", scenario.state, match).text, /\$3,910 a month/);
 assert.match(scenario.text, /example.*200 hours[\s\S]*\$43,000.*\$31,800/);
 assert.match(answer("What if we save half as much?", scenario.state, match).text, /100 hours.*\$3,400/);
 assert.match(answer("What about the build alone?", scenario.state, match).text, /\$64,800/);
@@ -264,7 +266,7 @@ for (const index of [match, makeIndex()]) {
   const sequence = ["What does it cost?", "What would I get in week one?", "Can we work remotely?"];
   const full = handoff(sequence);
   assert.match(full, /^Hi Damir,/);
-  for (const fact of ["$10K monthly retainer", "three days a week", "three months", "week one", "remotely", "time zones"]) {
+  for (const fact of ["$10K monthly retainer", "three days a week", "month to month", "week one", "remotely", "time zones"]) {
     assert(full.includes(fact), full);
   }
   assert.doesNotMatch(full, /Damir has|You get|The number is|Can we work remotely|What would I get/);

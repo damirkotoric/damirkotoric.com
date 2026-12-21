@@ -27,12 +27,47 @@ function client(path: string, index: ReturnType<typeof makeIndex>) {
 }
 
 export function verifyClientChats(index: ReturnType<typeof makeIndex>) {
+  // Buyer journeys. Check the handoff as well as the visible response.
+  const leases = client("/business-process-automation-services", index);
+  assert.match(leases.ask("We manage 120 leases a month. Is the $3k maintenance compulsory?").text, /optional.*[\s\S]*who/i);
+  leases.ask("Could you work with our existing property software? It has no API.");
+  assert.match(leases.draft, /120 leases[\s\S]*without an API/);
+  assert.doesNotMatch(leases.draft, /someone who can|nobody on our team/i);
+  const freight = client("/business-process-automation-services", index);
+  assert.match(freight.ask("Has Damir actually taken a freight billing team from ten people to one? Can I see results from a client?").text, /worked example/);
+  assert.match(freight.ask("What happens if the workflow goes down on a Saturday? We need 24/7 support.").text, /one working day.*24\/7/);
+  assert.match(freight.draft, /24\/7[\s\S]*Have you actually taken a freight billing team[\s\S]*results from a client/);
+  const terms = client("/services", index);
+  const cancellation = terms.ask("Can I cancel after a month?").text;
+  assert.match(cancellation, /month to month.*30 days’ notice.*next billing cycle/);
+  assert.doesNotMatch(cancellation, /three.month|\$30,000/i);
+  assert.doesNotMatch(terms.ask("What do I get by the end of week one?").text, /refund/);
+  const launch = client("/mvp-development", index);
+  assert.match(launch.ask("I have $15,000 total to launch an iPhone MVP. Can you deliver it within that budget?").text, /covers one month.*scope/);
+  assert.match(launch.ask("Can I just buy the first week?").text, /by the month.*\$2,000/);
+  assert.match(launch.draft, /launch an iPhone MVP[\s\S]*\$15,000[\s\S]*Can I just buy the first week\?/);
+  const data = client("/data-visualization-services", index);
+  assert.match(data.ask("Our public sector team needs an accessible climate dashboard. Can I see relevant work?").text, /NSW Climate Data Portal/);
+  assert.match(data.ask("Do you hand over the code and work with our engineers?").text, /reviews changes.*source code/);
+  assert.match(data.draft, /climate dashboard[\s\S]*code and work with our engineers/);
+  assert.doesNotMatch(data.draft, /time zones/);
+  const redesign = client("/services/week-one", index);
+  assert.match(redesign.ask("What if the first week is a bad fit? How much would we lose?").text, /\$2,000.*\$8,000/);
+  assert(redesign.ask("We’re ready to hire Damir for a product redesign. Can we schedule a call?").handoff);
+  assert.match(redesign.draft, /product redesign[\s\S]*schedule a call/);
+  const shop = client("/portfolio/booking-com", index);
+  assert.match(shop.ask("We want to improve checkout conversion. Can you guarantee a lift like Booking.com?").text, /No one can guarantee.*three teams/);
+  const clinical = client("/ai-integration-services", index);
+  clinical.ask("We want to add AI summaries to a medical records product. Can you sign a BAA and guarantee HIPAA compliance?");
+  clinical.ask("Is this a $10k one-off or a retainer?");
+  assert.match(clinical.draft, /medical records[\s\S]*BAA/);
+
   // Bakery owner
   {
     const c = client("/", index);
     assert.match(c.ask("We run a bakery and need a wholesale ordering portal for cafes.").text, /repeat customer/);
     assert.match(c.ask("Could we get a first version live in six weeks?").text, /week one.*depends on scope/);
-    assert.match(c.ask("Our budget is $12k. Is that realistic?").text, /\$18,000 short.*\$30,000/);
+    assert.match(c.ask("Our budget is $12k. Is that realistic?").text, /\$12,000 covers one month.*\$10K/);
     assert.match(c.ask("What would you suggest instead?").text, /shared order list/);
     for (const part of ["bakery", "six weeks", "$12,000"]) assert(c.draft.includes(part), c.draft);
     assert.doesNotMatch(c.draft, /commit to/i);
@@ -42,7 +77,7 @@ export function verifyClientChats(index: ReturnType<typeof makeIndex>) {
     const c = client("/mvp-development", index);
     assert.match(c.ask("We need an MVP for a marketplace connecting tutors and parents.").text, /marketplace/);
     assert.match(c.ask("iOS and Android. Can he do both?").text, /iOS and Android/);
-    assert.match(c.ask("What does it cost and when could he start?").text, /\$30,000[\s\S]*open for one new client/);
+    assert.match(c.ask("What does it cost and when could he start?").text, /\$10K[\s\S]*open for one new client/);
     assert.match(c.ask("Next month would be ideal.").text, /next month/);
     assert(c.ask("Can we set up a call?").handoff);
     for (const part of ["tutors", "iOS and Android", "next month", "schedule a call"]) assert(c.draft.includes(part), c.draft);
@@ -152,12 +187,12 @@ export function verifyClientChats(index: ReturnType<typeof makeIndex>) {
   assert.match(purchase.ask("Payment").text, /declined cards/);
   const cost = client("/", index);
   cost.ask("Can he build an MVP?");
-  assert.match(cost.ask("How much and can you start next week?").text, /\$30,000[\s\S]*next week/);
+  assert.match(cost.ask("How much and can you start next week?").text, /\$10K[\s\S]*next week/);
   cost.ask("We have $12,000 to spend.");
   assert.match(cost.ask("Monthly").text, /cover the \$10K/);
   assert.match(cost.ask("Actually we have $9k per month.").text, /below the \$10K/);
   assert.match(cost.ask("What happens after launch?").text, /For your product/);
-  assert.match(cost.ask("How much does it cost?").text, /three-month/);
+  assert.match(cost.ask("How much does it cost?").text, /month to month/);
   assert.doesNotMatch(cost.draft, /optional \$3,000|\$12,000/);
   const split = client("/", index);
   split.ask("We process 500 invoices per month.");

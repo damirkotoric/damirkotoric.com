@@ -2,7 +2,7 @@ import { DetailLink } from "./detail-link";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { services, serviceKeys, type ServiceKey } from "@/data/services";
-import { BUILD_PRICE, MAINTENANCE_PRICE, HIRE_LABEL, PRICE, PRICE_USD, REFUND, DAYS, MINIMUM, TRIAL_TERMS, RETAINER_TERMS } from "@/data/offer";
+import { BUILD_PRICE, MAINTENANCE_PRICE, HIRE_LABEL, PRICE, PRICE_USD, REFUND, DAYS, NOTICE, TRIAL_TERMS, RETAINER_TERMS } from "@/data/offer";
 import { SectionHead } from "./frame";
 import { ProjectPreview } from "./project-messages";
 import { TeamOverview } from "./overview";
@@ -90,7 +90,7 @@ export function ServiceList({ home = false }: { home?: boolean }) {
       {home && (
         <div className="dk-scope" id="trial">
           <span>
-            Product retainer <strong>{PRICE} USD per month</strong> · {MINIMUM}
+            Product retainer <strong>{PRICE} USD per month</strong> · {NOTICE} after week one
           </span>
           <DetailLink detail="trial" className="dk-text-link">
             How the trial works <Plus aria-hidden="true" />
@@ -146,6 +146,17 @@ export function Retainer({ service }: { service?: ServiceKey }) {
   const price = "$" + PRICE_USD.toLocaleString("en-US");
   return (
     <section id="pricing" className="dk-wrap dk-price dk-section" aria-labelledby="price-title">
+      {!service && (
+        <div className="dk-price-options">
+          <div>
+            <h2>One workflow</h2>
+            <p>{BUILD_PRICE} USD once. Optional maintenance is {MAINTENANCE_PRICE} a month after launch.</p>
+          </div>
+          <Link className="dk-text-link" href={services.automation.path + "#pricing"}>
+            See the automation build <ArrowRight />
+          </Link>
+        </div>
+      )}
       <div className="dk-price-intro">
         <Availability />
         <h2 id="price-title">{service ? "One monthly retainer." : "Ongoing product work."}</h2>
@@ -172,16 +183,8 @@ export function Retainer({ service }: { service?: ServiceKey }) {
             <dd>You pay for the first month up front and we start on real work. {TRIAL_TERMS}</dd>
           </div>
           <div>
-            <dt>The commitment</dt>
-            <dd>
-              Three months if we continue after the trial. That’s{" "}
-              {(PRICE_USD * 3).toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-                maximumFractionDigits: 0,
-              })}{" "}
-              USD over the initial term. {RETAINER_TERMS}
-            </dd>
+            <dt>Month to month</dt>
+            <dd>{RETAINER_TERMS}</dd>
           </div>
           <div>
             <dt>How we stay in sync</dt>
@@ -238,12 +241,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
       "You pay " + BUILD_PRICE + " USD up front. If you decide to stop at the end of week one, I’ll return " + REFUND + " that day. There’s no further commitment.",
     ] : [
       "Can we book just a week?",
-      (service
-        ? "Product work starts with a three-month commitment."
-        : "I build a single automation in one month. Ongoing product work starts with a three-month commitment.") +
-        " The first week lets us test the fit on a real task. If you decide to stop at the end of that week, I return " +
-        REFUND +
-        " of the first month.",
+      "I book product work by the month. You pay for the first month up front. " + TRIAL_TERMS,
     ],
     [
       "What should I send you?",

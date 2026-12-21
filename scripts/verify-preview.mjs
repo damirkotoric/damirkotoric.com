@@ -215,7 +215,8 @@ for (const path of paths) {
     assert(estimate.includes("Get in touch") && attrs(estimate, "a").some((a) => a.href === "#ask"));
     assert(main.includes("<figcaption>At 800 orders a month, your team could get 200 hours back.</figcaption>"));
     assert.doesNotMatch(main, /2,000 invoices|333 hours|120 events a month|900 loan files/);
-    assert.equal(attrs(readable, "a").filter((a) => a.href === "/contact?service=automation").length, 3);
+    const contactLinks = attrs(readable, "a").filter(a => a.href?.startsWith("/contact"));
+    assert(contactLinks.length >= 5 && contactLinks.every(a => a.href === "/contact?service=automation"));
     assert(attrs(main, "a").some((a) => a.href === "/products/donotstay"));
   }
   if (movieIndex.has(path)) {
@@ -260,6 +261,10 @@ for (const from of ["/", "/services"]) {
 }
 assert(linksOn("/portfolio/brokerengine").filter((a) => a.href === automation).length >= 2);
 assert((await (await get("/llms.txt")).text()).includes(base + automation));
+for (const path of ["/services", "/contact"]) {
+  assert.match(pages.get(path), /30 days’ notice/);
+  assert.doesNotMatch(pages.get(path), /(?:three|3)[ -]month minimum|\$30,000/i);
+}
 assert(pages.get("/contact").includes('<option value="automation">Automate a workflow</option>'));
 // The PDF someone forwards should tell the same story as the service page.
 const sheets = [

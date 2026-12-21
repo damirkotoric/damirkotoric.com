@@ -2,7 +2,7 @@ import { essays } from "@/data/decisions";
 import { EMAIL, FULL_NAME, ROLE, SITE_DESCRIPTION, SITE_URL } from "@/data/socials";
 import { services, serviceKeys } from "@/data/services";
 import { products, productKeys } from "@/data/products";
-import { BUILD_PRICE, MAINTENANCE_PRICE, DAYS, MINIMUM, PRICE, REFUND } from "@/data/offer";
+import { BUILD_PRICE, MAINTENANCE_PRICE, DAYS, RETAINER_TERMS, PRICE, REFUND } from "@/data/offer";
 import { getAllPosts } from "@/lib/blog";
 import { portfolioProjects } from "@/lib/portfolio-data";
 
@@ -20,9 +20,9 @@ export async function GET() {
       PRICE +
       " USD a month, " +
       DAYS +
-      ", " +
-      MINIMUM +
-      ". End the engagement after the trial week for a refund of " +
+      ". " +
+      RETAINER_TERMS +
+      " End the engagement after the trial week for a refund of " +
       REFUND +
       " of that month.",
     `Process automation costs ${BUILD_PRICE} USD once for one workflow in one month. Maintenance is optional after launch at ${MAINTENANCE_PRICE} USD per month.`,

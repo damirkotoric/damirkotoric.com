@@ -151,7 +151,7 @@ export function ProjectBrief({ selected, onSelect }: {
               required
               placeholder={selected === "automation"
                 ? "Which step takes the most time? How often does it come up, and which tools do you use?"
-                : "Who’s it for? What should be different in three months?"}
+                : "Who’s it for? What should change first?"}
             />
           </label>
           <label className="dk-rate-confirmation">

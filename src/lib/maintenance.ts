@@ -20,15 +20,21 @@ const next = ["What does maintenance cover?", "What’s included in the build?"]
 
 type Advice = Reply & { support: Support };
 
+const urgentSupport = /\b(?:24[ /]7|round.the.clock|immediate (?:fix|support|response)|sla|guaranteed (?:fix|response)|within (?:an?|one) hour|(?:weekend|saturday|sunday|overnight|after.hours) (?:support|cover|response))\b|\b(?:breaks?|fails?|goes down|outage)\b.*\b(?:weekends?|saturday|sunday|overnight|after hours)\b/i;
+
 export function asksAboutSupport(text: string) {
-  return /\b(maintenance|upkeep|ongoing support|after (?:launch|handover|the build)|look after it|monitors? (?:it|the workflow)|maintain (?:it|this|the workflow)|if (?:it|something) (?:breaks|stops|goes wrong)|(?:support|care) (?:plan|package)|(?:3k|3,?000)(?: (?:plan|a month|per month|package)|\/mo))\b/i.test(text);
+  return urgentSupport.test(text) || /\b(maintenance|upkeep|ongoing support|after (?:launch|handover|the build)|look after it|monitors? (?:it|the workflow)|maintain (?:it|this|the workflow)|if (?:it|something) (?:breaks|stops|goes wrong)|(?:support|care) (?:plan|package)|(?:3k|3,?000)(?: (?:plan|a month|per month|package)|\/mo))\b/i.test(text);
 }
 
 function ownerOf(text: string, asked: boolean): Support["owner"] {
-  if (/\b(nobody|no[ -]?one|uncovered|no (?:it\b|team|staff|devs?|developers?|engineers?|owner|tech|in.house)|don'?t have (?:an? |any )?(?:team|anyone|dev|developer|engineer|it\b|staff)|can'?t (?:fix|handle|monitor|maintain)|just me|need (?:help|someone)|damir would)\b/.test(text)
+  if (/\b((?:nobody|no[ -]?one)(?=[.!]?$| (?:here |on our team )?(?:can |to |would )?(?:own|handle|monitor|fix|maintain|look after))|uncovered|no (?:it\b|team|staff|devs?|developers?|engineers?|owner|tech|in.house)|don'?t have (?:an? |any )?(?:team|anyone|dev|developer|engineer|it\b|staff)|can'?t (?:fix|handle|monitor|maintain)|just me|need (?:help|someone) (?:to |with )?(?:fix|monitor|maintain|support)\w*|damir would)\b/.test(text)
     || (asked && /^(?:no|nope|we can't|we don't|no idea)[.!]?$/.test(text))) return "uncovered";
-  if (/\b(our (?:it\b|team|ops|devs?|developer|engineer|staff|cto)|in.house|(?:we|i) (?:have|employ) (?:an? |our own )?(?:internal )?(?:developers?|devs?|engineers?|it\b|team|cto)|we(?:'d| can| will)? (?:handle|maintain|monitor|fix|cover|own|manage|look after)|my team|we've got (?:an? )?(?:it|engineers?|devs?)|ourselves|covered internally)\b/.test(text)
-    || (asked && /^(?:me|us|we|it|myself|the team|ops|an? engineer|our it team|i(?: would| can| will|'d| do)|we do|we can|yes|yeah)[.!]?$/.test(text))) return "team";
+  // Running a business process says nothing about who fixes the automation.
+  const team = /\b(?:our|my|in.house) (?:it|team|ops|devs?|developers?|engineers?|staff|cto)\b|\b(?:we|i)\b/;
+  const takesCare = /\b(?:handle|maintain|monitor|fix|cover|own|manage|look after|repair)s? (?:the )?(?:fixes|maintenance|support|repairs|monitoring|automation|workflow|failures|outages)\b/;
+  if (!text.includes("?") && team.test(text) && takesCare.test(text) && !/\b(?:not|won't|don't|can't|might|could|would need)\b/.test(text)) return "team";
+  if (asked && /^(?:me|us|we|it|myself|the team|ops|an? engineer|our it team|i(?: would| can| will|'d| do)|we do|we can|yes|yeah|(?:we have (?:an? )?(?:internal )?|our |my )(?:it team|developer|engineer|cto)|(?:we|our team|our it team) (?:can )?(?:handle|fix|cover|maintain|manage|look after)s? it(?: ourselves)?)[.!]?$/.test(text)) return "team";
+  if (/\b(?:our|my) (?:team|it team|engineers?) (?:can )?(?:handle|fix|maintain|look after)s? it[.!]?(?: |$)/.test(text)) return "team";
 }
 
 function impactOf(text: string): Support["impact"] {
@@ -63,13 +69,14 @@ export function adviseOnSupport(text: string, previous: Support = {}, introduced
   const explicit = asksAboutSupport(text);
   if (!explicit && !introduced && !previous.asking) return;
   const advice = /\b(need|worth|recommend|should|justify|make sense|right for|buy|opt in|a good idea|necessary)\b/i.test(text);
-  const askingForTerms = /\b(cover|included|includes|how much|price|what (?:is|does|do)|explain|cancel|fixes|response time|hours of support|new features|costs?)\b/i.test(text);
+  const askingForTerms = /\b(cover|included|includes|how much|price|what (?:is|does|do)|explain|cancel|cancellation|notice|fixes|response time|hours of support|new features|costs?)\b/i.test(text);
   const uncertain = /^(?:maybe|i don['’]?t know|not sure|unsure|it depends|hard to say)[.!]?$/i.test(text);
   const support = readAnswers(text, previous);
   const changed = support.owner !== previous.owner || support.impact !== previous.impact || support.loss !== previous.loss;
   const followUp = /\b(it|that|this|support|plan)\b/i.test(text) && (advice || askingForTerms);
-  if (/\b(24[ /]7|round.the.clock|immediate|sla|guaranteed (?:fix|response)|within (?:an?|one) hour)\b/i.test(text)) {
-    return { support, text: planIntro + " The commitment is a reply within one working day. If you need someone on call around the clock, you’ll want a separate incident plan." };
+  if (urgentSupport.test(text)) {
+    return { support: { ...support, asking: undefined }, handoff: true,
+      text: "The optional maintenance plan promises a reply within one working day. It doesn’t include guaranteed 24/7 cover or a fixed repair time. If a Saturday outage would stop work, agree on a fallback and weekend cover with Damir before you commit." };
   }
   if (!explicit && !changed && !uncertain && !followUp) return;
   if ((explicit || followUp) && askingForTerms && !advice && !changed) {

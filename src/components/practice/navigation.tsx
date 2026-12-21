@@ -162,7 +162,7 @@ export function ThemeChoices() {
   );
 }
 
-export function SiteNav() {
+export function SiteNav({ contact }: { contact: string }) {
   const ready = useHydrated();
   const path = usePathname();
   const router = useRouter();
@@ -213,7 +213,7 @@ export function SiteNav() {
           ))}
           <Link
             nearby
-            href="/contact"
+            href={contact}
             className="dk-talk"
             aria-current={isActive("/contact", path) ? "page" : undefined}
           >
@@ -255,7 +255,7 @@ export function SiteNav() {
           </div>
         </div>
         <nav aria-label="Mobile" className="dk-wrap dk-menu-list">
-          {[...links, ["/contact", HIRE_LABEL]].map(([href, label]) => (
+          {[...links, [contact, HIRE_LABEL]].map(([href, label]) => (
             <Link
               nearby
               key={href}

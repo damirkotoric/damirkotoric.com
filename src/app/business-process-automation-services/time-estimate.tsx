@@ -134,11 +134,14 @@ function Calculator({ item }: { item: Workflow }) {
   const result = automationReturn(loss ? -value : value, maintenance);
   const plan = maintenance ? "the build with maintenance" : "the build on its own";
   const frequency = volume === 1 ? "once" : number.format(volume) + " times";
-  const context = "I’m looking into " + item.task.toLowerCase() + ". We handle this " + frequency + " a month.";
+  const sample = figures(values, maintenance).sample;
+  const context = sample
+    ? "I’m looking at the " + item.task.toLowerCase() + " example. It assumes " + number.format(volume) + " " + item.unit + " a month."
+    : "I’m looking into " + item.task.toLowerCase() + ". We handle this " + frequency + " a month.";
   const question = "Hi Damir, " + context + " " +
     (loss || !hours
       ? "It looks like automation wouldn’t save us any time. Is there a better place to start?"
-      : "We could save " + time.replace("<", "under ") + " a month (" + cost.replace("<", "under ") +
+      : (sample ? "The example saves " : "We could save ") + time.replace("<", "under ") + " a month (" + cost.replace("<", "under ") +
         " in staff time). Could you check whether " + plan + " makes sense for us?");
 
   function recordUse(input: Inputs, plan: boolean) {

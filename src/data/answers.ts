@@ -1,5 +1,5 @@
 import { AVAILABILITY } from "./availability";
-import { BUILD_PRICE, BUILD_USD, MAINTENANCE_PRICE, PRICE, MINIMUM, DAYS, REFUND, REFUND_PERCENT, PRICE_USD } from "./offer";
+import { BUILD_PRICE, BUILD_USD, MAINTENANCE_PRICE, PRICE, RETAINER_TERMS, DAYS, REFUND, REFUND_PERCENT, PRICE_USD } from "./offer";
 import { EMAIL } from "./socials";
 import { workflows, monthlySaving, dollars, number } from "./workflows";
 
@@ -17,7 +17,7 @@ export const automationAnswers: Record<string, Reply> = {
     choices: ["What does maintenance cover?", "Estimate my savings", "How does the trial work?"],
   },
   trial: {
-    text: "You pay " + BUILD_PRICE + " USD up front. Try a prototype with your own sample data in week one. Stop at the end of that week and Damir refunds " + dollars.format(BUILD_USD * REFUND_PERCENT / 100) + " that day.",
+    text: "You pay " + BUILD_PRICE + " USD up front. Try a prototype with your own sample data in week one. Stop at the end of that week and Damir refunds " + dollars.format(BUILD_USD * REFUND_PERCENT / 100) + " that day. Your cost is " + dollars.format(BUILD_USD * (100 - REFUND_PERCENT) / 100) + ".",
   },
   term: {
     text: "One month, one workflow, " + BUILD_PRICE + " USD. Your team can run it on its own after handover. Maintenance is optional and you can cancel before any renewal.",
@@ -100,19 +100,19 @@ export const topics: Topic[] = [
   {
     id: "price",
     examples: ["how much does it cost", "how much does he charge", "price pricing", "what are the rates", "budget hourly rate fees", "how much to hire", "monthly retainer", "charge per month", "minimum commitment"],
-    text: "The number is " + PRICE + " USD a month. You get Damir " + DAYS + ". Stay past the trial week and the " + MINIMUM + " comes to " + dollars.format(PRICE_USD * 3) + " USD in total.",
+    text: "Product work costs " + PRICE + " USD a month for " + DAYS + ". It’s month to month. " + RETAINER_TERMS,
     choices: ["How does the trial work?", "What would I get in week one?"],
   },
   {
     id: "trial",
     examples: ["first week trial", "try before committing", "refund policy", "money back", "stop after a week", "what if it doesn't work out"],
-    text: "A week together beats a dozen sales calls. Pay month one upfront. If you part ways at the end of week one, Damir sends " + REFUND + " back that day. Your cost for the week is " + dollars.format(PRICE_USD - PRICE_USD * REFUND_PERCENT / 100) + " USD.",
+    text: "The first week costs " + dollars.format(PRICE_USD - PRICE_USD * REFUND_PERCENT / 100) + " USD if you stop then. You pay " + dollars.format(PRICE_USD) + " up front and Damir refunds " + dollars.format(PRICE_USD * REFUND_PERCENT / 100) + " (" + REFUND + ") that day.",
     choices: ["What happens in week one?"],
   },
   {
     id: "term",
     examples: ["one off project", "short sprint", "small budget", "cheaper discount", "one week only", "how long contract cancellation", "month to month", "notice period", "fixed price"],
-    text: "Damir likes to stick around long enough to see the numbers move. It’s " + PRICE + " USD a month, three months minimum if you continue after week one. After that, either side can end it with 30 days’ notice.",
+    text: "Product work runs month to month at " + PRICE + " USD. " + RETAINER_TERMS,
     choices: ["How does the trial work?"],
   },
   {
@@ -128,7 +128,7 @@ export const topics: Topic[] = [
   },
   {
     id: "remote",
-    examples: ["remote worldwide location", "time zone collaboration", "timezone overlap", "where is he based", "async meetings communication", "work with our engineers"],
+    examples: ["remote worldwide location", "time zone collaboration", "timezone overlap", "where is he based", "async meetings communication"],
     text: "Damir has worked remotely since 2018. He agrees on a window for live conversations and puts decisions in writing. No one needs to set an alarm for a status update. Send him your time zone to check the overlap.",
   },
   {
