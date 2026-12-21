@@ -9,7 +9,7 @@ import { MoonIcon } from "@phosphor-icons/react/dist/csr/Moon";
 import { SunIcon } from "@phosphor-icons/react/dist/csr/Sun";
 import { HIRE_LABEL } from "@/data/offer";
 import Link, { canPrepare } from "@/components/route-link";
-import { ArrowUpRight, ArrowRight, Check, Copy, Globe2, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Check, Copy, Globe2, Moon, Sun } from "lucide-react";
 import { EMAIL, socials } from "@/data/socials";
 import { Monogram } from "./identity";
 import { track } from "@/lib/analytics";
@@ -162,6 +162,15 @@ export function ThemeChoices() {
   );
 }
 
+function MenuIcon() {
+  return (
+    <svg className="dk-menu-icon" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M2 12h20" />
+      <path d="M2 12h20" />
+    </svg>
+  );
+}
+
 export function SiteNav({ contact }: { contact: string }) {
   const ready = useHydrated();
   const path = usePathname();
@@ -231,10 +240,8 @@ export function SiteNav({ contact }: { contact: string }) {
             setOpen(true);
           }}
         >
-          Menu
-          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2 8h20M2 16h20" stroke="currentColor" strokeWidth="2" />
-          </svg>
+          <span>Menu</span>
+          <MenuIcon />
         </button>
       </div>
       <dialog ref={dialog} aria-label="Menu" className="dk-menu" onClose={() => setOpen(false)}>
@@ -250,7 +257,7 @@ export function SiteNav({ contact }: { contact: string }) {
               aria-label="Close navigation"
               onClick={() => dialog.current?.close()}
             >
-              <X />
+              <MenuIcon />
             </button>
           </div>
         </div>

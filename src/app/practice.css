@@ -414,12 +414,52 @@ body:has(.dk) {
   height: 100dvh;
 }
 .dk-menu[open] {
-  animation: dk-rise 0.25s var(--ease);
   display: flex;
   flex-direction: column;
 }
 .dk-menu::backdrop {
-  background: var(--paper);
+  background: transparent;
+}
+.dk-menu .dk-header-inner {
+  flex-shrink: 0;
+}
+/* Both buttons inherit the same position as the dialog fades over the header. */
+@property --dk-menu-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.dk-header:has(> .dk-menu[open]) {
+  --dk-menu-progress: 1;
+}
+.dk-menu-icon path {
+  --offset: -4px;
+  --turn: 45deg;
+  transform-origin: center;
+  transform: translateY(calc(var(--offset) * (1 - var(--dk-menu-progress, 0))))
+    rotate(calc(var(--turn) * var(--dk-menu-progress, 0)));
+}
+.dk-menu-icon path:last-child {
+  --offset: 4px;
+  --turn: -45deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dk-header {
+    transition: --dk-menu-progress 190ms cubic-bezier(.3, 0, .15, 1);
+  }
+  /* The theme switch takes the label’s place once the text has faded. */
+  .dk-open-menu span {
+    opacity: calc(1 - 3 * var(--dk-menu-progress, 0));
+  }
+  .dk-menu .dk-theme {
+    opacity: calc(3 * var(--dk-menu-progress, 1) - 1);
+  }
+  .dk-menu[open] {
+    animation: dk-menu-in 110ms ease-out;
+  }
+}
+@keyframes dk-menu-in {
+  from { opacity: 0; }
 }
 .dk-menu-list {
   margin-block: auto;
