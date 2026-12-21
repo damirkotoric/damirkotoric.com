@@ -5,19 +5,21 @@
 }
 .dk-illustrated-note > .dk-wrist { margin-top: clamp(32px, 3.7vw, 62px); }
 .dw-stage {
+  position: relative;
   overflow: hidden;
   display: grid;
   place-items: center;
   border-radius: var(--round);
   background: radial-gradient(ellipse at 45% 30%, #fae8d4, #dcc4b0);
   isolation: isolate;
+  --watch-unit: min(3.28cqw, 14px);
 }
 .dark .dw-stage {
   background: radial-gradient(ellipse at 45% 38%, #654135, #2e2321);
 }
 /* One em is ten points in the Watch layout. */
 .dw-case {
-  font: 600 min(3.28cqw, 14px)/1.1 system-ui, sans-serif;
+  font: 600 var(--watch-unit)/1.1 system-ui, sans-serif;
   position: relative;
   margin: 3.6em auto;
   padding: 1.6em;
@@ -120,31 +122,32 @@
 }
 .dw-caption strong { font-size: 1.12em; }
 .dw-caption span { font-size: .92em; font-weight: 500; color: #ddd; }
-.dw-mark, .dw-book::after {
+.dw-cursor {
   position: absolute;
   pointer-events: none;
-}
-/* The pressing hand approaches from the opposite side of the wrist. */
-.dw-book::after {
-  content: "";
+  top: 0;
+  left: 0;
+  font-size: var(--watch-unit);
   width: 10em;
   aspect-ratio: 1;
-  top: 50%;
-  left: 50%;
-  transform: translate(-34%, -50%);
+  translate: -50% -50%;
+  transform: var(--position, none);
   border-radius: 50%;
-  background: rgba(12, 13, 16, .92);
-  box-shadow: inset 0 0 0 .13em #ffffff59, 0 .35em .85em #0005;
+  background: rgba(12, 13, 16, .43);
+  box-shadow: inset 0 0 0 .13em #ffffff85, 0 .25em .65em #0003;
   opacity: 0;
-  transition: opacity 80ms;
 }
-[data-wrist="right"] .dw-book::after { transform: translate(-66%, -50%); }
-@media (hover: hover) and (pointer: fine) {
-  [data-phase="idle"] .dw-book:hover::after { opacity: 1; }
+.dw-cursor[data-tracking], [data-replay] .dw-cursor { opacity: 1; transition: opacity 80ms; }
+/* Only the hands-free replay needs a simulated finger position. */
+.dw-cursor:not([data-tracking]) {
+  transform: none;
+  top: calc(50% - 4em);
+  left: calc(50% + 1.6em);
 }
-[data-phase="holding"] .dw-book::after,
-[data-phase="filled"] .dw-book::after { opacity: 1; }
+[data-wrist="right"] .dw-cursor:not([data-tracking]) { left: calc(50% - 1.6em); }
 .dw-mark {
+  position: absolute;
+  pointer-events: none;
   top: 7em;
   left: 2.08em;
   width: 2.04em;
@@ -175,7 +178,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   [data-phase="flying"] .dw-mark { animation: none; }
-  .dw-book::after { transition: none; }
+  .dw-stage .dw-cursor { transition: none; }
 }
 .dw-options {
   display: inline-flex;

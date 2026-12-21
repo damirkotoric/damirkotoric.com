@@ -24,18 +24,41 @@ function Skip({ seconds }: { seconds: 15 | 30 }) {
 export function WatchBookmark() {
   const [wrist, setWrist] = useState<"left" | "right">("left");
   const [phase, setPhase] = useState<Phase>("idle");
+  const [replay, setReplay] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const pointer = useRef<number | null>(null);
   const started = useRef(0);
+  const cursor = useRef<HTMLSpanElement>(null);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  // Keep high-frequency pointer movement out of the React render cycle.
+  function follow(e: React.PointerEvent<HTMLDivElement>) {
+    if (!cursor.current || !e.isPrimary || (e.pointerType === "touch" && pointer.current === null)) return;
+    const bounds = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - bounds.left;
+    const y = e.clientY - bounds.top;
+    // Pointer capture on the cover can keep sending moves outside the demo.
+    if (x < 0 || y < 0 || x >= bounds.width || y >= bounds.height) {
+      hideCursor();
+      return;
+    }
+    cursor.current.style.setProperty("--position", `translate3d(${x}px, ${y}px, 0)`);
+    cursor.current.dataset.tracking = "true";
+  }
+
+  function hideCursor() {
+    if (cursor.current) delete cursor.current.dataset.tracking;
+  }
 
   function reset() {
     window.clearTimeout(timer.current);
     pointer.current = null;
+    setReplay(false);
     setPhase("idle");
   }
 
   function release() {
+    hideCursor();
     reset();
     setPhase("flying");
     timer.current = window.setTimeout(() => {
@@ -46,6 +69,10 @@ export function WatchBookmark() {
 
   function begin(id: number | null) {
     reset();
+    if (id === null) {
+      hideCursor();
+      setReplay(true);
+    }
     pointer.current = id;
     started.current = performance.now();
     setPhase("holding");
@@ -57,8 +84,15 @@ export function WatchBookmark() {
 
   const saved = phase === "flying" || phase === "saved";
   return (
-    <div className="dk-wrist" data-wrist={wrist} data-phase={phase}>
-      <div className="dw-stage">
+    <div className="dk-wrist" data-wrist={wrist} data-phase={phase} data-replay={replay || undefined}>
+      <div className="dw-stage"
+        onPointerEnter={follow}
+        onPointerMove={follow}
+        onPointerDown={follow}
+        onPointerLeave={hideCursor}
+        onPointerCancel={hideCursor}
+        onPointerUp={hideCursor}
+      >
         <div className="dw-case">
           <div className="dw-face">
             <div className="dw-top" aria-hidden="true">
@@ -111,6 +145,7 @@ export function WatchBookmark() {
             </div>
           </div>
         </div>
+        <span ref={cursor} className="dw-cursor" aria-hidden="true" />
       </div>
       <div className="dw-options" role="group" aria-label="Watch position">
         {(["left", "right"] as const).map((side) => (
