@@ -10,6 +10,7 @@ import { Artwork } from "./artwork";
 import type { Detail } from "./detail-link";
 import { Exhibit } from "./exhibit";
 import { MarkedLead } from "./marked-lead";
+import { WatchBookmark } from "./watch-bookmark";
 import { OutfitCheck } from "./outfit-check";
 
 // Give each short read a conclusion. The longer essays keep the evidence,
@@ -126,11 +127,12 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
   if (!d) return null;
   const id = hasFilm(d.slug) ? d.slug : undefined;
   const project = detail.project ?? (id && films[id].project);
-  const compare = d.slug === "the-cost-of-a-good-photo";
+  const demo = d.slug === "the-cost-of-a-good-photo" ? <OutfitCheck />
+    : d.slug === "watch-bookmark" ? <WatchBookmark /> : null;
   const [text, phrase] = id ? explanations[id] : [d.note ?? d.summary, undefined];
 
   return (
-    <article className="dk-detail-story" data-layout={id || compare ? "demo" : "note"}>
+    <article className="dk-detail-story" data-layout={id || demo ? "demo" : "note"}>
       <header>
         <p className="dk-decision-by">{project} · {topics[d.topic]}</p>
         <h2 id="detail-title">{d.title}</h2>
@@ -156,9 +158,7 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
       <div className="dk-detail-visual">
         {id ? (
           watching ? <Film id={id} /> : <Example id={id} />
-        ) : compare ? (
-          <OutfitCheck />
-        ) : (
+        ) : demo ?? (
           <Artwork
             src={"/images/decisions/" + d.slug + ".jpg"}
             width={840}

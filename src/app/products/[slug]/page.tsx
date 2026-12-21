@@ -9,6 +9,7 @@ import { decisionRefs } from "@/lib/decision-links";
 import { ProductTour } from "@/components/practice/product-tour";
 import { tourSchema } from "@/lib/tour-schema";
 import "../tour.css";
+import { WatchBookmark } from "@/components/practice/watch-bookmark";
 import { OutfitCheck } from "@/components/practice/outfit-check";
 import { Example } from "@/components/practice/examples";
 import { products, productKeys, poster, isProductKey } from "@/data/products";
@@ -130,7 +131,10 @@ export default async function Product({ params }: Props) {
       <div className="dk-wrap dk-product-decisions" id={slug === "stylespin" ? "demo" : undefined}>
         <ProjectDecisions
           project={slug}
-          exhibits={slug === "stylespin" ? { "the-cost-of-a-good-photo": <OutfitCheck /> } : undefined}
+          exhibits={{
+            "the-cost-of-a-good-photo": <OutfitCheck />,
+            "watch-bookmark": <WatchBookmark />,
+          }}
         />
       </div>
       <nav className="dk-wrap dk-next" aria-label="Related work">

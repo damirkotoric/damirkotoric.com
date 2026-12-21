@@ -1,0 +1,195 @@
+.dk-wrist {
+  container-type: inline-size;
+  text-align: center;
+  color: var(--ink);
+}
+.dw-stage {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: var(--round);
+  background: radial-gradient(ellipse at 45% 30%, #fae8d4, #dcc4b0);
+  isolation: isolate;
+}
+.dark .dw-stage {
+  background: radial-gradient(ellipse at 45% 38%, #654135, #2e2321);
+}
+/* One em is ten points in the Watch layout. */
+.dw-case {
+  font: 600 min(3.28cqw, 14px)/1.1 system-ui, sans-serif;
+  position: relative;
+  margin: 3.6em auto;
+  padding: 1.6em;
+  border-radius: 6.6em;
+  background: linear-gradient(125deg,#252428,#8b8989 18%,#222226 33%,#151419 80%,#47474a);
+  box-shadow: inset 0 0 0 .1em #100e0f, inset 0 .22em .24em #ffffff9c,
+    inset 0 -.2em .25em #000, .3em 1em 2em #321a165c;
+}
+.dw-case::before, .dw-case::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+.dw-case::before {
+  inset: -5em 2.6em;
+  box-shadow: .5em 0 1.5em #44110255;
+  background-image: repeating-linear-gradient(71deg, #ffdab225 0 .05em, #3c110332 .08em .15em, transparent .16em .36em),
+    repeating-linear-gradient(-71deg,#ffc6a12e 0 .06em,#3c11032a .08em .13em,transparent .16em .36em),
+    linear-gradient(90deg,#490e08a6,transparent 12% 83%,#44060099),
+    linear-gradient(#ce5136,#561309 15% 84%,#c94428);
+}
+.dw-case::after {
+  top: 5.9em;
+  right: -1.15em;
+  width: 1.6em;
+  height: 4.3em;
+  border-radius: .52em;
+  background: linear-gradient(#131315,transparent 35%,#1e1d1e),repeating-linear-gradient(#737170 0 .08em,#272523 .09em .17em);
+  box-shadow: inset 0 0 0 .1em #131212;
+}
+.dw-face {
+  width: 20.8em;
+  height: 24.8em;
+  border-radius: 4.9em;
+  background: radial-gradient(ellipse at 32% 16%,#115570,#05212c 53%,#03070b 94%);
+  box-shadow: 0 0 0 1em black, 0 0 .22em 1.22em #0c0c0d;
+  position: relative;
+  color: #fff;
+  letter-spacing: -.04em;
+  user-select: none;
+}
+.dw-top, .dw-player {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dw-top {
+  inset: .8em .87em auto;
+  font-size: 1.56em;
+  align-items: flex-start;
+}
+.dw-top span, .dw-player svg {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(160deg,#fff3,#ffffff10);
+  box-shadow: inset 0 0 0 .065em #ffffff30;
+}
+.dw-top span {
+  font-size: 1.46em;
+  font-weight: 400;
+  width: 1.58em;
+  height: 1.58em;
+}
+.dw-top span:last-child {
+  font-size: .81em;
+  letter-spacing: .03em;
+  width: 2.85em;
+  height: 2.85em;
+}
+.dk-wrist button { cursor: pointer; }
+.dw-face .dw-book {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 3.6em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8.1em;
+  font: inherit;
+  border-radius: .5em;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+}
+.dw-book:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.dw-book img {
+  height: 9.6em;
+  width: auto;
+  border-radius: .35em;
+  pointer-events: none;
+  box-shadow: 0 .3em .8em #0006;
+}
+.dw-player { inset: auto 1.45em 1.3em; }
+.dw-player svg { width: 4.2em; }
+.dw-player svg:nth-child(2) {
+  width: 5.5em;
+  background: #ffffff30;
+  box-shadow: inset 0 0 0 .3em #ffffff24;
+}
+.dw-caption {
+  position: absolute;
+  inset: 8.8em 0 auto;
+  height: 3.2em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 1.5em;
+  gap: .15em;
+}
+.dw-caption strong { font-size: 1.12em; }
+.dw-caption span { font-size: .92em; font-weight: 500; color: #ddd; }
+.dw-mark, .dw-touch {
+  position: absolute;
+  pointer-events: none;
+}
+.dw-touch {
+  top: 6.4em;
+  left: 8.4em;
+  width: 4em;
+  height: 4em;
+  border: .14em solid white;
+  border-radius: 50%;
+  background: #ffffff5c;
+  box-shadow: 0 .15em .4em #0006;
+}
+.dw-mark {
+  top: 7em;
+  left: 2.08em;
+  width: 2.04em;
+  height: 2.8em;
+  border-radius: .35em .35em 0 0;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
+  background: #ffb29b50;
+  opacity: 0;
+  --travel: 14.6em;
+}
+[data-wrist="right"] .dw-mark { left: 16.68em; --travel: 0em; }
+.dw-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ff785e;
+  transform-origin: bottom;
+  animation-duration: var(--hold);
+}
+[data-phase="holding"] .dw-mark::after { animation-name: dw-fill; animation-timing-function: linear; }
+[data-phase="holding"] .dw-mark, [data-phase="filled"] .dw-mark { opacity: 1; }
+[data-phase="flying"] .dw-mark { animation: dw-fly 260ms 90ms ease-in both; }
+@keyframes dw-fill { from { transform: scaleY(0); } }
+@keyframes dw-fly {
+  from { opacity: 1; }
+  70% { opacity: 1; }
+  to { transform: translate(var(--travel),-5.35em) scale(.1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-phase="flying"] .dw-mark { animation: none; }
+}
+.dw-options {
+  display: inline-flex;
+  margin: 18px auto 4px;
+  background: var(--mist);
+  border-radius: 40px;
+  padding: 4px;
+}
+.dw-options button {
+  font-weight: 560;
+  font-size: clamp(14px, 4cqw, 17px);
+  min-height: 44px;
+  border-radius: inherit;
+  padding-inline: min(4cqw,22px);
+}
+.dw-options button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.dw-hint { color: var(--sub); font-size: clamp(14px, 3.6cqw, 17px); }
+.dw-hint button { color: var(--ink); min-height: 44px; text-decoration: underline; text-underline-offset: .17em; }

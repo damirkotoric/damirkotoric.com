@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { StructuredData } from "@/lib/practice-schema";
 
 const description =
-  "Explore 25 design decisions from Booking.com, Harvard’s Giza Project, Beamy and more. Watch 13 short videos and try the designs yourself.";
+  `Explore ${decisionList.length} design decisions from Booking.com, Harvard’s Giza Project, Beamy and more. Watch ${programme.length} short videos and try the designs yourself.`;
 export const metadata = pageMetadata({
   title: "Design decisions in real products — " + FULL_NAME,
   description,

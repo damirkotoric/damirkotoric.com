@@ -8,7 +8,8 @@ import { InkFilter } from "@/components/practice/artwork";
 import { Frame } from "@/components/practice/frame";
 import { LighthouseScores } from "@/components/practice/craft-link";
 import { DecisionStrip, DecisionTitle } from "@/components/practice/decisions";
-import { decisionList } from "@/data/decisions";
+import { WatchBookmark } from "@/components/practice/watch-bookmark";
+import { decisions, decisionList } from "@/data/decisions";
 import { FULL_NAME, SITE_URL } from "@/data/socials";
 import { getProjectBySlug } from "@/lib/portfolio-data";
 import { projectShareImage } from "@/lib/share-images";
@@ -183,6 +184,29 @@ export default function Craft() {
               alt="Booking.com payment prototype. Try the payment test."
             />
           </Link>
+        </section>
+
+        <section className="craft-story craft-reverse" id="watch-bookmark">
+          <div className="craft-copy">
+            <h2>{decisions["watch-bookmark"].title}</h2>
+            <p>
+              Hold the book cover in Beamy and a little bookmark fills up as you press. I put it
+              just below the three dots so it had a short trip to the menu.
+            </p>
+            <p>
+              Then I tried it on my Apple Watch. I wear it on my left wrist. My right index
+              finger covered the very thing I was waiting to see.
+            </p>
+            <p>
+              Now Beamy checks which wrist you wear your watch on. Left wrist, it fills on the
+              left. Right wrist, it fills on the right. The trip to the menu can wait until
+              you lift your finger.
+            </p>
+            <Link href="/products/beamy" className="dk-text-link">
+              Explore Beamy <ArrowRight />
+            </Link>
+          </div>
+          <WatchBookmark />
         </section>
 
         <section className="craft-decisions dk-more-decisions" id="decisions">

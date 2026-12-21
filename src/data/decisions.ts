@@ -132,6 +132,14 @@ export const decisions = {
       "A digital reconstruction of ancient colour had to make sense to someone standing in front of the original carvings at Giza.",
     highlight: "original carvings",
   },
+  "watch-bookmark": {
+    project: "beamy",
+    topic: "respond",
+    title: "My finger was in the way.",
+    summary:
+      "I’d given a bookmark the shortest path to the menu. Then I tried it on my wrist.",
+    note: "In Beamy, you hold the book cover to save your place. I put the little bookmark just below the three dots so it only had a short way to travel. On my left wrist, my right index finger hid it as it filled up. Now Beamy reads the wrist setting on Apple Watch. The bookmark fills on the left for me, on the right for someone wearing it on their right wrist. It waits until I lift my finger to fly into the menu.",
+  },
   "a-queue-for-large-downloads": {
     project: "gsq-open-data-portal",
     topic: "find",
