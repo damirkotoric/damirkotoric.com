@@ -160,7 +160,7 @@
 .dk-estimate > h2, .dk-estimate > p { text-align: center; }
 .dk-estimate > p,
 .dk-industry-heading p,
-.dk-hotel-story > div > p:not(.dk-eyebrow) {
+.dk-automation-story > div:first-child > p:not(.dk-eyebrow) {
   font-size: clamp(19px, 1.57vw, 26px);
   line-height: 1.43;
   letter-spacing: -.028em;
@@ -435,7 +435,7 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
 }
 
 /* A full-width story, then two shorter examples. All twelve live in the document. */
-.dk-workflows { border-top: 1px solid var(--edge); padding-top: var(--pad); }
+.dk-workflows { padding-bottom: var(--pad); border-top: 1px solid var(--edge); padding-top: var(--pad); }
 .dk-industry-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: clamp(40px, 5vw, 80px); }
 .dk-industry-heading h2 { max-width: 9.7em; }
 .dk-industry-heading p { max-width: 26em; flex: 0 1 45%; }
@@ -651,68 +651,121 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
   .dk-scenario-total p:last-child { text-align: right; }
 }
 
-.dk-hotel-story {
+/* Independent projects sit apart from the modelled industry examples. */
+.dk-automation-story {
   display: grid;
   align-items: center;
-  grid-template-columns: .9fr 1fr;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1fr);
   gap: 8%;
+  padding-block: calc(var(--pad) * .72);
+  border-top: 1px solid var(--edge);
 }
-.dk-hotel-story .dk-eyebrow { margin-bottom: 24px; }
-.dk-hotel-story h2 { margin-bottom: 24px; max-width: 10em; }
-.dk-hotel-story .dk-actions { margin-top: 32px; gap: 12px 28px; }
-.dk-hotel-story figure {
-  padding: clamp(32px,4.4vw,72px);
-  border-radius: var(--round);
+.dk-automation-story h2 { margin-bottom: 24px; max-width: 11em; }
+.dk-automation-story .dk-actions { margin-top: 32px; gap: 12px 28px; }
+.dk-ranking-totals { display: flex; gap: 9%; margin-top: 32px; }
+.dk-ranking-totals div { display: flex; flex-direction: column-reverse; }
+.dk-ranking-totals dt { color: var(--sub); font-size: clamp(14px,1.2vw,20px); }
+.dk-ranking-totals dd { font: 600 clamp(34px,3.3vw,54px)/1.15 var(--display); letter-spacing: -.04em; }
+.dk-report-demo {
+  container-type: inline-size;
   background: var(--mist);
+  padding: clamp(24px,3.4vw,56px);
+  border-radius: var(--round);
+  font-size: clamp(16px,1.3vw,21px);
+  letter-spacing: -.025em;
 }
-.dk-hotel-story figcaption {
-  font: 600 clamp(24px,2.18vw,36px)/1.16 var(--display);
-  letter-spacing: -.032em;
-}
-.dk-time-bars {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  margin: clamp(25px,3vw,50px) 0;
-  gap: 10px;
-  font-size: clamp(16px,1.33vw,22px);
-  color: var(--sub);
-}
-.dk-time-bars strong { font-weight: 600; color: var(--ink); }
-.dk-time-bars i {
-  display: block;
-  position: relative;
+.dk-recycling figcaption { font: 600 clamp(26px,6.5cqw,40px)/1.15 var(--display); letter-spacing: -.04em; }
+.dk-recycling p { color: var(--sub); margin-top: 4px; }
+.dk-report-switch {
+  display: flex;
+  margin-block: 24px;
   background: var(--edge);
-  grid-column: 1/-1;
-  height: clamp(28px, 3.3vw, 48px);
-  border-radius: 4px;
-  overflow: hidden;
+  padding: 4px;
+  border-radius: 40px;
 }
-.dk-time-bars i::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg,#c63c37,#f88e62 50%,#f88e6245 50%,#ffae6433);
+.dk-report-switch label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  border-radius: inherit;
+  font-size: .92em;
+  font-weight: 560;
 }
-.dk-time-bars i:first-of-type { margin-bottom: 15px; }
-.dk-time-bars i:last-child::before {
-  width: calc(100% / 120);
-  min-width: 2px;
-  background: var(--positive);
+.dk-report-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dk-report-switch label:has(:checked) { background: var(--paper); box-shadow: 0 2px 6px #0001; }
+.dk-report-switch label:has(:focus-visible) { outline: 3px solid var(--focus); }
+.dk-recycling fieldset { --row: clamp(42px,10cqw,60px); min-width: 0; font-variant-numeric: tabular-nums; }
+.dk-recycling ol { counter-reset: position; }
+.dk-recycling li {
+  display: grid;
+  grid-template-columns: 1ch minmax(0,1fr) 6ch;
+  align-items: center;
+  column-gap: .8em;
+  height: var(--row);
+  counter-increment: position;
 }
-.dk-hotel-story figure p { color: var(--sub); font-size: clamp(17px,1.44vw,24px); letter-spacing: -.024em; line-height: 1.4; }
-.dk-hotel-story figure p strong { font-weight: 600; color: var(--ink); }
-.dk-hotel-story figure a { margin-top: 19px; }
+.dk-recycling li::before { content: counter(position); color: var(--sub); }
+.dk-recycling li span, .dk-recycling li i { grid-area: 1 / 2; }
+.dk-recycling li span { z-index: 1; padding-left: .55em; font-weight: 550; }
+.dk-recycling li i { height: 78%; border-radius: 4px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.dk-recycling li:first-child i { background: var(--gold); }
+.dk-recycling li:first-child span { color: #131416; }
+.dk-recycling strong { text-align: right; font-weight: 600; }
+.dk-recycling table { display: none; width: 100%; height: calc(5 * var(--row)); text-align: left; }
+.dk-recycling th { font-weight: 550; }
+.dk-recycling :is(th,td):last-child { text-align: right; }
+.dk-recycling thead { font-size: .88em; color: var(--sub); }
+.dk-recycling tbody tr { border-top: 1px solid var(--edge); }
+.dk-recycling fieldset:has([value=data]:checked) ol { display: none; }
+.dk-recycling fieldset:has([value=data]:checked) table { display: table; }
+.dk-recycling a { margin-top: 24px; }
+#weekly-report h2 { line-height: 1.16; font-size: clamp(32px, 4.1vw, 67px); }
+.dk-weekly ul { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; font-size: .9em; font-weight: 540; }
+.dk-weekly img { margin: 0 auto .7em; width: clamp(36px,10cqw,56px); border-radius: 22%; }
+.dk-weekly > svg { margin: 16px auto; width: 100%; color: var(--sub); }
+.dk-weekly > div { padding: 6cqw; background: var(--paper); border-radius: 4cqw; box-shadow: 0 8px 26px #0000000d; }
+.dk-weekly h3 { display: flex; align-items: center; gap: .4em; font-size: clamp(19px,5.55cqw,34px); margin-bottom: .75em; }
+.dk-weekly h3 svg { color: var(--ink); background: var(--gold); stroke: #131416; padding: .18em; border-radius: .2em; width: 1.35em; height: 1.35em; }
+.dk-weekly dl div { display: grid; grid-template-columns: 24% 1fr; gap: .5em; padding: .85em 0; border-top: 1px solid var(--edge); }
+.dk-weekly dl div:last-child { padding-bottom: 0; }
+.dk-weekly dt { font-weight: 580; }
+.dk-weekly dd { color: var(--sub); }
+.dk-review-time { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 20px; margin-top: 30px; }
+.dk-review-time p { grid-column: 1/-1; color: var(--sub); margin-bottom: .4em; }
+.dk-review-time strong { font: 600 clamp(22px,2vw,32px)/1.2 var(--display); letter-spacing: -.035em; }
+.dk-review-time .dk-brush { justify-self: start; }
+.dk-review-sample { padding: 0; overflow: hidden; background: white; border: 1px solid var(--edge); color: #161616; font-size: clamp(16px,1.2vw,19px); }
+.dk-review-sample > img { width: 100%; aspect-ratio: 4; object-fit: cover; object-position: 50% 44%; }
+.dk-review-sample .dk-inspector { border: 0; padding: clamp(20px,6cqw,38px); }
+.dk-review-sample .dk-stay-verdict { margin-block: 0 15px; }
+@media (min-width: 941px) {
+  #weekly-report { grid-template-columns: minmax(0,1fr) minmax(0,.92fr); }
+  .dk-weekly { grid-area: 1 / 1; }
+}
 @media (max-width: 940px) {
-  .dk-hotel-story { grid-template-columns: 1fr; gap: 36px; }
-  .dk-hotel-story > div > p { max-width: 34em; }
+  .dk-automation-story { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .dk-automation-story > div > p { max-width: 34em; }
+  .dk-automation-story > * { width: 100%; max-width: 620px; margin-inline: auto; }
 }
 @media (max-width: 470px) {
-  .dk-hotel-story figure { padding: 24px; }
-  .dk-hotel-story .dk-actions { gap: 12px 20px; }
-  .dk-hotel-story .dk-button { padding-inline: 17px; gap: 8px; font-size: 15px; }
-  .dk-hotel-story .dk-text-link { font-size: 15px; }
-  .dk-time-bars { font-size: 15px; }
+  .dk-recycling { padding: 24px 16px; }
+  .dk-weekly { padding: 20px 12px 12px; font-size: 15px; }
+  .dk-automation-story .dk-actions { gap: 12px 20px; }
+  .dk-automation-story .dk-button { padding-inline: 17px; gap: 8px; font-size: 15px; }
+  .dk-automation-story .dk-text-link { font-size: 15px; }
+}
+@container (max-width: 320px) {
+  .dk-recycling li { grid-template-columns: 1ch 1fr 5ch; column-gap: .4em; font-size: 15px; }
+  .dk-recycling li span { padding-left: .35em; }
+  .dk-weekly dl div { grid-template-columns: 1fr; gap: 0; }
+}
+@media (forced-colors: active) {
+  .dk-report-switch label:has(:checked) { outline: 2px solid Highlight; }
 }
 
 /* The workflow is the purchase. Support is a choice at handover. */

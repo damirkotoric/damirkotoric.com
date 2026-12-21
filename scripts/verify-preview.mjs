@@ -164,9 +164,13 @@ for (const path of paths) {
     assert(main.indexOf('id="ask"') > main.indexOf('data-industry="software"'));
     assert(main.indexOf('id="ask"') < main.indexOf('data-industry="construction"'));
     assert(!main.includes("filters-in-a-busy-workflow") && !main.includes("BrokerEngine"));
-    assert(main.includes("Time to check reviews for one hotel"));
+    const stories = main.split('id="case-studies"')[1]?.split('id="example"')[0];
+    assert(stories && !stories.includes("data-industry="));
+    assert.match(stories, /id="rankdat".*26<.*1,846<.*id="weekly-report".*id="hotel-reviews"/s);
+    assert(stories.includes("recycling-rate") && stories.includes("Read the review"));
+    assert(stories.includes("Time to check reviews for one hotel"));
     assert.match(main, /<span>Before<\/span>\s*<strong>10–20 minutes<\/strong>/);
-    assert.match(main, /<span>Now<\/span>\s*<strong>10 seconds<\/strong>/);
+    assert.match(main, /<span>Now<\/span>\s*<strong class="dk-brush">10 seconds<\/strong>/);
     const filmed = new Set(["logistics", "hospitality", "construction", "manufacturing"]);
     for (const id of industries) {
       const story = main.split('data-industry="' + id + '"')[1].split("</article>")[0];

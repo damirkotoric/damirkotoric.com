@@ -123,6 +123,7 @@ type ContextualReply = Reply & { subject?: string };
 const discussed: Record<string, string> = {
   retainer: "the " + PRICE + " monthly retainer", build: "the one-off " + BUILD_PRICE + " build",
   trial: "the trial and refund", first: "what you could test in week one", remote: "working remotely across time zones",
+  rankdat: "Rankdat’s spreadsheet imports", weeklyReport: "the weekly traffic report",
   available: "Damir’s availability", maintenance: "optional maintenance", legacy: "keeping your existing software",
   mvp: "building a first version of your product", product: "redesigning your product", data: "data visualisation", ai: "AI integration",
 };

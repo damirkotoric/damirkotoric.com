@@ -22,33 +22,39 @@ export function Evidence() {
           <span>23–25 May · 2 guests</span>
         </div>
       </div>
-      <div className="dk-inspector">
-        <div className="dk-inspector-brand">
-          <Artwork src="/media/donotstay-mark.png" alt="" width={24} height={24} />
-          DoNotStay
-        </div>
-        <div className="dk-stay-verdict">
-          <div>
-            <b>Questionable · 68/100</b>
-            <h4>Live music until 11 pm</h4>
-            <span>Based on 126 detailed reviews.</span>
-          </div>
-          <Hand aria-hidden="true" size={34} strokeWidth={1.7} />
-        </div>
-        <p>Guests loved the view and the evening jazz. If you’re an early sleeper, ask for a garden room away from the terrace.</p>
-        <h4 className="dk-stay-flags"><Flag size={18} fill="currentColor" /> Red Flags</h4>
-        <details>
-          <summary>
-            <b>Evening music</b>
-            <span>Mentioned 12 times, last 5 days ago</span>
-            <span className="dk-read-review">Read the review</span>
-            <span className="dk-close-review">Hide the review</span>
-            <ChevronDown aria-hidden="true" size={18} />
-          </summary>
-          <blockquote>“<mark>The trio played until eleven.</mark> Our garden room was quiet.”</blockquote>
-        </details>
-        <small>Sample listing with fictional guest reviews.</small>
-      </div>
+      <ReviewEvidence />
     </section>
+  );
+}
+
+export function ReviewEvidence({ showBrand = true }: { showBrand?: boolean }) {
+  return (
+    <div className="dk-inspector">
+      {showBrand && <div className="dk-inspector-brand">
+        <Artwork src="/media/donotstay-mark.png" alt="" width={24} height={24} />
+        DoNotStay
+      </div>}
+      <div className="dk-stay-verdict">
+        <div>
+          <b>Questionable · 68/100</b>
+          <h4>Live music until 11 pm</h4>
+          <span>Based on 126 detailed reviews.</span>
+        </div>
+        <Hand aria-hidden="true" size={34} strokeWidth={1.7} />
+      </div>
+      <p>Guests loved the view and the evening jazz. If you’re an early sleeper, ask for a garden room away from the terrace.</p>
+      <h4 className="dk-stay-flags"><Flag size={18} fill="currentColor" /> Red Flags</h4>
+      <details>
+        <summary>
+          <b>Evening music</b>
+          <span>Mentioned 12 times, last 5 days ago</span>
+          <span className="dk-read-review">Read the review</span>
+          <span className="dk-close-review">Hide the review</span>
+          <ChevronDown aria-hidden="true" size={18} />
+        </summary>
+        <blockquote>“<mark>The trio played until eleven.</mark> Our garden room was quiet.”</blockquote>
+      </details>
+      <small>Sample listing with fictional guest reviews.</small>
+    </div>
   );
 }

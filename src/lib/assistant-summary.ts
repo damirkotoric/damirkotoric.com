@@ -53,7 +53,7 @@ export type EnquirySummary = {
 
 const examples: Record<string, string> = {
   booking: "Booking.com", broker: "BrokerEngine", envato: "Envato",
-  donotstay: "DoNotStay", stylespin: "StyleSpin", beamy: "Beamy",
+  rankdat: "Rankdat", weeklyReport: "the weekly traffic report", donotstay: "DoNotStay", stylespin: "StyleSpin", beamy: "Beamy",
 };
 const interests: Record<string, string> = {
   speed: "how you measure page speed", access: "how you test accessibility", discovery: "SEO and link previews",
@@ -103,7 +103,7 @@ export function summariseEnquiry(previous: EnquirySummary | undefined, visitor: 
   if (!safe(visitor) || (contextual && !subject) || subject === "secretary") return last;
   // An approximate match with a case study isn't evidence the visitor
   // asked about that client. Keep the visitor's actual question instead.
-  if (subject && examples[subject] && !/booking|envato|broker ?engine|do ?not ?stay|beamy|stylespin|example|case stud/i.test(visitor)) subject = undefined;
+  if (subject && examples[subject] && !/rankdat|weekly traffic report|seo report|booking|envato|broker ?engine|do ?not ?stay|beamy|stylespin|example|case stud/i.test(visitor)) subject = undefined;
   const prior = newProject.test(visitor) ? empty : last;
   const topics = new Set(prior.topics);
   let { details, questions } = prior;

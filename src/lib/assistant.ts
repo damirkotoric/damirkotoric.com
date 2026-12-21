@@ -230,6 +230,8 @@ function calculate(text: string, previous: Conversation) {
 function identify(text: string) {
   const t = text.toLowerCase();
   if (/who are you|are you (real|damir|human|an? (ai|robot|person|bot))|your name|have a name|introduce yourself|chat private|who am i talking|how does this chat work/.test(t)) return "secretary";
+  if (/\brankdat\b/.test(t)) return "rankdat";
+  if (/\b(?:weekly traffic report|(?:his|damir.s|the) (?:weekly |automated )?seo report)\b/.test(t)) return "weeklyReport";
   if (/\b(donotstay|do not stay)\b/.test(t)) return "donotstay";
   if (/\bbroker ?engine\b/.test(t)) return "broker";
   if (/booking\.com/.test(t)) return "booking";
@@ -255,7 +257,7 @@ function identify(text: string) {
   if (/weeks? one|week 1\b|first week|how (would|do) we start|what.*do first|how (long|quickly).*take/.test(t)) return "first";
   if (/\b(who is damir|background|cv|resume)\b|résumé|^(?:tell me about )?(?:your|his|damir[’']s) experience[?.!]*$/.test(t)) return "about";
   if (/\b(where.*based|time ?zone|remote)/.test(t)) return "remote";
-  if (/\b(real (world )?(automation )?example|case stud(y|ies).*automation|automation case stud(y|ies))/.test(t)) return "donotstay";
+  if (/\b(real (world )?(automation )?example|case stud(y|ies).*automation|automation case stud(y|ies))/.test(t)) return "rankdat";
   if (/\bcase stud(y|ies)\b/.test(t)) return "clients";
   if (/\b(ios|android|macos|tvos|ipados|watchos|carplay|mobile platforms)\b/.test(t)) return "platforms";
   if (/what.*services|^what (is it that|do(es)?) (damir|he|you) (actually )?do\??$|^(can|could) (you|damir|he) help (us|me|our team)\??$|^what can (damir|he|you) (do|help)( (me|us))?( with)?\??$/.test(t)) return "services";
@@ -327,6 +329,12 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
   }
   if (/^(thank(s| you)|cheers)[.! ,]*$/i.test(text)) return { state, text: "You’re welcome." };
   if (restricted.test(text)) return unknown;
+  const story = /\brankdat\b/i.test(text) ? "rankdat" : /\bweekly traffic report\b/i.test(text) ? "weeklyReport" : state.topic;
+  if ((story === "rankdat" || story === "weeklyReport") && !/donotstay|do not stay/i.test(text)
+    && /\bhow (?:much time|many hours|much money) (?:did|does|has)\b.*\bsav/i.test(text)) {
+    return { state, text: "Damir hasn’t published a time or cost saving for " + (story === "rankdat" ? "Rankdat" : "that report") +
+      ". To measure it for your team, compare the same report both ways and include the time spent checking the result.", choices: ["Estimate my savings"] };
+  }
   const freight = /\b(?:freight|delivery notes?|(?:10|ten)[ -](?:people |clerks )?to[ -](?:1|one))\b/i.test(text) || state.workflow === "logistics" || state.topic === "staffing";
   if (freight && /\b(?:actually|proof|evidence|real (?:client|project|example|result)|case stud(?:y|ies)|references?|client results?|results? from|has (?:he|damir)|have you|did (?:you|he|damir))\b/i.test(text)) {
     return { state: { ...state, topic: "freightProof", automation: true }, handoff: true,
@@ -457,7 +465,7 @@ function respond(text: string, state: Conversation, match: ReturnType<typeof mak
   const result = hard ?? namedWorkflow ?? (custom ? "automation" : undefined) ?? match(text) ??
     (/\b(automate|automating|automation|workflow|repetitive)\b/i.test(text) ? "automation" : undefined);
   const industry = workflows.find((item) => item.id === namedWorkflow || (!custom && item.id === result));
-  const automation = !!industry || ["automation", "systems", "payroll", "leads", "fit", "staffing"].includes(result ?? "") ||
+  const automation = !!industry || ["automation", "systems", "payroll", "leads", "fit", "staffing", "rankdat", "weeklyReport"].includes(result ?? "") ||
     (automated && !["ai", "data", "product", "mvp"].includes(result ?? ""));
   // A detour into price or support must not erase a half-finished estimate.
   // A different workflow does need its own figures.

@@ -43,7 +43,7 @@ const prompts = {
   "Does he design for Apple Watch?": "platforms",
   "Does he have experience with AI?": "ai",
   "Can I email him?": "contact",
-  "Show me a real automation example": "donotstay",
+  "Show me a real automation example": "rankdat",
   "Which clients has he worked with?": "clients",
   "Who pays for AI tools?": "tools",
   "Convince me": "pitch",
@@ -53,7 +53,7 @@ const prompts = {
   "Why should I pay that much?": "value",
   "Can you introduce yourself?": "secretary",
   "Can I see a case study?": "clients",
-  "Any automation case studies?": "donotstay",
+  "Any automation case studies?": "rankdat",
   "Can you show me his CV?": "about",
   "Tell me about your experience": "about",
   "What is it that you do?": "services",
@@ -68,6 +68,15 @@ const prompts = {
   "Return confirmations": "ecommerce",
   "How can we follow up with leads?": "leads",
 };
+const rankingExample = chat("Show me a real automation example");
+assert.match(rankingExample.text, /26 rankings.*1,846 country entries/);
+const reportingExample = answer("Show me the weekly traffic report", rankingExample.state, match);
+assert.match(reportingExample.text, /Vercel, Google and Bing/);
+for (const example of [rankingExample, reportingExample]) {
+  assert.match(answer("How much time did that save?", example.state, match).text, /hasn’t published/);
+  assert.match(answer("What does a build cost?", example.state, match).text, /paid once/);
+}
+assert.match(chat("How much time does DoNotStay save?").text, /10 seconds/);
 let issues = 0;
 for (const [question, expected] of Object.entries(prompts)) {
   const got = chat(question).state.topic;

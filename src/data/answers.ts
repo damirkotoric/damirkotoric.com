@@ -181,7 +181,7 @@ export const topics: Topic[] = [
   },
   {
     id: "data",
-    examples: ["dashboards data visualisation", "data visualization analytics reporting", "dashboards", "dashboard", "charts graphs metrics", "complex datasets", "rankdat"],
+    examples: ["dashboards data visualisation", "data visualization analytics reporting", "dashboards", "dashboard", "charts graphs metrics", "complex datasets"],
     text: "What decision should the numbers make easier? That’s where Damir starts. Take Rankdat. Pick two countries, compare them and check what’s behind the rankings.",
   },
   {
@@ -220,8 +220,20 @@ export const topics: Topic[] = [
     choices: ["Check invoices", "Handle referrals", "Estimate my savings"],
   },
   {
+    id: "rankdat",
+    examples: ["rankdat", "real automation example", "automation case studies", "real world example automation result"],
+    text: "Damir built Rankdat for his own research. Upload a spreadsheet and it matches country names, checks the figures and calculates the rankings. If it can’t match a name, it stops the import for review. Rankdat has published 26 rankings covering 1,846 country entries.",
+    choices: ["Show me the weekly traffic report", "How much time did that save?", "What does a build cost?"],
+  },
+  {
+    id: "weeklyReport",
+    examples: ["Damir’s weekly traffic report", "his automated SEO report"],
+    text: "Damir built a tool that compares traffic across his portfolio, Beamy and DoNotStay. It brings Vercel, Google and Bing into one weekly report. Google’s numbers arrive late, so it uses the latest seven complete days and the seven before that.",
+    choices: ["How much time did that save?", "What does a build cost?"],
+  },
+  {
     id: "donotstay",
-    examples: ["donotstay", "do not stay", "real automation example", "real world example automation result", "donotstay hotel reviews", "hotel verdict", "how much time does donotstay save"],
+    examples: ["donotstay", "do not stay", "donotstay hotel reviews", "hotel verdict", "how much time does donotstay save"],
     text: "Damir spent 10–20 minutes per hotel reading reviews. That adds up fast when you’re picky about sleep. He built DoNotStay. One click, about 10 seconds, verdict and evidence. That’s 30–60 minutes down to 30 seconds for three hotels.",
     choices: ["Estimate my savings"],
   },
