@@ -2,7 +2,7 @@ import { DetailLink } from "./detail-link";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { services, serviceKeys, type ServiceKey } from "@/data/services";
-import { BUILD_PRICE, MAINTENANCE_PRICE, HIRE_LABEL, PRICE, PRICE_USD, REFUND, DAYS, NOTICE, TRIAL_TERMS, RETAINER_TERMS } from "@/data/offer";
+import { BUILD_PRICE, MAINTENANCE_PRICE, HIRE_LABEL, PRICE, PRICE_USD, BUILD_TRIAL_TERMS, DAYS, NOTICE, TRIAL_TERMS, RETAINER_TERMS } from "@/data/offer";
 import { SectionHead } from "./frame";
 import { ProjectPreview } from "./project-messages";
 import { TeamOverview } from "./overview";
@@ -116,7 +116,7 @@ function AutomationPricing() {
             <li><Check />A test with your team to measure time saved</li>
             <li><Check />A walkthrough and a written guide</li>
           </ul>
-          <p>Pay for the first month up front. Stop after week one and I’ll refund {REFUND} that day.</p>
+          <p>Pay for the first month up front. {BUILD_TRIAL_TERMS}</p>
         </article>
         <article>
           <h3>Maintenance <span>Optional</span></h3>
@@ -238,7 +238,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
     ],
     service === "automation" ? [
       "What if the first week doesn’t work out?",
-      "You pay " + BUILD_PRICE + " USD for the first month up front. If you decide to stop at the end of week one, I’ll return " + REFUND + " that day. There’s no further commitment.",
+      "You pay " + BUILD_PRICE + " USD for the first month up front. " + BUILD_TRIAL_TERMS + " There’s no further commitment.",
     ] : [
       "Can we book just a week?",
       "I book product work by the month. You pay for the first month up front. " + TRIAL_TERMS,

@@ -157,6 +157,7 @@ for (const path of paths) {
     assert.doesNotMatch(main, /one.time build|pay once|USD once|one workflow\.\s*one month/i);
     assert.match(main, /by the month\./);
     assert.match(main, /\$10,000<\/strong>\s*USD \/ month/);
+    assert.match(main, /80% of your first month’s payment \(\$8,000\)\. I’ll send it back the same day\./);
     assert.match(main, /two days of support each month/);
     assert.equal(service.url, base + automation);
     const industries = attrs(main, "article").map((item) => item["data-industry"]).filter(Boolean);

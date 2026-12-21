@@ -17,10 +17,10 @@ export const automationAnswers: Record<string, Reply> = {
     choices: ["What does maintenance cover?", "Estimate my savings", "How does the trial work?"],
   },
   trial: {
-    text: "You pay " + BUILD_PRICE + " USD for the first month up front. Try a prototype with your own sample data in week one. Stop at the end of that week and Damir refunds " + dollars.format(BUILD_USD * REFUND_PERCENT / 100) + " that day. Your cost is " + dollars.format(BUILD_USD * (100 - REFUND_PERCENT) / 100) + ".",
+    text: "You pay " + BUILD_PRICE + " USD for the first month up front. Try a prototype with your own sample data in week one. Stop at the end of that week and Damir refunds " + dollars.format(BUILD_USD * REFUND_PERCENT / 100) + " the same day. That’s " + REFUND + " of your first month’s payment. Your cost is " + dollars.format(BUILD_USD * (100 - REFUND_PERCENT) / 100) + ".",
   },
   term: {
-    text: "Damir charges " + BUILD_PRICE + " USD a month. The build runs month to month. You can stop after week one for an " + REFUND + " refund. Confirm the timeline and notice period with him before you start.",
+    text: "Damir charges " + BUILD_PRICE + " USD a month. The build runs month to month. If you stop after week one, Damir refunds " + REFUND + " of your first month’s payment. Confirm the timeline and notice period with him before you start.",
     choices: ["How does the trial work?", "What does maintenance cover?"],
   },
   first: {

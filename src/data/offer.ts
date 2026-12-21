@@ -36,7 +36,13 @@ export const automationOffer = {
   },
 };
 
-export const TRIAL_TERMS = `If it isn't a fit after the first week, tell me and I send back ${REFUND} of that month the same day.`;
+function trialTerms(monthlyRate: number) {
+  const amount = "$" + (monthlyRate * REFUND_PERCENT / 100).toLocaleString("en-US");
+  return `If you stop after week one, I’ll refund ${REFUND} of your first month’s payment (${amount}). I’ll send it back the same day.`;
+}
+
+export const TRIAL_TERMS = trialTerms(PRICE_USD);
+export const BUILD_TRIAL_TERMS = trialTerms(BUILD_USD);
 export const RETAINER_TERMS =
   `After the trial, either side can end the retainer with ${NOTICE}. That can take you into the next billing cycle.`;
 
