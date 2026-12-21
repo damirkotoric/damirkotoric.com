@@ -2,6 +2,7 @@ import { mkdir, readdir, stat, readFile, writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
+import { filmSource, programme } from "../src/data/films";
 import { artWidths, artPath } from "../src/lib/art";
 
 const root = join(process.cwd(), "public");
@@ -12,6 +13,12 @@ const digest = (source: Buffer) => createHash("sha256").update(source).digest("h
 const log: Record<string, string> = {};
 
 async function compile() {
+  // Measure the desktop cuts here. A dynamic filesystem lookup in the Craft
+  // route makes Next.js package the entire public directory with its function.
+  const cuts = await Promise.all(programme.map((id) => stat(asset(filmSource(id)))));
+  const videoBytes = cuts.reduce((sum, cut) => sum + cut.size, 0);
+  await writeFile(join(process.cwd(), "src/data/film-size.json"), JSON.stringify({ videoBytes }) + "\n");
+
   let existing: Record<string, string> = {};
   try {
     existing = JSON.parse(await readFile(registry, "utf8"));

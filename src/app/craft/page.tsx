@@ -1,6 +1,5 @@
-import { statSync } from "node:fs";
-import { join } from "node:path";
-import { programme, filmSource } from "@/data/films";
+import { programme } from "@/data/films";
+import { videoBytes } from "@/data/film-size.json";
 import { FeaturedFilm } from "@/components/practice/featured-film";
 import Image from "next/image";
 import Link from "@/components/route-link";
@@ -29,12 +28,6 @@ export const metadata = pageMetadata({
     alt: "Little big details by Damir Kotorić. Fireworks over a lighthouse beside four scores of 100.",
   },
 });
-
-// Compare the desktop cuts only. A visitor would never need both orientations.
-const videoBytes = programme.reduce(
-  (sum, id) => sum + statSync(join(process.cwd(), "public", filmSource(id))).size,
-  0,
-);
 
 const previews = ["booking-com", "harvard", "beyondwords"].map((slug) => {
   const project = getProjectBySlug(slug)!;

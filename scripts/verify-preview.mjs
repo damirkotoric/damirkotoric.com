@@ -27,6 +27,9 @@ function attrs(html, tag) {
 // All indexable pages must ship as build artifacts. Catch a request-time
 // API (cookies, headers, dynamic searchParams) accidentally deopting a route.
 const { routes } = JSON.parse(await readFile(".next/prerender-manifest.json", "utf8"));
+// Craft displays a byte count, but the media itself must stay out of the server function.
+const craftTrace = JSON.parse(await readFile(".next/server/app/craft/page.js.nft.json", "utf8"));
+assert(!craftTrace.files.some((file) => file.includes("/public/")), "Craft bundled public assets");
 const sitemap = await (await get("/sitemap.xml")).text();
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
 const paths = urls.map((u) => u.pathname);
