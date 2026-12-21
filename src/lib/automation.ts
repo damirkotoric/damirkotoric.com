@@ -15,8 +15,8 @@ export function automationReturn(monthlyValue: number, maintenance = false) {
   // A cash target, independent of the estimated value of staff time.
   const cashTarget = Math.ceil(yearCost / MONTHS_IN_USE);
   const yearValue = monthlyValue * MONTHS_IN_USE;
-  const net = monthlyValue - monthlyFee;
-  const months = net > 0 ? BUILD_USD / net : Infinity;
+  const monthlySavings = monthlyValue - monthlyFee;
+  const months = monthlySavings > 0 ? BUILD_USD / monthlySavings : Infinity;
   // Avoid reporting an extra month at an exact boundary after converting minutes to hours.
   const roundedMonths = Math.ceil(months - 1e-9);
   const balance = Math.round((yearValue - yearCost) * 100) / 100;
@@ -34,5 +34,5 @@ export function automationReturn(monthlyValue: number, maintenance = false) {
     balance === 0 ? "The time saved exactly covers the first year’s fees." :
     monthlyValue < 0 ? "This would take more time than it does today." :
     "The time saved falls " + amount + " short of the first year’s fees.";
-  return { monthlyFee, yearCost, cashTarget, yearValue, balance, months, roundedMonths, payback, summary };
+  return { monthlyFee, monthlySavings, yearCost, cashTarget, yearValue, balance, months, roundedMonths, payback, summary };
 }

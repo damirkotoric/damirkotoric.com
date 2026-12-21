@@ -212,9 +212,9 @@ for (const path of paths) {
       await art.body.cancel();
     }
     const estimate = main.split('id="estimate"')[1]?.split("</section>")[0];
-    assert(estimate?.includes("When will it pay off?") && !estimate.includes("invoice example"));
-    assert(estimate.includes("200 hours") && estimate.includes("$6,800"));
-    assert(estimate.includes("Estimated payback after launch") && estimate.includes("2 months") && estimate.includes("$64,800"));
+    assert(estimate?.includes("How much could you save?") && !estimate.includes("invoice example"));
+    assert.match(estimate, /Estimated monthly savings.*class="dk-calc-savings"[^>]*>\$6,800<.*Time saved per month.*200 hours.*Payback after launch.*2 months/s);
+    assert(estimate.includes("$64,800"));
     assert.equal(estimate.match(/<select\b/g)?.length, 1);
     assert.equal(attrs(estimate, "option").length, 13);
     assert(!estimate.includes('type="range"') && estimate.includes("Freight billing"));

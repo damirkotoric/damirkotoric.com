@@ -305,16 +305,17 @@
   letter-spacing: -.026em;
 }
 .dk-payback p { color: var(--sub); text-wrap: pretty; line-height: 1.4; }
-.dk-payback p.dk-calc-duration {
+.dk-payback [role="status"] { container-type: inline-size; }
+.dk-payback p.dk-calc-savings {
   margin-top: 6px;
   color: var(--ink);
-  font: 600 clamp(42px,6.3cqw,74px)/1.12 var(--display);
+  font: 600 min(16cqw,74px)/1.12 var(--display);
   letter-spacing: -.046em;
-  text-wrap: balance;
 }
+.dk-payback p.dk-calc-savings[data-long="true"] { font-size: min(10cqw,56px); }
 .dk-payback p.dk-calc-warning {
   color: var(--ink);
-  font: 600 clamp(25px,3.1cqw,36px)/1.1 var(--display);
+  font: 600 clamp(25px,7cqw,36px)/1.1 var(--display);
   letter-spacing: -.035em;
   margin-bottom: 12px;
 }
@@ -381,7 +382,6 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
   .dk-payback .dk-actions { margin-top: 20px; }
   .dk-calc-plan { margin-top: 8px; padding-top: 12px; }
   .dk-calc fieldset { row-gap: 14px; }
-  .dk-payback p.dk-calc-duration { font-size: clamp(36px,12cqw,56px); }
   .dk-payback dl { margin-top: 16px; padding-top: 16px; }
 }
 @container (max-width: 365px) {

@@ -213,6 +213,9 @@ assert.match(answer("$5k", unsupported.state, match).text, /\$5,000.*lost or jus
 assert.match(answer("Nobody owns it and we’d miss payments", maintenance.state, match).text, /shortlist/);
 assert.match(answer("Do we need maintenance? Our team handles it. It's not a big deal.", {}, match).text, /handover/);
 assert.match(automationReturn(40 * 35 / 60 * 40).summary, /\$25 a month/);
+assert.equal(automationReturn(6800).monthlySavings, 6800);
+assert.equal(automationReturn(6800, true).monthlySavings, 3800);
+assert.equal(automationReturn(3000, true).monthlySavings, 0);
 assert.equal(automationReturn(6800).cashTarget, 910);
 assert.equal(automationReturn(6800, true).cashTarget, 3910);
 assert.match(answer("How does that help our bottom line?", small.state, match).text, /\$910 a month.*extra profit/);

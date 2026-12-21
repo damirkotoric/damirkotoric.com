@@ -210,11 +210,12 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
   const unit = item.review ? "delivery" : item.unit.replace(/s$/, "");
   const duration = result.months > 120 ? "Over 10 years" :
     result.roundedMonths === 1 ? "1 month" : number.format(result.roundedMonths) + " months";
+  const savings = money(result.monthlySavings);
   const noReturn = !Number.isFinite(result.months);
   const noSaving = hours <= 0;
   const checkRate = number.format(Number(values.reviewPercent)) + "%";
   const invalidTime = invalid === "before" || invalid === "after" || invalid === "reviewPercent";
-  const reason = !volume ? "Enter your monthly volume to estimate the payback."
+  const reason = !volume ? "Enter your monthly volume to estimate your savings."
     : noSaving && item.review ? "Checking " + checkRate + " of deliveries takes an average of " + number.format(after) + " min per delivery. Today it takes " + number.format(before) + " min."
     : noSaving ? "The task takes " + number.format(before) + " min now and " + number.format(after) + " min after automation. It needs to take less time to cover the build."
     : !rate ? "Enter an hourly cost to estimate the value of the time saved."
@@ -295,15 +296,15 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
                   </>
                 ) : (
                   <>
-                    <p>Estimated payback after launch</p>
-                    <p className="dk-calc-duration">{duration}</p>
+                    <p>{maintenance ? "Monthly savings after maintenance" : "Estimated monthly savings"}</p>
+                    <p className="dk-calc-savings" data-long={savings.length > 10}>{savings}</p>
                   </>
                 )}
                 {!noSaving && (
                   <dl>
-                    {staffing && <div><dt>People needed</dt><dd>{number.format(staffing.peopleBefore)} → {number.format(staffing.peopleAfter)}</dd></div>}
                     <div><dt>Time saved per month</dt><dd>{time}</dd></div>
-                    <div><dt>Value of that time</dt><dd>{cost}</dd></div>
+                    {!noReturn && <div><dt>Payback after launch</dt><dd>{duration}</dd></div>}
+                    {staffing && <div><dt>People needed</dt><dd>{number.format(staffing.peopleBefore)} → {number.format(staffing.peopleAfter)}</dd></div>}
                   </dl>
                 )}
               </>
@@ -334,7 +335,7 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
           <p>To cover my fees in cash, you’d need {money(result.cashTarget)} a month in extra profit or avoided costs for {MONTHS_IN_USE} months. That could mean taking on more orders or paying less overtime.</p>
         </details>
       )}
-      <p className="dk-calc-footer">Estimates are in USD before software costs. Hours saved don’t always reduce payroll.</p>
+      <p className="dk-calc-footer">Savings reflect the value of staff time in USD, before software costs. Hours saved don’t always reduce payroll.</p>
       <noscript>Enable JavaScript to use your numbers.</noscript>
     </div>
   );
@@ -343,7 +344,7 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
 export function TimeEstimate() {
   return (
     <section id="estimate" className="dk-wrap dk-section dk-estimate" aria-labelledby="estimate-title">
-      <h2 id="estimate-title">When will it pay off?</h2>
+      <h2 id="estimate-title">How much could you save?</h2>
       <Calculator />
     </section>
   );
