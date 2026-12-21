@@ -45,8 +45,8 @@ export function CopyrightYear({ initial }: { initial: number }) {
 
 const links = [
   ["/portfolio", "Work"],
-  ["/craft", "Craft"],
   ["/services", "Services"],
+  ["/craft", "Craft"],
   ["/about", "About"],
   ["/blog", "Writing"],
 ] as const;
