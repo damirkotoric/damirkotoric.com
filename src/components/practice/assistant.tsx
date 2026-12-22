@@ -98,7 +98,7 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
 
 function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () => void }) {
   const { draft, setDraft, turns, pending, response, partial, ask, greeting, options, last,
-    isPrivate, stopSaving, flushChat } = useConversation();
+    flushChat } = useConversation();
   const notice = useId();
   useEffect(() => flushChat, [flushChat]);
   const busy = !!pending;
@@ -190,15 +190,8 @@ function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () =
         </button>
       </form>
       <div className="dk-chat-privacy">
-        <span role="status" id={notice}>
-          {isPreview ? "Private preview. Chats aren’t saved." : isPrivate
-            ? "Chat saving is off for this tab."
-            : "I save chats to see what people ask and improve this site."}
-        </span>
-        <div>
-          {!isPrivate && !isPreview && <button type="button" onClick={stopSaving}>Stop saving</button>}
-          <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy<span className="sr-only"> (opens in a new tab)</span></a>
-        </div>
+        <span id={notice}>{isPreview ? "Preview chats aren’t saved." : "Chats are saved to improve this site."}</span>{" "}
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy<span className="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
   );

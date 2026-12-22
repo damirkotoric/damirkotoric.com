@@ -246,7 +246,7 @@ export const topics: Topic[] = [
   {
     id: "secretary",
     examples: ["are you real", "are you an ai", "how does this chat work", "who am i talking to", "are you damir", "is chat private"],
-    text: "I’m Damir’s AI assistant. He gets the credit. I get to do the maths. I match questions to answers from his site, right in your browser. Damir saves chats by default to improve the site. You can turn saving off in this tab.",
+    text: "I’m Damir’s AI assistant. He gets the credit. I get to do the maths. I match questions to answers from his site, right in your browser. Damir saves chats to improve the site.",
     choices: ["What can Damir help with?", "Estimate my savings"],
   },
   {

@@ -128,12 +128,12 @@ const discussed: Record<string, string> = {
   mvp: "building a first version of your product", product: "redesigning your product", data: "data visualisation", ai: "AI integration",
 };
 export function contextualReply(text: string, state: Conversation, page: Page, interest?: ServiceKey,
-  visited: string[] = [], topics: string[] = [], isPrivate = false): ContextualReply | undefined {
+  visited: string[] = [], topics: string[] = []): ContextualReply | undefined {
   const service = page.service ?? page.hint ?? (state.automation ? "automation" : interest);
   if (/\b(?:log(?:ged|ging|s)?|record(?:ed|ing|s)?|sav(?:e[ds]?|ing)|stor(?:e[ds]?|ing)|keep|read|see|private|privacy|share[ds]?)\b/i.test(text)
     && /\b(?:chat|chats|conversations?|messages?|transcripts?|what i (?:type|ask|write))\b/i.test(text)) {
-    if (isPreview || isPrivate) return { text: "Saving is off in this tab. Your new messages stay here. If you use Ask Damir, you can review a separate question before sending it by email." };
-    return { text: "Damir saves chats by default to see what people ask and improve the site. Choose Stop saving to keep new messages private in this tab. Please leave out personal or confidential details." };
+    if (isPreview) return { text: "Chats aren’t saved in this preview." };
+    return { text: "Damir saves chats to see what people ask and improve the site. Please leave out private details. The Privacy link below explains what he receives and how to request deletion." };
   }
   if (/what (?:pages|.*(?:looked at|visited|browsed)|do you know about me)|where have (?:i|we) been|browsing history|tracking me|what (?:are you tracking|can you see)/i.test(text)) {
     const recent = visited.length ? "Recent pages in this tab include " + new Intl.ListFormat("en").format(visited.map(name => "“" + name + "”")) + ". " : "";

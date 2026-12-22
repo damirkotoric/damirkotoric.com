@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { createChatRecorder, privateTab } from "@/lib/chat-recorder";
+import { createChatRecorder } from "@/lib/chat-recorder";
 import type { Reply } from "@/data/answers";
 import type { ServiceKey } from "@/data/services";
 import type { Calculation, Conversation, EnquirySummary } from "@/lib/assistant";
@@ -39,11 +39,6 @@ type Entry = {
 function useSession() {
   const path = usePathname();
   const [recorder] = useState(createChatRecorder);
-  const [isPrivate, setPrivate] = useState(privateTab);
-  function stopSaving() {
-    recorder.stop();
-    setPrivate(true);
-  }
   useEffect(() => {
     const hidden = () => { if (document.hidden) recorder.flush(); };
     document.addEventListener("visibilitychange", hidden);
@@ -114,7 +109,7 @@ function useSession() {
       const { loadIndex, answer, withFigures, summariseEnquiry, refreshDraft } = await import("@/lib/assistant");
       const base = snapshot ? withFigures(state, snapshot) : state;
       const context = { ...base, automation: selected ? selected === "automation" : base.automation };
-      const local = contextualReply(visitor, context, page, suggested ?? selected, thread.visited, enquiry?.topics, isPrivate);
+      const local = contextualReply(visitor, context, page, suggested ?? selected, thread.visited, enquiry?.topics);
       if (local) {
         reply = local;
         next = context;
@@ -204,7 +199,7 @@ function useSession() {
   return {
     entry, turns, draft, setDraft, pending, response, partial, ask, last, greeting, options, human, setHuman,
     question, setQuestion, summary, edited,
-    isPrivate, stopSaving, flushChat: recorder.flush,
+    flushChat: recorder.flush,
     automation: service ? service === "automation" : !!state.automation, path,
   };
 }

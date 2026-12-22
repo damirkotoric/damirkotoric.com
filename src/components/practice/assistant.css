@@ -433,16 +433,13 @@ body:has(.dk:not(.dk-assistant-shell) :is(textarea,input,select):focus, dialog:m
   text-align: center;
   text-wrap: balance;
 }
-.dk-drawer .dk-chat-privacy { margin: 0 20px 10px; }
-.dk-chat-privacy > div { display: flex; gap: 18px; justify-content: center; }
-.dk-chat-privacy :is(button, a) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
+.dk-drawer .dk-chat-privacy { margin: 0 14px 16px; }
+.dk-chat-privacy a {
+  padding: 5px 3px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.dk-chat-privacy :is(button, a):hover { color: var(--ink); }
+.dk-chat-privacy a:hover { color: var(--ink); }
 @media (max-height: 510px) {
   .dk-drawer .dk-chat-privacy { margin-bottom: 2px; }
   .dk-drawer .dk-thread { padding-block: 8px; }
