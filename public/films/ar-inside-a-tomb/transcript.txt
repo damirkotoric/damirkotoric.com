@@ -1,14 +1,14 @@
 Damir Kotorić
 
-Harvard’s Giza Project  ·  A wall is a difficult screen.
+Harvard’s Giza Project  ·  What colour were the carvings?
 
 Text version
 
-When someone has travelled all the way to Giza, how much of the visit should they spend looking at a phone?
+Much of the paint on the carvings at Giza has faded.
 
 I designed an augmented reality guide for the tombs. Hold the phone up to a carving to see how Egyptologists thought its colours might once have looked. Compare the interpretation with the stone around the screen.
 
-With Archimedes Digital and Harvard’s Giza Project, we tested the prototype inside the tombs. I wanted the visitor to look back at the wall.
+With Archimedes Digital and Harvard’s Giza Project, we tested the prototype inside the tombs.
 
 On screen
 

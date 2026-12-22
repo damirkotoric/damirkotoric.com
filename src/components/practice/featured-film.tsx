@@ -44,12 +44,11 @@ export function FeaturedFilm({ lazy = false }: { lazy?: boolean }) {
         }
       }}
     >
-      <FilmPoster lazy={lazy} id={id} from={swipe > 0 ? "right" : "left"} />
+      <FilmPoster inDetail lazy={lazy} id={id} from={swipe > 0 ? "right" : "left"} />
       <div className="dk-featured-control">
         <DetailLink detail={id} className="dk-featured-caption" aria-live="polite" aria-atomic="true">
           <strong>{movie.project}</strong>
           <span className="sr-only">{movie.title}</span>
-          <span aria-hidden="true"> · </span>Read the decision
         </DetailLink>
         {ready && (
           <div>

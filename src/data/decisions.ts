@@ -127,7 +127,7 @@ export const decisions = {
   "ar-inside-a-tomb": {
     project: "harvard",
     topic: "learn",
-    title: "A wall is a difficult screen.",
+    title: "What colour were the carvings?",
     summary:
       "A digital reconstruction of ancient colour had to make sense to someone standing in front of the original carvings at Giza.",
     highlight: "original carvings",

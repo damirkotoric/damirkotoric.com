@@ -66,7 +66,7 @@ const captions = new Map<string, string>([
   ["decision-after-the-last-entry", "Resell Calendar. The raffle is over. Now what? A ticket and a countdown clock."],
   ["decision-tree-test-or-first-click", "NSW Climate Data Portal. Was it the label or the layout? A view of the test results."],
   ["decision-right-to-left-layouts", "Orpheus. Which side does a collection start on? The same archive in two reading directions."],
-  ["decision-ar-inside-a-tomb", "The Giza Project. A wall is a difficult screen. A tablet against a carved wall."],
+  ["decision-ar-inside-a-tomb", "The Giza Project. What colour were the carvings? A tablet against a carved wall."],
 ]);
 
 export function describeShareImage(url: string, fallback: string) {

@@ -22,7 +22,7 @@ export const films = {
   },
   "ar-inside-a-tomb": {
     "project": "Harvard’s Giza Project",
-    "title": "A wall is a difficult screen.",
+    "title": "What colour were the carvings?",
     "duration": 33.4
   },
   "three-platforms-two-variants": {

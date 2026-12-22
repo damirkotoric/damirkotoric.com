@@ -7,7 +7,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { InkFilter } from "@/components/practice/artwork";
 import { Frame } from "@/components/practice/frame";
 import { LighthouseScores } from "@/components/practice/craft-link";
-import { DecisionStrip, DecisionTitle } from "@/components/practice/decisions";
 import { WatchBookmark } from "@/components/practice/watch-bookmark";
 import { decisions, decisionList } from "@/data/decisions";
 import { FULL_NAME, SITE_URL } from "@/data/socials";
@@ -20,7 +19,7 @@ import "./craft.css";
 export const metadata = pageMetadata({
   title: "Product design and development craft — " + FULL_NAME,
   description:
-    "What I check before launch, from Lighthouse scores and search previews to keyboard access and an upload that fails at 98%. Try the designs yourself.",
+    "What I check before launch, from Lighthouse scores and search previews to keyboard access and the six states of a file upload. Try the designs yourself.",
   path: "/craft",
   image: {
     url: "/images/share/craft.jpg",
@@ -69,9 +68,6 @@ export default function Craft() {
               how people retry a failed upload without starting over.
             </p>
           </div>
-          <Link className="dk-text-link" href="/decisions" nearby>
-            Explore {decisionList.length} design decisions <ArrowRight />
-          </Link>
         </header>
 
         <section className="craft-beacon" id="lighthouse" aria-labelledby="audit">
@@ -89,6 +85,7 @@ export default function Craft() {
             />
           </picture>
           <div className="craft-result">
+            <span className="dk-kicker">Google Lighthouse Audit</span>
             <h2 id="audit">What I check before launch.</h2>
             <p>
               I use Google Lighthouse to spot issues like images that slow down your site and text
@@ -107,23 +104,16 @@ export default function Craft() {
           </div>
         </section>
 
-        <section className="craft-story craft-reverse" id="performance">
-          <div className="craft-copy">
-            <h2>{Math.round(videoBytes / 1_000_000)} MB you didn’t download.</h2>
-            <p>
-              Browse all {programme.length} videos here. I load just the covers until you press play, so a
-              slow connection won’t keep you waiting for videos you might never watch.
-            </p>
-          </div>
-          <FeaturedFilm lazy />
-        </section>
-
         <section className="craft-story" id="upload">
           <div className="craft-copy">
-            <h2>The Wi-Fi drops at 98%.</h2>
+            <span className="dk-kicker">Interface States</span>
+            <h2>One screen, six states.</h2>
             <p>
-              In this demo, 49 of 50 files made it. Retry the last one without starting over, or explore
-              every step from an empty folder to a full one.
+              Is the folder empty or still loading? A blank screen leaves people guessing. I design
+              each state so they know what’s happening and what to do next.
+            </p>
+            <p>
+              If one upload fails, I show which files are safe and let people retry just the one that failed.
             </p>
           </div>
           <Upload />
@@ -131,10 +121,11 @@ export default function Craft() {
 
         <section className="craft-story craft-reverse" id="sharing">
           <div className="craft-copy">
-            <h2>Before the first click.</h2>
+            <span className="dk-kicker">Open Graph Metatags</span>
+            <h2>A first impression in one link.</h2>
             <p>
-              I write page titles around what people search for and design a distinct Open Graph image for
-              each page. See how the same link looks in search and in a group chat.
+              I write page titles around what people search for. When someone shares a link in a group
+              chat, I use Open Graph tags to give each page its own title, description and image.
             </p>
             <Link href="/blog/seo-with-ahrefs-and-claude" className="dk-text-link">
               How I work on SEO <ArrowRight />
@@ -145,6 +136,7 @@ export default function Craft() {
 
         <section className="craft-story" id="accessibility">
           <div className="craft-copy">
+            <span className="dk-kicker">Text Resizing</span>
             <h2>Can you still catch the train?</h2>
             <p>
               Double the text size on this ticket. If the platform number disappears, a perfect
@@ -156,6 +148,7 @@ export default function Craft() {
 
         <section className="craft-story craft-reverse" id="appearance">
           <div className="craft-copy">
+            <span className="dk-kicker">Colour Contrast</span>
             <h2>Light or dark?</h2>
             <p>
               I check contrast in both themes. Try either one across this site, or pick System to follow
@@ -167,6 +160,7 @@ export default function Craft() {
 
         <section className="craft-story" id="measurement">
           <div className="craft-copy">
+            <span className="dk-kicker">Usability Testing</span>
             <h2>Did it work?</h2>
             <p>
               In a Booking.com test, some travellers tapped Pay expecting one more review screen. Counting
@@ -189,6 +183,7 @@ export default function Craft() {
 
         <section className="craft-story craft-reverse" id="watch-bookmark">
           <div className="craft-copy">
+            <span className="dk-kicker">Apple Watch Wrist Orientation</span>
             <h2>{decisions["watch-bookmark"].title}</h2>
             <p>
               Hold the book cover in Beamy and a little bookmark fills up as you press. I put it
@@ -210,9 +205,19 @@ export default function Craft() {
           <WatchBookmark />
         </section>
 
-        <section className="craft-decisions dk-more-decisions" id="decisions">
-          <DecisionTitle />
-          <DecisionStrip ids={["undo-audiobook-skips", "camera-permission", "evidence-in-ai-reviews"]} />
+        <section className="craft-story craft-reverse" id="performance">
+          <div className="craft-copy">
+            <span className="dk-kicker">On-Demand Video Loading</span>
+            <h2>{Math.round(videoBytes / 1_000_000)} MB you didn’t download.</h2>
+            <p>
+              Browse all {programme.length} videos here. I load just the covers until you press play, so a
+              slow connection won’t keep you waiting for videos you might never watch.
+            </p>
+            <Link className="dk-text-link" href="/decisions" nearby>
+              Explore {decisionList.length} design decisions <ArrowRight />
+            </Link>
+          </div>
+          <FeaturedFilm lazy />
         </section>
       </div>
     </Frame>

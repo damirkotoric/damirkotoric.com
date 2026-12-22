@@ -1,8 +1,4 @@
 .craft-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
   padding: clamp(36px, 3.4vw, 64px) 0 clamp(38px, 3.5vw, 60px);
 }
 .craft-intro h1 {
@@ -28,10 +24,6 @@
 .craft-intro p {
   max-width: 31em;
   margin-top: clamp(20px, 1.7vw, 28px);
-}
-.craft-intro a {
-  padding-bottom: 0;
-  margin-bottom: -6px;
 }
 .craft-beacon {
   background: var(--mist);
@@ -59,6 +51,10 @@
 .craft-result {
   width: 52%;
   padding: 4.4% 0 4.4% 5.55%;
+}
+.dk-craft .dk-kicker {
+  display: block;
+  margin-bottom: clamp(12px, 1.2vw, 20px);
 }
 .craft-result h2 {
   font-size: clamp(40px, 4.05vw, 68px);
@@ -399,12 +395,6 @@
 .ticket-size span {
   font-variant-numeric: tabular-nums;
 }
-.dk-craft .craft-decisions {
-  max-width: none;
-  margin: 0;
-  border-top: 1px solid var(--edge);
-  padding-block: calc(var(--pad) * 0.8) var(--pad);
-}
 @media (max-width: 1120px) {
   .craft-result {
     width: 56%;
@@ -425,11 +415,6 @@
   }
 }
 @media (max-width: 860px) {
-  .craft-intro {
-    flex-direction: column;
-    align-items: start;
-    gap: 10px;
-  }
   .craft-story,
   .craft-reverse {
     grid-template-columns: minmax(0, 1fr);

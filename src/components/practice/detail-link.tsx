@@ -4,7 +4,7 @@ import { createContext, useContext, type ComponentPropsWithoutRef } from "react"
 import type { DecisionKey } from "@/data/decisions";
 import { canPrepare } from "@/components/route-link";
 
-export type Detail = { id: "trial" | DecisionKey; href: string; project?: string };
+export type Detail = { id: "trial" | DecisionKey; href: string; project?: string; playFilm?: boolean };
 export const DetailContext = createContext<{
   show: (detail: Detail, opener: HTMLAnchorElement) => void;
   prepare: () => void;
@@ -13,11 +13,12 @@ export const DetailContext = createContext<{
 type Props = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
   detail: Detail["id"];
   project?: string;
+  playFilm?: boolean;
   href?: string;
 };
 
 /** A real, shareable destination for new tabs, search engines and visits without JavaScript. */
-export function DetailLink({ detail, project, href, onClick, ...props }: Props) {
+export function DetailLink({ detail, project, href, playFilm, onClick, ...props }: Props) {
   const host = useContext(DetailContext);
   const url = href ?? (detail === "trial" ? "/services#pricing" : "/decisions/" + detail);
   const prepare = () => {
@@ -36,7 +37,7 @@ export function DetailLink({ detail, project, href, onClick, ...props }: Props) 
         onClick?.(e);
         if (!host || !window.HTMLDialogElement?.prototype.showModal || e.defaultPrevented) return;
         e.preventDefault();
-        host.show({ id: detail, href: url, project }, e.currentTarget);
+        host.show({ id: detail, href: url, project, playFilm }, e.currentTarget);
       }}
     />
   );

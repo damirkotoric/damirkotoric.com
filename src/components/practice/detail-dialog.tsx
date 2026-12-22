@@ -59,7 +59,7 @@ export function DetailProvider({ children }: { children: ReactNode }) {
     // A link inside the film player closes that player before opening the sheet.
     opener.current = link.closest("dialog") && document.activeElement instanceof HTMLElement
       ? document.activeElement : link;
-    history.pushState({ dkDetail: detail }, "");
+    history.pushState({ dkDetail: { ...detail, playFilm: false } }, "");
     setActive(detail);
     const source = attribution();
     if (detail.id === "trial") track("retainer_viewed", { source });

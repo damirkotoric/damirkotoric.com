@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Play, Undo2 } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import Link from "@/components/route-link";
 import { decisionFor, topics, type EssayKey } from "@/data/decisions";
 import { filmAsset, films, filmSource, filmTime, hasFilm } from "@/data/films";
@@ -122,7 +122,7 @@ function Example({ id }: { id: EssayKey }) {
 }
 
 export default function DecisionDetail({ detail }: { detail: Detail }) {
-  const [watching, setWatching] = useState(false);
+  const [watching, setWatching] = useState(detail.playFilm ?? false);
   const d = decisionFor(detail.id);
   if (!d) return null;
   const id = hasFilm(d.slug) ? d.slug : undefined;
@@ -140,9 +140,9 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
       <div className="dk-detail-copy">
         <p className="dk-detail-lead"><MarkedLead text={text} phrase={phrase} /></p>
         <div className="dk-actions">
-          {id && (
+          {id && !(watching && id === "ar-inside-a-tomb") && (
             <button type="button" className="dk-watch dk-watch-solid" onClick={() => setWatching(!watching)}>
-              {watching ? <><Undo2 size={16} aria-hidden="true" /> Back to example</> : (
+              {watching ? "Try the example" : (
                 <>
                   <Play size={13} fill="currentColor" aria-hidden="true" /> Watch video
                   <span className="dk-time">{filmTime(films[id].duration)}</span>
