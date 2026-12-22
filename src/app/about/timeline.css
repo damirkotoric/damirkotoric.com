@@ -1,3 +1,9 @@
+#along-the-way .dk-section-head h2 {
+  --optical-unit: 0em;
+  flex: 1;
+  text-align: center;
+}
+
 #along-the-way + .dk-quote {
   border-top: 1px solid var(--edge);
 }
