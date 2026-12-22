@@ -221,7 +221,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
       ],
       [
         "What counts as a fix?",
-        "If your accounting software changes and invoices stop syncing, I’ll get them moving again. Connecting a second accounting system is a new project. I’ll ask before doing any work beyond the two days included each month.",
+        "With the paid maintenance plan, I’ll get your invoices syncing again if a software update breaks the connection. Connecting a second accounting system is a new project. I’ll ask before doing any work beyond the two days included each month.",
       ],
       [
         "Are there any other costs?",
