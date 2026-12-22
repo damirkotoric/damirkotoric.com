@@ -24,7 +24,7 @@ export const products = {
     headline: "Your audiobooks, beautifully kept.",
     summary:
       "I built an audiobook player for iPhone, iPad, Mac, Apple TV and CarPlay. The files are yours. Your place in each book syncs through your own iCloud.",
-    highlight: "your own iCloud",
+    highlight: "beautifully kept.",
     url: "https://getbeamy.app/",
     cta: "Visit Beamy",
     service: "mvp",

@@ -76,7 +76,9 @@ export default async function Product({ params }: Props) {
         <Breadcrumb section="Work" via={{ href: "/portfolio#products", label: "My products" }}>
           {p.name}
         </Breadcrumb>
-        <Heading as="h1">{p.headline}</Heading>
+        <Heading as="h1">
+          {p.headline.includes(p.highlight) ? <MarkedLead text={p.headline} phrase={p.highlight} /> : p.headline}
+        </Heading>
         <p className="dk-body-lead"><MarkedLead text={p.summary} phrase={p.highlight} /></p>
         <div className="dk-actions">
           <a className="dk-button" href={p.url} target="_blank" rel="noopener noreferrer">
