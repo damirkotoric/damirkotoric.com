@@ -13,7 +13,7 @@ const terms = (s: string) => Array.from(new Set(
 ));
 
 // Local semantic retrieval with the distilled Potion embeddings. All inference
-// happens in this tab and no user text is part of a URL or network request.
+// happens in this tab. Answering a question never sends it over the network.
 export function makeIndex(bytes?: ArrayBuffer) {
   const vectors = new Map<string, Int8Array>();
   if (bytes) {

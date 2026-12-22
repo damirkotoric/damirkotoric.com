@@ -126,7 +126,7 @@ body:has(.dk-ask-dialog[open]) { overflow: hidden; }
   padding-right: 40px;
   margin-bottom: 24px;
 }
-.dk-ask-close, .dk-chat form button {
+.dk-ask-close, .dk-chat .dk-composer button {
   display: grid;
   place-items: center;
   width: 44px;
@@ -238,9 +238,9 @@ body:has(.dk-ask-dialog[open]) { overflow: hidden; }
   min-height: 40px;
 }
 .dk-suggestions button:hover { background: var(--paper); }
-.dk-chat form { position: relative; }
-.dk-chat textarea { display: block; padding-right: 68px; resize: none; }
-.dk-chat form button {
+.dk-chat .dk-composer { position: relative; }
+.dk-chat .dk-composer textarea { display: block; padding-right: 68px; resize: none; }
+.dk-chat .dk-composer button {
   position: absolute;
   right: 11px;
   bottom: 11px;
@@ -318,12 +318,12 @@ body:has(.dk-ask-dialog[open]) { overflow: hidden; }
 .dk-drawer .dk-chat {
   flex: 1;
   min-height: 0;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   gap: 0;
 }
 .dk-drawer .dk-thread { margin: 0; padding: 24px 22px; outline-offset: -4px; }
-.dk-drawer .dk-chat form { margin: 10px 14px 14px; }
-.dk-drawer .dk-chat textarea {
+.dk-drawer .dk-chat .dk-composer { margin: 10px 14px 14px; }
+.dk-drawer .dk-chat .dk-composer textarea {
   field-sizing: content;
   border-radius: 20px;
   min-height: 58px;
@@ -331,7 +331,7 @@ body:has(.dk-ask-dialog[open]) { overflow: hidden; }
   padding: 16px 58px 16px 16px;
   resize: none;
 }
-.dk-drawer .dk-chat form button { height: 40px; width: 40px; right: 9px; bottom: 9px; }
+.dk-drawer .dk-chat .dk-composer button { height: 40px; width: 40px; right: 9px; bottom: 9px; }
 .dk-drawer .dk-chat button:disabled { opacity: .58; cursor: default; }
 .dk-drawer .dk-ask { border: 0; border-radius: 0; padding: 24px 22px; background: transparent; overflow-y: auto; }
 .dk-drawer .dk-question-form textarea { min-height: 9em; }
@@ -425,3 +425,25 @@ body:has(.dk:not(.dk-assistant-shell) :is(textarea,input,select):focus, dialog:m
 @media print {
   .dk-assistant-shell, .dk-ask-context, .dk-assistant-link { display: none !important; }
 }
+
+.dk-chat-privacy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sub);
+  text-align: center;
+}
+.dk-drawer .dk-chat-privacy { margin: -3px 14px 14px; }
+.dk-chat-privacy > button { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 28px; }
+.dk-feedback { padding: clamp(18px, 4vw, 30px); text-align: left; font-size: 16px; }
+.dk-feedback form { display: grid; gap: 16px; }
+.dk-feedback h3 { font-size: 26px; letter-spacing: -.045em; line-height: 1.1; }
+.dk-feedback p { color: var(--sub); line-height: 1.45; }
+.dk-feedback label:not([hidden]) { display: grid; gap: 8px; font-size: 14px; font-weight: 550; }
+.dk-feedback textarea { max-height: 38dvh; }
+.dk-feedback form > div { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+.dk-feedback button { min-height: 44px; }

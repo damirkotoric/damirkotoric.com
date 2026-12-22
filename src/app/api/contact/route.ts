@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend, type CreateEmailOptions } from "resend";
 import { EMAIL, FULL_NAME } from "@/data/socials";
+import { chatFeedback } from "@/lib/chat-feedback";
 import { isPreview } from "@/lib/preview";
 import { briefText, inquirySchema, questionSchema, questionText } from "@/lib/inquiry";
 
@@ -32,6 +33,17 @@ export async function POST(request: Request) {
     input = JSON.parse(raw);
   } catch {
     return fail("Please check your details.", 400);
+  }
+  if (typeof input === "object" && input && "kind" in input && input.kind === "chat-feedback") {
+    const feedback = chatFeedback.safeParse(input);
+    if (!feedback.success) return fail("Please check the copy you want to share.", 400);
+    const accepted = await send(new Resend(process.env.RESEND_API_KEY), {
+      from: "Website feedback <contact@damirkotoric.com>",
+      to: EMAIL,
+      subject: "AI chat feedback",
+      text: feedback.data.copy,
+    });
+    return accepted ? NextResponse.json({ success: true }) : offline();
   }
   const result = inquirySchema.or(questionSchema).safeParse(input);
   if (!result.success) return fail("Please check your name, work email and message.", 400);

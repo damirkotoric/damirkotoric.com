@@ -5,6 +5,7 @@ import { ArrowUp, ArrowUpRight, Mail, Send, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EMAIL } from "@/data/socials";
 import { BUILD_PRICE } from "@/data/offer";
+import { ChatFeedback } from "./chat-feedback";
 import { AssistantSession, useConversation } from "./assistant-session";
 import type { Calculation } from "@/lib/assistant";
 import { isPreview } from "@/lib/preview";
@@ -164,7 +165,7 @@ function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () =
           </div>
         )}
       </div>
-      <form onSubmit={(e) => { e.preventDefault(); submit(draft); }}>
+      <form className="dk-composer" onSubmit={(e) => { e.preventDefault(); submit(draft); }}>
         <textarea
           aria-label="Ask the AI assistant"
           rows={inline ? 2 : 1}
@@ -185,6 +186,7 @@ function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () =
           <ArrowUp size={21} aria-hidden="true" />
         </button>
       </form>
+      <ChatFeedback />
     </div>
   );
 }

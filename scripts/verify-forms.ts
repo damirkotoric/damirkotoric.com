@@ -129,17 +129,50 @@ async function main() {
   ]) assert.equal((await contact(post({ ...question, ...patch }))).status, 400);
   replies.push(json({ id: "question-owner" }), json({ id: "question-copy" }));
   assert.deepEqual(await (await contact(post(question))).json(), { success: true, confirmationSent: true });
-  const [owner, copy] = calls.slice(-2);
+  const [owner, receiptCopy] = calls.slice(-2);
   assert.equal(owner.body.subject, "Question about process automation");
   assert.equal([owner.body.reply_to].flat().join(), brief.email);
-  assert.equal([copy.body.to].flat().join(), brief.email);
+  assert.equal([receiptCopy.body.to].flat().join(), brief.email);
   assert(String(owner.body.text).includes("github"));
-  assert(!String(copy.body.text).includes("github"));
-  for (const { body } of [owner, copy]) {
+  assert(!String(receiptCopy.body.text).includes("github"));
+  for (const { body } of [owner, receiptCopy]) {
     assert(String(body.text).includes(question.question));
     assert(String(body.text).includes(question.email));
     assert(!String(body.text).includes("works for us"));
   }
+  const { reviewCopy, maskChat } = await import("../src/lib/chat-feedback");
+  const { copy } = reviewCopy([{
+    visitor: "What do you charge? test+tag@example.com\nMy name is Robin\nCall +61 400 123 456",
+    answer: { text: "Your budget is €12,500. See example.com/me.\nRecent pages in this tab include About." },
+  }]);
+  assert.doesNotMatch(copy, /@|tag|example|Robin|\d|About/);
+  assert.match(copy, /What do you charge/);
+  assert.match(copy, /Assistant\nYour budget/);
+  assert.equal(maskChat(copy), copy);
+  const long = reviewCopy(Array.from({ length: 30 }, (_, i) => ({
+    visitor: i === 29 ? "Newest" : "Earlier", answer: { text: "界".repeat(800) },
+  })));
+  assert(long.count > 0 && long.count < 30 && long.copy.includes("Newest"));
+  assert(Buffer.byteLength(JSON.stringify(long.copy)) <= 16000);
+  const feedback = { kind: "chat-feedback", consent: true, website: "", copy };
+  const before = calls.length;
+  for (const patch of [
+    { consent: undefined }, { consent: false }, { website: "bot" }, { copy: "" },
+    { email: brief.email }, { source: "github" }, { copy: brief.email }, { copy: "my password is secret" },
+    { copy: "https://example.com" }, { copy: "+61 400 123 456" }, { copy: "a".repeat(10001) },
+  ]) assert.equal((await contact(post({ ...feedback, ...patch }))).status, 400);
+  assert.equal(calls.length, before);
+  replies.push(json({}, 503), json({ id: "feedback" }));
+  assert.equal((await contact(post(feedback))).status, 503);
+  assert.deepEqual(await (await contact(post(feedback))).json(), { success: true });
+  assert.equal(calls.length, before + 2, "No receipt for chat feedback");
+  const shared = calls.at(-1)!;
+  assert.equal(shared.key, calls.at(-2)!.key);
+  assert.equal(shared.body.subject, "AI chat feedback");
+  assert.equal(shared.body.text, copy);
+  assert.equal(shared.body.reply_to, undefined);
+  assert.equal(shared.body.html, undefined);
+  assert.equal([shared.body.to].flat().join(), EMAIL);
   const contactCalls = calls.length;
 
   const signup = { email: brief.email };

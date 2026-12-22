@@ -130,6 +130,10 @@ const discussed: Record<string, string> = {
 export function contextualReply(text: string, state: Conversation, page: Page, interest?: ServiceKey,
   visited: string[] = [], topics: string[] = []): ContextualReply | undefined {
   const service = page.service ?? page.hint ?? (state.automation ? "automation" : interest);
+  if (/\b(?:log(?:ged|ging)?|record(?:ed|ing)?|save[ds]?|stor(?:e[ds]?|ing)|keep|read|see|private|privacy|share[ds]?)\b/i.test(text)
+    && /\b(?:chat|chats|conversation|messages?|transcript|what i (?:type|ask|write))\b/i.test(text)) {
+    return { text: "I answer in this tab. Refreshing clears the chat. If you choose Share chat, you can edit a copy before emailing it to Damir for feedback. Ask Damir lets you send him a separate question." };
+  }
   if (/what (?:pages|.*(?:looked at|visited|browsed)|do you know about me)|where have (?:i|we) been|browsing history|tracking me|what (?:are you tracking|can you see)/i.test(text)) {
     const recent = visited.length ? "Recent pages in this tab include " + new Intl.ListFormat("en").format(visited.map(name => "“" + name + "”")) + ". " : "";
     const lead = interest ? "My best guess is " + services[interest].name + ". " + openers[interest] : "What are you hoping to get done?";
