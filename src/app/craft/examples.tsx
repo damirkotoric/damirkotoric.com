@@ -311,12 +311,17 @@ export function FeatureUpdate() {
   useDemoPlayback(media);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
-  const src = "/media/craft/film.mp4";
+  const src = "/media/craft/bookmarks-vertical.mp4";
   const title = "Introducing Bookmarks in Beamy";
 
   function play() {
     const video = media.current;
-    if (!video) return;
+    const frame = video?.parentElement;
+    if (!video || !frame) return;
+    const bounds = frame.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+      frame.scrollIntoView({ block: "center", behavior: "instant" });
+    }
     video.src = src;
     video.hidden = false;
     setStarted(true);
@@ -329,12 +334,12 @@ export function FeatureUpdate() {
   return (
     <div className="craft-update">
       {!started && (
-        <button className="dk-featured-play" aria-label={"Watch " + title + ", 27 seconds"} onClick={play}>
-          <Image src="/media/craft/poster.webp" width={1600} height={900} alt="" unoptimized />
+        <button className="dk-featured-play" aria-label={"Watch " + title + ", 26 seconds"} onClick={play}>
+          <Image src="/media/craft/bookmarks-vertical.jpg" width={720} height={1280} alt="" unoptimized />
           <span className="dk-watch dk-watch-hero">
             <span className="dk-watch-icon"><Play size={14} fill="currentColor" /></span>
             <span>Watch video</span>
-            <span className="dk-time">0:27</span>
+            <span className="dk-time">0:26</span>
           </span>
         </button>
       )}
@@ -346,11 +351,11 @@ export function FeatureUpdate() {
         hidden={!started}
         preload="none"
         aria-label={title}
-        width={1920}
-        height={1080}
+        width={720}
+        height={1280}
         onError={() => setFailed(true)}
       >
-        <track src="/media/craft/bookmarks.en.vtt" kind="captions" srcLang="en" label="English" />
+        <track src="/media/craft/bookmarks-vertical.en.vtt" kind="captions" srcLang="en" label="English" />
       </video>
       {failed && <a className="dk-text-link" href={src}>Download the Bookmarks video</a>}
     </div>

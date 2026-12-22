@@ -787,12 +787,25 @@
 }
 .craft-update {
   --film-radius: var(--round);
+  width: min(100%, 390px, max(240px, 42svh));
+  justify-self: center;
 }
-.craft-update video {
+.craft-update :is(.dk-featured-play, video) {
   width: 100%;
   height: auto;
-  aspect-ratio: 16/9;
+  aspect-ratio: 9 / 16;
   background: #111;
   border-radius: var(--round);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 0.09);
 }
 .craft-update video[hidden] { display: none; }
+.craft-update .dk-featured-play .dk-watch-hero {
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  white-space: nowrap;
+}
+.craft-update .dk-watch-hero > span:nth-child(2) {
+  display: inline;
+}

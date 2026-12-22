@@ -297,8 +297,8 @@ export default function Craft() {
             <span className="dk-kicker">Feature Update Videos</span>
             <h2>Show people what’s new.</h2>
             <p>
-              I make short videos for social media that show people how to use a new feature.
-              In this one, you can hear why Beamy rewinds a couple of seconds when you return to a bookmark.
+              I make short, vertical videos for social media. This one shows how Beamy rewinds
+              two seconds when you open a bookmark so you hear the start of the line.
             </p>
             <a className="dk-text-link" href="https://getbeamy.app/changelog/bookmarks">
               Read the release notes <ArrowUpRight />
