@@ -19,7 +19,7 @@ import "./craft.css";
 export const metadata = pageMetadata({
   title: "Product design and development craft — " + FULL_NAME,
   description:
-    "What I check before launch, from Lighthouse scores and search previews to keyboard access and the six states of a file upload. Try the designs yourself.",
+    "Eight habits I bring to product design and development, from testing on real devices to making apps work better on slow connections.",
   path: "/craft",
   image: {
     url: "/images/share/craft.jpg",
@@ -64,8 +64,8 @@ export default function Craft() {
               Little <span className="dk-brush">big</span> details.
             </h1>
             <p>
-              What I look after when I design and build your product, from how it appears in search to
-              how people retry a failed upload without starting over.
+              I double the text size, interrupt an upload and try the controls with my other hand.
+              Here are eight habits I bring to the products I design and build.
             </p>
           </div>
         </header>
@@ -88,8 +88,8 @@ export default function Craft() {
             <span className="dk-kicker">Google Lighthouse Audit</span>
             <h2 id="audit">What I check before launch.</h2>
             <p>
-              I use Google Lighthouse to spot issues like images that slow down your site and text
-              that’s too faint to read. Here’s how my homepage scored out of 100.
+              I run key pages through Google Lighthouse, fix issues like oversized images and
+              hard-to-read text, then test again. Here’s how my homepage scored out of 100.
             </p>
             <LighthouseScores />
             <a
@@ -107,13 +107,10 @@ export default function Craft() {
         <section className="craft-story" id="upload">
           <div className="craft-copy">
             <span className="dk-kicker">Interface States</span>
-            <h2>One screen, six states.</h2>
+            <h2>What happens next?</h2>
             <p>
-              Is the folder empty or still loading? A blank screen leaves people guessing. I design
-              each state so they know what’s happening and what to do next.
-            </p>
-            <p>
-              If one upload fails, I show which files are safe and let people retry just the one that failed.
+              I design what people see when a screen is empty, when it’s loading and when something
+              goes wrong. If an upload fails, they can see what’s saved and retry just the missing files.
             </p>
           </div>
           <Upload />
@@ -124,9 +121,8 @@ export default function Craft() {
             <span className="dk-kicker">Open Graph Metatags</span>
             <h2>Every page gets its own preview.</h2>
             <p>
-              I use AI to automatically create a preview image, title and description from each page’s
-              content. Switch from Booking.com to Harvard to see the image change from checkout screens
-              to the carvings at Giza.
+              I use AI to automatically generate a custom image, title and description from each
+              page’s content. That way, people can see what’s behind a link before they open it.
             </p>
             <Link href="/blog/seo-with-ahrefs-and-claude" className="dk-text-link">
               How I work on SEO <ArrowRight />
@@ -138,10 +134,10 @@ export default function Craft() {
         <section className="craft-story" id="accessibility">
           <div className="craft-copy">
             <span className="dk-kicker">Accessible Text Resizing</span>
-            <h2>Can you still catch the train?</h2>
+            <h2>Room for larger text.</h2>
             <p>
-              Double the text size on this ticket. If the platform number disappears, a perfect
-              accessibility score won’t get you home.
+              I double the text size and check that people can still read every label and reach
+              every button. On a train ticket, that means a last-minute platform change stays in view.
             </p>
           </div>
           <Ticket />
@@ -152,8 +148,8 @@ export default function Craft() {
             <span className="dk-kicker">Dark Mode</span>
             <h2>Let people choose.</h2>
             <p>
-              I design and build dark mode for your product. Just like on this site, people can switch
-              between light and dark or choose System to match their device settings.
+              I design and build dark mode for your product. People can switch between light and
+              dark or follow their device settings. I check that text and controls are easy to see in both.
             </p>
           </div>
           <Appearance />
@@ -162,10 +158,10 @@ export default function Craft() {
         <section className="craft-story" id="measurement">
           <div className="craft-copy">
             <span className="dk-kicker">Usability Testing</span>
-            <h2>Did it work?</h2>
+            <h2>What did you expect to happen?</h2>
             <p>
-              In a Booking.com test, some travellers tapped Pay expecting one more review screen. Counting
-              clicks alone would have mistaken confusion for success.
+              I ask people to talk me through a task as they try a prototype. At Booking.com,
+              some guests tapped Pay expecting a final review screen. A click count would have missed that.
             </p>
             <Link href="/decisions/testing-the-pay-button" className="dk-text-link">
               Try the payment test <ArrowRight />
@@ -187,8 +183,8 @@ export default function Craft() {
             <span className="dk-kicker">On-Device Testing</span>
             <h2>What does your finger hide?</h2>
             <p>
-              I test touch controls on real devices. On my Apple Watch, my finger hid Beamy’s bookmark
-              as it filled up. Now it switches sides depending on which wrist you wear your watch on.
+              I test touch controls on real devices, switching hands to see what’s hard to reach or
+              easy to cover up. In Beamy, the bookmark switches sides so you can see it fill on either wrist.
             </p>
             <Link href="/products/beamy" className="dk-text-link">
               Explore Beamy <ArrowRight />
@@ -199,11 +195,12 @@ export default function Craft() {
 
         <section className="craft-story craft-reverse" id="performance">
           <div className="craft-copy">
-            <span className="dk-kicker">On-Demand Video Loading</span>
-            <h2>{Math.round(videoBytes / 1_000_000)} MB you didn’t download.</h2>
+            <span className="dk-kicker">Lazy Loading</span>
+            <h2>Load the essentials first.</h2>
             <p>
-              Browse all {programme.length} videos here. I load just the covers until you press play, so a
-              slow connection won’t keep you waiting for videos you might never watch.
+              I load large files only when people need them, so they can get started even on a slow
+              connection. These {programme.length} videos add up to {Math.round(videoBytes / 1_000_000)} MB.
+              Each one loads when you press play.
             </p>
             <Link className="dk-text-link" href="/decisions" nearby>
               Explore {decisionList.length} design decisions <ArrowRight />
