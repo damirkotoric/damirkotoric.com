@@ -204,8 +204,8 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
     ...(service === "automation" ? [[
       "Which business processes are worth automating?",
       <>
-        I can audit your business to find where repetitive work costs you the most. I’ll walk through the work with your team, estimate the monthly savings and recommend what to automate first.{" "}
-        <Link nearby href="/contact?service=automation">Ask me about an automation audit</Link>.
+        Where does work pile up? What does your team enter twice? What gets left off the bill? I can help your team find the tasks where automation would save you the most time and money.{" "}
+        <Link nearby href="/contact?service=automation">Let’s audit your workflows together</Link>.
       </>,
     ] as const] : []),
     ...(service ? [[services[service].question, services[service].answer]] : []),
