@@ -158,16 +158,24 @@ export const services = {
       "A freight order arrives by email. Someone types it into a spreadsheet, then into dispatch software. I cut out the spreadsheet. Routine orders go straight through.",
     steps: [
       [
-        "Cut the extra steps",
-        "I’ll follow one order with your team. Does someone type the delivery date twice? I’ll send it straight from the order email to your dispatch software, skipping the spreadsheet.",
+        "Audit the work",
+        "I’ll follow the work with your team, looking for delays and repeat tasks. Together we’ll pick the one that could save you the most time and money.",
       ],
       [
-        "Test the awkward cases",
-        "In week one we’ll try a prototype on sample orders. Which can go straight through? What happens when an address is missing or the rate has changed?",
+        "Build a prototype",
+        "In week one, your team gets a working version to try. For a freight order, that could mean sending the delivery date straight from an email to dispatch.",
       ],
       [
-        "Check what’s left",
-        "We’ll compare the prototype with your current process. How many orders went straight through? Which needed help? Did we miss any or book one twice?",
+        "Test the exceptions",
+        "What if an address is missing or a rate changes? We’ll try those cases and decide when the system should ask a person to step in.",
+      ],
+      [
+        "Run both in parallel",
+        "Your current system stays in charge. I’ll run the same work through the new one and compare results, so we can catch mistakes without booking an order twice.",
+      ],
+      [
+        "Roll it out",
+        "Once we’re happy with the results, I’ll switch the workflow over, walk your team through it and leave them a written guide.",
       ],
     ],
     question: "Do you offer AI automation services?",

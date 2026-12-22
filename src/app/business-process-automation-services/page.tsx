@@ -61,12 +61,17 @@ export default function Automation() {
       <AutomationStories />
       <WorkflowExamples><AskSection /></WorkflowExamples>
       <section className="dk-mist">
-        <div className="dk-wrap dk-section dk-steps">
+        <div className="dk-wrap dk-section dk-rollout">
           <h2>How I work with your team.</h2>
           <ol>
             {service.steps.map(([heading, body], index) => (
               <li key={heading}>
-                <span aria-hidden="true">0{index + 1}</span>
+                {index < service.steps.length - 1 && (
+                  <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M0 0 C0 56 100 44 100 100" vectorEffect="non-scaling-stroke" />
+                  </svg>
+                )}
+                <span aria-hidden="true">{index + 1}</span>
                 <h3>{heading}</h3>
                 <p>{body}</p>
               </li>

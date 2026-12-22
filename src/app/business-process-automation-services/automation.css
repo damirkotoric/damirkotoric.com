@@ -915,3 +915,77 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
   body:has(.dk-drawer[open]) .dk-build-plans h3 { flex-wrap: wrap; }
   body:has(.dk-drawer[open]) .dk-estimate h2 { font-size: clamp(40px, 4vw, 62px); }
 }
+
+.dk-rollout {
+  --marker: clamp(54px, 5.4vw, 84px);
+  --bend: 16%;
+  --start: 42%;
+  text-align: center;
+}
+.dk-rollout ol {
+  max-width: 1200px;
+  margin: clamp(48px, 5vw, 84px) auto 0;
+}
+.dk-rollout li {
+  position: relative;
+  padding-right: calc(100% - var(--start) + var(--marker) / 2 + 24px);
+  text-align: right;
+}
+.dk-rollout li:not(:last-child) {
+  padding-bottom: clamp(36px, 4vw, 68px);
+}
+.dk-rollout li:nth-child(even) {
+  padding-inline: calc(var(--start) + var(--bend) + var(--marker) / 2 + 24px) 0;
+  text-align: left;
+}
+.dk-rollout svg {
+  position: absolute;
+  top: calc(var(--marker) / 2);
+  left: var(--start);
+  width: var(--bend);
+  height: 100%;
+  fill: none;
+  stroke: var(--sub);
+  stroke-width: 2;
+  stroke-dasharray: 5 8;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.dk-rollout li:nth-child(even) svg { transform: scaleX(-1); }
+.dk-rollout li > span {
+  position: absolute;
+  left: var(--start);
+  top: 0;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 50%;
+  background: var(--gold);
+  color: #131416;
+  font: 640 calc(var(--marker) * .55)/1 var(--display);
+  box-shadow: 0 0 0 7px var(--mist);
+}
+.dk-rollout li:nth-child(even) > span { left: calc(var(--start) + var(--bend)); }
+.dk-rollout li h3 { font-size: clamp(26px, 2.4vw, 38px); }
+.dk-rollout li p {
+  margin-top: 12px;
+  color: var(--sub);
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+@media (max-width: 850px) {
+  .dk-rollout {
+    --marker: 40px;
+    --start: 20px;
+    --bend: clamp(12px, 4vw, 30px);
+    text-align: left;
+  }
+  .dk-rollout li, .dk-rollout li:nth-child(even) {
+    padding-inline: calc(var(--marker) + var(--bend) + 14px) 0;
+    text-align: left;
+  }
+  .dk-rollout li h3 { padding-top: 4px; }
+}
