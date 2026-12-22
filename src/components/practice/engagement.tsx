@@ -225,7 +225,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
       ],
       [
         "Are there any other costs?",
-        "You pay for any software subscriptions and AI usage directly. We’ll check those costs together before you commit.",
+        "I pay for the AI subscription I use to build your automation. You cover the ongoing costs of running it, such as software subscriptions and API fees for processing invoices with AI. We’ll estimate those costs together before you commit.",
       ],
     ] : []),
     [
