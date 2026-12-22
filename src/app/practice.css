@@ -4131,11 +4131,6 @@ a.dk-byline:hover strong {
   margin-top: 32px;
   gap: clamp(16px, 2vw, 25px);
 }
-.dk-about-intro .logo-toptal {
-  width: 4em;
-  height: 1.25em;
-  mask-image: url(/images/logos/logo-toptal.svg);
-}
 .dk-about-video {
   position: relative;
   width: 100%;

@@ -19,7 +19,6 @@ export const socials = {
   x: `https://x.com/${HANDLE}`,
   dribbble: `https://dribbble.com/${HANDLE}`,
   productHunt: `https://www.producthunt.com/@${HANDLE}`,
-  toptal: "https://www.toptal.com/designers/resume/damir-kotoric",
   gitHub: `https://github.com/${HANDLE}`,
 } as const;
 
@@ -30,7 +29,6 @@ export const PROFILES = [
   socials.gitHub,
   socials.dribbble,
   socials.productHunt,
-  socials.toptal,
 ];
 
 export const PERSON_ID = `${SITE_URL}/#person`;

@@ -374,7 +374,7 @@ for (const link of logoLinks) {
   assert(link["aria-label"] && link.href.startsWith("/portfolio/") && pages.has(link.href),
     "Logo must link to a published project: " + link.href);
 }
-assert(linksOn("/about").some((a) => a.href === "https://www.toptal.com/designers/resume/damir-kotoric"));
+assert.doesNotMatch(pages.get("/about"), /toptal\.com/i);
 const contact = pages.get("/contact");
 const email = live ? "mail@damirkotoric.com" : "hi@damirkotoric.com";
 assert(home.includes(`aria-label="Copy email address ${email}"`));

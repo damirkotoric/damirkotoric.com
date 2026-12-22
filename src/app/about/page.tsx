@@ -95,10 +95,10 @@ export default function About() {
           <p className="dk-eyebrow">About me</p>
           <h1>Hi, I’m Damir.</h1>
           <p className="dk-body-lead">
-            I’ve been designing products since 2009. These days I use AI to turn ideas into working apps.
+            I’ve been designing products <strong className="dk-brush">since 2009</strong>. These days I use AI to turn ideas into working apps.
           </p>
           <p className="dk-body-lead">
-            I’ve worked <strong className="dk-brush">remotely since 2018</strong>. I like projects where we can measure the result in extra revenue or time saved.
+            I’ve worked remotely since 2018. I like projects where we can measure the result in extra revenue or time saved.
           </p>
           <div className="dk-actions">
             <Link nearby href="/contact" className="dk-button">
@@ -106,11 +106,6 @@ export default function About() {
             </Link>
             <a className="dk-text-link" href={socials.linkedIn} target="_blank" rel="noopener noreferrer">
               LinkedIn <ArrowUpRight />
-            </a>
-            <a className="dk-text-link" href={socials.toptal} target="_blank" rel="noopener noreferrer"
-              aria-label="Toptal profile (opens in a new tab)">
-              <span className="dk-logo logo-toptal" aria-hidden="true" />
-              <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
         </div>
