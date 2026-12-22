@@ -4,6 +4,7 @@ export type ImageBlock = {
 };
 
 import type { ReactNode } from "react";
+import { featuredSlugs } from "@/data/projects";
 
 export type PortfolioSection = {
   heading: string;
@@ -2805,12 +2806,16 @@ export function getProjectBySlug(slug: string): PortfolioProject | undefined {
   return portfolioProjects.find((project) => project.slug === slug);
 }
 
+// Use one continuous sequence so the archive never loops back into the
+// featured projects before every case study has been visited.
+const readingOrder = [
+  ...featuredSlugs,
+  ...portfolioProjects.map(p => p.slug).filter(slug => !featuredSlugs.includes(slug)),
+];
+
 export function getNextProject(currentSlug: string): PortfolioProject {
-  const currentIndex = portfolioProjects.findIndex(
-    (project) => project.slug === currentSlug
-  );
-  const nextIndex = (currentIndex + 1) % portfolioProjects.length;
-  return portfolioProjects[nextIndex];
+  const next = (readingOrder.indexOf(currentSlug) + 1) % readingOrder.length;
+  return getProjectBySlug(readingOrder[next])!;
 }
 
 export function getAllProjectSlugs(): string[] {

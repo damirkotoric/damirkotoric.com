@@ -7,7 +7,6 @@ import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { getProjectBySlug, getNextProject, getAllProjectSlugs } from "@/lib/portfolio-data";
 import { StructuredData, author } from "@/lib/practice-schema";
 import { projectShareImage } from "@/lib/share-images";
-import { featuredSlugs } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -30,8 +29,7 @@ export default async function PortfolioProjectPage({ params }: Props) {
   const p = getProjectBySlug(slug);
   if (!p) notFound();
   const url = SITE_URL + "/portfolio/" + slug;
-  const i = featuredSlugs.indexOf(slug);
-  const next = (i >= 0 ? getProjectBySlug(featuredSlugs[i + 1]) : undefined) ?? getNextProject(slug);
+  const next = getNextProject(slug);
   return (
     <>
       <StructuredData

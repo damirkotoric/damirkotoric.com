@@ -14,7 +14,7 @@ import { ProjectFilm } from "./practice/project-film";
 import type { PortfolioProject } from "@/lib/portfolio-data";
 import { stories } from "@/data/chapters";
 import { cases } from "@/data/projects";
-import { services } from "@/data/services";
+import { NextProject } from "./practice/next-project";
 
 function key({ src }: Artifact) {
   return src.split("/").pop()!.split(".")[0];
@@ -132,11 +132,9 @@ export function PortfolioDetail({
   nextProject: PortfolioProject;
 }) {
   const edit = cases[p.slug];
-  const service = services[edit?.service ?? "product"];
-  const tribute = p.slug === "oracy";
   const number = decisionsForProject(p.slug).length;
   return (
-    <Frame invite={!tribute} entry={{ type: "case_opened", item: p.slug }}>
+    <Frame invite={false} entry={{ type: "case_opened", item: p.slug }}>
       <article className="dk-wrap dk-study">
         <header className="dk-pagehead">
           <Breadcrumb section="Work">{edit?.heading ? p.title : null}</Breadcrumb>
@@ -172,22 +170,7 @@ export function PortfolioDetail({
         <ProjectStory project={p} />
       </article>
       {p.testimonialName && <Endorsement name={p.testimonialName} />}
-      {!tribute && (
-        <nav className="dk-wrap dk-next" aria-label="Continue exploring">
-          <Link nearby href={service.path}>
-            <span>How I work</span>
-            <strong>
-              {service.name} <ArrowRight />
-            </strong>
-          </Link>
-          <Link href={"/portfolio/" + next.slug} nearby>
-            <span>Next project</span>
-            <strong>
-              {next.title} <ArrowRight />
-            </strong>
-          </Link>
-        </nav>
-      )}
+      <NextProject project={next} />
     </Frame>
   );
 }

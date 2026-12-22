@@ -14,8 +14,7 @@ import { WatchBookmark } from "@/components/practice/watch-bookmark";
 import { OutfitCheck } from "@/components/practice/outfit-check";
 import { Example } from "@/components/practice/examples";
 import { products, productKeys, poster, isProductKey } from "@/data/products";
-import { Artwork } from "@/components/practice/artwork";
-import { getImageDimensions } from "@/lib/image-dimensions";
+import { NextProject } from "@/components/practice/next-project";
 import { getProjectBySlug } from "@/lib/portfolio-data";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -46,10 +45,9 @@ export default async function Product({ params }: Props) {
   if (!isProductKey(slug)) notFound();
   const p = products[slug];
   const related = getProjectBySlug(p.related);
-  const relatedImage = related?.slug === "oracy" ? "/images/portfolio/oracy/app.avif" : related?.ogImage.src;
   const url = SITE_URL + "/products/" + slug;
   return (
-    <Frame entry={{ type: "case_opened", item: slug }}>
+    <Frame invite={false} entry={{ type: "case_opened", item: slug }}>
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -139,26 +137,7 @@ export default async function Product({ params }: Props) {
           }}
         />
       </div>
-      {related && relatedImage && (
-        <nav className="dk-wrap dk-product-next" aria-label="Next project">
-          <Link nearby href={"/portfolio/" + related.slug}>
-            <div>
-              <span>Next project · {related.year}</span>
-              <Heading as="h2">{related.title}</Heading>
-              <p>{p.relatedIntro}</p>
-              <span className="dk-round-link" aria-hidden="true"><ArrowRight /></span>
-            </div>
-            <div className="dk-product-next-art">
-              <Artwork
-                src={relatedImage}
-                {...getImageDimensions(relatedImage)}
-                alt=""
-                sizes="(max-width:755px) 90vw, (max-width:1700px) 46vw, 785px"
-              />
-            </div>
-          </Link>
-        </nav>
-      )}
+      {related && <NextProject project={related} intro={p.relatedIntro} />}
     </Frame>
   );
 }

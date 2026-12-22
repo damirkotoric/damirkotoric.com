@@ -1,0 +1,59 @@
+.dk-project-next a {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(30px, 6.3vw, 110px);
+  border-block: 1px solid var(--edge);
+  padding-block: calc(var(--pad) * .78);
+}
+.dk-project-next a > div > span:first-child {
+  color: var(--sub);
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+.dk-project-next h2 {
+  margin-block: .22em .32em;
+  font-size: clamp(36px, 5.25vw, 86px);
+  line-height: 1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.dk-project-next p {
+  color: var(--sub);
+  font-size: clamp(18px, 1.47vw, 23px);
+  line-height: 1.48;
+  letter-spacing: -.023em;
+  text-wrap: pretty;
+  max-width: 24em;
+}
+.dk-project-next .dk-round-link {
+  margin-top: clamp(20px, 2vw, 32px);
+  width: clamp(48px, 4.2vw, 68px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.dk-project-next .dk-round-link svg {
+  width: 48%;
+  height: auto;
+}
+.dk-project-next-art {
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--mist);
+  outline: 1px solid var(--edge);
+  outline-offset: -1px;
+}
+.dk-project-next-art .dk-beyondwords-art { aspect-ratio: 3 / 2; }
+.dk-project-next-art > img {
+  display: block;
+  width: 100%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dk-project-next-art > img { transition: transform .6s var(--ease); }
+  .dk-project-next a:hover .dk-project-next-art > img { transform: scale(1.045); }
+  .dk-project-next a:hover .dk-round-link { transform: translateX(6px); }
+}
+@media (max-width: 755px) {
+  .dk-project-next a { grid-template-columns: minmax(0, 1fr); }
+  .dk-project-next-art { grid-row: 1; }
+  .dk-project-next h2 { font-size: clamp(34px, 11vw, 56px); }
+}

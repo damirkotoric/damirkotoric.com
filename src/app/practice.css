@@ -2987,8 +2987,7 @@ a.dk-byline:hover strong {
   margin-top: clamp(32px, 3.5vw, 60px);
   flex-wrap: wrap;
 }
-.dk-project-meta dt,
-.dk-next span {
+.dk-project-meta dt {
   color: var(--sub);
   font-size: 14px;
 }
@@ -3290,36 +3289,6 @@ a.dk-byline:hover strong {
 .dk-appendix :is(.dk-enlarge img, video) {
   max-height: min(32vw, 510px);
 }
-.dk-next {
-  display: flex;
-  align-items: flex-start;
-  gap: 40px;
-  justify-content: space-between;
-  padding-block: clamp(42px, 5vw, 87px);
-  border-top: 1px solid var(--edge);
-}
-.dk-next a {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.dk-next a:last-child {
-  align-items: flex-end;
-  text-align: right;
-}
-.dk-next strong {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font: 600 clamp(24px, 2.37vw, 38px)/1.13 var(--display);
-  letter-spacing: -0.035em;
-}
-.dk-next svg {
-  transition: transform 0.3s var(--ease);
-}
-.dk-next a:hover svg {
-  transform: translateX(5px);
-}
 .dk-comparison-stage {
   position: relative;
   isolation: isolate;
@@ -3464,21 +3433,6 @@ a.dk-byline:hover strong {
   }
   .dk-zoom-space[data-large="true"] img {
     max-width: 335vw;
-  }
-  .dk-next {
-    flex-direction: column;
-    gap: 32px;
-  }
-  .dk-next a,
-  .dk-next a:last-child {
-    width: 100%;
-    align-items: flex-start;
-    text-align: left;
-    gap: 6px;
-  }
-  .dk-next strong {
-    justify-content: space-between;
-    width: 100%;
   }
   .dk-seam > span {
     width: 40px;

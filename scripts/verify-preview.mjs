@@ -286,7 +286,7 @@ const linksOn = (path) => attrs(pages.get(path), "a");
 for (const from of ["/", "/services"]) {
   assert(linksOn(from).some((a) => a.class === "dk-row" && a.href === automation));
 }
-assert(linksOn("/portfolio/brokerengine").filter((a) => a.href === automation).length >= 2);
+assert(linksOn("/portfolio/brokerengine").some((a) => a.href === automation));
 assert((await (await get("/llms.txt")).text()).includes(base + automation));
 for (const path of ["/services", "/contact"]) {
   assert.match(pages.get(path), /30 days’ notice/);
@@ -465,6 +465,30 @@ for (const [from, to] of [["/", "/craft"], ["/craft", "/decisions"], ["/decision
 assert.equal((pages.get("/craft").match(/<dd>100<\/dd>/g) || []).length, 4);
 const essays = paths.filter((p) => p.startsWith("/decisions/"));
 const projectPaths = paths.filter((p) => /^\/(?:products|portfolio)\//.test(p));
+const nextProjects = new Map();
+for (const path of projectPaths) {
+  const html = pages.get(path);
+  const cards = html.match(/<nav\b[^>]*aria-label="Next project"[^>]*>.*?<\/nav>/gs) ?? [];
+  assert.equal(cards.length, 1, "One next project on " + path);
+  assert(!html.includes('class="dk-invite"') && !html.includes(">How I work</span>"), path);
+  const links = attrs(cards[0], "a");
+  assert.equal(links.length, 1);
+  const target = links[0].href;
+  assert(target.startsWith("/portfolio/") && pages.has(target) && target !== path, path);
+  assert(attrs(cards[0], "img").some(image => image.src), "Missing project artwork on " + path);
+  nextProjects.set(path, target);
+}
+assert.equal(nextProjects.get("/portfolio/envato"), "/portfolio/beyondwords");
+assert.equal(nextProjects.get("/products/beamy"), "/portfolio/oracy");
+const visited = new Set();
+let current = "/portfolio/booking-com";
+while (!visited.has(current)) {
+  visited.add(current);
+  current = nextProjects.get(current);
+  assert(current);
+}
+assert.equal(current, "/portfolio/booking-com");
+assert.equal(visited.size, projectPaths.filter(path => path.startsWith("/portfolio/")).length);
 const notes = decisions.filter((p) => p.includes("#decision-"));
 const unique = new Set(decisions);
 assert.equal(unique.size, decisions.length, "Duplicate decision cards");
