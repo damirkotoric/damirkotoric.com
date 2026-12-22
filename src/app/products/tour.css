@@ -315,8 +315,6 @@
   width: clamp(48px, 4.2vw, 68px);
   height: auto;
   aspect-ratio: 1;
-  color: #131416;
-  background: var(--gold);
 }
 .dk-product-next .dk-round-link svg {
   width: 48%;

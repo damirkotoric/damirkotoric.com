@@ -18,7 +18,7 @@ export const tours: Record<ProductKey, ProductTour> = {
   beamy: {
     title: "One chapter, four screens.",
     duration: 21.583,
-    description: "Beamy keeps your place, even mid-sentence.",
+    description: "I used two sentences from The Great Gatsby to show how playback stays in sync.",
     narration: { captions: "/images/portfolio/beamy/beamy.en.vtt" },
     chapters: [
       { at: 0, name: "iPhone", text: "Start listening to chapter four of The Great Gatsby on your iPhone." },
