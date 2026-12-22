@@ -104,118 +104,30 @@
 }
 
 .dk-keepsake {
-  --angle: -8deg;
-  --size: 185px;
   display: block;
-  position: relative;
   justify-self: center;
-  width: min(100%, var(--size));
-  rotate: var(--angle);
-  filter: drop-shadow(0 2px 1.6px #17191b19) drop-shadow(0 10px 10px #141b2d21);
-  container-type: inline-size;
+  width: 100%;
+  mix-blend-mode: multiply;
+  filter: contrast(1.1) hue-rotate(-11deg);
 }
 .dark .dk-keepsake {
-  filter: drop-shadow(0 3px 2px #03040661) drop-shadow(0 10px 14px #0007);
+  mix-blend-mode: screen;
+  filter: contrast(1.1) url(#dk-ink-on-dark);
 }
-.dk-keepsake > :is(img, svg) {
+.dk-keepsake img {
   display: block;
   width: 100%;
   height: auto;
 }
-.dk-keepsake[data-piece="teaching-at-general-assembly"] { --size: 170px; --angle: 11deg; }
-.dk-keepsake[data-piece="nsw-climate-data-portal"] { --angle: 10deg; }
-.dk-keepsake[data-piece="nametag"] { --angle: 8deg; }
-.dk-keepsake:is([data-piece="harvard"], [data-piece="beyondwords"], [data-piece="nametag"]) {
-  --size: 216px;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .dk-keepsake {
-    transition: rotate .4s var(--ease), scale .4s var(--ease);
+  a.dk-keepsake {
+    transition: scale .4s var(--ease);
   }
   a.dk-keepsake:hover,
   .dk-history-entry:has(> a:is(:hover, :focus-visible)) + .dk-keepsake {
-    rotate: 0deg;
     scale: 1.04;
   }
 }
-
-/* A peel-off conference badge and the audiobook on Damir’s phone. */
-.dk-name-sticker {
-  border: 1.5cqw solid white;
-  border-radius: 6cqw;
-  padding-block: 3cqw 6cqw;
-  color: white;
-  background: linear-gradient(125deg, #562fc9, #8058ff 63%, #6245da);
-  text-align: center;
-  font: 700 12cqw/1 var(--text);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
-.dk-name-sticker small {
-  display: block;
-  margin-block: .4cqw 3cqw;
-  font: 500 5cqw/1 var(--text);
-  text-transform: lowercase;
-  letter-spacing: .04em;
-}
-.dk-name-sticker span {
-  display: block;
-  background: linear-gradient(130deg, white 35%, #efedf7 80%, white);
-  color: #1b1643;
-  font: 650 30cqw/1.22 var(--hand);
-  text-transform: none;
-  letter-spacing: -.035em;
-}
-.dk-audiobook {
-  position: relative;
-  aspect-ratio: 1;
-}
-.dk-audiobook img {
-  position: absolute;
-  box-shadow: 0 2px 3px #0004, 0 8px 12px #0003;
-}
-.dk-audiobook img:first-child {
-  width: 64%;
-  top: 3%;
-  border-radius: 2% 1% 1% 2%;
-  rotate: -6deg;
-}
-.dk-audiobook img:last-child {
-  width: 44%;
-  right: 2%;
-  top: 9%;
-  rotate: 18deg;
-  border-radius: 16% / 8%;
-  border: 1.75cqw solid #131416;
-  outline: .7cqw solid #787571;
-}
-
-/* A keyboard key for the start of the timeline. */
-.dk-start-key {
-  isolation: isolate;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14cqw 6cqw;
-  aspect-ratio: 1.86;
-  border-radius: 8cqw;
-  color: #313136;
-  background: linear-gradient(118deg, #e4e0d5 8%, #a99f90 74%, #8c857c);
-  box-shadow: inset 0 1cqw 1cqw #fff9, inset 0 -1.5cqw 1cqw #3833295e, 0 1cqw #756e65;
-  font: 600 18cqw/1 var(--display);
-  letter-spacing: -.03em;
-}
-.dk-start-key::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 3cqw 6cqw 10cqw;
-  background: linear-gradient(#e5e0d7, #fffdf2);
-  border-radius: 6cqw;
-  box-shadow: inset 0 0 2cqw #fff, 0 1cqw 2cqw #625e534d;
-}
-.dk-start-key span { font: 22cqw/1 sans-serif; }
 
 @media (max-width: 960px) {
   .dk-history {
@@ -260,7 +172,6 @@
   }
   .dk-history li .dk-keepsake {
     grid-area: 1 / 2 / 3;
-    width: 100%;
   }
   .dk-history-entry p { margin-top: 9px; }
 }
@@ -268,7 +179,7 @@
   .dk-history li { display: block; }
   .dk-history-date { display: inline-block; margin-bottom: 12px; }
   .dk-history li .dk-keepsake {
-    width: min(65%, calc(var(--size) * .75));
+    width: min(72%, 176px);
     margin: 26px auto 0;
   }
 }
