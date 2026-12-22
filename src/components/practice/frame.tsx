@@ -75,7 +75,7 @@ export function SiteFooter({ contact }: { contact: string }) {
               <p>
                 Product designer who builds.
                 <br />
-                Working remotely since 2018.
+                Designing since 2009.
               </p>
               <CopyEmail small />
               <div className="dk-profiles">
@@ -119,7 +119,7 @@ export function SiteFooter({ contact }: { contact: string }) {
             <Link href="/portfolio/booking-com">Booking.com</Link>
             <Link href="/portfolio/beyondwords">BeyondWords</Link>
             <Link href="/portfolio/brokerengine">BrokerEngine</Link>
-            <Link href="/portfolio/nametag">Nametag</Link>
+            <Link href="/portfolio/envato">Envato</Link>
             <Link href="/portfolio">All work</Link>
           </nav>
           <nav aria-label="Products">
