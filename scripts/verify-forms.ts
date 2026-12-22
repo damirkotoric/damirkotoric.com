@@ -163,25 +163,26 @@ async function main() {
   assert.equal(maskChat(questionText), questionText);
   assert.equal(maskChat("My password is\nabc"), "[private details removed]");
   const turn = { question: questionText, reply: replyText };
-  const feedback = { kind: "chat-log", conversation: crypto.randomUUID(), part: 1, turns: [turn] };
+  const transcript = { kind: "chat-log", conversation: crypto.randomUUID(), part: 1, turns: [turn] };
   const before = calls.length;
   for (const patch of [
     { conversation: brief.email }, { part: 0 }, { turns: [] }, { turns: Array(31).fill(turn) },
     { email: brief.email }, { source: "github" }, { turns: [{ ...turn, draft: "not sent" }] },
     ...[brief.email, "my password is secret", "https://example.com", "+61 400 123 456", "a".repeat(5001)]
       .flatMap(value => [{ turns: [{...turn, question: value}] }, { turns: [{...turn, reply: value}] }]),
-  ]) assert.equal((await contact(post({ ...feedback, ...patch }))).status, 400);
-  const crossSite = post(feedback);
+  ]) assert.equal((await contact(post({ ...transcript, ...patch }))).status, 400);
+  const crossSite = post(transcript);
   crossSite.headers.set("sec-fetch-site", "cross-site");
   assert.equal((await contact(crossSite)).status, 403);
   assert.equal(calls.length, before);
-  replies.push(json({}, 503), json({ id: "feedback" }));
-  assert.equal((await contact(post(feedback))).status, 503);
-  assert.deepEqual(await (await contact(post(feedback))).json(), { success: true });
+  replies.push(json({}, 503), json({ id: "transcript" }));
+  assert.equal((await contact(post(transcript))).status, 503);
+  assert.deepEqual(await (await contact(post(transcript))).json(), { success: true });
   assert.equal(calls.length, before + 2, "No receipt for chat logs");
   const shared = calls.at(-1)!;
   assert.equal(shared.key, calls.at(-2)!.key);
-  assert.equal(shared.body.subject, "AI chat feedback · " + feedback.conversation.slice(0, 12));
+  assert.equal(shared.body.from, "Website transcript <contact@damirkotoric.com>");
+  assert.equal(shared.body.subject, "AI chat transcript · " + transcript.conversation.slice(0, 12));
   assert.equal(shared.body.text, "Part 1\n\nVisitor\n" + questionText + "\n\nAssistant\n" + replyText);
   assert.equal(shared.body.reply_to, undefined);
   assert.equal(shared.body.html, undefined);

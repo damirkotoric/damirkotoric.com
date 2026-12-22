@@ -40,9 +40,9 @@ export async function POST(request: Request) {
     if (!log.success) return fail("Invalid chat log.", 400);
     const { conversation, part, turns } = log.data;
     const accepted = await send(new Resend(process.env.RESEND_API_KEY), {
-      from: "Website feedback <contact@damirkotoric.com>",
+      from: "Website transcript <contact@damirkotoric.com>",
       to: EMAIL,
-      subject: "AI chat feedback · " + conversation.slice(0, 12),
+      subject: "AI chat transcript · " + conversation.slice(0, 12),
       text: "Part " + part + "\n\n" + turns.map(({ question, reply }) =>
         "Visitor\n" + question + "\n\nAssistant\n" + reply).join("\n\n"),
     });
