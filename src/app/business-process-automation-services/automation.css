@@ -99,15 +99,6 @@
 .dk-before-after p:last-child strong {
   color: #ffcf6a;
 }
-.dk-flow figcaption {
-  position: relative;
-  margin: -.45em auto 0;
-  padding-inline: var(--outer);
-  font-size: clamp(19px, 1.62vw, 30px);
-  letter-spacing: -.03em;
-  color: #eee;
-  text-wrap: balance;
-}
 .dk-automation .dk-actions {
   position: relative;
   justify-content: center;
@@ -143,7 +134,6 @@
     background: radial-gradient(ellipse 49% 45%, #020103 15%, #090309bd 43%, transparent 90%);
   }
   .dk-before-after p:last-child::before { left: 49%; }
-  .dk-flow figcaption { max-width: 22em; margin-top: 0; line-height: 1.36; }
   .dk-automation .dk-actions { margin-top: 26px; gap: clamp(14px, 6vw, 26px); }
   .dk-automation .dk-button { min-height: 50px; font-size: 15px; padding-inline: 20px; gap: 8px; }
 }

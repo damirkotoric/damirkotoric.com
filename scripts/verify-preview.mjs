@@ -229,7 +229,7 @@ for (const path of paths) {
     const toggle = attrs(estimate, "input").find((el) => el.role === "switch");
     assert(toggle && !("checked" in toggle));
     assert(estimate.includes("Get in touch") && attrs(estimate, "a").some((a) => a.href === "#ask"));
-    assert(main.includes("<figcaption>At 800 orders a month, your team could get 200 hours back.</figcaption>"));
+    assert.doesNotMatch(main, /At 800 orders a month, your team could get/);
     assert.doesNotMatch(main, /2,000 invoices|333 hours|120 events a month|900 loan files/);
     const contactLinks = attrs(readable, "a").filter(a => a.href?.startsWith("/contact"));
     assert(contactLinks.length >= 5 && contactLinks.every(a => a.href === "/contact?service=automation"));

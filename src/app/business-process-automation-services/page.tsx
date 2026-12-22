@@ -6,7 +6,7 @@ import { ServicePage, serviceMetadata } from "@/components/practice/service-page
 import { AutomationStories } from "./automation-stories";
 import { services } from "@/data/services";
 import { HIRE_LABEL } from "@/data/offer";
-import { formatHours, freight, monthlySaving, number } from "@/data/workflows";
+import { freight } from "@/data/workflows";
 import { WorkflowExamples } from "./workflow-examples";
 import { TimeEstimate } from "./time-estimate";
 import "./automation.css";
@@ -15,8 +15,7 @@ export const metadata = serviceMetadata("automation");
 const service = services.automation;
 
 function TimeHero() {
-  const { volume, before, after, rate } = freight;
-  const { hours } = monthlySaving(volume, before - after, rate);
+  const { before, after } = freight;
   return (
     <header className="dk-automation">
       <div className="dk-wrap dk-time-intro">
@@ -43,7 +42,6 @@ function TimeHero() {
           <p><strong>{before}<span> min</span></strong>Per order by hand</p>
           <p><strong>{after}<span> min</span></strong>With automation</p>
         </div>
-        <figcaption>{`At ${number.format(volume)} orders a month, your team could get ${formatHours(hours)} back.`}</figcaption>
       </figure>
       <div className="dk-actions">
         <a href="#estimate" className="dk-button">Calculate my savings <ArrowDown /></a>
