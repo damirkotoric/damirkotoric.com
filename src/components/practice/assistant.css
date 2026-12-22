@@ -427,23 +427,23 @@ body:has(.dk:not(.dk-assistant-shell) :is(textarea,input,select):focus, dialog:m
 }
 
 .dk-chat-privacy {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0 10px;
+  color: var(--sub);
   font-size: 13px;
   line-height: 1.4;
-  color: var(--sub);
   text-align: center;
+  text-wrap: balance;
 }
-.dk-drawer .dk-chat-privacy { margin: -3px 14px 14px; }
-.dk-chat-privacy > button { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 28px; }
-.dk-feedback { padding: clamp(18px, 4vw, 30px); text-align: left; font-size: 16px; }
-.dk-feedback form { display: grid; gap: 16px; }
-.dk-feedback h3 { font-size: 26px; letter-spacing: -.045em; line-height: 1.1; }
-.dk-feedback p { color: var(--sub); line-height: 1.45; }
-.dk-feedback label:not([hidden]) { display: grid; gap: 8px; font-size: 14px; font-weight: 550; }
-.dk-feedback textarea { max-height: 38dvh; }
-.dk-feedback form > div { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
-.dk-feedback button { min-height: 44px; }
+.dk-drawer .dk-chat-privacy { margin: 0 20px 10px; }
+.dk-chat-privacy > div { display: flex; gap: 18px; justify-content: center; }
+.dk-chat-privacy :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dk-chat-privacy :is(button, a):hover { color: var(--ink); }
+@media (max-height: 510px) {
+  .dk-drawer .dk-chat-privacy { margin-bottom: 2px; }
+  .dk-drawer .dk-thread { padding-block: 8px; }
+}

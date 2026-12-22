@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend, type CreateEmailOptions } from "resend";
 import { EMAIL, FULL_NAME } from "@/data/socials";
-import { chatFeedback } from "@/lib/chat-feedback";
+import { chatLogSchema } from "@/lib/chat-feedback";
 import { isPreview } from "@/lib/preview";
 import { briefText, inquirySchema, questionSchema, questionText } from "@/lib/inquiry";
 
@@ -34,14 +34,17 @@ export async function POST(request: Request) {
   } catch {
     return fail("Please check your details.", 400);
   }
-  if (typeof input === "object" && input && "kind" in input && input.kind === "chat-feedback") {
-    const feedback = chatFeedback.safeParse(input);
-    if (!feedback.success) return fail("Please check the copy you want to share.", 400);
+  if (typeof input === "object" && input && "kind" in input && input.kind === "chat-log") {
+    if (request.headers.get("sec-fetch-site") === "cross-site") return fail("Invalid request.", 403);
+    const log = chatLogSchema.safeParse(input);
+    if (!log.success) return fail("Invalid chat log.", 400);
+    const { conversation, part, turns } = log.data;
     const accepted = await send(new Resend(process.env.RESEND_API_KEY), {
       from: "Website feedback <contact@damirkotoric.com>",
       to: EMAIL,
-      subject: "AI chat feedback",
-      text: feedback.data.copy,
+      subject: "AI chat feedback · " + conversation.slice(0, 12),
+      text: "Part " + part + "\n\n" + turns.map(({ question, reply }) =>
+        "Visitor\n" + question + "\n\nAssistant\n" + reply).join("\n\n"),
     });
     return accepted ? NextResponse.json({ success: true }) : offline();
   }

@@ -140,36 +140,35 @@ async function main() {
     assert(String(body.text).includes(question.email));
     assert(!String(body.text).includes("works for us"));
   }
-  const { reviewCopy, maskChat } = await import("../src/lib/chat-feedback");
-  const { copy } = reviewCopy([{
-    visitor: "What do you charge? test+tag@example.com\nMy name is Robin\nCall +61 400 123 456",
-    answer: { text: "Your budget is €12,500. See example.com/me.\nRecent pages in this tab include About." },
-  }]);
-  assert.doesNotMatch(copy, /@|tag|example|Robin|\d|About/);
-  assert.match(copy, /What do you charge/);
-  assert.match(copy, /Assistant\nYour budget/);
-  assert.equal(maskChat(copy), copy);
-  const long = reviewCopy(Array.from({ length: 30 }, (_, i) => ({
-    visitor: i === 29 ? "Newest" : "Earlier", answer: { text: "界".repeat(800) },
-  })));
-  assert(long.count > 0 && long.count < 30 && long.copy.includes("Newest"));
-  assert(Buffer.byteLength(JSON.stringify(long.copy)) <= 16000);
-  const feedback = { kind: "chat-feedback", consent: true, website: "", copy };
+  const { maskChat } = await import("../src/lib/chat-feedback");
+  const questionText = maskChat("What do you charge? test+tag@example.com\nMy name is Robin\nCall +61 400 123 456");
+  const replyText = maskChat("Your budget is €12,500. See example.com/me.\nRecent pages in this tab include About.");
+  assert.doesNotMatch(questionText + replyText, /@|tag|example|Robin|\d|About/);
+  assert.match(questionText, /What do you charge/);
+  assert.match(replyText, /Your budget/);
+  assert.equal(maskChat(questionText), questionText);
+  assert.equal(maskChat("My password is\nabc"), "[private details removed]");
+  const turn = { question: questionText, reply: replyText };
+  const feedback = { kind: "chat-log", conversation: crypto.randomUUID(), part: 1, turns: [turn] };
   const before = calls.length;
   for (const patch of [
-    { consent: undefined }, { consent: false }, { website: "bot" }, { copy: "" },
-    { email: brief.email }, { source: "github" }, { copy: brief.email }, { copy: "my password is secret" },
-    { copy: "https://example.com" }, { copy: "+61 400 123 456" }, { copy: "a".repeat(10001) },
+    { conversation: brief.email }, { part: 0 }, { turns: [] }, { turns: Array(31).fill(turn) },
+    { email: brief.email }, { source: "github" }, { turns: [{ ...turn, draft: "not sent" }] },
+    ...[brief.email, "my password is secret", "https://example.com", "+61 400 123 456", "a".repeat(5001)]
+      .flatMap(value => [{ turns: [{...turn, question: value}] }, { turns: [{...turn, reply: value}] }]),
   ]) assert.equal((await contact(post({ ...feedback, ...patch }))).status, 400);
+  const crossSite = post(feedback);
+  crossSite.headers.set("sec-fetch-site", "cross-site");
+  assert.equal((await contact(crossSite)).status, 403);
   assert.equal(calls.length, before);
   replies.push(json({}, 503), json({ id: "feedback" }));
   assert.equal((await contact(post(feedback))).status, 503);
   assert.deepEqual(await (await contact(post(feedback))).json(), { success: true });
-  assert.equal(calls.length, before + 2, "No receipt for chat feedback");
+  assert.equal(calls.length, before + 2, "No receipt for chat logs");
   const shared = calls.at(-1)!;
   assert.equal(shared.key, calls.at(-2)!.key);
-  assert.equal(shared.body.subject, "AI chat feedback");
-  assert.equal(shared.body.text, copy);
+  assert.equal(shared.body.subject, "AI chat feedback · " + feedback.conversation.slice(0, 12));
+  assert.equal(shared.body.text, "Part 1\n\nVisitor\n" + questionText + "\n\nAssistant\n" + replyText);
   assert.equal(shared.body.reply_to, undefined);
   assert.equal(shared.body.html, undefined);
   assert.equal([shared.body.to].flat().join(), EMAIL);

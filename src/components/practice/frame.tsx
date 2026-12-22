@@ -132,6 +132,7 @@ export function SiteFooter({ contact }: { contact: string }) {
               Writing
             </Link>
             <Link href={contact}>Contact</Link>
+            <Link href="/privacy">Privacy</Link>
           </nav>
           <nav aria-label="Services">
             <strong>Services</strong>

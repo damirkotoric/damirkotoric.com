@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { createChatRecorder, privateTab } from "@/lib/chat-recorder";
 import type { Reply } from "@/data/answers";
 import type { ServiceKey } from "@/data/services";
 import type { Calculation, Conversation, EnquirySummary } from "@/lib/assistant";
@@ -37,6 +38,22 @@ type Entry = {
 // navigating while a reply is being written must not start a second answer.
 function useSession() {
   const path = usePathname();
+  const [recorder] = useState(createChatRecorder);
+  const [isPrivate, setPrivate] = useState(privateTab);
+  function stopSaving() {
+    recorder.stop();
+    setPrivate(true);
+  }
+  useEffect(() => {
+    const hidden = () => { if (document.hidden) recorder.flush(); };
+    document.addEventListener("visibilitychange", hidden);
+    window.addEventListener("pagehide", recorder.flush);
+    return () => {
+      document.removeEventListener("visibilitychange", hidden);
+      window.removeEventListener("pagehide", recorder.flush);
+    };
+  }, [recorder]);
+
   const [contact, select] = useState<ServiceKey>();
   const page = useMemo(() => pageContext(path, contact), [path, contact]);
   const [thread, setThread] = useState<Thread>(() => ({
@@ -80,7 +97,7 @@ function useSession() {
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  async function ask(raw: string, supplied?: Calculation) {
+  async function ask(raw: string, supplied?: Calculation, fromChat = true) {
     const visitor = raw.trim().slice(0, 1800);
     if (!visitor || lock.current) return;
     lock.current = true;
@@ -97,7 +114,7 @@ function useSession() {
       const { loadIndex, answer, withFigures, summariseEnquiry, refreshDraft } = await import("@/lib/assistant");
       const base = snapshot ? withFigures(state, snapshot) : state;
       const context = { ...base, automation: selected ? selected === "automation" : base.automation };
-      const local = contextualReply(visitor, context, page, suggested ?? selected, thread.visited, enquiry?.topics);
+      const local = contextualReply(visitor, context, page, suggested ?? selected, thread.visited, enquiry?.topics, isPrivate);
       if (local) {
         reply = local;
         next = context;
@@ -118,6 +135,9 @@ function useSession() {
       reply = { text: "I couldn’t open the assistant. You can still ask Damir a question here." };
     }
 
+    // Page shortcuts open the chat with a preset question before the notice
+    // is visible. Only the composer and suggestions inside chat are logged.
+    if (fromChat) recorder.record(visitor, reply.text);
     const complete = () => {
       setThread((old) => {
         const active = next.automation ? "automation" : selected === "automation" ? undefined : selected;
@@ -159,7 +179,7 @@ function useSession() {
     origin.current = el;
     setHuman(false);
     setOpen(true);
-    if (prompt) void ask(prompt, calculation);
+    if (prompt) void ask(prompt, calculation, false);
   }
   const close = useCallback((restore = true) => {
     setOpen(false);
@@ -184,6 +204,7 @@ function useSession() {
   return {
     entry, turns, draft, setDraft, pending, response, partial, ask, last, greeting, options, human, setHuman,
     question, setQuestion, summary, edited,
+    isPrivate, stopSaving, flushChat: recorder.flush,
     automation: service ? service === "automation" : !!state.automation, path,
   };
 }

@@ -2,10 +2,9 @@
 
 import { Heading } from "@/components/practice/heading";
 import { ArrowUp, ArrowUpRight, Mail, Send, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useId, type FormEvent, type ReactNode } from "react";
 import { EMAIL } from "@/data/socials";
 import { BUILD_PRICE } from "@/data/offer";
-import { ChatFeedback } from "./chat-feedback";
 import { AssistantSession, useConversation } from "./assistant-session";
 import type { Calculation } from "@/lib/assistant";
 import { isPreview } from "@/lib/preview";
@@ -98,7 +97,10 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
 }
 
 function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () => void }) {
-  const { draft, setDraft, turns, pending, response, partial, ask, greeting, options, last } = useConversation();
+  const { draft, setDraft, turns, pending, response, partial, ask, greeting, options, last,
+    isPrivate, stopSaving, flushChat } = useConversation();
+  const notice = useId();
+  useEffect(() => flushChat, [flushChat]);
   const busy = !!pending;
   const log = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
@@ -168,6 +170,7 @@ function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () =
       <form className="dk-composer" onSubmit={(e) => { e.preventDefault(); submit(draft); }}>
         <textarea
           aria-label="Ask the AI assistant"
+          aria-describedby={notice}
           rows={inline ? 2 : 1}
           placeholder={last || busy ? "Ask a follow-up…" : "Ask a question…"}
           maxLength={1800}
@@ -186,7 +189,17 @@ function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () =
           <ArrowUp size={21} aria-hidden="true" />
         </button>
       </form>
-      <ChatFeedback />
+      <div className="dk-chat-privacy">
+        <span role="status" id={notice}>
+          {isPreview ? "Private preview. Chats aren’t saved." : isPrivate
+            ? "Chat saving is off for this tab."
+            : "I save chats to see what people ask and improve this site."}
+        </span>
+        <div>
+          {!isPrivate && !isPreview && <button type="button" onClick={stopSaving}>Stop saving</button>}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy<span className="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
     </div>
   );
 }
