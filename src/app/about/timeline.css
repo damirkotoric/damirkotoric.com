@@ -4,7 +4,7 @@
   text-align: center;
 }
 
-#along-the-way + .dk-quote {
+.dk-outcomes + #along-the-way {
   border-top: 1px solid var(--edge);
 }
 

@@ -60,6 +60,7 @@ export default function About() {
         <AboutLoop />
       </section>
       <Outcomes />
+      <Timeline />
       <section className="dk-mist" id="working-together">
         <div className="dk-wrap dk-section dk-remote dk-remote-sample">
           <div>
@@ -77,7 +78,6 @@ export default function About() {
           <ProjectPreview prototype />
         </div>
       </section>
-      <Timeline />
       <Endorsement name="Chris Thelwell" />
     </Frame>
   );
