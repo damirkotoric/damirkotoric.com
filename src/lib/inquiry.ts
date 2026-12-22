@@ -9,6 +9,12 @@ export function rateConfirmation(service: Brief["service"]) {
     : PRICE + " USD a month works for us.";
 }
 
+// A single long, randomly capitalised token is a common automated submission.
+// Keep normal prose, URLs, short messages and non-Latin scripts valid.
+const message = z.string().trim().min(1).refine(text =>
+  !/^[a-zA-Z]{20,}$/.test(text) || (text.match(/[a-z][A-Z]/g)?.length ?? 0) < 4
+);
+
 const inquiryFields = z.object({
   name: z
     .string()
@@ -17,11 +23,11 @@ const inquiryFields = z.object({
     .max(100)
     .regex(/^[^\r\n]+$/),
   email: z.string().trim().max(254).pipe(z.email()),
-  project: z.string().trim().min(1).max(2600),
+  project: message.max(2600),
   service: z.enum([...serviceKeys, "unsure"] as const),
   budget: z.enum(["retainer", "build"]),
   source: z.enum(sources).default("direct"),
-  website: z.string().max(0).optional(),
+  website: z.string(),
 });
 export const inquirySchema = inquiryFields.refine(
   ({ service, budget }) => budget === (service === "automation" ? "build" : "retainer"),
@@ -35,7 +41,7 @@ export const questionSchema = inquiryFields.pick({ email: true, website: true, s
   .extend({
     kind: z.literal("question"),
     topic: z.enum(["automation", "home", "contact"]),
-    question: z.string().trim().min(1).max(1800),
+    question: message.max(1800),
   }).strict();
 export type Question = z.infer<typeof questionSchema>;
 

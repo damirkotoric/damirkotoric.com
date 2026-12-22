@@ -11,6 +11,7 @@ import { isPreview } from "@/lib/preview";
 import { questionSchema, type Question } from "@/lib/inquiry";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { attribution } from "./track";
+import { ContactLimitNotice, ContactTrap } from "./contact-guard";
 import "./assistant.css";
 
 type Topic = Question["topic"];
@@ -20,7 +21,7 @@ function Orb() {
 }
 
 function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: string; onEdit: (value: string) => void }) {
-  const [outcome, setOutcome] = useState<"sending" | "failed" | "invalid" | "sent" | "noCopy" | "ready">("ready");
+  const [outcome, setOutcome] = useState<"sending" | "failed" | "invalid" | "sent" | "noCopy" | "ready" | "limited">("ready");
   const [submitted, setSubmitted] = useState<string>();
   const lock = useRef(false);
   const ready = useHydrated();
@@ -43,6 +44,7 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
         body: JSON.stringify(request.data),
         signal: AbortSignal.timeout(18000),
       });
+      if (res.status === 429) return setOutcome("limited");
       const result = await res.json();
       if (!res.ok || result.success !== true) throw Error();
       setOutcome(result.confirmationSent === true ? "sent" : "noCopy");
@@ -81,7 +83,7 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
         Work email
         <input type="email" name="email" required autoComplete="email" placeholder="you@company.com" maxLength={254} />
       </label>
-      <label hidden>Leave empty<input type="text" name="website" autoComplete="off" tabIndex={-1} /></label>
+      <ContactTrap />
       <button disabled={!ready || outcome === "sending"} type="submit" className="dk-button">
         {outcome === "sending" ? "Sending…" : "Send to Damir"} <Send size={17} aria-hidden="true" />
       </button>
@@ -90,7 +92,8 @@ function QuestionForm({ topic, initial, onEdit }: { topic: Topic; initial: strin
           ? "Private preview. Nothing is sent."
           : "You’ll get a copy by email. Please leave out private details."}
       </small>
-      {outcome === "invalid" && <p role="alert">Enter a question and your work email.</p>}
+      {outcome === "invalid" && <p role="alert">Check your work email and write your question in a few words.</p>}
+      {outcome === "limited" && <ContactLimitNotice />}
       {outcome === "failed" && <p role="alert">Couldn’t confirm delivery. Try again or email <a href={"mailto:" + EMAIL}>{EMAIL}</a>.</p>}
     </form>
   );

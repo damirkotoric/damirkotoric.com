@@ -32,12 +32,12 @@ async function main() {
     source: "linkedin",
     website: "",
   };
-  function post(body: unknown, type = "application/json") {
+  function post(body: unknown, type = "application/json", ip = "192.0.2.1") {
     const raw = typeof body === "string" ? body : JSON.stringify(body);
     return new Request("http://127.0.0.1/api/mock", {
       method: "POST",
       body: raw,
-      headers: { "Content-Type": type, "Content-Length": String(Buffer.byteLength(raw)) },
+      headers: { "Content-Type": type, "Content-Length": String(Buffer.byteLength(raw)), "x-real-ip": ip },
     });
   }
   assert.equal((await contact(post(brief))).status, 503);
@@ -48,7 +48,8 @@ async function main() {
     { email: "bad" },
     { service: "unrecognised" },
     { source: "https://invalid.example" },
-    { website: "bot" },
+    { website: undefined },
+    { project: "EBQgbulsBzdZvKPahSAPCbh" },
     { project: "  " },
     { budget: "" },
     { budget: undefined },
@@ -102,7 +103,7 @@ async function main() {
   // A failure to send the copy must not ask the visitor to send the enquiry again.
   for (const failure of [json({ message: "Unavailable", name: "error" }, 503), json({})]) {
     replies.push(json({ id: "another-owner-id" }), failure);
-    const response = await contact(post({ ...brief, service: "unsure" }));
+    const response = await contact(post({ ...brief, service: "unsure" }, "application/json", "192.0.2.2"));
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { success: true, confirmationSent: false });
     assert.notEqual(calls.at(-2)?.key, sent.key);
@@ -110,7 +111,7 @@ async function main() {
   }
   const workflow = { ...brief, service: "automation", budget: "build", project: "Match invoices to orders before approval." };
   replies.push(json({ id: "workflow-owner-id" }), json({ id: "workflow-receipt-id" }));
-  assert.deepEqual(await (await contact(post(workflow))).json(), { success: true, confirmationSent: true });
+  assert.deepEqual(await (await contact(post(workflow, "application/json", "192.0.2.2"))).json(), { success: true, confirmationSent: true });
   assert.match(String(calls.at(-2)?.body.subject), /Automation enquiry/);
   for (const { body } of calls.slice(-2)) {
     assert.doesNotMatch(String(body.text), /retainer|maintenance|a month works/i);
@@ -125,10 +126,18 @@ async function main() {
   };
   for (const patch of [
     { question: " " }, { question: "a".repeat(1801) }, { topic: "unverified" },
-    { website: "bot" }, { email: "bad" }, { transcript: "private" }, { budget: "retainer" },
+    { website: undefined }, { question: "fmTRNtWIAPdzEqrowhgyxWHU" },
+    { email: "bad" }, { transcript: "private" }, { budget: "retainer" },
   ]) assert.equal((await contact(post({ ...question, ...patch }))).status, 400);
+  const prior = calls.length;
+  const submit = (data: unknown) => contact(post(data, "application/json", "192.0.2.3"));
+  for (const form of [brief, question]) {
+    const trapped = await submit({ ...form, website: "https://bot.invalid" });
+    assert.deepEqual(await trapped.json(), { success: true, confirmationSent: true });
+  }
+  assert.equal(calls.length, prior, "Trapped submissions send neither email");
   replies.push(json({ id: "question-owner" }), json({ id: "question-copy" }));
-  assert.deepEqual(await (await contact(post(question))).json(), { success: true, confirmationSent: true });
+  assert.deepEqual(await (await submit(question)).json(), { success: true, confirmationSent: true });
   const [owner, receiptCopy] = calls.slice(-2);
   assert.equal(owner.body.subject, "Question about process automation");
   assert.equal([owner.body.reply_to].flat().join(), brief.email);
@@ -140,6 +149,42 @@ async function main() {
     assert(String(body.text).includes(question.email));
     assert(!String(body.text).includes("works for us"));
   }
+  replies.push(...Array.from({ length: 4 }, () => json({ id: "accepted" })));
+  for (const form of [brief, workflow]) assert.equal((await submit(form)).status, 200);
+  for (const form of [brief, question]) {
+    const blocked = await submit({ ...form, email: "another@example.invalid" });
+    assert.equal(blocked.status, 429);
+    const seconds = Number(blocked.headers.get("Retry-After"));
+    assert(seconds > 0 && seconds <= 3600);
+  }
+  assert.equal(calls.length, prior + 6, "Both forms share an IP quota before delivery");
+
+  const { createContactLimit } = await import("../src/lib/contact-limit");
+  const { getCache } = await import("@vercel/functions");
+  const cache = getCache({ namespace: "test-contact" });
+  const reserve = createContactLimit(cache);
+  const burst = await Promise.all(Array.from({ length: 6 }, () => reserve(post(brief))));
+  assert.equal(burst.filter(delay => delay === 0).length, 3);
+  assert(await createContactLimit(cache)(post(question)) > 0, "A second worker observes the shared quota");
+  const down = async () => { throw Error("Cache unavailable"); };
+  const fallback = createContactLimit({ get: down, set: down });
+  const clock = Date.now;
+  try {
+    let now = clock();
+    Date.now = () => now;
+    assert.equal(await fallback(post(brief)), 0);
+    now += 1000;
+    assert.equal(await fallback(post(question)), 0);
+    assert.equal(await fallback(post(brief)), 0);
+    assert.equal(await fallback(post(brief)), 3599);
+    now += 3599000;
+    assert.equal(await fallback(post(question)), 0);
+    assert.equal(await fallback(post(brief)), 1);
+  } finally {
+    Date.now = clock;
+  }
+
+  // The default IP has used its quota. Chat recording must still work.
   const { maskChat } = await import("../src/lib/chat-feedback");
   const questionText = maskChat("What do you charge? test+tag@example.com\nMy name is Robin\nCall +61 400 123 456");
   const replyText = maskChat("Your budget is €12,500. See example.com/me.\nRecent pages in this tab include About.");

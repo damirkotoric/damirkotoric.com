@@ -47,6 +47,10 @@ export default function Privacy() {
             the service you’re interested in and confirmation of the rate.
           </p>
           <p>
+            To limit spam, I use a hidden field and count submissions from the same IP address
+            over the past hour. The counter uses a hash of the address and stores submission times.
+          </p>
+          <p>
             I use <a href="https://resend.com/legal/privacy-policy">Resend</a> to deliver chat logs and enquiries.
             I use your email address to send you a copy of your enquiry and reply to you. My copy includes
             how you found the site, when known.

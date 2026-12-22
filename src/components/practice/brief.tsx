@@ -8,6 +8,7 @@ import { briefQuestion, inquirySchema, rateConfirmation, serviceLabel, type Brie
 import { isServiceKey, serviceKeys } from "@/data/services";
 import { EMAIL } from "@/data/socials";
 import { attribution } from "./track";
+import { ContactLimitNotice, ContactTrap } from "./contact-guard";
 import { track } from "@/lib/analytics";
 
 type Receipt = { name: string; email: string; confirmationSent: boolean };
@@ -20,7 +21,7 @@ export function ProjectBrief({ selected, onSelect }: {
   const ready = useHydrated();
   const [sending, setSending] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
-  const [error, setError] = useState<"validation" | "delivery" | null>(null);
+  const [error, setError] = useState<"validation" | "delivery" | "limited" | null>(null);
   const started = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
   const inFlight = useRef(false);
@@ -56,9 +57,10 @@ export function ProjectBrief({ selected, onSelect }: {
         body: JSON.stringify(result.data),
         signal: controller.signal,
       });
+      if (res.status === 429) return setError("limited");
       const response = await res.json();
       if (!res.ok || response.success !== true) throw Error("Delivery not confirmed");
-      track("form_submitted", { source, service, budget });
+      if (!result.data.website) track("form_submitted", { source, service, budget });
       setReceipt({ name, email, confirmationSent: response.confirmationSent === true });
     } catch {
       track("brief_failed");
@@ -158,10 +160,7 @@ export function ProjectBrief({ selected, onSelect }: {
             <input type="checkbox" key={budgetType} name="budget" value={budgetType} required />
             {rateConfirmation(selected)}
           </label>
-          <label hidden>
-            Leave this empty
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-          </label>
+          <ContactTrap />
           <button className="dk-button" type="submit" disabled={!ready || sending}>
             {sending ? "Sending…" : "Send message"} <Send aria-hidden="true" />
           </button>
@@ -172,10 +171,10 @@ export function ProjectBrief({ selected, onSelect }: {
           </p>
         </fieldset>
       </form>
-      {error && (
+      {error === "limited" ? <ContactLimitNotice /> : error && (
         <p role="alert" className="dk-form-error">
           {error === "validation" ? (
-            "Please check your name, work email and message."
+            "Check your name and email, and describe your project in a few words."
           ) : (
             <>I couldn’t confirm delivery. Please try again or <a href={"mailto:" + EMAIL}>email me directly</a>.</>
           )}

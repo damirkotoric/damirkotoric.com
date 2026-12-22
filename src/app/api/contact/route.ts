@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { Resend, type CreateEmailOptions } from "resend";
 import { EMAIL, FULL_NAME } from "@/data/socials";
 import { chatLogSchema } from "@/lib/chat-feedback";
+import { contactRetryAfter } from "@/lib/contact-limit";
 import { isPreview } from "@/lib/preview";
 import { briefText, inquirySchema, questionSchema, questionText } from "@/lib/inquiry";
 
@@ -48,8 +49,19 @@ export async function POST(request: Request) {
     });
     return accepted ? NextResponse.json({ success: true }) : offline();
   }
+  // Both forms include this field. A filled trap gets the same response as
+  // a delivered enquiry, without consuming quota or sending either email.
+  if (input && typeof input === "object" && "website" in input && typeof input.website === "string" && input.website) {
+    return NextResponse.json({ success: true, confirmationSent: true });
+  }
   const result = inquirySchema.or(questionSchema).safeParse(input);
   if (!result.success) return fail("Please check your name, work email and message.", 400);
+  const retryAfter = await contactRetryAfter(request);
+  if (retryAfter) {
+    return NextResponse.json({ error: "Too many messages. Please try again later." }, {
+      status: 429, headers: { "Retry-After": String(retryAfter) },
+    });
+  }
   const lead = result.data;
   const question = "kind" in lead;
   const details = question ? questionText(lead) : briefText(lead);

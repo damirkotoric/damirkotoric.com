@@ -58,6 +58,8 @@ Production deployments are live by default. Other builds are private by default.
 
 The live contact form sends the enquiry to Damir in one step. Once Resend accepts it, the sender gets a separate plain-text copy of their answers. Only Damir’s email includes the referral source. If the copy fails, the page confirms the enquiry and tells the sender that the copy failed.
 
+Both the brief and Ask Damir send an empty `website` field. Filled traps return success without sending mail. Valid attempts share a rolling limit of three per hour per IP before either email is sent. The fourth gets HTTP 429 and a Retry-After header. AI chat transcripts are separate. Vercel supplies the client IP and stores timestamps under a hashed key in its regional Runtime Cache. Each worker also keeps a bounded fallback. The limit is best effort across concurrent workers and cache outages. Only trust the IP header behind a proxy that overwrites it.
+
 `corepack pnpm check:forms` uses a local mock. `PREVIEW_PORT=3000 node scripts/verify-preview.mjs --live` reads only from a running local build configured for the production mode. Neither check verifies inbox delivery. Test that separately with authorisation.
 
 The previous signed Wallet card is unlinked. Reissue it separately if needed. Never add signing keys or certificates to source control. The contact page previously redirected to the homepage, so check for cached permanent redirects on existing devices.
