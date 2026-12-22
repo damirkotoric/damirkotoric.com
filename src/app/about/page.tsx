@@ -99,7 +99,7 @@ export default function About() {
             I’ve been designing products <strong className="dk-brush">since 2009</strong>. These days I use AI to turn ideas into working apps.
           </p>
           <p className="dk-body-lead">
-            I’ve worked remotely since 2018.
+            I’ve worked remotely since 2018. One project took me to Egypt to test an AR app inside a tomb at Giza.
           </p>
           <div className="dk-actions">
             <Link nearby href="/contact" className="dk-button">
