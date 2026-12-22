@@ -143,9 +143,23 @@ async function main() {
   const { maskChat } = await import("../src/lib/chat-feedback");
   const questionText = maskChat("What do you charge? test+tag@example.com\nMy name is Robin\nCall +61 400 123 456");
   const replyText = maskChat("Your budget is €12,500. See example.com/me.\nRecent pages in this tab include About.");
-  assert.doesNotMatch(questionText + replyText, /@|tag|example|Robin|\d|About/);
+  assert.doesNotMatch(questionText + replyText, /@|tag|example|Robin|About/);
+  assert.doesNotMatch(questionText, /\d/);
   assert.match(questionText, /What do you charge/);
-  assert.match(replyText, /Your budget/);
+  assert.match(replyText, /Your budget is €12,500\./);
+  for (const text of [
+    "What did Damir work on at Booking.com?",
+    "At Booking.com. The estimated annual impact was €35M.",
+    "Is $10K USD a month within budget? 30 days’ notice.",
+    "In 2016 at creative.ai, 12.5% of 60,000 people.",
+  ]) assert.equal(maskChat(text), text);
+  for (const text of [
+    "test@booking.com", "booking.com/me", "Booking.com?user=abc", "https://booking.com",
+    "(415) 555-0123", "0450 123 456", "1234567890", "Verification code 123456",
+  ]) {
+    assert.doesNotMatch(maskChat(text), /\d|booking/i);
+    assert.equal(maskChat(maskChat(text)), maskChat(text));
+  }
   assert.equal(maskChat(questionText), questionText);
   assert.equal(maskChat("My password is\nabc"), "[private details removed]");
   const turn = { question: questionText, reply: replyText };

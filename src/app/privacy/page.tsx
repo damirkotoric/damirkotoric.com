@@ -36,7 +36,8 @@ export default function Privacy() {
             Refreshing clears the chat on your screen. Copies I’ve received stay in my inbox until I delete them.
           </p>
           <p>
-            The site tries to mask numbers, email addresses and links before sending a copy.
+            The site tries to mask phone numbers, long IDs, email addresses and links before sending a copy.
+            Figures like prices and time estimates can appear in the email.
             Other details can still identify you. Please leave out anything private or confidential.
           </p>
           <Heading as="h2">When you contact me</Heading>
