@@ -97,7 +97,7 @@ export function Timeline() {
   return (
     <section id="along-the-way" className="dk-wrap dk-section">
       <InkFilter />
-      <SectionHead title="Along the way" />
+      <SectionHead title="The journey so far" />
       <ol className="dk-history">
         {milestones.map(({ year, title, slug, story, art, artLink }, index) => {
           const destination = slug ? { href: `/portfolio/${slug}`, label: title } : artLink;
