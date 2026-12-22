@@ -172,7 +172,7 @@ export const services = {
     ],
     question: "Do you offer AI automation services?",
     answer:
-      "Yes. If every supplier lays out invoices differently, AI can help find the order number and total. A simple rule can compare them with your purchase order. Your team sees the original invoice alongside any mismatch and decides what to do.",
+      "Yes. I build AI into the tools your team already uses to automate repetitive work, from sorting incoming requests to summarising calls and updating records. You decide which steps need a person’s approval.",
   },
 } as const;
 
