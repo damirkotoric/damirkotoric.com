@@ -15,7 +15,7 @@ import { FULL_NAME, PERSON_ID, SITE_URL, socials } from "@/data/socials";
 export const metadata = pageMetadata({
   title: "About Damir Kotorić — Product Designer Who Builds",
   description:
-    "I’ve designed products since 2009 and worked remotely since 2018. Here’s how I got from design sprints at Envato to building my own apps.",
+    "I’ve designed products since 2009 and worked remotely since 2018. Here’s how I got from designing and coding websites to building my own apps.",
   path: "/about",
   image: { url: "/images/share/about.jpg", width: 1200, height: 630, alt: FULL_NAME + " at work" },
 });
