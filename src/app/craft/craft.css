@@ -620,6 +620,9 @@
   gap: clamp(14px, 2vw, 28px);
   padding-inline: 7%;
 }
+.dark .site-appearance {
+  background: color-mix(in srgb, var(--mist) 93%, var(--ink));
+}
 .site-appearance button {
   display: grid;
   gap: 14px;
@@ -653,7 +656,11 @@
 .site-appearance button:is(:hover, [aria-pressed="true"]) {
   color: var(--ink);
 }
-.site-appearance button[aria-pressed="true"] .page-sample {
+.site-appearance button[aria-pressed="true"]:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.site-appearance button[aria-pressed="true"]:not(:focus-visible) .page-sample {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
