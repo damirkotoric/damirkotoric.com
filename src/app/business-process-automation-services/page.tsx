@@ -1,6 +1,7 @@
 import { freightExamples } from "./freight-examples";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "@/components/route-link";
+import { Breadcrumb } from "@/components/practice/frame";
 import { Artwork } from "@/components/practice/artwork";
 import { AskSection } from "@/components/practice/assistant";
 import { ServicePage, serviceMetadata } from "@/components/practice/service-page";
@@ -20,11 +21,7 @@ function TimeHero() {
   return (
     <header className="dk-automation">
       <div className="dk-wrap dk-time-intro">
-        <div className="dk-eyebrow">
-          <Link nearby href="/services">Services</Link>
-          <span>/</span>
-          Business process automation
-        </div>
+        <Breadcrumb section="Services">Business process automation</Breadcrumb>
         <h1>{service.headline}</h1>
         <p>{service.pitch}</p>
       </div>

@@ -3,7 +3,7 @@ import { MarkedLead } from "@/components/practice/marked-lead";
 import Link from "@/components/route-link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Frame } from "@/components/practice/frame";
+import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { Watch } from "@/components/practice/watch";
 import { FilmReading } from "@/components/practice/film-reading";
 import { filmSchema } from "@/lib/film-schema";
@@ -135,6 +135,7 @@ export default async function DecisionPage({ params }: Props) {
               "@type": "BreadcrumbList",
               itemListElement: [
                 ["Home", SITE_URL],
+                ["Craft", SITE_URL + "/craft"],
                 ["Design decisions", SITE_URL + "/decisions"],
                 [d.title, url],
               ].map(([name, item], idx) => ({ "@type": "ListItem", position: idx + 1, name, item })),
@@ -144,13 +145,11 @@ export default async function DecisionPage({ params }: Props) {
       />
       <article className="dk-wrap dk-essay">
         <header className="dk-essay-head">
-          <div className="dk-eyebrow">
-            <Link nearby href="/decisions">Design decisions</Link>
-            <span>/</span>
+          <Breadcrumb section="Craft" via={{ href: "/decisions", label: "Design decisions" }}>
             <Link nearby href={path}>
               {project} <ArrowUpRight size={16} />
             </Link>
-          </div>
+          </Breadcrumb>
           <h1>{d.title}</h1>
           <p className="dk-body-lead"><MarkedLead text={d.summary} phrase={d.highlight} /></p>
           <div className="dk-decision-actions">

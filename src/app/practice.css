@@ -2222,6 +2222,25 @@ body:has(.dk) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.dk-breadcrumb {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.dk-breadcrumb nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sub);
+}
+.dk-breadcrumb nav span {
+  font-weight: 400;
+}
+.dk-breadcrumb a {
+  min-height: 28px;
+}
+.dk-breadcrumb a:hover {
+  color: var(--ink);
+}
 .dk-pagehead {
   padding-block: clamp(60px, 7vw, 124px) clamp(60px, 7.3vw, 128px);
 }
@@ -2941,11 +2960,6 @@ a.dk-byline:hover strong {
   }
 }
 /* Case studies */
-.dk-eyebrow > span {
-  color: var(--sub);
-  margin-inline: 5px;
-  font-weight: 400;
-}
 .dk-study {
   padding-bottom: calc(var(--pad) * 0.6);
 }

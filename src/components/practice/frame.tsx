@@ -2,6 +2,7 @@ import { DetailProvider } from "./detail-dialog";
 import { Cinema } from "./cinema";
 import { Visit, type EntryEvent } from "./track";
 import { type ReactNode } from "react";
+import { sections } from "@/data/navigation";
 import { HIRE_LABEL } from "@/data/offer";
 import Link, { RestorePosition } from "@/components/route-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -40,6 +41,32 @@ export function Frame({
         <SiteFooter contact={contact} />
         <Cinema />
       </DetailProvider>
+    </div>
+  );
+}
+
+export function Breadcrumb({
+  section,
+  via,
+  children,
+}: {
+  section: keyof typeof sections;
+  via?: { href: string; label: string };
+  children?: ReactNode;
+}) {
+  return (
+    <div className="dk-eyebrow dk-breadcrumb">
+      <nav aria-label="Breadcrumb">
+        <Link nearby href={sections[section]}>{section}</Link>
+        <span aria-hidden="true">/</span>
+        {via && (
+          <>
+            <Link nearby href={via.href}>{via.label}</Link>
+            <span aria-hidden="true">/</span>
+          </>
+        )}
+      </nav>
+      {children}
     </div>
   );
 }

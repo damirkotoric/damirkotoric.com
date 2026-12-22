@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/route-link";
 import { MarkedLead } from "@/components/practice/marked-lead";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Frame, SectionHead } from "./frame";
+import { Breadcrumb, Frame, SectionHead } from "./frame";
 import { Cover } from "./work";
 import { Endorsement } from "./quotes";
 import { Retainer, CommonQuestions } from "./engagement";
@@ -104,11 +104,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
     <>
       <header className="dk-wrap dk-pagehead dk-specialty">
         <div className="dk-specialty-copy">
-          <div className="dk-eyebrow">
-            <Link nearby href="/services">Services</Link>
-            <span>/</span>
-            {s.name}
-          </div>
+          <Breadcrumb section="Services">{s.name}</Breadcrumb>
           <h1>
             {s.headline}
           </h1>

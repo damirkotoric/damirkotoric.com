@@ -1,6 +1,6 @@
 import Link from "@/components/route-link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Frame } from "@/components/practice/frame";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { DecisionIndex } from "@/components/practice/decisions";
 import { FeaturedFilm } from "@/components/practice/featured-film";
 import { programme } from "@/data/films";
@@ -48,17 +48,15 @@ export default function Decisions() {
       <div className="dk-wrap dk-choice-index">
         <header className="dk-pagehead dk-movies-head">
           <div>
+            <Breadcrumb section="Craft" />
             <h1>Design decisions.</h1>
             <p className="dk-body-lead">
               {programme.length} short videos and {decisionList.length - programme.length} notes on the choices
               behind my work. <strong className="dk-brush">Try the designs</strong> and see why I made each call.
             </p>
-            <div className="dk-actions">
-              <Link nearby href="/craft" className="dk-text-link"><ArrowLeft /> Craft</Link>
-              <Link nearby href="/portfolio" className="dk-text-link">
-                Browse by project <ArrowRight />
-              </Link>
-            </div>
+            <Link nearby href="/portfolio" className="dk-text-link">
+              Browse by project <ArrowRight />
+            </Link>
           </div>
           <FeaturedFilm />
         </header>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/route-link";
 import { ArrowRight } from "lucide-react";
-import { Frame } from "@/components/practice/frame";
+import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { FULL_NAME, PERSON_ID, SITE_URL } from "@/data/socials";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/blog";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -65,9 +65,7 @@ export default async function Article({ params }: Props) {
       )}
       <article className="dk-article">
         <header className="dk-wrap dk-pagehead">
-          <div className="dk-eyebrow">
-            <Link nearby href="/blog">Writing</Link>
-          </div>
+          <Breadcrumb section="Writing" />
           <h1>{post.title}</h1>
           <div className="dk-article-author">
             {post.draft ? (

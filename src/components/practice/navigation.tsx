@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { MonitorIcon } from "@phosphor-icons/react/dist/csr/Monitor";
 import { MoonIcon } from "@phosphor-icons/react/dist/csr/Moon";
 import { SunIcon } from "@phosphor-icons/react/dist/csr/Sun";
+import { sections } from "@/data/navigation";
 import { HIRE_LABEL } from "@/data/offer";
 import Link, { canPrepare } from "@/components/route-link";
 import { ArrowUpRight, ArrowRight, Check, Copy, Globe2, Moon, Sun } from "lucide-react";
@@ -43,13 +44,7 @@ export function CopyrightYear({ initial }: { initial: number }) {
   return useSyncExternalStore(subscribeToYear, currentYear, () => initial);
 }
 
-const links = [
-  ["/portfolio", "Work"],
-  ["/services", "Services"],
-  ["/craft", "Craft"],
-  ["/about", "About"],
-  ["/blog", "Writing"],
-] as const;
+const links = Object.entries(sections);
 
 function isActive(href: string, path: string) {
   if (path === href || path.startsWith(href + "/")) return true;
@@ -210,7 +205,7 @@ export function SiteNav({ contact }: { contact: string }) {
       <div className="dk-wrap dk-header-inner">
         <Monogram />
         <nav className="dk-nav" aria-label="Main">
-          {links.map(([href, label]) => (
+          {links.map(([label, href]) => (
             <Link
               nearby
               key={href}
@@ -262,7 +257,7 @@ export function SiteNav({ contact }: { contact: string }) {
           </div>
         </div>
         <nav aria-label="Mobile" className="dk-wrap dk-menu-list">
-          {[...links, [contact, HIRE_LABEL]].map(([href, label]) => (
+          {[...links, [HIRE_LABEL, contact]].map(([label, href]) => (
             <Link
               nearby
               key={href}

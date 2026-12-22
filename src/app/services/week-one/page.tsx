@@ -3,7 +3,7 @@ import { HIRE_LABEL } from "@/data/offer";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { FULL_NAME, SITE_URL, PERSON_ID } from "@/data/socials";
-import { Frame } from "@/components/practice/frame";
+import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { Watch } from "@/components/practice/watch";
 import { TeamOverview } from "@/components/practice/overview";
 import { Channel, Day, Message, AuditMessage, PrototypeMessage, BuildMessage } from "@/components/practice/project-messages";
@@ -64,7 +64,7 @@ export default function SampleProject() {
       />
       <div className="dk-wrap dk-timeline">
         <header className="dk-timeline-intro">
-          <Link nearby className="dk-backlink" href="/services">Services</Link>
+          <Breadcrumb section="Services" />
           <h1>A project in Slack.</h1>
           <p className="dk-body-lead">A travel team asks why guests are surprised when their card is charged. Follow <strong className="dk-brush">two weeks of work</strong>, from the first checkout audit to a build you can try.</p>
           <p className="dk-origin">I wrote these sample messages around a finding from my <Link nearby href="/portfolio/booking-com">research at Booking.com</Link>. The company in this example is fictional.</p>

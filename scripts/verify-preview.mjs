@@ -110,6 +110,17 @@ for (const path of paths) {
     for (const url of ["/portfolio", "/craft", "/services", "/about", "/blog"]) {
       assert(hrefs.includes(url), "Missing server-rendered link to " + url + " on " + path);
     }
+    const active = attrs(nav, "a").find((link) => link["aria-current"] === "page");
+    const trail = main.match(/<nav aria-label="Breadcrumb">([\s\S]*?)<\/nav>/)?.[1];
+    if (active && active.href !== path) {
+      assert(trail && main.indexOf(trail) < main.indexOf("<h1"), "Missing breadcrumb above title on " + path);
+      const parents = attrs(trail, "a").map((link) => link.href);
+      assert.equal(parents[0], active.href, "Breadcrumb disagrees with main navigation on " + path);
+      if (path.startsWith("/decisions/")) assert.deepEqual(parents, ["/craft", "/decisions"]);
+      if (path.startsWith("/products/")) assert.deepEqual(parents, ["/portfolio", "/portfolio#products"]);
+    } else {
+      assert(!trail, "Unexpected breadcrumb on " + path);
+    }
   }
   pages.set(path, html);
   const meta = attrs(html, "meta");

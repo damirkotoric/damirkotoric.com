@@ -3,7 +3,7 @@ import { MarkedLead } from "@/components/practice/marked-lead";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Frame } from "@/components/practice/frame";
+import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { ProjectDecisions } from "@/components/practice/decisions";
 import { decisionRefs } from "@/lib/decision-links";
 import { ProductTour } from "@/components/practice/product-tour";
@@ -72,11 +72,9 @@ export default async function Product({ params }: Props) {
         }}
       />
       <header className="dk-wrap dk-pagehead dk-product-head">
-        <div className="dk-eyebrow">
-          <Link nearby href="/portfolio#products">My products</Link>
-          <span>/</span>
+        <Breadcrumb section="Work" via={{ href: "/portfolio#products", label: "My products" }}>
           {p.name}
-        </div>
+        </Breadcrumb>
         <h1>{p.headline}</h1>
         <p className="dk-body-lead"><MarkedLead text={p.summary} phrase={p.highlight} /></p>
         <div className="dk-actions">

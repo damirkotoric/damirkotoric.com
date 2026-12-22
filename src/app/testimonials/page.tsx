@@ -1,6 +1,6 @@
 import Link from "@/components/route-link";
 import { ArrowRight } from "lucide-react";
-import { Frame } from "@/components/practice/frame";
+import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { Byline, visibleQuotes } from "@/components/practice/quotes";
 import { pageMetadata } from "@/lib/page-metadata";
 import { FULL_NAME } from "@/data/socials";
@@ -35,7 +35,7 @@ export default function Testimonials() {
   return (
     <Frame>
       <header className="dk-wrap dk-pagehead">
-        <p className="dk-eyebrow">Testimonials</p>
+        <Breadcrumb section="About">Testimonials</Breadcrumb>
         <h1>In their words.</h1>
         <p className="dk-body-lead">
           {ordered.length} people I’ve worked with, from founders and product owners to designers and

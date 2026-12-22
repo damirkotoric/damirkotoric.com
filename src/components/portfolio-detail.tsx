@@ -3,7 +3,7 @@ import { MarkedLead } from "@/components/practice/marked-lead";
 import { isPreview } from "@/lib/preview";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
-import { Frame } from "./practice/frame";
+import { Breadcrumb, Frame } from "./practice/frame";
 import { ProjectDecisions } from "./practice/decisions";
 import { decisionsForProject } from "@/data/decisions";
 import { Endorsement } from "./practice/quotes";
@@ -138,11 +138,7 @@ export function PortfolioDetail({
     <Frame invite={!tribute} entry={{ type: "case_opened", item: p.slug }}>
       <article className="dk-wrap dk-study">
         <header className="dk-pagehead">
-          <div className="dk-eyebrow">
-            <Link nearby href="/portfolio">Work</Link>
-            <span>/</span>
-            {p.title}
-          </div>
+          <Breadcrumb section="Work">{edit?.heading ? p.title : null}</Breadcrumb>
           <h1>{edit?.heading ?? p.title}</h1>
           <p className="dk-body-lead">
             {edit ? <MarkedLead text={edit.summary} phrase={edit.highlight} /> : p.description}
