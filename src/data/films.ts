@@ -73,7 +73,7 @@ export const films = {
   "reel": {
     "project": "Damir Kotorić",
     "title": "Product design & engineering",
-    "duration": 47.0
+    "duration": 44
   }
 } as const satisfies Record<FilmId, FilmMeta>;
 export const chapters = [
@@ -83,42 +83,62 @@ export const chapters = [
     "href": "/about"
   },
   {
-    "time": 4,
+    "time": 2.5,
+    "label": "Envato",
+    "href": "/portfolio/envato"
+  },
+  {
+    "time": 6.0,
     "label": "Booking.com",
     "href": "/portfolio/booking-com"
   },
   {
-    "time": 10,
-    "label": "StyleSpin",
-    "href": "/products/stylespin"
-  },
-  {
-    "time": 16,
+    "time": 9.5,
     "label": "Harvard’s Giza Project",
     "href": "/portfolio/harvard"
   },
   {
-    "time": 22,
+    "time": 13.0,
     "label": "Zhejiang University Museum",
     "href": "/portfolio/zhejiang-museum-ar"
   },
   {
-    "time": 25.5,
+    "time": 16.5,
+    "label": "BrokerEngine",
+    "href": "/portfolio/brokerengine"
+  },
+  {
+    "time": 20.0,
     "label": "BeyondWords",
     "href": "/portfolio/beyondwords"
   },
   {
-    "time": 29.5,
+    "time": 23.5,
+    "label": "Nametag",
+    "href": "/portfolio/nametag"
+  },
+  {
+    "time": 27.0,
+    "label": "StyleSpin",
+    "href": "/products/stylespin"
+  },
+  {
+    "time": 30.5,
     "label": "DoNotStay",
     "href": "/products/donotstay"
   },
   {
-    "time": 35.5,
+    "time": 34.0,
+    "label": "Rankdat",
+    "href": "/products/rankdat"
+  },
+  {
+    "time": 37.5,
     "label": "Beamy",
     "href": "/products/beamy"
   },
   {
-    "time": 40.5,
+    "time": 41.0,
     "label": "Work together",
     "href": "/contact"
   }

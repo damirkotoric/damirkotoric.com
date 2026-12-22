@@ -8,8 +8,8 @@ import { portfolioProjects } from "@/lib/portfolio-data";
 import { cases, archiveCategories, featuredSlugs } from "@/data/projects";
 import { products, productKeys } from "@/data/products";
 import { StructuredData } from "@/lib/practice-schema";
-import { ArrowDown, ArrowRight } from "lucide-react";
-import Link from "@/components/route-link";
+import { ArrowDown } from "lucide-react";
+import { DecisionStrip, DecisionTitle } from "@/components/practice/decisions";
 
 export const metadata = pageMetadata({
   title: "Product design portfolio and case studies — " + FULL_NAME,
@@ -71,18 +71,15 @@ export default function Work() {
           <Showreel anchor />
         </div>
         <nav aria-label="On this page">
-          <Link href="#products">
+          <a href="#products">
             My products <ArrowDown />
-          </Link>
-          <Link href="#selected">
+          </a>
+          <a href="#selected">
             Client work <ArrowDown />
-          </Link>
-          <Link href="#index">
+          </a>
+          <a href="#index">
             All {items.length} projects <ArrowDown />
-          </Link>
-          <Link nearby href="/decisions">
-            Design decisions <ArrowRight />
-          </Link>
+          </a>
         </nav>
       </header>
       <section className="dk-wrap dk-workboard" id="products">
@@ -103,6 +100,10 @@ export default function Work() {
         </div>
       </section>
       <Archive projects={items} />
+      <section className="dk-wrap dk-section dk-feature-decisions" id="decisions" aria-label="Design decisions">
+        <DecisionTitle simple />
+        <DecisionStrip ids={["testing-the-pay-button", "undo-audiobook-skips", "evidence-in-ai-reviews"]} />
+      </section>
     </Frame>
   );
 }

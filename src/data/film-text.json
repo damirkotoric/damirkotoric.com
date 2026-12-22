@@ -138,12 +138,13 @@
   },
   "reel": {
     "text": [
-      "I’m Damir Kotorić, a product designer who builds. At Booking.com I tested what travellers expected when they tapped Pay. Some expected one last review. I built StyleSpin to turn a clothing photo into a fashion shoot with AI.",
-      "With Archimedes Digital I designed an augmented reality guide for Harvard’s Giza Project. We tested the prototype inside the tombs. At Zhejiang University Museum we used the camera to help people look closer at a painting. At BeyondWords I built a shared design system.",
-      "I also design and build my own products. DoNotStay shows the evidence behind hotel review summaries. In Beamy, an undo button brings you back to the sentence you were listening to. I’ve worked remotely since 2018. You can reach me at mail@damirkotoric.com."
+      "I’m Damir Kotorić, a product designer who builds. Developers built more than 30 apps with the Envato API I redesigned. At Booking.com I tested a payment button and found that some guests expected another review step before being charged.",
+      "For Harvard’s Giza Project, we tested augmented reality inside an Egyptian tomb. At Zhejiang University Museum, visitors could point a phone at a mural to learn about the painting.",
+      "I redesigned how mortgage brokers track deals in BrokerEngine. I designed a shared system for publishing audio in BeyondWords and took Nametag from an early prototype to 60,000 users.",
+      "I also build my own products. StyleSpin turns a clothing photo into a fashion shoot. DoNotStay points you to hotel reviews that could change your mind. Rankdat shows how countries change places over time. Beamy lets you pick up an audiobook on a different device."
     ],
-    "visual": "A book, colour samples, a pair of fashion photos and a payment card frame Damir’s name. Two prints slide into view with footage of Damir teaching UX and leading a workshop. A prototype button changes from Pay now to Paid. A flat lay of a jumper and jeans becomes a clip of a model wearing them. A phone adds colour to a carving in Giza. A museum guide identifies a detail on a painting. Purple samples fan out. A hotel’s 9.2 rating sits alongside a review about live music until eleven. A book and an audiobook player appear. The accent on the ć in Kotorić moves to a monogram.",
-    "credit": "Original designs, archive footage and product demonstrations from Damir Kotorić and collaborators. Giza and Zhejiang projects through Archimedes Digital. The Booking.com payment is a prototype. StyleSpin’s model is AI-generated. The DoNotStay listing is a sample.",
-    "description": "A short tour of my work, from testing a checkout at Booking.com to building an audiobook player of my own."
+    "visual": "A workshop and sketches lead into seven client projects. A payment button changes to Paid. A phone overlays colour on a carving, followed by an illustrated mural, a mortgage pipeline, an audio editor and a social profile. The background turns black for four independent products. We see clothing on models, a hotel review, a chart and map of world economies, and an audiobook on a phone and Mac. Damir’s name contracts into the DK monogram.",
+    "credit": "Original designs, archive footage and demonstrations by Damir Kotorić and collaborators. Giza and Zhejiang work through Archimedes Digital. The Booking.com checkout is a prototype. StyleSpin uses AI-generated models. The DoNotStay listing is a sample. Rankdat shows World Bank data.",
+    "description": "A silent tour of seven client projects and four products I designed and built."
   }
 }

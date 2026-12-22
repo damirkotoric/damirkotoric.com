@@ -69,9 +69,13 @@ for (const slug of Object.keys(films) as FilmId[]) {
       ["h264", w, h, "yuv420p", fps + "/1"],
       file,
     );
-    assert.deepEqual([audio.codec_name, audio.channels, audio.sample_rate], ["aac", 2, "48000"], file);
+    if (slug === "reel") {
+      assert.equal(audio, undefined, "The showreel is silent");
+    } else {
+      assert.deepEqual([audio.codec_name, audio.channels, audio.sample_rate], ["aac", 2, "48000"], file);
+    }
     assert.equal(Number(video.nb_frames), Math.round(duration * fps), file);
-    for (const track of [video, audio]) {
+    for (const track of audio ? [video, audio] : [video]) {
       assert.ok(
         Math.abs(Number(track.start_time)) < 0.035 && Math.abs(Number(track.duration) - duration) < 0.045,
         file,

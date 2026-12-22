@@ -333,6 +333,7 @@ function Screening({
             toggle();
             break;
           case "m":
+            if (showreel) return;
             mute();
             break;
           case "f":
@@ -506,14 +507,16 @@ function Screening({
             <span className="dk-timer">{filmTime(Math.floor(elapsed))}</span>
             <Scrubber id={id} elapsed={elapsed} onSeek={seek} />
             <span className="dk-timer dk-runtime">{filmTime(max)}</span>
-            <button
-              type="button"
-              aria-label={muted ? "Unmute" : "Mute"}
-              title={muted ? "Unmute (M)" : "Mute (M)"}
-              onClick={mute}
-            >
-              {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-            </button>
+            {!showreel && (
+              <button
+                type="button"
+                aria-label={muted ? "Unmute" : "Mute"}
+                title={muted ? "Unmute (M)" : "Mute (M)"}
+                onClick={mute}
+              >
+                {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+              </button>
+            )}
             <button
               type="button"
               aria-label="English captions"

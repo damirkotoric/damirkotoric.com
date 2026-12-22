@@ -21,7 +21,7 @@ export const metadata = {
 const links = [
   ["Website", "/"],
   ["Selected work", "/portfolio"],
-  ["Watch the reel · 47 seconds", "/#reel"],
+  ["Watch the reel · 44 seconds", "/#reel"],
   ["Design decisions", "/decisions"],
   ["Services & pricing", "/services"],
   ["Writing", "/blog"],
