@@ -213,7 +213,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
       ],
       [
         "Can we keep our old software?",
-        "Usually. I’ll check whether it can import a file or connect to your other tools. We’ll test one example with the people who use it. If the connection is too fragile, I’ll show you where a simpler change would help.",
+        "Usually. I’ll test whether your software can connect directly to your other tools. If that doesn’t work, I’ll check whether your team can import a whole day’s orders from one file instead of typing them in one by one.",
       ],
       [
         "Do I need maintenance?",
