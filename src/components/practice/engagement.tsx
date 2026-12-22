@@ -209,7 +209,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
     ...(service === "automation" ? [
       [
         "Can you automate an entire job?",
-        "Yes, if the whole job is moving data between systems. In the freight billing example, 10 clerks each spend six hours a day entering delivery notes. A direct link removes that job. One coordinator checks the deliveries that need a second look. I’d test your busiest days and plan for absences before changing the team.",
+        "Yes. Any highly repetitive job is a candidate for automation. In the freight billing example, 10 clerks each spend six hours a day entering delivery notes. A direct link removes that job. One coordinator checks the deliveries that need a second look.",
       ],
       [
         "Can we keep our old software?",
