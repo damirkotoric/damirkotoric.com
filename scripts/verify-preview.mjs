@@ -414,8 +414,9 @@ for (const path of ["/", "/about"]) {
   const lights = attrs(page, "radialGradient").map((gradient) => gradient.id);
   assert.equal(new Set(lights).size, lights.length, "Overlapping gradients on " + path);
 }
-const tools = pages.get("/about").split('id="toolbelt"')[1]?.split("</details>")[0];
-assert(tools && tools.includes("<summary>"), "Missing Toolbelt on About");
+assert(!pages.get("/about").includes('id="toolbelt"'), "Toolbelt belongs on Craft");
+const tools = pages.get("/craft").split('id="toolbelt"')[1]?.split("</details>")[0];
+assert(tools && tools.includes("<summary>"), "Missing Toolbelt on Craft");
 assert(!tools.split("</summary>")[0].includes("tool-figma"), "Check the featured tools");
 assert.equal((tools.match(/<li>/g) || []).length, 44);
 for (const icon of new Set(attrs(tools, "img").map((img) => img.src))) {

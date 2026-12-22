@@ -6,7 +6,6 @@ import { ProjectPreview } from "@/components/practice/project-messages";
 import { Artwork } from "@/components/practice/artwork";
 import { Frame, SectionHead } from "@/components/practice/frame";
 import { Outcomes } from "@/components/practice/outcomes";
-import { Toolbelt } from "@/components/practice/toolbelt";
 import { AboutLoop } from "@/components/practice/about-loop";
 import { Endorsement } from "@/components/practice/quotes";
 import { StructuredData, author } from "@/lib/practice-schema";
@@ -184,7 +183,6 @@ export default function About() {
           and <Link href="/products/donotstay">DoNotStay</Link> to find the hotel reviews worth reading before you book.
         </p>
       </section>
-      <Toolbelt />
       <Endorsement name="Chris Thelwell" />
     </Frame>
   );

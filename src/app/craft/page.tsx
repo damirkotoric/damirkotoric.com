@@ -4,6 +4,7 @@ import { videoBytes } from "@/data/film-size.json";
 import { FeaturedFilm } from "@/components/practice/featured-film";
 import { DecisionExhibit } from "@/components/practice/decision-exhibits";
 import { Platforms } from "@/components/practice/platforms";
+import { Toolbelt } from "@/components/practice/toolbelt";
 import { ProjectPreview } from "@/components/practice/project-messages";
 import Image from "next/image";
 import Link from "@/components/route-link";
@@ -240,6 +241,8 @@ export default function Craft() {
             ))}
           </ul>
         </section>
+
+        <Toolbelt />
 
         <section className="craft-story" id="seo">
           <div className="craft-copy">

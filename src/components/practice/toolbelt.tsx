@@ -105,7 +105,7 @@ function Mark({ icon }: { icon: string }) {
 
 export function Toolbelt() {
   return (
-    <details id="toolbelt" className="dk-wrap dk-toolbelt">
+    <details id="toolbelt" className="dk-toolbelt">
       <summary>
         <span>My toolbelt</span>
         <span className="dk-tool-preview" aria-hidden="true">
