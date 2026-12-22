@@ -1499,6 +1499,9 @@
   padding-bottom: clamp(53px, 5.1vw, 84px);
 }
 .dk-choice-index .dk-movies-head h1 {
+  /* The capital D has more space on its left than the rounded d on line two. */
+  margin-inline-start: -0.03em;
+  text-indent: -0.04em;
   font-size: clamp(68px, 7.05vw, 111px);
   font-weight: 630;
   max-width: 7em;
