@@ -14,7 +14,7 @@
   position: relative;
   overflow: clip;
   text-align: center;
-  padding: clamp(31px, 3.15vw, 60px) 0 clamp(65px, 6vw, 118px);
+  padding: clamp(31px, 3.15vw, 60px) 0 clamp(12px, 1.4vw, 26px);
 }
 .dk-time-intro { position: relative; z-index: 1; }
 .dk-time-intro .dk-eyebrow {
@@ -121,7 +121,7 @@
   }
 }
 @media (max-width: 760px) {
-  .dk-automation { padding: clamp(45px,9vw,70px) 0 62px; }
+  .dk-automation { padding-top: clamp(45px,9vw,70px); }
   .dk .dk-time-intro h1 { font-size: clamp(48px, 13vw, 76px); max-width: 7.8em; margin: auto; }
   .dk-time-intro .dk-eyebrow { gap: 6px; font-size: 13px; margin-bottom: 19px; }
   .dk-time-intro p { font-size: clamp(17px, 4.45vw, 22px); max-width: 29em; }

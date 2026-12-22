@@ -27,6 +27,12 @@ function TimeHero() {
         <h1>{service.headline}</h1>
         <p>{service.pitch}</p>
       </div>
+      <div className="dk-actions">
+        <a href="#estimate" className="dk-button">Calculate my savings <ArrowDown /></a>
+        <Link nearby href="/contact?service=automation" className="dk-text-link">
+          {HIRE_LABEL} <ArrowUpRight />
+        </Link>
+      </div>
       <figure className="dk-flow">
         <div className="dk-light" aria-hidden="true">
           <Artwork
@@ -43,12 +49,6 @@ function TimeHero() {
           <p><strong>{after}<span> min</span></strong>With automation</p>
         </div>
       </figure>
-      <div className="dk-actions">
-        <a href="#estimate" className="dk-button">Calculate my savings <ArrowDown /></a>
-        <Link nearby href="/contact?service=automation" className="dk-text-link">
-          {HIRE_LABEL} <ArrowUpRight />
-        </Link>
-      </div>
     </header>
   );
 }
