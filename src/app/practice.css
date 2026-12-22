@@ -1577,6 +1577,15 @@ body:has(.dk) {
   background: var(--mist);
   isolation: isolate;
 }
+.dk-cover-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
 .dk-cover-screen {
   object-fit: cover;
   transition: transform 0.9s var(--ease);
