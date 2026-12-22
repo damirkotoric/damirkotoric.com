@@ -136,7 +136,7 @@ export default function Craft() {
 
         <section className="craft-story" id="accessibility">
           <div className="craft-copy">
-            <span className="dk-kicker">Text Resizing</span>
+            <span className="dk-kicker">Accessible Text Resizing</span>
             <h2>Can you still catch the train?</h2>
             <p>
               Double the text size on this ticket. If the platform number disappears, a perfect
