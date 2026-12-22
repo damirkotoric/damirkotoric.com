@@ -246,7 +246,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
     [
       "What should I send you?",
       service === "automation"
-        ? "Tell me which task keeps coming back, how often you do it and which tools you use. Rough numbers are enough. Please leave out customer details and documents."
+        ? "Tell me which task keeps coming back, how often you do it and which tools you use. Rough numbers are enough."
         : "A sentence about who uses the product, what’s getting in their way and what you need to change. A public link or an existing brief helps. Please leave out anything confidential.",
     ],
   ];
