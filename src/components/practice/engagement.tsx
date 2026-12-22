@@ -234,7 +234,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
     ],
     [
       "Will you work with our engineers?",
-      "Yes. I work with your design system and use AI to build features your team can try. Your engineers and I review the changes together before release.",
+      "Yes. I can work with your existing design system, improve it or build one from scratch. I use AI to build features your team can try. Your engineers and I review the changes together before release.",
     ],
     service === "automation" ? [
       "What if the first week doesn’t work out?",
