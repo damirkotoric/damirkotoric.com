@@ -122,10 +122,11 @@ export default function Craft() {
         <section className="craft-story craft-reverse" id="sharing">
           <div className="craft-copy">
             <span className="dk-kicker">Open Graph Metatags</span>
-            <h2>A first impression in one link.</h2>
+            <h2>Every page gets its own preview.</h2>
             <p>
-              I write page titles around what people search for. When someone shares a link in a group
-              chat, I use Open Graph tags to give each page its own title, description and image.
+              I use AI to automatically create a preview image, title and description from each page’s
+              content. Switch from Booking.com to Harvard to see the image change from checkout screens
+              to the carvings at Giza.
             </p>
             <Link href="/blog/seo-with-ahrefs-and-claude" className="dk-text-link">
               How I work on SEO <ArrowRight />

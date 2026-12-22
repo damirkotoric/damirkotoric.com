@@ -33,6 +33,12 @@
 .dark .dk-detail::backdrop {
   background: rgb(0 0 0 / 58%);
 }
+/* Keep the video layer independent of live backdrop filtering. */
+.dk-detail:has(.dk-detail-visual > video)::backdrop {
+  background: rgb(9 10 13 / 72%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 .dk-detail[data-kind="trial"] {
   width: min(716px, 94vw);
 }

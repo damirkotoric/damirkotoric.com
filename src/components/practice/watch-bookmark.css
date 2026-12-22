@@ -122,32 +122,49 @@
 }
 .dw-caption strong { font-size: 1.12em; }
 .dw-caption span { font-size: .92em; font-weight: 500; color: #ddd; }
+/* Anchor the fingertip at the contact point and reach in with the opposite hand. */
 .dw-cursor {
   position: absolute;
   pointer-events: none;
   top: 0;
   left: 0;
   font-size: var(--watch-unit);
-  width: 9em;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  transform: var(--position, none);
-  border-radius: 50%;
-  background: rgb(12 13 16 / 12%);
-  -webkit-backdrop-filter: blur(.42em);
-  backdrop-filter: blur(.42em);
-  border: .12em solid rgb(255 255 255 / 45%);
-  box-shadow: 0 .18em .55em #0002;
+  --angle: -62deg;
+  transform: var(--position, translate(0)) rotate(var(--angle));
   opacity: 0;
 }
-.dw-cursor[data-tracking], [data-replay] .dw-cursor { opacity: 1; transition: opacity 80ms; }
-/* Only the hands-free replay needs a simulated finger position. */
-.dw-cursor:not([data-tracking]) {
-  transform: none;
-  top: calc(50% - 4em);
-  left: calc(50% + 1.6em);
+[data-wrist="right"] .dw-cursor { --angle: 62deg; }
+.dw-cursor::before, .dw-cursor::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  translate: -50% 0;
 }
-[data-wrist="right"] .dw-cursor:not([data-tracking]) { left: calc(50% - 1.6em); }
+.dw-cursor::before {
+  top: -5.2em;
+  width: 11em;
+  height: 42em;
+  border-radius: 50% 50% 0 0 / 7em 7em 0 0;
+  background: linear-gradient(105deg, #fff8, #e6e2df73 55%, #fffc);
+  -webkit-backdrop-filter: blur(1.05em);
+  backdrop-filter: blur(1.05em);
+  border: .1em solid #fff9;
+  box-shadow: 0 .3em 1.3em #0004, inset 0 .2em .6em #fff6;
+}
+.dw-cursor::after {
+  top: -3.9em;
+  width: 7.2em;
+  height: 8em;
+  border-radius: 44% 44% 48% 48% / 28% 28% 38% 38%;
+  background: linear-gradient(155deg, #fff4, #fff1);
+  box-shadow: inset 0 .12em .2em #fff7, 0 .08em .15em #0002;
+}
+.dw-cursor[data-tracking], [data-replay] .dw-cursor { opacity: 1; transition: opacity 80ms; }
+.dw-cursor:not([data-tracking]) {
+  transform: rotate(var(--angle));
+  top: calc(50% - 4em);
+  left: 50%;
+}
 .dw-mark {
   position: absolute;
   pointer-events: none;
@@ -179,6 +196,16 @@
   from { opacity: 1; }
   70% { opacity: 1; }
   to { transform: translate(var(--travel),-5.35em) scale(.1); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-phase="filled"] .dw-case { animation: dw-tap 150ms ease-out; }
+  @keyframes dw-tap {
+    0%, 100% { transform: translateX(0); }
+    18% { transform: translateX(-.15em); }
+    40% { transform: translateX(.12em); }
+    62% { transform: translateX(-.07em); }
+    82% { transform: translateX(.04em); }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-phase="flying"] .dw-mark { animation: none; }
