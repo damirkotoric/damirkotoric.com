@@ -392,7 +392,6 @@ body:has(.dk:not(.dk-assistant-shell) :is(textarea,input,select):focus, dialog:m
 }
 @media (prefers-reduced-motion: no-preference) {
   .dk-drawer[open] { animation: dk-drawer-in .24s var(--ease); }
-  .dk-header-ask:not(:hover,:focus-visible) .dk-orb::before,
   .dk-resume:not(:hover,:focus-within) .dk-orb::before { animation-duration: 12s; animation-iteration-count: 1; }
 }
 @keyframes dk-drawer-in {
