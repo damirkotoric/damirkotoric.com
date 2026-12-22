@@ -217,7 +217,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
       ],
       [
         "Do I need maintenance?",
-        "If invoices stopped syncing tomorrow, who would spot it and fix it? With optional maintenance, I monitor the workflow I built, fix issues and answer questions. If you have someone in-house, the build includes a walkthrough and a written guide for them.",
+        "If invoices stopped syncing tomorrow, who would spot it and fix it? With optional maintenance, I monitor the workflow I built, fix issues and answer questions. If you have someone in-house, the build includes a walkthrough and a written guide for them to maintain the system long-term.",
       ],
       [
         "What counts as a fix?",
