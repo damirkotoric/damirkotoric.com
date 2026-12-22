@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/practice/heading";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "@/components/route-link";
 import { isServiceKey, services } from "@/data/services";
@@ -33,7 +34,7 @@ export function ContactBrief() {
     <div className="dk-wrap dk-contact">
       <div className="dk-contact-copy">
         <Availability />
-        <h1>Let’s work together.</h1>
+        <Heading as="h1">Let’s work together.</Heading>
         <p className="dk-body-lead">
           {automation ? (
             <>Tell me which task takes up your team’s time. I’ll tell you <strong className="dk-brush">where I’d start</strong> and how long I think it’ll take.</>

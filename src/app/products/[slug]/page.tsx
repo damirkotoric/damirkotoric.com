@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import Image from "next/image";
 import { MarkedLead } from "@/components/practice/marked-lead";
 import Link from "@/components/route-link";
@@ -75,7 +76,7 @@ export default async function Product({ params }: Props) {
         <Breadcrumb section="Work" via={{ href: "/portfolio#products", label: "My products" }}>
           {p.name}
         </Breadcrumb>
-        <h1>{p.headline}</h1>
+        <Heading as="h1">{p.headline}</Heading>
         <p className="dk-body-lead"><MarkedLead text={p.summary} phrase={p.highlight} /></p>
         <div className="dk-actions">
           <a className="dk-button" href={p.url} target="_blank" rel="noopener noreferrer">
@@ -91,7 +92,7 @@ export default async function Product({ params }: Props) {
         <section className="dk-section" id="demo">
           <div className="dk-wrap">
             <div className="dk-chapter-copy">
-              <h2>{p.decision}</h2>
+              <Heading as="h2">{p.decision}</Heading>
               <p>{p.detail}</p>
             </div>
           </div>

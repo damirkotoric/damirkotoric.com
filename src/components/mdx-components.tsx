@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import type { ComponentPropsWithoutRef } from "react";
 import Link from "@/components/route-link";
 import { Clip, Compare, Shot, Slot } from "@/components/blog-media";
@@ -26,7 +27,7 @@ function Highlight({ children }: { children: React.ReactNode }) {
 
 export const mdxComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
-    <h2 className="mt-12 mb-3 text-3xl font-bold leading-[1.1] tracking-tight text-balance" {...props} />
+    <Heading as="h2" className="mt-12 mb-3 text-3xl font-bold leading-[1.1] tracking-tight text-balance" {...props} />
   ),
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
     <h3 className="mt-10 mb-3 text-xl font-bold tracking-tight" {...props} />

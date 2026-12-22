@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { DetailLink } from "./detail-link";
 import type { ReactNode } from "react";
 import Link from "@/components/route-link";
@@ -105,9 +106,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
       <header className="dk-wrap dk-pagehead dk-specialty">
         <div className="dk-specialty-copy">
           <Breadcrumb section="Services">{s.name}</Breadcrumb>
-          <h1>
-            {s.headline}
-          </h1>
+          <Heading as="h1">{s.headline}</Heading>
           <p className="dk-body-lead">
             <MarkedLead text={s.pitch} phrase={"highlight" in s ? s.highlight : undefined} />
           </p>
@@ -135,7 +134,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
         )}
       </div>
       <section className="dk-wrap dk-section dk-steps">
-        <h2>How we’ll work.</h2>
+        <Heading as="h2">How we’ll work.</Heading>
         <ol>
           {s.steps.map(([heading, body], i) => (
             <li key={heading}>

@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import Link from "@/components/route-link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ServiceList, Retainer, CommonQuestions } from "@/components/practice/engagement";
@@ -52,7 +53,7 @@ export default function Services() {
       <section className="dk-wrap dk-services-intro">
         <div className="dk-pagehead">
           <p className="dk-eyebrow">Services</p>
-          <h1>A working build every week.</h1>
+          <Heading as="h1">A working build every week.</Heading>
           <p className="dk-body-lead">
             I join your team remotely <strong className="dk-brush">{DAYS}</strong> on a monthly retainer.
             I design the product and use AI to build it. You can try each change before we ship it.

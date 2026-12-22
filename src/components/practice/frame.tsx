@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { DetailProvider } from "./detail-dialog";
 import { Cinema } from "./cinema";
 import { Visit, type EntryEvent } from "./track";
@@ -176,7 +177,7 @@ export function SiteFooter({ contact }: { contact: string }) {
 export function SectionHead({ title, more, href }: { title: string; more?: string; href?: string }) {
   return (
     <div className="dk-section-head">
-      <h2>{title}</h2>
+      <Heading as="h2">{title}</Heading>
       {more && href && (
         <Link nearby className="dk-text-link" href={href}>
           {more} <ArrowRight />

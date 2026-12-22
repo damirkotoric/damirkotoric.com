@@ -1,4 +1,5 @@
 "use client";
+import { Heading } from "@/components/practice/heading";
 import { useState } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import Link from "@/components/route-link";
@@ -18,7 +19,7 @@ export function Archive({ projects }: { projects: Item[] }) {
   return (
     <section id="index" className="dk-wrap dk-section dk-archive">
       <div className="dk-section-head">
-        <h2>Project index</h2>
+        <Heading as="h2">Project index</Heading>
         <span className="sr-only" role="status">
           {filtered.length} {filtered.length === 1 ? "project" : "projects"}
         </span>

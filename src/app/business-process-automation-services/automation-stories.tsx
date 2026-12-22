@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { ArrowRight, ArrowUpRight, FileText, Play } from "lucide-react";
 import Link from "@/components/route-link";
 import { Artwork } from "@/components/practice/artwork";
@@ -11,7 +12,7 @@ function RankdatStory() {
     <section className="dk-automation-story" id="rankdat" aria-labelledby="rankdat-title">
       <div>
         <p className="dk-eyebrow"><Link nearby href="/products/rankdat">Rankdat <ArrowRight size={16} /></Link></p>
-        <h2 id="rankdat-title">From spreadsheet to ranking.</h2>
+        <Heading as="h2" id="rankdat-title">From spreadsheet to ranking.</Heading>
         <p>Rankdat used to need a list of countries already in order. Now I upload a spreadsheet. Rankdat checks the figures, flags any countries it can’t match and builds an interactive ranking.</p>
         <a className="dk-text-link" target="_blank" rel="noopener noreferrer" href={products.rankdat.url + "recycling-rate"}>
           See the full report on Rankdat <ArrowUpRight />
@@ -60,7 +61,7 @@ function HotelStory() {
     <section className="dk-automation-story" id="hotel-reviews" aria-labelledby="hotel-title">
       <div>
         <p className="dk-eyebrow">AI that scans hotel reviews for red flags</p>
-        <h2 id="hotel-title">Would you stay here?</h2>
+        <Heading as="h2" id="hotel-title">Would you stay here?</Heading>
         <p>I built <Link nearby href="/products/donotstay">DoNotStay</Link> to read hotel reviews for me. One click gives me a verdict. If it flags a problem like late-night music, I can check what the guest actually said.</p>
         <div className="dk-review-time">
           <p>Time to check reviews for one hotel</p>

@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import type { ReactNode } from "react";
 import { DetailLink } from "./detail-link";
 import { ArrowRight, Plus } from "lucide-react";
@@ -105,7 +106,7 @@ export function DecisionStrip({ ids }: { ids: DecisionKey[] }) {
 export function DecisionTitle({ simple = false }: { simple?: boolean }) {
   return (
     <div className="dk-section-head">
-      <h2>Design decisions</h2>
+      <Heading as="h2">Design decisions</Heading>
       <Link nearby href="/decisions" className="dk-text-link">
         {simple ? "All design decisions" : "Explore all " + decisionList.length} <ArrowRight />
       </Link>

@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import Image from "next/image";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -21,7 +22,7 @@ export default function Details() {
     <Frame>
       <header className="dk-wrap dk-pagehead">
         <p className="dk-eyebrow">Design notebook</p>
-        <h1>The small things.</h1>
+        <Heading as="h1">The small things.</Heading>
         <p className="dk-body-lead">
           The first thing someone sees might be a link in a group chat. The last thing they remember might be
           whether they could fix a mistake. A few details I look for on both sides of the launch.
@@ -30,7 +31,7 @@ export default function Details() {
       <div className="dk-wrap dk-notebook">
         <section id="share-cards">
           <div>
-            <h2>Before the first click.</h2>
+            <Heading as="h2">Before the first click.</Heading>
             <p>
               I give a shared link the same attention as the first screen. A colleague sending a case study
               should be able to see which project they’ve picked.
@@ -48,7 +49,7 @@ export default function Details() {
           />
         </section>
         <section id="lighthouse">
-          <h2>On a slow connection.</h2>
+          <Heading as="h2">On a slow connection.</Heading>
           <p>
             Start with the words and a still image. Wait for the visitor to press play before downloading a
             whole video. I use Lighthouse to spot problems, then try the page on a small screen, with motion
@@ -56,7 +57,7 @@ export default function Details() {
           </p>
         </section>
         <section id="sitemap">
-          <h2>Helping a crawler find it.</h2>
+          <Heading as="h2">Helping a crawler find it.</Heading>
           <div>
             <p>
               A useful page needs a route in from another page. I also generate the sitemap from the same data
@@ -68,7 +69,7 @@ export default function Details() {
           </div>
         </section>
         <section id="dark-mode">
-          <h2>After dark.</h2>
+          <Heading as="h2">After dark.</Heading>
           <div>
             <p>
               I want the hierarchy to survive a change of theme. Notice the difference between the main type
@@ -86,7 +87,7 @@ export default function Details() {
       <div className="dk-wrap dk-notebook">
         <section id="app-store">
           <div>
-            <h2>What if I lose my place?</h2>
+            <Heading as="h2">What if I lose my place?</Heading>
             <p>
               Two screens answer that question in Beamy. Undo takes you back after a slip.
               If you only notice later, you can find the spot in Places.
@@ -118,7 +119,7 @@ export default function Details() {
           </figure>
         </section>
         <section id="ab-testing">
-          <h2>After a release.</h2>
+          <Heading as="h2">After a release.</Heading>
           <div>
             <p>
               At Booking.com we tracked completed bookings, but also abandonment and requests for help. I want

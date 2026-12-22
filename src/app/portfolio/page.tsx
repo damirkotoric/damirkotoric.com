@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { pageMetadata } from "@/lib/page-metadata";
 import { FULL_NAME, SITE_URL } from "@/data/socials";
 import { Frame } from "@/components/practice/frame";
@@ -67,7 +68,7 @@ export default function Work() {
       />
       <header className="dk-wrap dk-workhead">
         <div className="dk-section-head">
-          <h1>Work</h1>
+          <Heading as="h1">Work</Heading>
           <Showreel anchor />
         </div>
         <nav aria-label="On this page">
@@ -83,14 +84,14 @@ export default function Work() {
         </nav>
       </header>
       <section className="dk-wrap dk-workboard" id="products">
-        <h2>Products I’ve designed and built</h2>
+        <Heading as="h2">Products I’ve designed and built</Heading>
         <div className="dk-duo">
           {productKeys.map((key) => <ProductCover key={key} slug={key} />)}
         </div>
       </section>
       <section className="dk-mist dk-section" id="selected">
         <div className="dk-wrap">
-          <div className="dk-section-head"><h2>Client work</h2></div>
+          <div className="dk-section-head"><Heading as="h2">Client work</Heading></div>
           <BookingFeature />
           <div className="dk-duo">
             {featuredSlugs.filter(slug => slug !== "booking-com" && slug !== "nametag").map((slug) => (

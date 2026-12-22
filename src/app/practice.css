@@ -64,6 +64,11 @@ body:has(.dk) {
   font-weight: 600;
   text-wrap: balance;
 }
+/* A centred layout can set --optical-unit to 0em to keep normal spacing. */
+.dk .dk-heading-word {
+  margin-inline-start: calc(-1 * var(--bearing) * var(--optical-unit, 1em));
+  word-spacing: calc(var(--compensation) * var(--optical-unit, 1em));
+}
 .dk h1 {
   font-size: clamp(56px, 6.6vw, 102px);
   line-height: 0.99;
@@ -615,7 +620,7 @@ body:has(.dk) {
   font-size: clamp(88px, min(9.55vw, 15.4svh), 154px);
   letter-spacing: -0.044em;
   line-height: 0.895;
-  margin: 0 0 clamp(27px, 3.55vh, 38px) -0.042em;
+  margin: 0 0 clamp(27px, 3.55vh, 38px) -0.072em;
 }
 .dk-intro-copy p {
   max-width: 19.4em;
@@ -2077,6 +2082,7 @@ body:has(.dk) {
     gap: 0;
   }
   .dk-listening-note {
+    --optical-unit: 0em;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -4133,8 +4139,6 @@ a.dk-byline:hover strong {
 }
 .dk-about-intro h1 {
   font-size: clamp(56px, 6.1vw, 95px);
-  /* Align the ink of the H with the monogram and the Hire button. */
-  margin-inline-start: -.072em;
   margin-bottom: 30px;
 }
 .dk-about-intro .dk-body-lead,

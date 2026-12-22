@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { extras } from "@/data/project-gallery";
 import { MarkedLead } from "@/components/practice/marked-lead";
 import { isPreview } from "@/lib/preview";
@@ -49,7 +50,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
             {dedication && i === p.sections.length - 1 && <ProjectDecisions project={p.slug} />}
             <section className="dk-chapter">
               <div className="dk-chapter-copy">
-                <h2>{section.heading}</h2>
+                <Heading as="h2">{section.heading}</Heading>
                 <div>{section.description}</div>
               </div>
               {section.imageBlocks.map((block, index) => (
@@ -68,7 +69,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
       {story.chapters.map((c) => (
         <section className="dk-chapter" key={c.title}>
           <div className="dk-chapter-copy">
-            <h2>{c.title}</h2>
+            <Heading as="h2">{c.title}</Heading>
             <p>{c.copy}</p>
           </div>
           {c.plates.map((keys) => (
@@ -78,7 +79,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
       ))}
       <section className="dk-conclusion">
         <div className="dk-chapter-copy">
-          <h2>{story.resultTitle}</h2>
+          <Heading as="h2">{story.resultTitle}</Heading>
           <div>
             <p>{edit.outcome}</p>
             {story.source && (
@@ -107,7 +108,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
           {groups.map((g) => (
             <section className="dk-gallery-part" key={g.heading}>
               <div className="dk-chapter-copy">
-                <h2>{g.heading}</h2>
+                <Heading as="h2">{g.heading}</Heading>
                 <div>{g.context}</div>
               </div>
               <div className="dk-gallery-art">
@@ -139,7 +140,7 @@ export function PortfolioDetail({
       <article className="dk-wrap dk-study">
         <header className="dk-pagehead">
           <Breadcrumb section="Work">{edit?.heading ? p.title : null}</Breadcrumb>
-          <h1>{edit?.heading ?? p.title}</h1>
+          <Heading as="h1">{edit?.heading ?? p.title}</Heading>
           <p className="dk-body-lead">
             {edit ? <MarkedLead text={edit.summary} phrase={edit.highlight} /> : p.description}
           </p>

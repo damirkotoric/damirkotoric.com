@@ -1,4 +1,5 @@
 "use client";
+import { Heading } from "@/components/practice/heading";
 import { useHydrated } from "@/hooks/use-hydrated";
 
 import { useState, useId, type ReactNode } from "react";
@@ -91,7 +92,7 @@ function Payment() {
         <span>Illustration of the prototype</span>
       </div>
       <div className="dk-expect-pick">
-        <h2>What would you expect next?</h2>
+        <Heading as="h2">What would you expect next?</Heading>
         <div role="group" aria-label="Choose what you expect to happen">
           {["A final review", "A charge to my card"].map((v, i) => (
             <button

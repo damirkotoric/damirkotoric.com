@@ -768,7 +768,8 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
   .dk-recycling fieldset:has([value=ranking]:checked) .dk-rank-bars i { animation: dk-bars-in .45s var(--ease); }
   @keyframes dk-bars-in { from { transform: scaleY(0); } }
 }
-#weekly-report h2 { line-height: 1.16; font-size: clamp(32px, 4.1vw, 67px); }
+#weekly-report h2 { margin-inline-start: -0.018em; line-height: 1.16; font-size: clamp(32px, 4.1vw, 67px); }
+#weekly-report h2 .dk-brush { margin-inline-start: -0.012em; }
 .dk-weekly ul { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; font-size: .9em; font-weight: 540; }
 .dk-weekly img { margin: 0 auto .7em; width: clamp(36px,10cqw,56px); border-radius: 22%; }
 .dk-weekly > svg { margin: 16px auto; width: 100%; color: var(--sub); }
@@ -923,6 +924,7 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
 }
 
 .dk-rollout {
+  --optical-unit: 0em;
   --marker: clamp(54px, 5.4vw, 84px);
   --bend: 16%;
   --start: 42%;
@@ -987,6 +989,7 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 850px) {
   .dk-rollout {
+    --optical-unit: 1em;
     --marker: 40px;
     --start: 20px;
     --bend: clamp(12px, 4vw, 30px);

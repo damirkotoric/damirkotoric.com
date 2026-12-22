@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import Link from "@/components/route-link";
 import { Artwork } from "@/components/practice/artwork";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
@@ -124,7 +125,7 @@ export function SelectedWork() {
   return (
     <section className="dk-wrap dk-section dk-selected" id="work" aria-labelledby="work-title">
       <div className="dk-section-head">
-        <h2 id="work-title">Selected work</h2>
+        <Heading as="h2" id="work-title">Selected work</Heading>
       </div>
       <div className="dk-duo">
         <ProductCover slug="beamy" />

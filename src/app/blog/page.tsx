@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import Image from "next/image";
 import Link from "@/components/route-link";
 import { ArrowRight } from "lucide-react";
@@ -18,7 +19,7 @@ export default async function BlogPage() {
   return (
     <Frame>
       <section className="dk-wrap dk-pagehead dk-writing">
-        <h1>Writing</h1>
+        <Heading as="h1">Writing</Heading>
         <p className="dk-body-lead">
           Notes on designing software, shipping it and finding the people who need it.
         </p>
@@ -37,7 +38,7 @@ export default async function BlogPage() {
                       <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                     )}
                   </span>
-                  <h2>{post.title}</h2>
+                  <Heading as="h2">{post.title}</Heading>
                   <p>{post.description}</p>
                   <span className="dk-text-link">
                     Read {post.draft ? "draft" : "article"} <ArrowRight />

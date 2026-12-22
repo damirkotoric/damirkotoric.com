@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { DetailLink } from "./detail-link";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
@@ -54,7 +55,7 @@ export function ServiceList({ home = false }: { home?: boolean }) {
       {home ? (
         <div className="dk-hire" id="work-with-me">
           <div>
-            <h2>Work with me</h2>
+            <Heading as="h2">Work with me</Heading>
             <p className="dk-body-lead">
               I join your team remotely {DAYS} on a monthly retainer. Every week you get <strong className="dk-brush">a build you can try</strong> and a short Slack update on what changed.
             </p>
@@ -149,7 +150,7 @@ export function Retainer({ service }: { service?: ServiceKey }) {
       {!service && (
         <div className="dk-price-options">
           <div>
-            <h2>Workflow automation</h2>
+            <Heading as="h2">Workflow automation</Heading>
             <p>{BUILD_PRICE} USD a month during the build. Optional maintenance is {MAINTENANCE_PRICE} a month after launch.</p>
           </div>
           <Link className="dk-text-link" href={services.automation.path + "#pricing"}>
@@ -159,7 +160,7 @@ export function Retainer({ service }: { service?: ServiceKey }) {
       )}
       <div className="dk-price-intro">
         <Availability />
-        <h2 id="price-title">{service ? "One monthly retainer." : "Ongoing product work."}</h2>
+        <Heading as="h2" id="price-title">{service ? "One monthly retainer." : "Ongoing product work."}</Heading>
         <p className="dk-body-lead">
           I reserve <strong className="dk-brush">{DAYS}</strong> for your team.{" "}
           We’ll use that time to design, build and test the parts of your product that matter most.
@@ -258,7 +259,7 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
   ];
   return (
     <section className="dk-wrap dk-faq dk-section">
-      <h2>Questions</h2>
+      <Heading as="h2">Questions</Heading>
       <div>
         {entries.map(([title, answer]) => (
           <details key={title}>

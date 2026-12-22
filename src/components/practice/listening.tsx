@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "./heading";
 import { useDemoPlayback } from "@/hooks/use-demo-playback";
 import { ReadAlong } from "./read-along";
 import { Watch } from "./watch";
@@ -26,7 +27,6 @@ export function Listening({
   essay?: boolean;
 }) {
   const ready = useHydrated();
-  const Heading = feature ? "h3" : "h2";
   const id = useId();
   const audio = useRef<HTMLAudioElement>(null);
   const timeline = useRef<HTMLInputElement>(null);
@@ -110,7 +110,7 @@ export function Listening({
       <div className="dk-wrap dk-listening-grid">
         <div className="dk-listening-note">
           <span className="dk-beamy-logo" role="img" aria-label="Beamy" />
-          <Heading id={id}>{essay ? "Hear where you left off." : "An undo button for your ears."}</Heading>
+          <Heading as={feature ? "h3" : "h2"} id={id}>{essay ? "Hear where you left off." : "An undo button for your ears."}</Heading>
           <p>
             {essay ? "Lost your place in a book?" : "Skipped a chapter by mistake?"}{" "}
             Undo takes you <strong className="dk-brush">back to your place</strong>, then rewinds two extra seconds so you hear a few familiar words.

@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/practice/heading";
 import { ArrowUp, ArrowUpRight, Mail, Send, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EMAIL } from "@/data/socials";
@@ -394,7 +395,7 @@ export function AskSection() {
   return (
     <section id="ask" className="dk-ask-section dk-section" aria-labelledby="ask-title">
       <div className="dk-ask-intro">
-        <h2 id="ask-title">What’s taking too long?</h2>
+        <Heading as="h2" id="ask-title">What’s taking too long?</Heading>
         <p>Which two systems make your team type the same thing twice? I’ll tell you what I’d connect first and whether the time saved could cover a month of development at {BUILD_PRICE}.</p>
         <a className="dk-text-link" href={"mailto:" + EMAIL}><Mail size={20} aria-hidden="true" />{EMAIL}</a>
       </div>

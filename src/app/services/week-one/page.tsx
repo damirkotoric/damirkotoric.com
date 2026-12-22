@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { DetailLink } from "@/components/practice/detail-link";
 import { HIRE_LABEL } from "@/data/offer";
 import Link from "@/components/route-link";
@@ -65,7 +66,7 @@ export default function SampleProject() {
       <div className="dk-wrap dk-timeline">
         <header className="dk-timeline-intro">
           <Breadcrumb section="Services" />
-          <h1>A project in Slack.</h1>
+          <Heading as="h1">A project in Slack.</Heading>
           <p className="dk-body-lead">A travel team asks why guests are surprised when their card is charged. Follow <strong className="dk-brush">two weeks of work</strong>, from the first checkout audit to a build you can try.</p>
           <p className="dk-origin">I wrote these sample messages around a finding from my <Link nearby href="/portfolio/booking-com">research at Booking.com</Link>. The company in this example is fictional.</p>
         </header>
@@ -161,7 +162,7 @@ export default function SampleProject() {
           </Channel>
         </div>
         <section className="dk-week-offer">
-          <h2>What would we tackle first?</h2>
+          <Heading as="h2">What would we tackle first?</Heading>
           <p className="dk-body-lead">I work remotely with your team three days a week. Send me a screen, a customer question or a link to your product.</p>
           <div className="dk-actions">
             <Link href="/contact" nearby className="dk-button">{HIRE_LABEL} <ArrowUpRight /></Link>

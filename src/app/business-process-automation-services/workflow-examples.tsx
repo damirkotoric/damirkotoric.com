@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import type { CSSProperties, ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { Artwork, InkFilter } from "@/components/practice/artwork";
@@ -56,7 +57,7 @@ export function WorkflowExamples({ children }: { children?: ReactNode }) {
       <LegacyIndustryLink />
       <InkFilter />
       <div className="dk-industry-heading">
-        <h2 id="workflow-heading">Where does work pile up?</h2>
+        <Heading as="h2" id="workflow-heading">Where does work pile up?</Heading>
         <p>These 12 examples assume one month of development at {BUILD_PRICE}. Try your own numbers to estimate the savings.</p>
       </div>
       <div className="dk-scenarios">

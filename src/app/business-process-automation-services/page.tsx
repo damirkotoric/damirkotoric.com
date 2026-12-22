@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { freightExamples } from "./freight-examples";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "@/components/route-link";
@@ -60,7 +61,7 @@ export default function Automation() {
       <WorkflowExamples><AskSection /></WorkflowExamples>
       <section className="dk-mist">
         <div className="dk-wrap dk-section dk-rollout">
-          <h2>How I work with your team.</h2>
+          <Heading as="h2">How I work with your team.</Heading>
           <ol>
             {service.steps.map(([heading, body], index) => (
               <li key={heading}>

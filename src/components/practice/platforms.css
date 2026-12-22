@@ -8,6 +8,7 @@
   margin-bottom: var(--pad);
 }
 .dk-platforms h2 {
+  margin-inline-start: -0.072em;
   font-size: clamp(25px, 2vw, 34px);
   line-height: 1.1;
   letter-spacing: -.035em;

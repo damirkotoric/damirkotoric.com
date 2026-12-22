@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MarkedLead } from "@/components/practice/marked-lead";
 import Link from "@/components/route-link";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Props) {
 function Part({ part: [title, ...body] }: { part: DecisionStory["first"] }) {
   return (
     <section className="dk-essay-copy">
-      <h2>{title}</h2>
+      <Heading as="h2">{title}</Heading>
       {body.map((p) => (
         <p key={p}>{p}</p>
       ))}
@@ -150,7 +151,7 @@ export default async function DecisionPage({ params }: Props) {
               {project} <ArrowUpRight size={16} />
             </Link>
           </Breadcrumb>
-          <h1>{d.title}</h1>
+          <Heading as="h1">{d.title}</Heading>
           <p className="dk-body-lead"><MarkedLead text={d.summary} phrase={d.highlight} /></p>
           <div className="dk-decision-actions">
             <Watch slug={d.slug} variant="solid" anchor />
@@ -208,7 +209,7 @@ export default async function DecisionPage({ params }: Props) {
       </article>
       <section className="dk-wrap dk-more-decisions">
         <div className="dk-section-head">
-          <h2>More decisions</h2>
+          <Heading as="h2">More decisions</Heading>
           <Link href="/decisions" nearby className="dk-text-link">
             All design decisions <ArrowRight />
           </Link>

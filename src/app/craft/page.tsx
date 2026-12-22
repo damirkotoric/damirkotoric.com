@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { programme } from "@/data/films";
 import { videoBytes } from "@/data/film-size.json";
 import { FeaturedFilm } from "@/components/practice/featured-film";
@@ -86,7 +87,7 @@ export default function Craft() {
           </picture>
           <div className="craft-result">
             <span className="dk-kicker">Google Lighthouse Audit</span>
-            <h2 id="audit">What I check before launch.</h2>
+            <Heading as="h2" id="audit">What I check before launch.</Heading>
             <p>
               I run key pages through Google Lighthouse, fix issues like oversized images and
               hard-to-read text, then test again. Here’s how my homepage scored out of 100.
@@ -107,7 +108,7 @@ export default function Craft() {
         <section className="craft-story" id="upload">
           <div className="craft-copy">
             <span className="dk-kicker">Interface States</span>
-            <h2>What happens next?</h2>
+            <Heading as="h2">What happens next?</Heading>
             <p>
               I design what people see when a screen is empty, when it’s loading and when something
               goes wrong. If an upload fails, they can see what’s saved and retry just the missing files.
@@ -119,7 +120,7 @@ export default function Craft() {
         <section className="craft-story craft-reverse" id="internationalisation">
           <div className="craft-copy">
             <span className="dk-kicker">Internationalisation &amp; RTL Support</span>
-            <h2>Which way is next?</h2>
+            <Heading as="h2">Which way is next?</Heading>
             <p>
               I check that fonts include the characters each language needs and that longer
               translations fit. For languages like Arabic, I also design right-to-left navigation.
@@ -134,7 +135,7 @@ export default function Craft() {
         <section className="craft-story" id="accessibility">
           <div className="craft-copy">
             <span className="dk-kicker">Accessible Text Resizing</span>
-            <h2>Room for larger text.</h2>
+            <Heading as="h2">Room for larger text.</Heading>
             <p>
               I double the text size and check that people can still read every label and reach
               every button. On a train ticket, that means a last-minute platform change stays in view.
@@ -146,7 +147,7 @@ export default function Craft() {
         <section className="craft-story craft-reverse" id="appearance">
           <div className="craft-copy">
             <span className="dk-kicker">Dark Mode</span>
-            <h2>Let people choose.</h2>
+            <Heading as="h2">Let people choose.</Heading>
             <p>
               I design and build dark mode for your product. People can switch between light and
               dark or follow their device settings. I check that text and controls are easy to see in both.
@@ -163,7 +164,7 @@ export default function Craft() {
         <section className="craft-story" id="measurement">
           <div className="craft-copy">
             <span className="dk-kicker">Usability Testing</span>
-            <h2>What did you expect to happen?</h2>
+            <Heading as="h2">What did you expect to happen?</Heading>
             <p>
               I ask people to talk me through a task as they try a prototype. At Booking.com,
               some guests tapped Pay expecting a final review screen. A click count would have missed that.
@@ -186,7 +187,7 @@ export default function Craft() {
         <section className="craft-story craft-reverse" id="watch-bookmark">
           <div className="craft-copy">
             <span className="dk-kicker">On-Device Testing</span>
-            <h2>What does your finger hide?</h2>
+            <Heading as="h2">What does your finger hide?</Heading>
             <p>
               I test touch controls on real devices, switching hands to see what’s hard to reach or
               easy to cover up. In Beamy, the bookmark switches sides so you can see it fill on either wrist.
@@ -201,7 +202,7 @@ export default function Craft() {
         <section className="craft-story" id="slack">
           <div className="craft-copy">
             <span className="dk-kicker">Project Updates in Slack</span>
-            <h2>See the work as it happens.</h2>
+            <Heading as="h2">See the work as it happens.</Heading>
             <p>
               I post regular updates in your Slack channel with annotated screenshots and working
               prototypes. You can see what changed, try it yourself and answer questions in the thread.
@@ -216,7 +217,7 @@ export default function Craft() {
         <section className="craft-story craft-reverse" id="ai">
           <div className="craft-copy">
             <span className="dk-kicker">AI Research</span>
-            <h2>What’s worth trying?</h2>
+            <Heading as="h2">What’s worth trying?</Heading>
             <p>
               I follow AI researchers and developers on X to see what they’re building with the
               latest models from Anthropic and OpenAI. That’s where I look for new ways to
@@ -243,7 +244,7 @@ export default function Craft() {
         <section className="craft-story" id="seo">
           <div className="craft-copy">
             <span className="dk-kicker">SEO &amp; Keyword Research</span>
-            <h2>What do your customers search for?</h2>
+            <Heading as="h2">What do your customers search for?</Heading>
             <p>
               I use Ahrefs to find the phrases people search for when they’re ready to buy.
               I build pages around those searches to grow your organic traffic over time.
@@ -283,7 +284,7 @@ export default function Craft() {
         <section className="craft-story craft-reverse" id="sharing">
           <div className="craft-copy">
             <span className="dk-kicker">Open Graph Metatags</span>
-            <h2>Every page gets its own preview.</h2>
+            <Heading as="h2">Every page gets its own preview.</Heading>
             <p>
               I use AI to automatically generate a custom image, title and description from each
               page’s content. That way, people can see what’s behind a link before they open it.
@@ -295,7 +296,7 @@ export default function Craft() {
         <section className="craft-story" id="feature-updates">
           <div className="craft-copy">
             <span className="dk-kicker">Feature Update Videos</span>
-            <h2>Show people what’s new.</h2>
+            <Heading as="h2">Show people what’s new.</Heading>
             <p>
               I make short, vertical videos for social media. This one shows how Beamy rewinds
               two seconds when you open a bookmark so you hear the start of the line.
@@ -310,7 +311,7 @@ export default function Craft() {
         <section className="craft-story craft-reverse" id="performance">
           <div className="craft-copy">
             <span className="dk-kicker">Lazy Loading</span>
-            <h2>Load the essentials first.</h2>
+            <Heading as="h2">Load the essentials first.</Heading>
             <p>
               I load large files only when people need them, so they can get started even on a slow
               connection. These {programme.length} videos add up to {Math.round(videoBytes / 1_000_000)} MB.

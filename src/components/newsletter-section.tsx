@@ -1,4 +1,5 @@
 "use client";
+import { Heading } from "@/components/practice/heading";
 import { useState } from "react";
 import { isPreview } from "@/lib/preview";
 import { ArrowRight } from "lucide-react";
@@ -9,7 +10,7 @@ export function NewsletterSection() {
     <section className="dk-mist">
       <div className="dk-wrap dk-section-tight dk-subscribe">
         <div>
-          <h2>New posts by email.</h2>
+          <Heading as="h2">New posts by email.</Heading>
           <p>I’ll write when I have something new to share.</p>
         </div>
         {isPreview ? (

@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/route-link";
@@ -66,7 +67,7 @@ export default async function Article({ params }: Props) {
       <article className="dk-article">
         <header className="dk-wrap dk-pagehead">
           <Breadcrumb section="Writing" />
-          <h1>{post.title}</h1>
+          <Heading as="h1">{post.title}</Heading>
           <div className="dk-article-author">
             {post.draft ? (
               <strong>Private draft for review</strong>

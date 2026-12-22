@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import Link from "@/components/route-link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumb, Frame } from "@/components/practice/frame";
@@ -49,7 +50,7 @@ export default function Decisions() {
         <header className="dk-pagehead dk-movies-head">
           <div>
             <Breadcrumb section="Craft" />
-            <h1>Design decisions.</h1>
+            <Heading as="h1">Design decisions.</Heading>
             <p className="dk-body-lead">
               {programme.length} short videos and {decisionList.length - programme.length} notes on the choices
               behind my work. <strong className="dk-brush">Try the designs</strong> and see why I made each call.

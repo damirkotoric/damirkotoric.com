@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import Link from "@/components/route-link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumb, Frame } from "@/components/practice/frame";
@@ -36,7 +37,7 @@ export default function Testimonials() {
     <Frame>
       <header className="dk-wrap dk-pagehead">
         <Breadcrumb section="About">Testimonials</Breadcrumb>
-        <h1>In their words.</h1>
+        <Heading as="h1">In their words.</Heading>
         <p className="dk-body-lead">
           {ordered.length} people I’ve worked with, from founders and product owners to designers and
           engineers.

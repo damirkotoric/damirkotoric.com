@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/practice/heading";
 import { useDemoPlayback } from "@/hooks/use-demo-playback";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -167,7 +168,7 @@ export function ProductTour({ product }: { product: ProductKey }) {
         <p>
           {name} <span>·</span> {products[product].kind}
         </p>
-        <h2 id={key}>{tour.title}</h2>
+        <Heading as="h2" id={key}>{tour.title}</Heading>
         <ol aria-label={name + " tour chapters"}>
           {tour.chapters.map((chapter) => {
             const current = (started || over) && at === chapter.at;

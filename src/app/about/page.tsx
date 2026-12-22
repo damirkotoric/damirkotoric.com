@@ -1,3 +1,4 @@
+import { Heading } from "@/components/practice/heading";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HIRE_LABEL } from "@/data/offer";
 import Link from "@/components/route-link";
@@ -93,13 +94,12 @@ export default function About() {
       <section className="dk-wrap dk-about-intro dk-section-tight">
         <div>
           <p className="dk-eyebrow">About me</p>
-          <h1>Hi, I’m Damir.</h1>
+          <Heading as="h1">Hi, I’m Damir.</Heading>
           <p className="dk-body-lead">
             I’ve been designing products <strong className="dk-brush">since 2009</strong>. These days I use AI to turn ideas into working apps.
           </p>
           <p className="dk-body-lead">
-            I’ve worked remotely with teams since 2018. Before we build anything, we agree on what to measure,
-            like how many customers finish checkout or how much time your team spends on admin.
+            I’ve worked remotely since 2018.
           </p>
           <div className="dk-actions">
             <Link nearby href="/contact" className="dk-button">
@@ -116,12 +116,12 @@ export default function About() {
       <section className="dk-mist" id="working-together">
         <div className="dk-wrap dk-section dk-remote dk-remote-sample">
           <div>
-            <h2>Working across time zones.</h2>
+            <Heading as="h2">Working across time zones.</Heading>
             <p className="dk-body-lead">
-              We’ll find time to talk. Between calls, I’ll post what I’ve made in Slack with a question you can answer when you’re back online.
+              When my teammates are asleep, I leave a short update in Slack with a link to the latest build and a question for the morning.
             </p>
             <p className="dk-body-lead">
-              Here’s how I’d share a checkout prototype with your team. The example draws on research I did at Booking.com.
+              This sample conversation is based on checkout research I did at Booking.com.
             </p>
             <Link nearby className="dk-text-link" href="/portfolio/booking-com">
               Read the Booking.com case study <ArrowRight />
@@ -157,7 +157,7 @@ export default function About() {
         </ul>
       </section>
       <section className="dk-wrap dk-craft" aria-labelledby="craft-title">
-        <h2 id="craft-title">From mockups to working apps.</h2>
+        <Heading as="h2" id="craft-title">From mockups to working apps.</Heading>
         <p className="dk-body-lead">
           I used to hand off a design and wait for a build. Now I describe what I want to AI, then{" "}
           <strong className="dk-brush">try it in the app</strong> and refine the details.
