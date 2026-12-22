@@ -28,7 +28,7 @@ type Exhibit =
   | "direction"
   | "permission";
 type ExhibitProps = { type: Exhibit };
-type Option = { label: string; hint: string; content: ReactNode };
+type Option = { label: string; lang?: string; hint: string; content: ReactNode };
 
 function Choose({
   name,
@@ -56,6 +56,7 @@ function Choose({
             <button
               disabled={!ready}
               key={o.label}
+              lang={o.lang}
               type="button"
               aria-controls={id}
               aria-pressed={index === i}
@@ -373,15 +374,16 @@ function Reading() {
       kind="direction"
       options={["English", "Ελληνικά", "العربية"].map((label, i) => ({
         label,
+        lang: ["en", "el", "ar"][i],
         hint: [
-          "The title and controls begin at the left.",
-          "Greek keeps the direction and changes the type coverage.",
+          "In English, the title starts on the left and the arrow points right.",
+          "Greek uses a different alphabet and still reads left to right.",
           "Arabic starts at the right. The photograph keeps its original orientation.",
         ][i],
         content: (
           <div className="dk-archive-example" dir={i === 2 ? "rtl" : "ltr"}>
             <Image
-              loading="eager"
+              loading="lazy"
               width={1100}
               height={375}
               unoptimized

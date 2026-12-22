@@ -1,6 +1,9 @@
 import { programme } from "@/data/films";
 import { videoBytes } from "@/data/film-size.json";
 import { FeaturedFilm } from "@/components/practice/featured-film";
+import { DecisionExhibit } from "@/components/practice/decision-exhibits";
+import { Platforms } from "@/components/practice/platforms";
+import { ProjectPreview } from "@/components/practice/project-messages";
 import Image from "next/image";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -13,13 +16,13 @@ import { FULL_NAME, SITE_URL } from "@/data/socials";
 import { getProjectBySlug } from "@/lib/portfolio-data";
 import { projectShareImage } from "@/lib/share-images";
 import { pageMetadata } from "@/lib/page-metadata";
-import { Appearance, Previews, Ticket, Upload } from "./examples";
+import { Appearance, FeatureUpdate, Previews, Ticket, Upload } from "./examples";
 import "./craft.css";
 
 export const metadata = pageMetadata({
   title: "Product design and development craft — " + FULL_NAME,
   description:
-    "Eight habits I bring to product design and development, from testing on real devices to making apps work better on slow connections.",
+    "How I design, build and launch products, with interactive examples of accessible layouts, multilingual interfaces and the updates I share with clients.",
   path: "/craft",
   image: {
     url: "/images/share/craft.jpg",
@@ -63,10 +66,7 @@ export default function Craft() {
             <h1>
               Little <span className="dk-brush">big</span> details.
             </h1>
-            <p>
-              I double the text size, interrupt an upload and try the controls with my other hand.
-              Here are eight habits I bring to the products I design and build.
-            </p>
+            <p>What you can expect when I design, build and launch your product.</p>
           </div>
         </header>
 
@@ -116,19 +116,19 @@ export default function Craft() {
           <Upload />
         </section>
 
-        <section className="craft-story craft-reverse" id="sharing">
+        <section className="craft-story craft-reverse" id="internationalisation">
           <div className="craft-copy">
-            <span className="dk-kicker">Open Graph Metatags</span>
-            <h2>Every page gets its own preview.</h2>
+            <span className="dk-kicker">Internationalisation &amp; RTL Support</span>
+            <h2>Which way is next?</h2>
             <p>
-              I use AI to automatically generate a custom image, title and description from each
-              page’s content. That way, people can see what’s behind a link before they open it.
+              I check that fonts include the characters each language needs and that longer
+              translations fit. For languages like Arabic, I also design right-to-left navigation.
             </p>
-            <Link href="/blog/seo-with-ahrefs-and-claude" className="dk-text-link">
-              How I work on SEO <ArrowRight />
+            <Link href="/decisions/right-to-left-layouts" className="dk-text-link">
+              See how I designed the archive <ArrowRight />
             </Link>
           </div>
-          <Previews projects={previews} />
+          <DecisionExhibit type="direction" />
         </section>
 
         <section className="craft-story" id="accessibility">
@@ -154,6 +154,11 @@ export default function Craft() {
           </div>
           <Appearance />
         </section>
+
+        <Platforms>
+          I design for mobile first. On Rankdat, the layout adapts from a single menu on a
+          phone to separate export and embed buttons on a laptop.
+        </Platforms>
 
         <section className="craft-story" id="measurement">
           <div className="craft-copy">
@@ -186,11 +191,120 @@ export default function Craft() {
               I test touch controls on real devices, switching hands to see what’s hard to reach or
               easy to cover up. In Beamy, the bookmark switches sides so you can see it fill on either wrist.
             </p>
-            <Link href="/products/beamy" className="dk-text-link">
-              Explore Beamy <ArrowRight />
-            </Link>
+            <a className="dk-text-link" href="https://getbeamy.app/#apple-watch">
+              Try Beamy’s Apple Watch preview <ArrowUpRight />
+            </a>
           </div>
           <WatchBookmark />
+        </section>
+
+        <section className="craft-story" id="slack">
+          <div className="craft-copy">
+            <span className="dk-kicker">Project Updates in Slack</span>
+            <h2>See the work as it happens.</h2>
+            <p>
+              I post regular updates in your Slack channel with annotated screenshots and working
+              prototypes. You can see what changed, try it yourself and answer questions in the thread.
+            </p>
+            <Link href="/services/week-one" className="dk-text-link">
+              Read the sample Slack conversation <ArrowRight />
+            </Link>
+          </div>
+          <ProjectPreview />
+        </section>
+
+        <section className="craft-story craft-reverse" id="ai">
+          <div className="craft-copy">
+            <span className="dk-kicker">AI Research</span>
+            <h2>What’s worth trying?</h2>
+            <p>
+              I follow AI researchers and developers on X to see what they’re building with the
+              latest models from Anthropic and OpenAI. That’s where I look for new ways to
+              prototype your ideas faster.
+            </p>
+          </div>
+          <ul className="craft-sources" aria-label="AI updates on X">
+            {[
+              ["Anthropic", "AnthropicAI", "anthropic"],
+              ["OpenAI", "OpenAI", "openai-mark"],
+              ["Google Gemini", "GeminiApp", "gemini"],
+            ].map(([name, handle, logo]) => (
+              <li key={handle}>
+                <a href={"https://x.com/" + handle} target="_blank" rel="noopener noreferrer">
+                  <Image src={"/images/tools/tool-" + logo + ".svg"} width={38} height={38} alt="" />
+                  <span>{name}<small>@{handle}</small></span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="craft-story" id="seo">
+          <div className="craft-copy">
+            <span className="dk-kicker">SEO &amp; Keyword Research</span>
+            <h2>What do your customers search for?</h2>
+            <p>
+              I use Ahrefs to find the phrases people search for when they’re ready to buy.
+              I build pages around those searches to grow your organic traffic over time.
+            </p>
+            <Link href="/blog/seo-with-ahrefs-and-claude" className="dk-text-link">
+              How I work on SEO <ArrowRight />
+            </Link>
+          </div>
+          <figure className="craft-demo craft-keywords">
+            <figcaption>
+              <Image src="/images/tools/tool-ahrefs.svg" width={26} height={26} alt="" />
+              Ahrefs estimates · Dec 2026
+            </figcaption>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Keyword</th>
+                  <th scope="col">Monthly searches</th>
+                  <th scope="col">Difficulty (0–100)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">mvp development</th>
+                  <td>1,200</td><td>33</td>
+                </tr>
+                <tr>
+                  <th scope="row">mvp development <span className="dk-brush">services</span></th>
+                  <td>1,900</td><td>7</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>Adding “services” turned up a more popular search with less competition.</p>
+          </figure>
+        </section>
+
+        <section className="craft-story craft-reverse" id="sharing">
+          <div className="craft-copy">
+            <span className="dk-kicker">Open Graph Metatags</span>
+            <h2>Every page gets its own preview.</h2>
+            <p>
+              I use AI to automatically generate a custom image, title and description from each
+              page’s content. That way, people can see what’s behind a link before they open it.
+            </p>
+          </div>
+          <Previews projects={previews} />
+        </section>
+
+        <section className="craft-story" id="feature-updates">
+          <div className="craft-copy">
+            <span className="dk-kicker">Feature Update Videos</span>
+            <h2>Show people what’s new.</h2>
+            <p>
+              I make short videos for social media that show people how to use a new feature.
+              In this one, you can hear why Beamy rewinds a couple of seconds when you return to a bookmark.
+            </p>
+            <a className="dk-text-link" href="https://getbeamy.app/changelog/bookmarks">
+              Read the release notes <ArrowUpRight />
+            </a>
+          </div>
+          <FeatureUpdate />
         </section>
 
         <section className="craft-story craft-reverse" id="performance">

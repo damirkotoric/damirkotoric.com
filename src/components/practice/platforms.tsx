@@ -98,10 +98,13 @@ const screens = {
   ),
 };
 
-export function Platforms() {
+export function Platforms({ children }: { children?: React.ReactNode }) {
   return (
     <section id="platforms" className="dk-wrap dk-platforms" aria-labelledby="platforms-title">
-      <h2 id="platforms-title">Platforms <span>I design for</span></h2>
+      <div>
+        <h2 id="platforms-title">Platforms <span>I design for</span></h2>
+        {children && <p>{children}</p>}
+      </div>
       <ul role="list">
         {Object.entries(screens).map(([name, screen]) => (
           <li key={name}>
