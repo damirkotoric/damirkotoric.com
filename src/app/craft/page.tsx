@@ -148,11 +148,11 @@ export default function Craft() {
 
         <section className="craft-story craft-reverse" id="appearance">
           <div className="craft-copy">
-            <span className="dk-kicker">Colour Contrast</span>
-            <h2>Light or dark?</h2>
+            <span className="dk-kicker">Dark Mode</span>
+            <h2>Let people choose.</h2>
             <p>
-              I check contrast in both themes. Try either one across this site, or pick System to follow
-              your device as it switches between day and night.
+              I design and build dark mode for your product. Just like on this site, people can switch
+              between light and dark or choose System to match their device settings.
             </p>
           </div>
           <Appearance />
