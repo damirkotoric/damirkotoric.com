@@ -5,6 +5,7 @@ import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { imageSize } from "image-size";
 import { films, chapters, type FilmId } from "../src/data/films";
+import { tours, tourSource } from "../src/data/tours";
 import words from "../src/data/film-text.json";
 
 const seconds = (s: string) => s.split(":").reduce((value, next) => 60 * value + Number(next), 0);
@@ -103,3 +104,22 @@ for (const slug of Object.keys(films) as FilmId[]) {
   console.log("OK", slug, cues.length, "cues");
 }
 console.log(Object.keys(films).length * 2, "edits ·", frames, "frames ·", (bytes / 1e6).toFixed(1), "MB");
+
+// Chapter links seek into a single narration that spans every device handoff.
+const tour = tours.beamy;
+assert.ok(tour.narration);
+const captions = readCues("public" + tour.narration.captions, tour.duration);
+const { streams } = JSON.parse(
+  execFileSync("ffprobe", ["-v", "error", "-of", "json", "-show_streams", "public" + tourSource("beamy")], {
+    encoding: "utf8",
+  }),
+);
+const [picture, voice] = streams;
+assert.equal(voice?.codec_name, "aac", "Missing Beamy narration");
+for (const stream of [picture, voice]) {
+  assert.ok(Math.abs(Number(stream.start_time)) < 0.035);
+  assert.ok(Math.abs(Number(stream.duration) - tour.duration) < 0.045);
+}
+for (const { at } of tour.chapters.slice(1)) {
+  assert.ok(captions.some(({ start, end }) => start < at && end > at), "Missing caption at " + at);
+}

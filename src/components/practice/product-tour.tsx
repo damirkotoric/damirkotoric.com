@@ -101,13 +101,13 @@ export function ProductTour({ product }: { product: ProductKey }) {
           <video
             ref={media}
             data-demo-media=""
-            muted
+            muted={!tour.narration}
             playsInline
             controls={!ready || started}
             tabIndex={started ? 0 : undefined}
             preload="none"
             title={name + " product tour"}
-            aria-label={name + ". Silent product tour."}
+            aria-label={name + (tour.narration ? ". Narrated product tour." : ". Silent product tour.")}
             aria-describedby={key + "-description"}
             src={source}
             poster={poster(product)}
@@ -133,7 +133,11 @@ export function ProductTour({ product }: { product: ProductKey }) {
               if (focused) requestAnimationFrame(() => startButton.current?.focus({ preventScroll: true }));
             }}
             onError={() => setError(true)}
-          />
+          >
+            {tour.narration && (
+              <track kind="captions" srcLang="en" label="English" src={tour.narration.captions} />
+            )}
+          </video>
           {ready && !started && (
             <button
               ref={startButton}

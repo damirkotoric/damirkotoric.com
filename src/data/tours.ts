@@ -10,6 +10,7 @@ type ProductTour = {
   title: string;
   duration: number;
   description: string;
+  narration?: { captions: string };
   chapters: TourChapter[];
 };
 
@@ -17,9 +18,10 @@ export const tours: Record<ProductKey, ProductTour> = {
   beamy: {
     title: "One chapter, four screens.",
     duration: 21.583,
-    description: "A silent tour of how Beamy keeps your place in an audiobook across Apple devices.",
+    description: "Beamy keeps your place, even mid-sentence. The Great Gatsby, read by Kara Shallenberg for LibriVox.",
+    narration: { captions: "/images/portfolio/beamy/beamy.en.vtt" },
     chapters: [
-      { at: 0, name: "iPhone", text: "Chapter four of The Great Gatsby is playing. Watch the time below the waveform." },
+      { at: 0, name: "iPhone", text: "Start listening to chapter four of The Great Gatsby on your iPhone." },
       { at: 7, name: "Mac", text: "The Mac picks up at 1:53:13, right where the iPhone left off." },
       { at: 11, name: "iPad", text: "Your bookmarks sit beside the player as the chapter continues." },
       { at: 17, name: "Apple TV", text: "The same chapter plays on the living room TV." },
