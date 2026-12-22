@@ -159,7 +159,7 @@ export const services = {
     steps: [
       [
         "Cut the extra steps",
-        "I’ll follow one order with your team. Who uses the spreadsheet? If all they need is a delivery date, I’ll put it where they already work.",
+        "I’ll follow one order with your team. Does someone type the delivery date twice? I’ll send it straight from the order email to your dispatch software, skipping the spreadsheet.",
       ],
       [
         "Test the awkward cases",
