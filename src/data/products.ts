@@ -59,7 +59,7 @@ export const products = {
     summary:
       "I built Rankdat to help people compare countries, check the units on a chart and trace each figure back to its public source.",
     highlight: "public source",
-    url: "https://rankdat-io.vercel.app/",
+    url: "https://rankdat.org/",
     cta: "Open Rankdat",
     service: "data",
     kind: "Data platform",

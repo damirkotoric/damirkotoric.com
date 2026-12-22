@@ -51,19 +51,19 @@ export function BookingFeature() {
   );
 }
 
-function Tile({ title, line, href, slug, children, preview = false }: {
+function Tile({ title, line, href, slug, children, preview }: {
   title: string;
   line: string;
   href: string;
   slug: string;
   children: ReactNode;
-  preview?: boolean;
+  preview?: string;
 }) {
   const entry = (
     <Link id={"work-" + slug} className={"dk-cover cover-" + slug} href={href} nearby>
       <div className="dk-cover-visual">
         {children}
-        {preview && <video data-src={"/media/selected/" + slug + ".mp4"} muted playsInline preload="none" aria-hidden="true" />}
+        {preview && <video data-src={preview} muted playsInline preload="none" aria-hidden="true" />}
       </div>
       <div className="dk-cover-info">
         <div><h3>{title}</h3><p>{line}</p></div>
@@ -88,7 +88,7 @@ export function Cover({ slug }: { slug: string }) {
     : giza
       ? "/images/portfolio/harvard/giza-hero.avif"
       : project.ogImage.src;
-  return <Tile slug={slug} href={"/portfolio/" + slug} preview={giza}
+  return <Tile slug={slug} href={"/portfolio/" + slug} preview={giza ? "/media/selected/harvard.mp4" : slug === "envato" ? "/media/work/envato-empathy-board.mp4" : undefined}
     title={giza ? "Harvard’s Giza Project" : project.title}
     line={giza ? "Testing augmented reality inside a tomb in Giza." : cases[slug]?.subject ?? project.description}>
     {slug === "beyondwords" ? <BeyondWordsArt /> : <Still src={source} />}
@@ -105,7 +105,7 @@ const descriptions = {
 export function ProductCover({ slug }: { slug: ProductKey }) {
   return (
     <Tile slug={slug} title={products[slug].name} href={"/products/" + slug}
-      line={descriptions[slug]} preview={slug !== "beamy"}>
+      line={descriptions[slug]} preview={slug === "beamy" ? undefined : "/media/selected/" + slug + ".mp4"}>
       {slug === "beamy" ? (
         <div className="dk-beamy-pair" aria-hidden="true">
           <Artwork src="/images/studio/beamy-mac-library.jpg" width={2320} height={1516}
@@ -115,7 +115,7 @@ export function ProductCover({ slug }: { slug: ProductKey }) {
               sizes="(max-width:755px) 21vw, (max-width:1700px) 10vw, 165px" alt="" />
           </span>
         </div>
-      ) : <Still src={poster(slug)} />}
+      ) : <Still src={slug === "rankdat" ? "/media/selected/rankdat.avif" : poster(slug)} />}
     </Tile>
   );
 }

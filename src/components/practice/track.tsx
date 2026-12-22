@@ -40,6 +40,7 @@ export function attribution() {
       "getbeamy.app": "beamy",
       "donotstay.app": "donotstay",
       "rankdat-io.vercel.app": "rankdat",
+      "rankdat.org": "rankdat",
       "stylespin.vercel.app": "stylespin",
     };
     return known[host] || "other";
