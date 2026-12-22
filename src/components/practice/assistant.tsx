@@ -327,13 +327,13 @@ export function AssistantProvider({ children }: { children: ReactNode }) {
   return <AssistantSession>{children}<SiteAssistant /></AssistantSession>;
 }
 
-export function AssistantButton({ contact = false }: { contact?: boolean }) {
+export function AssistantButton() {
   const { entry } = useConversation();
   const ready = useHydrated();
   if (!ready) return null;
   return (
     <button
-      className={"dk-assistant-link " + (entry.started ? "dk-started " : "") + (contact ? "dk-assistant-contact" : "dk-header-ask")}
+      className={"dk-assistant-link " + (entry.started ? "dk-started " : "") + "dk-header-ask"}
       type="button" aria-haspopup="dialog" aria-controls="dk-assistant" aria-expanded={entry.open}
       onClick={(event) => entry.open ? entry.close(false) : entry.launch(event.currentTarget)}>
       <Orb /><span>{entry.open ? "Close chat" : entry.started ? "Continue chat" : "Ask AI"}</span>

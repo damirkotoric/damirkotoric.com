@@ -73,7 +73,6 @@
   }
   .dk-header-ask.dk-started { width: 44px; justify-content: center; }
 }
-.dk-assistant-contact { margin-top: 22px; }
 @media (hover: hover) {
   .dk-assistant-link:hover { transform: translateY(-2px); }
 }

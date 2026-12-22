@@ -4679,6 +4679,7 @@ a.dk-byline:hover strong {
   font-size: 17px;
 }
 .dk-subscribe {
+  border-bottom: 1px solid var(--edge);
   display: flex;
   align-items: center;
   justify-content: space-between;

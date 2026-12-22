@@ -290,7 +290,6 @@ const sheets = [
   ["/data-visualization-services", "Data-visualization", "percentage-points"],
   [automation, "Business-process-automation", "evidence-in-ai-reviews"],
   ["/services"],
-  ["/contact"],
   ["/services/week-one"],
 ];
 const pdfs = new Set();
@@ -376,6 +375,7 @@ for (const link of logoLinks) {
 }
 assert.doesNotMatch(pages.get("/about"), /toptal\.com/i);
 const contact = pages.get("/contact");
+assert.doesNotMatch(contact, /href="\/working-together\//);
 const email = live ? "mail@damirkotoric.com" : "hi@damirkotoric.com";
 assert(home.includes(`aria-label="Copy email address ${email}"`));
 assert(contact.includes(`href="mailto:${email}"`));

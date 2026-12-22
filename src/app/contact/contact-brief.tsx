@@ -6,9 +6,7 @@ import { isServiceKey, services } from "@/data/services";
 import type { Brief } from "@/lib/inquiry";
 import { DetailLink } from "@/components/practice/detail-link";
 import { Availability } from "@/components/practice/identity";
-import { TeamOverview } from "@/components/practice/overview";
 import { ProjectBrief } from "@/components/practice/brief";
-import { AssistantButton } from "@/components/practice/assistant";
 import { useAssistantInputs } from "@/components/practice/assistant-session";
 import { CopyEmail } from "@/components/practice/navigation";
 import { BUILD_PRICE, MAINTENANCE_PRICE, PRICE, DAYS, NOTICE } from "@/data/offer";
@@ -59,9 +57,7 @@ export function ContactBrief() {
             {automation
               ? <Link href={services.automation.path + "#pricing"}>What’s included</Link>
               : <DetailLink detail="trial">Trial terms</DetailLink>}
-            <TeamOverview compact service={isServiceKey(selected) ? selected : undefined} />
           </div>
-          <AssistantButton contact />
         </div>
       </div>
       <div className="dk-contact-form">

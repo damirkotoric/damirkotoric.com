@@ -39,10 +39,11 @@ function Trial() {
           <dd>Week one is part of your first month. {RETAINER_TERMS}</dd>
         </div>
       </dl>
-      <div className="dk-actions">
-        {!onContact && <Link replace href="/contact" className="dk-button">{HIRE_LABEL} <ArrowRight /></Link>}
-        <Link replace href="/services#pricing" className="dk-text-link">Full terms <ArrowRight /></Link>
-      </div>
+      {!onContact && (
+        <div className="dk-actions">
+          <Link replace href="/contact" className="dk-button">{HIRE_LABEL} <ArrowRight /></Link>
+        </div>
+      )}
     </div>
   );
 }

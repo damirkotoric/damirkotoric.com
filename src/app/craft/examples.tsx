@@ -11,6 +11,8 @@ import {
   FileImage,
   FolderClosed,
   RotateCw,
+  Search,
+  UserRound,
   TrainFront,
   TriangleAlert,
 } from "lucide-react";
@@ -137,6 +139,14 @@ type Project = {
   image: { url: string; alt: string };
 };
 
+function NearbyResult() {
+  return (
+    <div className="og-result" aria-hidden="true">
+      <span /><span /><span />
+    </div>
+  );
+}
+
 export function Previews({ projects }: { projects: Project[] }) {
   const [project, select] = useState(projects[0]);
   const [search, showSearch] = useState(false);
@@ -150,7 +160,18 @@ export function Previews({ projects }: { projects: Project[] }) {
           Search result
         </button>
       </div>
-      <div className="og-view" aria-live="polite" aria-atomic="true">
+      <div className="og-view" data-format={search ? "search" : "chat"} aria-live="polite" aria-atomic="true">
+        {search ? (
+          <div aria-hidden="true">
+            <div className="og-query"><Search size={17} /><span /></div>
+            <NearbyResult />
+          </div>
+        ) : (
+          <div className="og-thread" aria-hidden="true">
+            <span className="og-reply" />
+            <span className="og-message"><UserRound size={16} /></span>
+          </div>
+        )}
         <Link className={search ? "search-example" : "chat-example"} href={"/portfolio/" + project.slug}>
           {!search && (
             <Image
@@ -168,6 +189,12 @@ export function Previews({ projects }: { projects: Project[] }) {
             {search && <span>{project.description}</span>}
           </span>
         </Link>
+        {search ? <NearbyResult /> : (
+          <div className="og-thread" aria-hidden="true">
+            <span className="og-message"><UserRound size={16} /></span>
+            <span className="og-reply" />
+          </div>
+        )}
       </div>
       <div className="craft-picks" role="group" aria-label="Choose a case study">
         {projects.map((p) => (
