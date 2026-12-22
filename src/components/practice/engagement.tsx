@@ -230,8 +230,11 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
     ] : []),
     [
       "How do we work across time zones?",
-      "I’ve worked remotely since 2018. Before we start, we’ll agree on a window for live conversations. I document decisions and share working builds so progress doesn’t rely on everyone being online at once.",
-    ],
+      <>
+        I’ve worked remotely since 2018. We’ll agree on a time for calls. Between calls, I share decisions and working builds in Slack so you can respond when you’re back online.{" "}
+        <Link nearby href="/services/week-one">See a sample project in Slack</Link>.
+      </>,
+    ] as const,
     [
       "Will you work with our engineers?",
       "Yes. I can work with your existing design system, improve it or build one from scratch. I use AI to build features your team can try. Your engineers and I review the changes together before release.",

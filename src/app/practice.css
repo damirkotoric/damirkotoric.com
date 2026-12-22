@@ -2504,6 +2504,11 @@ a.dk-byline:hover strong {
 .dk-faq details[open] summary svg {
   transform: rotate(45deg);
 }
+.dk-faq p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
 .dk-faq p {
   font-size: clamp(17px, 1.3vw, 20px);
   line-height: 1.55;
