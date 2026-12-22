@@ -3,8 +3,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HIRE_LABEL } from "@/data/offer";
 import Link from "@/components/route-link";
 import { ProjectPreview } from "@/components/practice/project-messages";
-import { Artwork } from "@/components/practice/artwork";
-import { Frame, SectionHead } from "@/components/practice/frame";
+import { Timeline } from "./timeline";
+import { Frame } from "@/components/practice/frame";
 import { Outcomes } from "@/components/practice/outcomes";
 import { AboutLoop } from "@/components/practice/about-loop";
 import { Endorsement } from "@/components/practice/quotes";
@@ -15,62 +15,10 @@ import { FULL_NAME, PERSON_ID, SITE_URL, socials } from "@/data/socials";
 export const metadata = pageMetadata({
   title: "About Damir Kotorić — Product Designer Who Builds",
   description:
-    "I’ve designed products since 2009 and worked remotely since 2018. See what I do, what I’ve shipped and how I work across time zones.",
+    "I’ve designed products since 2009 and worked remotely since 2018. Here’s how I got from design sprints at Envato to building my own apps.",
   path: "/about",
   image: { url: "/images/share/about.jpg", width: 1200, height: 630, alt: FULL_NAME + " at work" },
 });
-
-const experience = [
-  [
-    "BrokerEngine",
-    "2021–2024",
-    "Three years redesigning a mortgage platform with its founders and engineers.",
-    "brokerengine",
-    ["folder", 800, 677],
-  ],
-  [
-    "Link Digital",
-    "2020",
-    "Opening up climate data in NSW and geological data in Queensland.",
-    "nsw-climate-data-portal",
-    ["map", 800, 712],
-  ],
-  [
-    "Archimedes Digital",
-    "2018–2020",
-    "Testing an augmented reality app inside Egyptian tombs for Harvard’s Giza Project.",
-    "harvard",
-    ["giza", 800, 461],
-  ],
-  [
-    "Booking.com",
-    "2017–2018",
-    "Leading design across mobile payments, accessibility and performance.",
-    "booking-com",
-    ["booking", 800, 787],
-  ],
-  [
-    "creative.ai",
-    "2016–2017",
-    "Designing a text-to-image tool and prototyping Ideaverse, a way to explore related ideas.",
-    "creative-ai",
-    ["ideaverse", 800, 800],
-  ],
-  [
-    "General Assembly",
-    "2016",
-    "Co-teaching a three-month UX course for 18 students in Melbourne.",
-    "teaching-at-general-assembly",
-    ["assembly", 800, 802],
-  ],
-  [
-    "Envato",
-    "2013–2016",
-    "Working on search, running design sprints and bringing customer feedback into the office.",
-    "envato",
-    ["sprint", 800, 775],
-  ],
-] as const;
 
 export default function About() {
   return (
@@ -129,60 +77,7 @@ export default function About() {
           <ProjectPreview prototype />
         </div>
       </section>
-      <section id="along-the-way" className="dk-wrap dk-section dk-background">
-        <SectionHead title="Along the way" more="All work" href="/portfolio" />
-        <ul className="dk-history">
-          {experience.map(([name, year, what, slug, [piece, width, height]]) => (
-            <li key={slug}>
-              <Link href={"/portfolio/" + slug}>
-                <div className="dk-history-entry">
-                  <span>{year}</span>
-                  <h3><span>{name}</span></h3>
-                  <p>{what}</p>
-                  <ArrowUpRight size={22} aria-hidden="true" />
-                </div>
-                <span className={"dk-keepsake dk-keepsake-" + piece}>
-                  <Artwork
-                    src={"/images/keepsakes/" + piece + ".webp"}
-                    width={width}
-                    height={height}
-                    sizes="(max-width: 600px) 34vw, (max-width: 860px) 220px, (max-width: 1708px) 23vw, 400px"
-                    alt=""
-                  />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="dk-wrap dk-craft" aria-labelledby="craft-title">
-        <Heading as="h2" id="craft-title">From mockups to working apps.</Heading>
-        <p className="dk-body-lead">
-          I used to hand off a design and wait for a build. Now I describe what I want to AI, then{" "}
-          <strong className="dk-brush">try it in the app</strong> and refine the details.
-        </p>
-        <div className="dk-craft-grid">
-          <Link href="/portfolio/nametag">
-            <Artwork src="/images/portfolio/nametag/ds-components.avif" alt="The Nametag component library in Figma" sizes="(max-width: 730px) 90vw, 30vw" />
-            <h3>Design systems <ArrowUpRight /></h3>
-            <p>At Nametag I shared one set of components across web and Android. I made a second set for iOS.</p>
-          </Link>
-          <Link href="/portfolio/orpheus">
-            <Artwork src="/images/portfolio/orpheus/cover.avif" alt="A fresco in the Orpheus digital archive on desktop and mobile" sizes="(max-width: 730px) 90vw, 30vw" />
-            <h3>Digital humanities <ArrowUpRight /></h3>
-            <p>On Orpheus I designed a digital archive that reads from left to right in English and right to left in Arabic.</p>
-          </Link>
-          <Link href="/products/rankdat">
-            <Artwork src="/images/portfolio/rankdat/rankdat-poster.avif" alt="Rankdat’s country rankings" sizes="(max-width: 730px) 90vw, 30vw" />
-            <h3>Open data <ArrowUpRight /></h3>
-            <p>I used to design tools for finding government data. With Rankdat I built my own way to compare countries, from recycling rates to public trust.</p>
-          </Link>
-        </div>
-        <p className="dk-body-lead">
-          I’ve also built <Link href="/products/stylespin">StyleSpin</Link> to turn clothing photos into fashion videos
-          and <Link href="/products/donotstay">DoNotStay</Link> to find the hotel reviews worth reading before you book.
-        </p>
-      </section>
+      <Timeline />
       <Endorsement name="Chris Thelwell" />
     </Frame>
   );

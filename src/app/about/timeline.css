@@ -1,0 +1,229 @@
+#along-the-way + .dk-quote {
+  border-top: 1px solid var(--edge);
+}
+
+.dk-history {
+  --bend: 16%;
+  --start: calc((100% - var(--bend)) / 2);
+  --anchor: clamp(86px, 8vw, 120px);
+  max-width: 1240px;
+  margin: clamp(60px, 6vw, 96px) auto 0;
+  list-style: none;
+}
+.dk-history li {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--bend) + 170px);
+  align-items: center;
+}
+.dk-history li:not(:last-child) {
+  padding-bottom: clamp(60px, 6vw, 94px);
+}
+@media (min-width: 851px) {
+  .dk-history li:nth-child(even) .dk-keepsake { grid-area: 1 / 1; }
+}
+/* Each curve runs from this stop to the next, including the space below the story. */
+.dk-history li > svg {
+  position: absolute;
+  top: var(--anchor);
+  left: var(--start);
+  width: var(--bend);
+  height: 100%;
+  fill: none;
+  stroke: var(--sub);
+  stroke-width: 2;
+  stroke-dasharray: 5 8;
+  stroke-linecap: round;
+  overflow: visible;
+  pointer-events: none;
+}
+.dk-history li:nth-child(even) > svg {
+  transform: scaleX(-1);
+}
+.dk-history-date {
+  position: absolute;
+  z-index: 1;
+  top: var(--anchor);
+  left: var(--start);
+  translate: -50% -50%;
+  padding: 12px 17px;
+  border-radius: 40px;
+  background: var(--gold);
+  color: #131416;
+  font: 600 clamp(15px, 1.2vw, 18px)/1 var(--text);
+  white-space: nowrap;
+  box-shadow: 0 0 0 7px var(--paper);
+}
+.dk-history li:nth-child(even) .dk-history-date {
+  left: calc(var(--start) + var(--bend));
+}
+.dk-history-entry > a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .33em;
+  font-size: clamp(26px, 2.4vw, 38px);
+}
+.dk-history-entry h3 {
+  font-size: clamp(26px, 2.4vw, 38px);
+}
+.dk-history-entry svg {
+  width: .67em;
+  height: .67em;
+}
+.dk-history-entry p {
+  margin-top: 14px;
+  font-size: clamp(17px, 1.32vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--sub);
+}
+.dk-history-entry p a,
+.dk-history-entry > a:is(:hover, :focus-visible) h3 {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+.dk-history-entry > a:is(:hover, :focus-visible) h3,
+.dk-history-entry p a:is(:hover, :focus-visible) {
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: .095em;
+}
+
+.dk-keepsake {
+  --angle: -8deg;
+  --size: 235px;
+  position: relative;
+  justify-self: center;
+  width: min(100%, var(--size), 17vw);
+  rotate: var(--angle);
+  filter: drop-shadow(0 2px 1.6px #17191b19) drop-shadow(0 10px 10px #141b2d21);
+  container-type: inline-size;
+}
+.dark .dk-keepsake {
+  filter: drop-shadow(0 3px 2px #03040661) drop-shadow(0 10px 14px #0007);
+}
+.dk-keepsake > :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dk-keepsake[data-piece="teaching-at-general-assembly"] { --size: 210px; --angle: 11deg; }
+.dk-keepsake[data-piece="nsw-climate-data-portal"] { --angle: 10deg; }
+.dk-keepsake[data-piece="nametag"] { --angle: 8deg; }
+.dk-keepsake:is([data-piece="harvard"], [data-piece="beyondwords"], [data-piece="nametag"]) {
+  --size: 295px;
+  width: min(100%, var(--size), 22vw);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dk-keepsake {
+    transition: rotate .4s var(--ease), scale .4s var(--ease);
+  }
+  .dk-keepsake:hover,
+  .dk-history-entry:has(> a:is(:hover, :focus-visible)) + .dk-keepsake {
+    rotate: 0deg;
+    scale: 1.04;
+  }
+}
+
+/* A peel-off conference badge and the audiobook on Damir’s phone. */
+.dk-name-sticker {
+  border: 1.5cqw solid white;
+  border-radius: 6cqw;
+  padding-block: 3cqw 6cqw;
+  color: white;
+  background: linear-gradient(125deg, #562fc9, #8058ff 63%, #6245da);
+  text-align: center;
+  font: 700 12cqw/1 var(--text);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.dk-name-sticker small {
+  display: block;
+  margin-block: .4cqw 3cqw;
+  font: 500 5cqw/1 var(--text);
+  text-transform: lowercase;
+  letter-spacing: .04em;
+}
+.dk-name-sticker span {
+  display: block;
+  background: linear-gradient(130deg, white 35%, #efedf7 80%, white);
+  color: #1b1643;
+  font: 650 30cqw/1.22 var(--hand);
+  text-transform: none;
+  letter-spacing: -.035em;
+}
+.dk-audiobook {
+  position: relative;
+  aspect-ratio: 1;
+}
+.dk-audiobook img {
+  position: absolute;
+  box-shadow: 0 2px 3px #0004, 0 8px 12px #0003;
+}
+.dk-audiobook img:first-child {
+  width: 64%;
+  top: 3%;
+  border-radius: 2% 1% 1% 2%;
+  rotate: -6deg;
+}
+.dk-audiobook img:last-child {
+  width: 44%;
+  right: 2%;
+  top: 9%;
+  rotate: 18deg;
+  border-radius: 16% / 8%;
+  border: 1.75cqw solid #131416;
+  outline: .7cqw solid #787571;
+}
+
+@media (max-width: 850px) {
+  .dk-history {
+    --start: 8px;
+    --bend: clamp(12px, 4vw, 32px);
+    --anchor: 16px;
+    margin-top: 44px;
+  }
+  .dk-history li {
+    grid-template-columns: minmax(0, 1fr) 26%;
+    gap: 12px 6vw;
+    padding-left: calc(var(--bend) + 36px);
+  }
+  .dk-history li .dk-history-date {
+    position: static;
+    translate: none;
+    justify-self: start;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .dk-history li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: var(--start);
+    top: var(--anchor);
+    translate: -50% -50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 5px var(--paper);
+  }
+  .dk-history li:nth-child(even)::before {
+    left: calc(var(--start) + var(--bend));
+  }
+  .dk-history li .dk-keepsake {
+    grid-area: 1 / 2 / 3;
+    width: 100%;
+  }
+  .dk-history-entry p { margin-top: 9px; }
+}
+@media (max-width: 620px) {
+  .dk-history li { display: block; }
+  .dk-history-date { display: inline-block; margin-bottom: 12px; }
+  .dk-history li .dk-keepsake {
+    width: min(65%, calc(var(--size) * .6));
+    margin: 28px auto 0;
+  }
+}
