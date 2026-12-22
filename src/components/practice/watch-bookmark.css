@@ -143,8 +143,15 @@
 .dw-cursor::before {
   top: -5.2em;
   width: 11em;
-  height: calc(5.2em + 80px);
-  mask-image: linear-gradient(black 5.7em, transparent);
+  height: 17.2em;
+  /* Keep the pad solid, then ease both ends of the fade along the finger. */
+  mask-image: linear-gradient(
+    #000 7.2em, rgb(0 0 0 / 98%) 8.2em, rgb(0 0 0 / 92%) 9.2em,
+    rgb(0 0 0 / 80%) 10.2em, rgb(0 0 0 / 64%) 11.2em,
+    rgb(0 0 0 / 46%) 12.2em, rgb(0 0 0 / 29%) 13.2em,
+    rgb(0 0 0 / 15%) 14.2em, rgb(0 0 0 / 6%) 15.2em,
+    rgb(0 0 0 / 1.5%) 16.2em, transparent
+  );
   border-radius: 50% 50% 0 0 / 7em 7em 0 0;
   background: linear-gradient(105deg, #fff8, #e6e2df73 55%, #fffc);
   -webkit-backdrop-filter: blur(1.05em);

@@ -14,6 +14,7 @@ type Product = {
   decision?: string;
   detail?: string;
   related: string;
+  relatedIntro: string;
 };
 
 export const products = {
@@ -23,7 +24,7 @@ export const products = {
     title: "Beamy, an audiobook player for Apple devices",
     headline: "Your audiobooks, beautifully kept.",
     summary:
-      "I built an audiobook player for iPhone, iPad, Mac, Apple TV and CarPlay. The files are yours. Your place in each book syncs through your own iCloud.",
+      "I built Beamy for my own audiobook collection. I wanted to switch between iPhone, iPad, Mac, Apple TV and CarPlay without losing my place.",
     highlight: "beautifully kept.",
     url: "https://getbeamy.app/",
     cta: "Visit Beamy",
@@ -31,8 +32,9 @@ export const products = {
     kind: "Apple platforms",
     decision: "Why there’s no Beamy account.",
     detail:
-      "You already have a library of books and a place to store them. Beamy uses your iCloud to keep listening progress in sync, so there’s no password to create before you hear a word. Try three books free, then pay once.",
+      "I chose iCloud so listeners could sync their place without another password to remember. Their libraries stay private, and I don’t have to secure a database of login details. Keeping audiobooks off my servers also avoids the legal risk of hosting pirated copies.",
     related: "oracy",
+    relatedIntro: "Years before Beamy, my friend Cipriano Freitas and I built a player for public domain audiobooks.",
   },
   donotstay: {
     name: "DoNotStay",
@@ -50,6 +52,7 @@ export const products = {
     detail:
       "Twelve reviews mention live music. Look inside the warning to see why you might still book the hotel.",
     related: "beyondwords",
+    relatedIntro: "I designed the dashboard publishers use to see how long people listen to their articles.",
   },
   rankdat: {
     name: "Rankdat",
@@ -67,6 +70,7 @@ export const products = {
     detail:
       "57% is a rate. The distance from 37% to 57% is 20 percentage points. Those are different things to put on an axis. I wanted the chart to say exactly which question it was answering and keep the original numbers close by.",
     related: "nsw-climate-data-portal",
+    relatedIntro: "Before I built Rankdat, I helped researchers find and download climate data for New South Wales.",
   },
   stylespin: {
     name: "StyleSpin",
@@ -81,6 +85,7 @@ export const products = {
     service: "ai",
     kind: "Web app",
     related: "creative-ai",
+    relatedIntro: "Back in 2016, I was already experimenting with a way to turn a written brief into a poster.",
   },
 } satisfies Record<string, Product>;
 

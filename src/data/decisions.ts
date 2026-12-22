@@ -153,7 +153,7 @@ export const decisions = {
     title: "One less account to create.",
     summary:
       "A personal library already belongs to the listener. Why put a new password between them and the first chapter?",
-    note: "I use the listener’s iCloud to sync their place between Apple devices. There’s no Beamy account to create before trying a book. It’s a deliberate limit on where that sync works. For a listener who starts a chapter on a Mac and finishes it on an iPhone, the only account involved is one they already use.",
+    note: "With iCloud handling sync, I could skip the sign-up screen. Listeners go straight to adding their first book.",
   },
   "the-last-collectible": {
     project: "nametag",
