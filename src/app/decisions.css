@@ -144,6 +144,10 @@
   padding-top: calc(var(--pad) * 0.81);
   border-top: 1px solid var(--edge);
 }
+.dk-archive + .dk-feature-decisions {
+  padding-top: 0;
+  border-top: 0;
+}
 .dk-feature-decisions .dk-listening,
 .dk-essay-stage .dk-listening {
   border-radius: var(--round);

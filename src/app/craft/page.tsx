@@ -65,8 +65,8 @@ export default function Craft() {
               Little <span className="dk-brush">big</span> details.
             </h1>
             <p>
-              What I look after when I design and build your product, from the first search result to the last
-              2% of an upload.
+              What I look after when I design and build your product, from how it appears in search to
+              how people retry a failed upload without starting over.
             </p>
           </div>
           <Link className="dk-text-link" href="/decisions" nearby>
@@ -89,9 +89,10 @@ export default function Craft() {
             />
           </picture>
           <div className="craft-result">
-            <h2 id="audit">Four perfect scores.</h2>
+            <h2 id="audit">What I check before launch.</h2>
             <p>
-              When my homepage hit 100 in all four Google Lighthouse categories, Chrome set off fireworks.
+              I use Google Lighthouse to spot issues like images that slow down your site and text
+              that’s too faint to read. Here’s how my homepage scored out of 100.
             </p>
             <LighthouseScores />
             <a
@@ -102,7 +103,7 @@ export default function Craft() {
             >
               Test my homepage <ArrowUpRight />
             </a>
-            <small>One run in Chrome. Scores vary by device and connection.</small>
+            <small>One run in Chrome. Scores can vary slightly by device and connection.</small>
           </div>
         </section>
 

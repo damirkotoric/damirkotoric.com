@@ -19,7 +19,7 @@ export function Archive({ projects }: { projects: Item[] }) {
     <section id="index" className="dk-wrap dk-section dk-archive">
       <div className="dk-section-head">
         <h2>Project index</h2>
-        <span className="dk-kicker" role="status">
+        <span className="sr-only" role="status">
           {filtered.length} {filtered.length === 1 ? "project" : "projects"}
         </span>
       </div>

@@ -1,3 +1,4 @@
+import { freightExamples } from "./freight-examples";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "@/components/route-link";
 import { Artwork } from "@/components/practice/artwork";
@@ -72,8 +73,11 @@ export default function Automation() {
                   </svg>
                 )}
                 <span aria-hidden="true">{index + 1}</span>
-                <h3>{heading}</h3>
-                <p>{body}</p>
+                <div>
+                  <h3>{heading}</h3>
+                  <p>{body}</p>
+                </div>
+                {freightExamples[index]}
               </li>
             ))}
           </ol>

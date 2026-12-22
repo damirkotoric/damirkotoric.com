@@ -105,7 +105,7 @@ function AutomationPricing() {
   return (
     <section id="pricing" className="dk-wrap dk-section dk-build-price" aria-labelledby="price-title">
       <Availability />
-      <h2 id="price-title">Automation <span className="dk-brush">by the month.</span></h2>
+      <h2 id="price-title">My <span className="dk-brush">monthly rates.</span></h2>
       <div className="dk-build-plans">
         <article>
           <h3>The build</h3>

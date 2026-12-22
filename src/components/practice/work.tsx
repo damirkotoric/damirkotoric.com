@@ -88,10 +88,10 @@ export function Cover({ slug }: { slug: string }) {
     : giza
       ? "/images/portfolio/harvard/giza-hero.avif"
       : project.ogImage.src;
-  return <Tile slug={slug} href={"/portfolio/" + slug} preview={giza ? "/media/selected/harvard.mp4" : slug === "envato" ? "/media/work/envato-empathy-board.mp4" : undefined}
+  return <Tile slug={slug} href={"/portfolio/" + slug} preview={giza ? "/media/selected/harvard.mp4" : slug === "envato" ? "/media/selected/envato.mp4" : undefined}
     title={giza ? "Harvard’s Giza Project" : project.title}
     line={giza ? "Testing augmented reality inside a tomb in Giza." : cases[slug]?.subject ?? project.description}>
-    {slug === "beyondwords" ? <BeyondWordsArt /> : <Still src={source} />}
+    {slug === "beyondwords" ? <BeyondWordsArt /> : <Still src={slug === "envato" ? "/media/selected/envato.webp" : source} />}
   </Tile>;
 }
 
