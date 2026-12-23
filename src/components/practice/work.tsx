@@ -54,7 +54,7 @@ export function BookingFeature() {
 
 function Tile({ title, line, href, slug, children, preview }: {
   title: string;
-  line: string;
+  line: ReactNode;
   href: string;
   slug: string;
   children: ReactNode;
@@ -96,17 +96,18 @@ export function Cover({ slug }: { slug: string }) {
   </Tile>;
 }
 
-const descriptions = {
-  beamy: "Start an audiobook on iPhone. Pick up on Mac.",
-  donotstay: "Find the hotel reviews that might change your booking.",
-  stylespin: "Turn a photo of an outfit into a fashion shoot.",
-  rankdat: "Compare countries and trace each number to its source.",
+// Use each product’s own tagline on both the homepage and the work index.
+const taglines = {
+  beamy: <><strong>Your</strong> audiobooks, beautifully kept.</>,
+  donotstay: "Spot your dealbreakers before you book.",
+  stylespin: "No studio. No models. Just AI.",
+  rankdat: "Open data, ranked.",
 };
 
 export function ProductCover({ slug }: { slug: ProductKey }) {
   return (
     <Tile slug={slug} title={products[slug].name} href={"/products/" + slug}
-      line={descriptions[slug]} preview={slug === "beamy" ? undefined : "/media/selected/" + slug + ".mp4"}>
+      line={taglines[slug]} preview={slug === "beamy" ? undefined : "/media/selected/" + slug + ".mp4"}>
       {slug === "beamy" ? (
         <div className="dk-beamy-pair" aria-hidden="true">
           <Artwork src="/images/studio/beamy-mac-library.jpg" width={2320} height={1516}
