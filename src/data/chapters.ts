@@ -1,11 +1,13 @@
+import type { EraKey } from "@/data/era-notes";
 /** Image keys refer to the original project archive. Editors can lead with a
  * small selection and leave the remaining assets available for a closer look. */
-export type Chapter = { title: string; copy: string; plates: string[][] };
+export type Chapter = { title: string; copy: string; era?: EraKey; plates: string[][] };
 export type Story = {
   cover: string;
   chapters: Chapter[];
   source?: [string, string];
   resultTitle: string;
+  resultEra?: EraKey;
 };
 export const stories: Record<string, Story> = {
   "booking-com": {
@@ -114,8 +116,9 @@ export const stories: Record<string, Story> = {
         plates: [["claim-box"]],
       },
       {
-        title: "What we left behind.",
-        copy: "I explored native iOS and Android apps, even designing a shared component library with a separate iOS layer. The team chose to concentrate on the web. The extension let people show their collections where they already spent time, on Twitter and Discord.",
+        title: "What we shared across platforms.",
+        era: "nametag",
+        copy: "I used Material Design for the web and Android concepts. On iPhone I gave buttons, icons and navigation their familiar iOS shapes. We eventually focused on the browser extension so people could show their collections on Twitter and Discord.",
         plates: [["mobile-concepts-1", "ds-components"]],
       },
     ],
@@ -161,5 +164,6 @@ export const stories: Record<string, Story> = {
       },
     ],
     resultTitle: "From the first meeting to a prototype.",
+    resultEra: "queensland",
   },
 };

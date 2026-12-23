@@ -1,3 +1,4 @@
+import type { EraKey } from "@/data/era-notes";
 // Each entry has one home. A short note lives beside the project that
 // explains it. A longer piece gets its own route and a link back to the work.
 export const topics = {
@@ -9,7 +10,7 @@ export const topics = {
   learn: "Research",
 } as const;
 export type Topic = keyof typeof topics;
-type Entry = { project: string; topic: Topic; title: string; summary: string; highlight?: string; note?: string };
+type Entry = { project: string; era?: EraKey; topic: Topic; title: string; summary: string; highlight?: string; note?: string };
 
 export const decisions = {
   "undo-audiobook-skips": {
@@ -21,6 +22,7 @@ export const decisions = {
     highlight: "where you were",
   },
   "camera-permission": {
+    era: "museum",
     project: "zhejiang-museum-ar",
     topic: "start",
     title: "Show the magic before asking for the camera.",
@@ -29,12 +31,13 @@ export const decisions = {
     highlight: "bring a painting to life",
   },
   "three-platforms-two-variants": {
+    era: "nametag",
     project: "nametag",
     topic: "scale",
-    title: "Three platforms. Two sets of components.",
+    title: "Give iOS its own controls.",
     summary:
-      "As the only designer on Nametag, I needed a way to keep web, Android and iOS in sync without drawing everything three times.",
-    highlight: "in sync",
+      "I shared one set of controls across web and Android. Keeping iOS separate let me follow Apple’s conventions without drawing every button three times.",
+    highlight: "Keeping iOS separate",
   },
   "testing-the-pay-button": {
     project: "booking-com",
@@ -47,10 +50,10 @@ export const decisions = {
   "evidence-in-ai-reviews": {
     project: "donotstay",
     topic: "data",
-    title: "How noisy is “noisy”?",
+    title: "Show the review behind each warning.",
     summary:
-      "Your hotel scores 9.2. Tomorrow you have a 6 am flight. One sentence in a guest review could change which room you book.",
-    highlight: "One sentence",
+      "The AI recommends a garden room. How does it know? I put the guest’s exact words one tap away so travellers can judge the advice for themselves.",
+    highlight: "one tap away",
   },
   "filters-in-a-busy-workflow": {
     project: "brokerengine",
@@ -164,20 +167,22 @@ export const decisions = {
     note: "I designed the states of the Claim Box together. A disconnected wallet needs a next step. An expired drop needs an explanation. A successful claim should make it clear that you already own the item. On a wall of screens the differences look small. To the person deciding whether to try again, they’re the whole interface.",
   },
   "a-seat-in-the-test": {
+    era: "research",
     project: "envato",
     topic: "learn",
     title: "Let the team sit in on the test.",
     summary:
       "Researchers could watch a customer struggle. I wanted the people making the product to see the same moment.",
-    note: "I used a live video stream for observers and Slack for their questions. The team could ask about a confusing moment while it was still fresh, and the participant could continue speaking to one interviewer. The facilitator still had to decide which questions were worth interrupting for.",
+    note: "I let colleagues watch interviews live and send questions privately. The participant had one person to talk to, and I could decide which questions were worth interrupting for.",
   },
   "tune-an-idea": {
+    era: "creative",
     project: "creative-ai",
     topic: "data",
     title: "Keep the promising part.",
     summary:
       "When one generated idea comes close, starting over with a blank prompt costs the designer something.",
-    note: "In the Ideaverse prototype, a designer could collect a direction, adjust it with controls and keep versions to discuss with a teammate. I wanted experimentation to feel reversible. We could test that interaction in 2016. The models still couldn’t make the work we wanted consistently enough to launch.",
+    note: "In Ideaverse, designers could save an image, tweak it and compare versions with a teammate. I wanted them to feel free to experiment without losing the version they liked.",
   },
   "the-third-course": {
     project: "cosmitto",
@@ -188,12 +193,13 @@ export const decisions = {
     note: "A new provider has plenty to do before thinking about a subscription. I designed a path to a larger plan for providers ready to list more than two courses. The question becomes concrete at that point. Is putting the next course in front of buyers worth the price of the upgrade?",
   },
   "one-player-two-themes": {
+    era: "oracy",
     project: "oracy",
     topic: "scale",
     title: "Keep Play in the same place after dark.",
     summary:
       "In Oracy, the player changed with the light. Its controls stayed where a listener’s fingers knew to find them.",
-    note: "We gave the player an automatic dark appearance. The book cover, the position in the chapter and the playback controls keep the same arrangement as the background changes. It’s a small part of the listening experience that Cipriano Freitas and I built together.",
+    note: "When the screen dimmed for night listening, we kept the cover, timeline and controls in place. Someone reaching for Pause in the dark could trust their muscle memory.",
   },
   "buying-and-receiving": {
     project: "krakatoa",
@@ -211,6 +217,7 @@ export const decisions = {
     note: "I kept discovery and reading separate. A pin gives you a reason to walk around the corner. The words open when you arrive and can see what the writer saw. That makes the story much harder to reach for anyone who can’t visit. I’d only choose this constraint for a story where the place itself carries meaning.",
   },
   "teach-the-handoff": {
+    era: "teaching",
     project: "teaching-at-general-assembly",
     topic: "learn",
     title: "Could they run the next session?",

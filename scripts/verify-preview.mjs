@@ -449,6 +449,9 @@ for (const path of ["/portfolio", "/ai-integration-services"]) {
   assert(card?.includes('class="dk-beyondwords-art"') && card.includes('class="dk-cover-info"'));
 }
 const envato = pages.get("/portfolio/envato");
+for (const path of ["/portfolio/envato", "/portfolio/nametag", "/decisions/three-platforms-two-variants"]) {
+  assert(pages.get(path).includes('<aside class="dk-era"'), "Missing historical context on " + path);
+}
 const envatoIntro = envato.split('class="dk-wrap dk-study"')[1]?.split("</header>")[0];
 assert(envatoIntro?.includes("30+ apps") && envatoIntro.includes("Envato Market API"));
 const [cover, apiDemo] = attrs(envato, "a").filter((a) => a.class === "dk-project-film");

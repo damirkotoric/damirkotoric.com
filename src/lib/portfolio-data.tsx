@@ -1,3 +1,4 @@
+import type { EraKey } from "@/data/era-notes";
 export type ImageBlock = {
   layout: "full" | "grid-2" | "grid-2-fluid" | "grid-3" | "grid-3-fluid";
   images: { src: string; alt: string; caption?: string; zoomable?: boolean; youtubePoster?: string }[];
@@ -9,6 +10,7 @@ import { featuredSlugs } from "@/data/projects";
 export type PortfolioSection = {
   heading: string;
   description: ReactNode;
+  era?: EraKey;
   imageBlocks: ImageBlock[];
 };
 
@@ -1012,9 +1014,10 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
+        era: "cosmitto",
         heading: "Outcome",
         description:
-          "Cosmitto shipped within a few months — timed to capture the surge in remote corporate training driven by COVID-19. The full design phase spanned 180 hours from brief through QA and developer handoff.",
+          "Cosmitto launched within a few months. I worked with the founders from their first brief through developer handoff and QA.",
         imageBlocks: [],
       },
     ],
@@ -1039,9 +1042,10 @@ export const portfolioProjects: PortfolioProject[] = [
     testimonialName: "Roelof Pieters",
     sections: [
       {
+        era: "creative",
         heading: "The Vision",
         description:
-          "In 2016, creative.ai was exploring a radical premise: what if AI could be a creative collaborator, not just a tool? I joined the Berlin-based startup as lead designer to give shape to that vision across two products. The first was a text-to-design generator — users would input keywords and the system would produce images, posters, and websites in real time using machine learning. Style transfer let users remix any creative asset with a completely different aesthetic instantly. This was years before Midjourney, DALL-E, or Stable Diffusion existed.",
+          "I joined creative.ai in Berlin to design two tools. In the first, a designer could type a few keywords to generate a poster or website, then borrow the visual style of another image.",
         imageBlocks: [
           {
             layout: "full",
@@ -1086,7 +1090,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Design Sprint to Prototype",
         description:
-          "The second product, Ideaverse, needed to go from vague idea to investor-ready prototype in two weeks. I facilitated a remote design sprint across Berlin, Amsterdam, Helsinki, Vienna, and Australia — two days of workshops to align the team on a single product direction. We narrowed a dozen concepts down to one: a universe of ideas where users could explore, collect, and fine-tune AI-generated creative inspiration, then collaborate with teammates on art direction.",
+          "We had two weeks to show investors how Ideaverse would work. I ran two days of remote workshops with teammates in Berlin, Amsterdam, Helsinki, Vienna and Australia. We narrowed a dozen ideas down to one prototype that let designers collect and refine images together.",
         imageBlocks: [
           {
             layout: "full",
@@ -1258,9 +1262,10 @@ export const portfolioProjects: PortfolioProject[] = [
     testimonialName: "Fiorella Rizzà",
     sections: [
       {
+        era: "envato",
         heading: "Design Sprints",
         description:
-          "Design sprints became the most impactful way of working I experienced at Envato. A week of intense problem-solving — titles left at the door — where concept, design, and a working prototype shipped by Friday. For the Layers project, a partnership between Envato and Obox, we ran a full sprint that took a landing page from ideation to shipped product. For Unstock, we applied the same approach to prototype a completely new take on stock photography.",
+          "On the Layers sprint, we sat down with Obox to sketch a landing page. Five days later it was live. We used the same format to prototype a new way to browse stock photos for Unstock.",
         imageBlocks: [
           {
             layout: "full",
@@ -1317,7 +1322,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Envato Market API",
         description:
-          "The existing Envato Market API was archaic and difficult to use. I took it from 'we need a better API' through requirements gathering, paper sketches, feedback rounds, and a working prototype — all in one week. The focus was developer experience design: clear documentation, intuitive onboarding, and a streamlined app registration flow. The redesigned API launched at build.envato.com and has been used to build over 30 apps, from custom dashboards to workflow tools for Envato Market authors.",
+          "In a week-long sprint, I sketched how a developer would register an app, find the documentation and start using the API. I revised the flow after feedback and built a working prototype. Developers have since built over 30 apps with the redesigned API, including dashboards and workflow tools for Envato Market authors.",
         imageBlocks: [
           {
             layout: "grid-2",
@@ -1338,8 +1343,9 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "User Research & Advocacy",
+        era: "research",
         description:
-          "I built a repeatable user testing pipeline: Mailchimp campaigns to recruit participants, Calendly for self-service scheduling, live sessions streamed to the team via Google Hangouts, and Slack for real-time questions from observers. Beyond testing, I pushed design thinking across the organisation — creating Design Party, an event where designers and non-designers practiced problem-solving together, and setting up an Empathy Board next to the kitchen, surfacing real user complaints in the highest-traffic spot in the office.",
+          "I used Mailchimp to recruit participants and Calendly to let them book a session. I also started Design Party, where anyone at Envato could practise solving a design problem, and put customer complaints on an Empathy Board by the office kitchen.",
         imageBlocks: [
           {
             layout: "grid-2",
@@ -2050,9 +2056,10 @@ export const portfolioProjects: PortfolioProject[] = [
     },
     sections: [
       {
+        era: "oracy",
         heading: "The Idea",
         description:
-          "Free public domain audiobooks have been available on Librivox and archive.org for years, but the listening experience never matched modern expectations. Oracy set out to change that — a streamlined audiobook player that connected to archive.org's API and wrapped thousands of free audiobooks in a clean, simple UI with automatic dark mode support.",
+          "I wanted a web player that felt as comfortable to use in bed at night as it did in daylight. The archive.org API gave us access to thousands of public domain audiobooks.",
         imageBlocks: [
           {
             layout: "grid-2",
@@ -2572,9 +2579,10 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
+        era: "teaching",
         heading: "Teaching Philosophy",
         description:
-          "No hand-holding. I pushed students to measure their own impact, involve stakeholders in the design process, and practice relentlessly. Theory followed by exercises, repeat. The best moments were seeing students independently run their own design sprints and service blueprint sessions weeks after being taught.",
+          "After each bit of theory, I gave the students a chance to practise. A few weeks later I could step back and watch them run their own design sprints and service blueprint sessions.",
         imageBlocks: [
           {
             layout: "grid-2",
@@ -2739,9 +2747,10 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
+        era: "museum",
         heading: "The AR Experience",
         description:
-          "The app needed to feel effortless despite the technical complexity underneath. Onboarding introduced the AR feature through a video demo before requesting camera access — show value first, then ask for permission. Once inside, visitors point their phone at an artwork to trigger annotation markers, tap to expand details in a bottom sheet, and explore 360° views of related artefacts. I delivered the design direction in one week and a clickable prototype shortly after.",
+          "I showed visitors a short video of a painting coming to life before asking for camera access. Once they pointed their phone at the artwork, they could tap an annotation or explore a related artefact in 360°.",
         imageBlocks: [
           {
             layout: "grid-2-fluid",
@@ -2796,7 +2805,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Outcome",
         description:
-          "Design direction created in one week. Clickable prototype delivered to developers shortly after. The museum's grand opening happened in September 2019 with the AR app ready for its first visitors.",
+          "I handed the developers a clickable prototype. The app was ready for the museum’s first visitors in September 2019.",
         imageBlocks: [],
       },
     ],

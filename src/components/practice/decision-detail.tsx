@@ -1,3 +1,4 @@
+import { EraNote } from "@/components/practice/era-note";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import Link from "@/components/route-link";
@@ -25,15 +26,15 @@ const explanations: Record<EssayKey, [string, string]> = {
     "before",
   ],
   "three-platforms-two-variants": [
-    "I built one set of components for web and Android and a second for iOS. When a claim expired, I could update the shared button once and still give iPhone users a familiar control.",
-    "one set of components",
+    "I shared the Claim button across web and Android. In the iPhone concept, I gave it the shape and icons people knew from iOS.",
+    "shared the Claim button",
   ],
   "testing-the-pay-button": [
     "Some travellers tapped Pay expecting one last review. A successful tap hid the misunderstanding. I linked the finding to the moment in the recording when they told us what they expected.",
     "one last review",
   ],
   "evidence-in-ai-reviews": [
-    "Twelve guests mentioned live music. Would you hear it from your room? I put the original review a tap away. The guest’s next sentence tells you which room to book.",
+    "Why does the AI suggest a garden room? I put the original review one tap away so you can check what the guest actually heard.",
     "original review",
   ],
   "filters-in-a-busy-workflow": [
@@ -139,6 +140,7 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
       </header>
       <div className="dk-detail-copy">
         <p className="dk-detail-lead"><MarkedLead text={text} phrase={phrase} /></p>
+        {d.era && <EraNote id={d.era} />}
         <div className="dk-actions">
           {id && !(watching && id === "ar-inside-a-tomb") && (
             <button type="button" className="dk-watch dk-watch-solid" onClick={() => setWatching(!watching)}>

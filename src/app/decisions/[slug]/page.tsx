@@ -1,3 +1,4 @@
+import { EraNote } from "@/components/practice/era-note";
 import { Heading } from "@/components/practice/heading";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MarkedLead } from "@/components/practice/marked-lead";
@@ -153,6 +154,7 @@ export default async function DecisionPage({ params }: Props) {
           </Breadcrumb>
           <Heading as="h1">{d.title}</Heading>
           <p className="dk-body-lead"><MarkedLead text={d.summary} phrase={d.highlight} /></p>
+          {d.era && <EraNote id={d.era} />}
           <div className="dk-decision-actions">
             <Watch slug={d.slug} variant="solid" anchor />
             <Link href="#try" className="dk-text-link">

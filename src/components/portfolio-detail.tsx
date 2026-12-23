@@ -1,3 +1,4 @@
+import { EraNote } from "@/components/practice/era-note";
 import { Heading } from "@/components/practice/heading";
 import { extras } from "@/data/project-gallery";
 import { MarkedLead } from "@/components/practice/marked-lead";
@@ -51,7 +52,10 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
             <section className="dk-chapter">
               <div className="dk-chapter-copy">
                 <Heading as="h2">{section.heading}</Heading>
-                <div>{section.description}</div>
+                <div>
+                  {section.description}
+                  {section.era && <EraNote id={section.era} />}
+                </div>
               </div>
               {section.imageBlocks.map((block, index) => (
                 <Gallery images={block.images} key={index} />
@@ -70,7 +74,10 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
         <section className="dk-chapter" key={c.title}>
           <div className="dk-chapter-copy">
             <Heading as="h2">{c.title}</Heading>
-            <p>{c.copy}</p>
+            <div>
+              <p>{c.copy}</p>
+              {c.era && <EraNote id={c.era} />}
+            </div>
           </div>
           {c.plates.map((keys) => (
             <Gallery key={keys[0]} images={select(keys)} />
@@ -82,6 +89,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
           <Heading as="h2">{story.resultTitle}</Heading>
           <div>
             <p>{edit.outcome}</p>
+            {story.resultEra && <EraNote id={story.resultEra} />}
             {story.source && (
               <a className="dk-text-link" href={story.source[1]} target="_blank" rel="noopener noreferrer">
                 {story.source[0]} <ArrowUpRight />

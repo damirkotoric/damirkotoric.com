@@ -74,7 +74,7 @@ const milestones = [
     year: "2013–2016",
     title: "Envato",
     slug: "envato",
-    story: "I spent 2.5 years at Envato. What stuck with me was the pace of a design sprint. We went from a sketch to a live landing page in five days.",
+    story: "In my 2.5 years at Envato, one sprint stuck with me. Years before AI prototyping tools, we took a landing page from paper sketches to a live site in five days.",
     art: "sprint",
   },
   {
