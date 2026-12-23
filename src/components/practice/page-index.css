@@ -1,0 +1,124 @@
+.dk-index {
+  --lift: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 3.5vh, 36px));
+  --height: 56px;
+  position: fixed;
+  inset: auto 16px var(--lift);
+  z-index: 10;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+}
+/* Get out of the way when the reader stops scrolling. Keyboard focus always reveals the control. */
+@media (hover: hover) {
+  .dk-index[data-idle]:not(:hover, :has(:focus-visible, :popover-open)) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (hover: none) {
+  .dk-index[data-idle]:not(:has(:focus-visible, :popover-open)) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.dk-index-toggle,
+.dk-index nav {
+  color: white;
+  background: rgb(34 35 38 / 74%);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow: 0 6px 26px #10111421, inset 0 0 0 1px #ffffff24;
+}
+.dk-index-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 24px;
+  gap: 16px;
+  max-width: 100%;
+  border-radius: 99px;
+  height: var(--height);
+  font: 580 17px/1.2 var(--text);
+  letter-spacing: -0.025em;
+}
+.dk-index-toggle span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dk-index-toggle svg {
+  background: #0675e5;
+  width: calc(var(--height) - 20px);
+  height: auto;
+  padding: 5px;
+  border-radius: 50%;
+}
+.dk-index:has(:popover-open) svg {
+  transform: rotate(45deg);
+}
+.dk-index nav {
+  position: fixed;
+  inset: auto 0 calc(var(--lift) + var(--height) + 10px);
+  margin: 0 auto;
+  width: min(392px, 100% - 32px);
+  max-height: min(56dvh, 100dvh - var(--lift) - var(--height) - 36px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 26px;
+  background-color: rgb(28 29 32 / 90%);
+  padding: 10px;
+  color-scheme: dark;
+}
+.dk-index nav button {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 14px;
+  width: 100%;
+  border-radius: 16px;
+  text-align: left;
+  font: 530 16px/1.35 var(--text);
+  letter-spacing: -0.02em;
+}
+.dk-index nav span {
+  color: #c7c8cb;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.dk-index nav [aria-current] { background: #ffffff1f; }
+.dk-index nav [aria-current] span { color: #93ceff; }
+.dk-index nav button:focus-visible { outline-offset: -3px; outline-color: #93ceff; }
+@media (hover: hover) {
+  .dk-index nav button:hover { background: #ffffff2b; }
+  .dk-index-toggle:hover svg { background: #1685f7; }
+}
+@media (max-width: 600px) {
+  .dk-index { --height: 50px; }
+  .dk-index-toggle { font-size: 15px; padding-inline: 18px 8px; gap: 12px; }
+  .dk-index-toggle svg { width: 34px; }
+  body:has(.dk-resume) .dk-index { right: 90px; max-width: calc(100% - 106px); }
+}
+body:has(dialog[open], .dk-resume:is(:hover,:focus-within), :is(input,textarea,select):focus) .dk-index {
+  display: none;
+}
+.dk-pagehead:has(.dk-index) h1,
+.dk-chapter-copy h2,
+.dk-prose > h2,
+.dk-appendix summary {
+  scroll-margin-top: clamp(32px, 8vh, 88px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dk-index { transition: opacity .22s; }
+  .dk-index:not([hidden]), .dk-index nav:popover-open { animation: dk-index-in .32s var(--ease); }
+  .dk-index-toggle svg { transition: transform .3s var(--ease), background-color .2s; }
+}
+@keyframes dk-index-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dk-index-toggle, .dk-index nav { background: #303135; }
+}
+@media print {
+  .dk-index { display: none; }
+}

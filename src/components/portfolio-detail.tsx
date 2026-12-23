@@ -1,3 +1,5 @@
+import { PageIndex } from "@/components/practice/page-index";
+import { Fragment } from "react";
 import { EraNote } from "@/components/practice/era-note";
 import { Heading } from "@/components/practice/heading";
 import { extras } from "@/data/project-gallery";
@@ -47,9 +49,11 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
           <Gallery images={[p.coverImage ?? p.ogImage]} eager />
         )}
         {p.sections.map((section, i) => (
-          <div key={section.heading}>
+          <Fragment key={section.heading}>
             {dedication && i === p.sections.length - 1 && <ProjectDecisions project={p.slug} />}
-            <section className="dk-chapter">
+            <section
+              className={i === p.sections.length - 1 && !section.imageBlocks.length ? "dk-conclusion" : "dk-chapter"}
+            >
               <div className="dk-chapter-copy">
                 <Heading as="h2">{section.heading}</Heading>
                 <div>
@@ -61,7 +65,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
                 <Gallery images={block.images} key={index} />
               ))}
             </section>
-          </div>
+          </Fragment>
         ))}
         {!dedication && <ProjectDecisions project={p.slug} />}
       </>
@@ -175,6 +179,7 @@ export function PortfolioDetail({
               </div>
             )}
           </dl>
+          <PageIndex name={p.title} />
         </header>
         <ProjectStory project={p} />
       </article>

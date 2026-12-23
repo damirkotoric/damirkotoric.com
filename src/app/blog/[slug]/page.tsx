@@ -1,3 +1,4 @@
+import { PageIndex } from "@/components/practice/page-index";
 import { Heading } from "@/components/practice/heading";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -65,7 +66,7 @@ export default async function Article({ params }: Props) {
         />
       )}
       <article className="dk-article">
-        <header className="dk-wrap dk-pagehead">
+        <header className="dk-wrap dk-pagehead dk-post-head">
           <Breadcrumb section="Writing" />
           <Heading as="h1">{post.title}</Heading>
           <div className="dk-article-author">
@@ -80,6 +81,7 @@ export default async function Article({ params }: Props) {
               </>
             )}
           </div>
+          <PageIndex />
         </header>
         <div className="dk-prose dk-wrap">{post.content}</div>
       </article>

@@ -1417,8 +1417,6 @@
     gap: clamp(38px, 6vw, 130px);
   }
   .dk-gallery-part:has(.dk-photo-grid:only-child .dk-enlarge) .dk-chapter-copy {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
     margin: 0;
   }
 }
@@ -1438,10 +1436,6 @@
   .dk-listening .dk-listening-note p.dk-demo-hint {
     margin-top: 1em;
     min-height: 2lh;
-  }
-  .dk-gallery-part .dk-chapter-copy {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
   }
   .dk-gallery-art {
     grid-template-columns: minmax(0, 1fr);
