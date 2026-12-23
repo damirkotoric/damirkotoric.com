@@ -7,37 +7,37 @@ type FilmMeta = { project: string; title: string; duration: number };
 export const films = {
   "evidence-in-ai-reviews": {
     "project": "DoNotStay",
-    "title": "How noisy is “noisy”?",
+    "title": "Show the review behind each warning.",
     "duration": 22
   },
   "testing-the-pay-button": {
     "project": "Booking.com",
-    "title": "The question behind a tap on Pay.",
+    "title": "Ask when travellers expect to be charged.",
     "duration": 25.4
   },
   "undo-audiobook-skips": {
     "project": "Beamy",
-    "title": "An undo button for your ears.",
+    "title": "Rewind two extra seconds on Undo.",
     "duration": 24.4
   },
   "ar-inside-a-tomb": {
     "project": "Harvard’s Giza Project",
-    "title": "What colour were the carvings?",
+    "title": "Overlay the colour on the carving.",
     "duration": 33.4
   },
   "three-platforms-two-variants": {
     "project": "Nametag",
-    "title": "Three platforms. Two sets of components.",
+    "title": "Give iOS its own controls.",
     "duration": 25.9
   },
   "percentage-points": {
     "project": "Rankdat",
-    "title": "Twenty points or fifty-four per cent?",
+    "title": "Show the gap in percentage points.",
     "duration": 26.4
   },
   "filters-in-a-busy-workflow": {
     "project": "BrokerEngine",
-    "title": "One task. Two ways to filter.",
+    "title": "Use one filter layout for deals and tasks.",
     "duration": 25.6
   },
   "camera-permission": {
@@ -47,27 +47,27 @@ export const films = {
   },
   "one-sign-in-flow": {
     "project": "Nametag",
-    "title": "Do I already have an account?",
+    "title": "Combine sign-in and sign-up.",
     "duration": 22.6
   },
   "semantic-colours": {
     "project": "BeyondWords",
-    "title": "Which purple is this?",
+    "title": "Name colours by what they do.",
     "duration": 24.5
   },
   "after-the-last-entry": {
     "project": "Resell Calendar",
-    "title": "What happens at zero?",
+    "title": "Give the draw its own screen.",
     "duration": 25.5
   },
   "tree-test-or-first-click": {
     "project": "NSW Climate Data Portal",
-    "title": "Was it the label or the layout?",
+    "title": "Test the labels before the layout.",
     "duration": 26.7
   },
   "right-to-left-layouts": {
     "project": "Orpheus",
-    "title": "Which way is next?",
+    "title": "Mirror the controls. Leave the photos alone.",
     "duration": 24.2
   },
   "reel": {

@@ -1,6 +1,6 @@
 Damir Kotorić
 
-Nametag  ·  Three platforms. Two sets of components.
+Nametag  ·  Give iOS its own controls.
 
 Text version
 

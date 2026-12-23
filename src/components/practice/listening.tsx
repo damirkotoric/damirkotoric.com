@@ -4,6 +4,7 @@ import { Heading } from "./heading";
 import { useDemoPlayback } from "@/hooks/use-demo-playback";
 import { ReadAlong } from "./read-along";
 import { Watch } from "./watch";
+import { films } from "@/data/films";
 import { useHydrated } from "@/hooks/use-hydrated";
 
 import { useId, useRef, useState, type CSSProperties } from "react";
@@ -109,7 +110,9 @@ export function Listening({
       <div className="dk-wrap dk-listening-grid">
         <div className="dk-listening-note">
           <span className="dk-beamy-logo" role="img" aria-label="Beamy" />
-          <Heading as={feature ? "h3" : "h2"} id={id}>{essay ? "Hear where you left off." : "An undo button for your ears."}</Heading>
+          <Heading as={feature ? "h3" : "h2"} id={id}>
+            {feature ? films["undo-audiobook-skips"].title : essay ? "Hear where you left off." : "An undo button for your ears."}
+          </Heading>
           <p>
             {essay ? "Lost your place in a book?" : "Scrubbed too far by mistake?"}{" "}
             Undo takes you <strong className="dk-brush">back to your place</strong> and replays the last two seconds. Those familiar words help you pick up the thread of the story.

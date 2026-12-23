@@ -1,6 +1,6 @@
 Damir Kotorić
 
-BrokerEngine  ·  One task. Two ways to filter.
+BrokerEngine  ·  Use one filter layout for deals and tasks.
 
 Text version
 

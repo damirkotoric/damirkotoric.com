@@ -1,6 +1,6 @@
 Damir Kotorić
 
-Beamy  ·  An undo button for your ears.
+Beamy  ·  Rewind two extra seconds on Undo.
 
 Text version
 

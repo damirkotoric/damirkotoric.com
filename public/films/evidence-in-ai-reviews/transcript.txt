@@ -1,6 +1,6 @@
 Damir Kotorić
 
-DoNotStay  ·  How noisy is “noisy”?
+DoNotStay  ·  Show the review behind each warning.
 
 Text version
 

@@ -1,6 +1,6 @@
 Damir Kotorić
 
-NSW Climate Data Portal  ·  Was it the label or the layout?
+NSW Climate Data Portal  ·  Test the labels before the layout.
 
 Text version
 

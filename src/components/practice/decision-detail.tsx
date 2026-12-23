@@ -18,8 +18,8 @@ import { OutfitCheck } from "./outfit-check";
 // original design files and trade-offs at their own permanent addresses.
 const explanations: Record<EssayKey, [string, string]> = {
   "undo-audiobook-skips": [
-    "Jump from 12:00 to 38:00 by mistake and Undo starts you at 11:58. Those two familiar seconds let you recognise the sentence before it carries on.",
-    "two familiar seconds",
+    "Scrub from 12:00 to 38:00 by mistake and Undo takes you to 11:58. I replay those two seconds so you recognise the sentence and can follow what comes next.",
+    "recognise the sentence",
   ],
   "camera-permission": [
     "I let visitors see a painting come to life before the museum guide asks for camera access. By the time the permission prompt appears, they know what the camera will do.",
@@ -30,7 +30,7 @@ const explanations: Record<EssayKey, [string, string]> = {
     "shared the Claim button",
   ],
   "testing-the-pay-button": [
-    "Some travellers tapped Pay expecting one last review. A successful tap hid the misunderstanding. I linked the finding to the moment in the recording when they told us what they expected.",
+    "Some travellers tapped Pay expecting one last review. I linked the team to those moments in the recordings. Next time I’d ask what they expect before they tap.",
     "one last review",
   ],
   "evidence-in-ai-reviews": [
@@ -38,8 +38,8 @@ const explanations: Record<EssayKey, [string, string]> = {
     "original review",
   ],
   "filters-in-a-busy-workflow": [
-    "Brokers switch between a deal board and a task list. I gave both filter panels the same grammar. The field sits on the left, its value on the right. Any means the field isn’t filtering anything.",
-    "the same grammar",
+    "I put the field name on the left and its value on the right. Once a broker knows how to filter deals by settlement date, they can filter tasks by assignee the same way.",
+    "value on the right",
   ],
   "one-sign-in-flow": [
     "People know their email address. They might have forgotten whether they signed up. I gave everyone the same starting point and let Nametag work out who needed onboarding.",
@@ -62,11 +62,11 @@ const explanations: Record<EssayKey, [string, string]> = {
     "labels on their own",
   ],
   "right-to-left-layouts": [
-    "An Arabic reader starts on the right. The reading order and navigation arrows need to follow. The archive’s photographs stay exactly as they are, so the material itself remains faithful to the original.",
-    "photographs stay",
+    "In Arabic, the arrow for the next item points left. I mirrored the controls and left the photographs alone. Flipping the whole screen would reverse any writing in the image.",
+    "mirrored the controls",
   ],
   "ar-inside-a-tomb": [
-    "We tried the prototype inside the tomb at Giza. I used the carving itself as a reference, so visitors could hold up a phone to compare the stone with a reconstruction of its original colours.",
+    "I wanted visitors to be able to compare the reconstruction with the stone in front of them. We tested the overlay inside the tomb at Giza, where they’d actually use it.",
     "inside the tomb",
   ],
 };

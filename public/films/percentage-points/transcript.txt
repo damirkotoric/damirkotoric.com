@@ -1,6 +1,6 @@
 Damir Kotorić
 
-Rankdat  ·  Twenty points or fifty-four per cent?
+Rankdat  ·  Show the gap in percentage points.
 
 Text version
 

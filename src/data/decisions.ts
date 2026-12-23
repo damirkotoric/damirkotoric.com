@@ -16,10 +16,10 @@ export const decisions = {
   "undo-audiobook-skips": {
     project: "beamy",
     topic: "respond",
-    title: "An undo button for your ears.",
+    title: "Rewind two extra seconds on Undo.",
     summary:
-      "Skip a chapter by mistake? Beamy takes you back to where you were, then rewinds two more seconds so you hear the last few words again.",
-    highlight: "where you were",
+      "After an accidental skip, landing mid-sentence can leave you wondering if you’re back in the right place. I replay the last few words so you can pick up the thread of the story.",
+    highlight: "replay the last few words",
   },
   "camera-permission": {
     era: "museum",
@@ -27,8 +27,8 @@ export const decisions = {
     topic: "start",
     title: "Show the magic before asking for the camera.",
     summary:
-      "A museum needs the camera to bring a painting to life. A first-time visitor has no reason to know that yet.",
-    highlight: "bring a painting to life",
+      "I put a short demo before the camera prompt. Visitors see a painting come to life and know why the museum guide needs access to their camera.",
+    highlight: "before the camera prompt",
   },
   "three-platforms-two-variants": {
     era: "nametag",
@@ -42,10 +42,10 @@ export const decisions = {
   "testing-the-pay-button": {
     project: "booking-com",
     topic: "learn",
-    title: "The question behind a tap on Pay.",
+    title: "Ask when travellers expect to be charged.",
     summary:
-      "People tapped the button in my prototype. The most useful part of the test was hearing what they thought would happen next.",
-    highlight: "happen next",
+      "Some travellers tapped Pay expecting one last review. In the next test I’d pause just before the tap and ask when they think the money will leave their account.",
+    highlight: "pause just before the tap",
   },
   "evidence-in-ai-reviews": {
     project: "donotstay",
@@ -58,113 +58,113 @@ export const decisions = {
   "filters-in-a-busy-workflow": {
     project: "brokerengine",
     topic: "find",
-    title: "Where did the filters go?",
+    title: "Use one filter layout for deals and tasks.",
     summary:
-      "A mortgage broker moves between a board and a list. I wanted filtering a deal to feel like the same task in both views.",
-    highlight: "the same task",
+      "Brokers switch between a deal board and a task list. I kept field names on the left and values on the right, so brokers only had to learn the layout once.",
+    highlight: "values on the right",
   },
   "one-sign-in-flow": {
     project: "nametag",
     topic: "start",
-    title: "Do I already have an account?",
+    title: "Combine sign-in and sign-up.",
     summary:
-      "People can remember which email they use and still forget whether they’ve signed up. We let them start with the bit they know.",
-    highlight: "the bit they know",
+      "People remember their email address more readily than whether they’ve signed up. I used a single entry screen and let Nametag check for an existing account.",
+    highlight: "check for an existing account",
   },
   "a-bronze-map": {
     project: "boston-north-end",
     topic: "find",
-    title: "The map was already there.",
+    title: "Put the stories on the bronze map.",
     summary:
-      "North Square has a bronze map set into the pavement. I used it as the starting point for discovering local stories.",
-    note: "I could put a second map on the phone. In the square itself, I wanted people to look down at the bronze one together. My prototype placed story markers over the cast when someone pointed their camera at it. That made standing in the square part of the experience. A separate street map still worked for exploring the wider neighbourhood.",
+      "I used the bronze map in North Square as the starting point for exploring Boston’s North End.",
+    note: "I wanted visitors to look at the map in the pavement together. In my prototype, pointing a phone at the bronze brings up story markers. I kept a separate street map for people exploring beyond the square.",
   },
   "semantic-colours": {
     project: "beyondwords",
     topic: "scale",
-    title: "Which purple is this?",
+    title: "Name colours by what they do.",
     summary:
-      "A designer can point to a swatch. An engineer needs to know what happens to that swatch when a button changes state.",
-    highlight: "changes state",
+      "A link and a button can share the same purple. I gave their colours separate names so we could change one without changing the other.",
+    highlight: "separate names",
   },
   "percentage-points": {
     project: "rankdat",
     topic: "data",
-    title: "Twenty points or fifty-four per cent?",
+    title: "Show the gap in percentage points.",
     summary:
-      "Two countries, two volunteering rates and two correct answers. The unit changes the story a chart tells.",
-    highlight: "two correct answers",
+      "I wanted readers to be able to swap the countries in a comparison. The gap between 37% and 57% stays at 20 percentage points whichever country comes first.",
+    highlight: "20 percentage points",
   },
   "after-the-last-entry": {
     project: "resell-calendar",
     topic: "respond",
-    title: "The raffle is over. Now what?",
+    title: "Give the draw its own screen.",
     summary:
-      "A link keeps travelling after the last entry sells. A late visitor and someone who entered both need a useful answer.",
-    highlight: "after the last entry",
+      "When a raffle closes, the winner may still be unknown. I designed a screen for that wait so entrants know how they’ll hear the result.",
+    highlight: "a screen for that wait",
   },
   "tree-test-or-first-click": {
     project: "nsw-climate-data-portal",
     topic: "learn",
-    title: "Was it the label or the layout?",
+    title: "Test the labels before the layout.",
     summary:
-      "If a researcher can’t find the climate data they need, a prettier homepage might leave the real problem untouched.",
-    highlight: "real problem",
+      "I tested the navigation as a list of words first. Then I watched where people clicked on the homepage. That helped me tell which labels to rewrite and which links to make easier to spot.",
+    highlight: "a list of words",
   },
   "right-to-left-layouts": {
     project: "orpheus",
     topic: "scale",
-    title: "Which side does a collection start on?",
+    title: "Mirror the controls. Leave the photos alone.",
     summary:
-      "An archive can hold an Arabic manuscript, a Greek title and an English description. The interface has to make room for all three.",
-    highlight: "all three",
+      "For Arabic readers, I reversed the reading order and the navigation arrows. I left the archive’s photographs and manuscripts untouched so people see the originals as they were made.",
+    highlight: "photographs and manuscripts",
   },
   "the-cost-of-a-good-photo": {
     project: "stylespin",
     topic: "data",
-    title: "Is it still the same jumper?",
+    title: "Keep the original beside the AI photo.",
     summary:
-      "A more convincing product photo can make a worse listing. The garment a shopper sees has to match the one that arrives.",
-    note: "I’d happily use the picture on the right to suggest how to wear this jumper. To sell it, I’d keep the original alongside it. Look at the neckline, the cuffs and what happened to the shoes.",
+      "I’d pair the generated styling shot with the original so shoppers can check the cut of the garment.",
+    note: "I’d use the generated photo to show how to wear the jumper. For a listing, I’d keep the original alongside it. The sleeve bunches up on the model, which makes it hard to judge the length.",
   },
   "ar-inside-a-tomb": {
     project: "harvard",
     topic: "learn",
-    title: "What colour were the carvings?",
+    title: "Overlay the colour on the carving.",
     summary:
-      "A digital reconstruction of ancient colour had to make sense to someone standing in front of the original carvings at Giza.",
-    highlight: "original carvings",
+      "I used the stone itself as a reference. Visitors could hold up a phone to compare the carving with the colours Egyptologists think it once had.",
+    highlight: "the stone itself",
   },
   "watch-bookmark": {
     project: "beamy",
     topic: "respond",
-    title: "My finger was in the way.",
+    title: "Keep the bookmark clear of your finger.",
     summary:
-      "I’d given a bookmark the shortest path to the menu. Then I tried it on my wrist.",
-    note: "In Beamy, you hold the book cover to save your place. I put the little bookmark just below the three dots so it only had a short way to travel. On my left wrist, my right index finger hid it as it filled up. Now Beamy reads the wrist setting on Apple Watch. The bookmark fills on the left for me, on the right for someone wearing it on their right wrist. It waits until I lift my finger to fly into the menu.",
+      "I used the Apple Watch wrist setting to put the bookmark where the listener can see it fill up.",
+    note: "On my left wrist, my right index finger covered the bookmark as I held the book cover. Now Beamy uses the watch’s wrist setting. The bookmark fills on the left for me and on the right for someone wearing the watch on their right wrist. It flies into the menu once you lift your finger.",
   },
   "a-queue-for-large-downloads": {
     project: "gsq-open-data-portal",
     topic: "find",
     title: "Give downloads a place of their own.",
-    summary: "A surveyor may collect several geological files before getting back to a reliable connection.",
-    note: "Finding a file and downloading it can happen hours apart. I put a download manager alongside search so the collection of files had a home of its own. That adds a place to learn in the interface. In return a surveyor can separate the decision about which files matter from the decision about when to move them.",
+    summary: "I gave surveyors a queue so they could choose files in the field and download them back at the office.",
+    note: "A surveyor might find a useful file hours before they have a reliable connection. I put a download queue beside search so they could collect files in the field and download them later without repeating the search.",
   },
   "listening-without-an-account": {
     project: "beamy",
     topic: "start",
-    title: "One less account to create.",
+    title: "Skip sign-up and sync with iCloud.",
     summary:
-      "A personal library already belongs to the listener. Why put a new password between them and the first chapter?",
-    note: "With iCloud handling sync, I could skip the sign-up screen. Listeners go straight to adding their first book.",
+      "I used the listener’s existing iCloud account so they could open their first book without creating a password.",
+    note: "I used iCloud to sync listening progress. That let me take sign-up out of the way so listeners could go straight to adding their first book.",
   },
   "the-last-collectible": {
     project: "nametag",
     topic: "respond",
-    title: "Two people. One last collectible.",
+    title: "Explain why a claim failed.",
     summary:
-      "The button offered Claim when the page loaded. Someone else could take the last item before you tapped.",
-    note: "I designed the states of the Claim Box together. A disconnected wallet needs a next step. An expired drop needs an explanation. A successful claim should make it clear that you already own the item. On a wall of screens the differences look small. To the person deciding whether to try again, they’re the whole interface.",
+      "I gave each claim state its own message so people could tell whether it was worth trying again.",
+    note: "Someone else can claim the last item while you’re looking at it. I gave each state its own message. A disconnected wallet means you can reconnect and try again. A sold-out or expired drop means you can stop trying.",
   },
   "a-seat-in-the-test": {
     era: "research",
@@ -172,25 +172,25 @@ export const decisions = {
     topic: "learn",
     title: "Let the team sit in on the test.",
     summary:
-      "Researchers could watch a customer struggle. I wanted the people making the product to see the same moment.",
+      "I let the team watch interviews live and ask questions privately so the participant could talk to just one interviewer.",
     note: "I let colleagues watch interviews live and send questions privately. The participant had one person to talk to, and I could decide which questions were worth interrupting for.",
   },
   "tune-an-idea": {
     era: "creative",
     project: "creative-ai",
     topic: "data",
-    title: "Keep the promising part.",
+    title: "Let designers save a version before experimenting.",
     summary:
-      "When one generated idea comes close, starting over with a blank prompt costs the designer something.",
+      "I gave designers a way to keep a promising result before trying a different direction.",
     note: "In Ideaverse, designers could save an image, tweak it and compare versions with a teammate. I wanted them to feel free to experiment without losing the version they liked.",
   },
   "the-third-course": {
     project: "cosmitto",
     topic: "start",
-    title: "The third course changes the decision.",
+    title: "Offer the upgrade on course three.",
     summary:
-      "A training provider could start with two listings. A third gave the upgrade a very specific meaning.",
-    note: "A new provider has plenty to do before thinking about a subscription. I designed a path to a larger plan for providers ready to list more than two courses. The question becomes concrete at that point. Is putting the next course in front of buyers worth the price of the upgrade?",
+      "I tied the upgrade to the moment a training provider wanted to list more than two courses.",
+    note: "I let providers list two courses before asking them to choose a bigger plan. By the third, they could weigh the subscription price against the value of putting that course in front of buyers.",
   },
   "one-player-two-themes": {
     era: "oracy",
@@ -204,26 +204,26 @@ export const decisions = {
   "buying-and-receiving": {
     project: "krakatoa",
     topic: "respond",
-    title: "Bought and received are two different things.",
+    title: "Track purchases and transfers separately.",
     summary:
-      "A marketplace can finish a purchase before the item reaches someone’s account on another platform.",
-    note: "I gave purchases and transfers separate places in the account dashboard. A buyer looking for a receipt and a buyer checking whether an item reached Steam have different questions. Both should have a clear place to start, even when the answers arrive at different times.",
+      "I split purchases from transfers so buyers could see what they’d paid for and what had reached Steam.",
+    note: "Payment can clear before an item arrives in Steam. I gave receipts and transfers separate places in the dashboard so a buyer could check delivery even after the purchase was complete.",
   },
   "the-location-is-the-key": {
     project: "storyverse",
     topic: "find",
-    title: "A story you have to walk to.",
-    summary: "In this concept, the map shows where a story lives. You have to go there to read it.",
-    note: "I kept discovery and reading separate. A pin gives you a reason to walk around the corner. The words open when you arrive and can see what the writer saw. That makes the story much harder to reach for anyone who can’t visit. I’d only choose this constraint for a story where the place itself carries meaning.",
+    title: "Unlock each story where it happened.",
+    summary: "I put the pin on the map and saved the story for the moment the reader arrived.",
+    note: "In this concept, the map shows a pin. The story opens when you get there and can see what the writer saw. That leaves out people who can’t visit, so I’d reserve it for stories where the setting matters.",
   },
   "teach-the-handoff": {
     era: "teaching",
     project: "teaching-at-general-assembly",
     topic: "learn",
-    title: "Could they run the next session?",
+    title: "Let students lead the next workshop.",
     summary:
-      "A workshop can feel successful while the instructor is in the room. I wanted a test that worked after I left.",
-    note: "I followed each piece of theory with practice. The useful signal came weeks later, when students could lead their own design sprints and service blueprint sessions. Running a room requires decisions about timing, questions and people that are hard to assess from the finished diagram.",
+      "I had students lead their own sessions so I could see how they managed the room.",
+    note: "A finished diagram tells me very little about how someone handled a quiet room or a difficult question. After we practised together, I stepped back and watched the students lead their own design sprints.",
   },
 } as const satisfies Record<string, Entry>;
 
