@@ -67,13 +67,13 @@
   },
   "filters-in-a-busy-workflow": {
     "text": [
-      "A mortgage broker starts the day with one question. What’s due today? To find out, they have to check both their deals and their tasks.",
-      "In BrokerEngine, the deal board had a grid of coloured tags. The task list had saved searches with long lists of conditions. Switching lists meant learning a second way to filter.",
-      "I put the field name on the left and the choice on the right in both menus. Choose Today next to Due and the Lee refinance comes up. Do the same on the task list and you see the call to the Lees."
+      "A mortgage broker might want to see deals with a particular lender, then check the tasks for that lender. Why should they have to learn two ways to filter?",
+      "In the original design, the deal board offered checkboxes and coloured tags. On the task list, brokers had to read through saved filter conditions.",
+      "In my redesign, the deal filters open on the right and the task filters sit on the left. Inside both panels I put the field name on the left and its current value on the right. Find Lender in either panel and you can see at a glance that it’s set to Any."
     ],
-    "visual": "The original filter menus appear side by side. In the redesign, a pointer changes Due from Any to Today. Only the Lee refinance stays on the list. The pointer repeats the same movement in Tasks, leaving “Call the Lees”. Both results appear together with the matching filters highlighted.",
-    "credit": "BrokerEngine redesign. The original menus come from the project files. The walkthrough uses simplified controls and fictional examples.",
-    "description": "A mortgage broker checks which deals and tasks are due today. I redesigned both filters so the second check works just like the first."
+    "visual": "The original deal and task filters appear together. The camera moves in on the redesigned deal board and highlights the Lender row between Role and Tags. On the task list, Lender sits between Assignee and Task Type. In both rows, Any appears next to a downward arrow on the right.",
+    "credit": "Original BrokerEngine screens from the case study, shown before and after the redesign. The yellow highlights are annotations for this video.",
+    "description": "Where’s the lender filter? A closer look at the original BrokerEngine deal board and task list, before and after my redesign."
   },
   "camera-permission": {
     "text": [

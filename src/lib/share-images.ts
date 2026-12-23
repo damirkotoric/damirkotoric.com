@@ -59,7 +59,7 @@ const captions = new Map<string, string>([
   ["decision-three-platforms-two-variants", "Three platforms, two sets of components. A Figma library with Material, iOS and web controls."],
   ["decision-testing-the-pay-button", "Booking.com. The question behind a tap on Pay. A prototype shows a payment of €225.50."],
   ["decision-evidence-in-ai-reviews", "DoNotStay. How noisy is “noisy”? The hotel review behind a warning about live music."],
-  ["decision-filters-in-a-busy-workflow", "BrokerEngine. What’s due today? A mortgage broker’s deals and tasks with matching date filters."],
+  ["decision-filters-in-a-busy-workflow", "BrokerEngine. Where’s the lender filter? The Lender row highlighted in the deal and task filters."],
   ["decision-one-sign-in-flow", "Nametag. Do I already have an account? A single screen offers ways to continue."],
   ["decision-semantic-colours", "BeyondWords. Which purple is this? A named primary action colour in the design system."],
   ["decision-percentage-points", "Rankdat. Twenty points or fifty-four per cent? Indonesia at 57% and New Zealand at 37%."],

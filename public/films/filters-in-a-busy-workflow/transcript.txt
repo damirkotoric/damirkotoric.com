@@ -4,30 +4,30 @@ BrokerEngine  ·  Use one filter layout for deals and tasks.
 
 Text version
 
-A mortgage broker starts the day with one question. What’s due today? To find out, they have to check both their deals and their tasks.
+A mortgage broker might want to see deals with a particular lender, then check the tasks for that lender. Why should they have to learn two ways to filter?
 
-In BrokerEngine, the deal board had a grid of coloured tags. The task list had saved searches with long lists of conditions. Switching lists meant learning a second way to filter.
+In the original design, the deal board offered checkboxes and coloured tags. On the task list, brokers had to read through saved filter conditions.
 
-I put the field name on the left and the choice on the right in both menus. Choose Today next to Due and the Lee refinance comes up. Do the same on the task list and you see the call to the Lees.
+In my redesign, the deal filters open on the right and the task filters sit on the left. Inside both panels I put the field name on the left and its current value on the right. Find Lender in either panel and you can see at a glance that it’s set to Any.
 
 On screen
 
-The original filter menus appear side by side. In the redesign, a pointer changes Due from Any to Today. Only the Lee refinance stays on the list. The pointer repeats the same movement in Tasks, leaving “Call the Lees”. Both results appear together with the matching filters highlighted.
+The original deal and task filters appear together. The camera moves in on the redesigned deal board and highlights the Lender row between Role and Tags. On the task list, Lender sits between Assignee and Task Type. In both rows, Any appears next to a downward arrow on the right.
 
 Sound
 
-0:00  [Soft piano and two rising notes]
+0:00  [Soft piano and a pair of rising notes]
 
-0:04  [A swish as the original menus appear]
+0:04  [A soft swish introduces the original filters]
 
-0:08  [Two clicks, then a chime]
+0:09  [Two notes as the deal filter comes into focus]
 
-0:14  [The same clicks and chime repeat]
+0:14  [The notes repeat over the task filter]
 
-0:19  [The two notes play together as the music fades]
+0:18  [The music resolves with a chime]
 
 Credits
 
-BrokerEngine redesign. The original menus come from the project files. The walkthrough uses simplified controls and fictional examples.
+Original BrokerEngine screens from the case study, shown before and after the redesign. The yellow highlights are annotations for this video.
 
 damirkotoric.com/decisions/filters-in-a-busy-workflow#film
