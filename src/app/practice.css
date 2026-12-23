@@ -4804,7 +4804,7 @@ body:has([data-route-pending])::before {
   text-wrap: pretty;
 }
 .dk-study > .dk-era {
-  margin-block: calc(2 * var(--era-space)) calc(3 * var(--era-space));
+  margin-block: calc(2.25 * var(--era-space)) calc(3 * var(--era-space));
 }
 .dk-study > .dk-era + .dk-chapter {
   padding-top: 0;
