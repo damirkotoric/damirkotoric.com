@@ -67,13 +67,13 @@
   },
   "filters-in-a-busy-workflow": {
     "text": [
-      "I might find a mortgage on the board, then look up the tasks for that deal. Filtering on the board could mean choosing a colour. Filtering tasks could mean reading a saved set of conditions.",
-      "I kept different fields for the two jobs. A settlement date matters on the deal board. An assignee matters on the task list.",
-      "Each panel now shows the field on the left and its value on the right. Any means there’s no restriction on that field."
+      "A mortgage broker starts the day with one question. What’s due today? To find out, they have to check both their deals and their tasks.",
+      "In BrokerEngine, the deal board had a grid of coloured tags. The task list had saved searches with long lists of conditions. Switching lists meant learning a second way to filter.",
+      "I put the field name on the left and the choice on the right in both menus. Choose Today next to Due and the Lee refinance comes up. Do the same on the task list and you see the call to the Lees."
     ],
-    "visual": "A grid of colour tags sits alongside a list of saved filters. The two designs give way to panels in the redesigned product. Both use pairs of fields and values. Two labels reading Any align vertically.",
-    "credit": "BrokerEngine redesign. The video combines original design screens with simplified examples of the filters.",
-    "description": "A broker switches from the deal board to a task list. A missing filter value turns into a small piece of shared language."
+    "visual": "The original filter menus appear side by side. In the redesign, a pointer changes Due from Any to Today. Only the Lee refinance stays on the list. The pointer repeats the same movement in Tasks, leaving “Call the Lees”. Both results appear together with the matching filters highlighted.",
+    "credit": "BrokerEngine redesign. The original menus come from the project files. The walkthrough uses simplified controls and fictional examples.",
+    "description": "A mortgage broker checks which deals and tasks are due today. I redesigned both filters so the second check works just like the first."
   },
   "camera-permission": {
     "text": [
