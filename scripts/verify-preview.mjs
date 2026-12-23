@@ -3,7 +3,7 @@
  * Set PREVIEW_PORT to the local port. No outgoing email or third-party requests.
  */
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { PDFDocument, PDFName } from "pdf-lib";
 const port = Number(process.env.PREVIEW_PORT || 3000);
 assert(Number.isInteger(port) && port > 0 && port <= 65535, "Invalid PREVIEW_PORT");
@@ -85,12 +85,30 @@ for (const route of [
 const robots = await (await get("/robots.txt")).text();
 assert.equal(/^Disallow: \/\s*$/m.test(robots), !live);
 if (live) assert(robots.includes("Sitemap: " + base + "/sitemap.xml"));
+// The archive can be reached directly, but must never be advertised or indexed.
+assert.doesNotMatch(sitemap + robots + await (await get("/llms.txt")).text(), /\/old\b/);
+const archive = (await readdir("public/old", { recursive: true }))
+  .filter((file) => file.endsWith(".html") && !["404.html", "_not-found.html"].includes(file))
+  .map((file) => file === "index.html" ? "/old" : "/old/" + file.slice(0, -5));
+assert(archive.includes("/old") && archive.includes("/old/portfolio/envato"));
+for (const path of archive) {
+  const response = await get(path);
+  assert.match(response.headers.get("X-Robots-Tag") || "", /noindex, nofollow/, path);
+  const html = await response.text();
+  const meta = attrs(html, "meta").find((m) => m.name === "robots");
+  assert.match(meta?.content || "", /noindex, nofollow/, path);
+  for (const { href } of attrs(html, "a")) {
+    if (href?.startsWith("/")) assert(href.startsWith("/old/") || href === "/old", path + " links to " + href);
+  }
+}
+console.log("Checked robots directives and navigation on " + archive.length + " archived pages.");
 const titles = new Set();
 const images = new Set();
 const pages = new Map();
 for (const path of paths) {
   const r = await get(path);
   const html = await r.text();
+  assert.doesNotMatch(html, /href="(?:https:\/\/damirkotoric\.com)?\/old\b/, path + " links to archive");
   const page = routes[path];
   assert.equal(page?.initialRevalidateSeconds, false, "Page was not built ahead " + path);
   assert(page.dataRoute?.endsWith(".rsc"), "Missing navigation payload on " + path);

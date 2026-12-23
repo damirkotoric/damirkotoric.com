@@ -27,7 +27,12 @@ const nextConfig: NextConfig = {
       beforeFiles: live ? [] : [
         { source: "/working-together/:file.pdf", destination: "/api/preview-overview/:file.pdf" },
       ],
-      afterFiles: [],
+      // Resolve clean URLs only after checking the archive's static assets.
+      afterFiles: [
+        { source: "/old", destination: "/old/index.html" },
+        { source: "/old/:page", destination: "/old/:page.html" },
+        { source: "/old/:section/:page", destination: "/old/:section/:page.html" },
+      ],
       fallback: [],
     };
   },
@@ -41,6 +46,14 @@ const nextConfig: NextConfig = {
             },
           ]
         : []),
+      {
+        // Allow crawlers to read the exclusion on the actual response.
+        source: "/old/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet, noimageindex" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
       {
         source: "/:file*.pkpass",
         headers: [{ key: "Content-Type", value: "application/vnd.apple.pkpass" }],

@@ -1,0 +1,370 @@
+---
+title: "How I do SEO with Ahrefs and Claude"
+description: "I use Claude and Ahrefs to do my own SEO. To understand why I'm not getting the traffic I want — and how to get it."
+date: "2026-12-08"
+id: "seo-with-ahrefs-and-claude"
+ogImage: "/images/blog/seo-with-ahrefs-and-claude/og.jpg"
+hero:
+  light: "/images/blog/seo-with-ahrefs-and-claude/hero-light.png"
+  dark: "/images/blog/seo-with-ahrefs-and-claude/hero-dark.png"
+  width: 1056
+  height: 972
+---
+
+Yes, I'm unashamed to say that I've Googled myself plenty of times. I even managed to reach page one for some things, like my portfolio pages.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/serp-resell-calendar.webp"
+  alt="Google results for resell calendar: the company's own site and social profiles first, then my Resell Calendar case study as the eighth result"
+  width="1512"
+  height="794"
+  column
+  caption="Searching “resell calendar”, 9 December 2026: my case study is the eighth result, at the bottom of page one, under the company’s own site and social profiles."
+/>
+
+**<Highlight>My site does a good job converting hot leads into clients. But it never attracts leads.</Highlight>** **And that's a problem because it means I gotta hustle for those leads myself.** That's neither scalable nor something I enjoy. Don't get me wrong, I enjoy my craft. But I never liked the business side of things like chasing leads and attending corporate networking events — I think most creative people don't.
+
+Until this year I had no idea how to get my website to bring me leads. I knew you're "supposed to write articles and generate content 'n stuff", but the specifics of **SEO always remained mystical, alchemical wizardry to me. Then [Ahrefs](https://ahrefs.com/) and Claude came along, and voilà!** For the first time I feel like I'm starting to crack the Enigma code.
+
+I pointed Claude at my website, hooked it up to Google Search Console and Ahrefs for keyword research, and had it analyse what's going on with my website.
+
+If you've never checked your own site like this, add your site to Google Search Console — that's free. Then subscribe to Ahrefs' $29 a month Starter plan, and give Claude access to both via its Chrome extension. Then tell Claude:
+
+> You're my SEO expert. Go and audit my website and check it in Google Search Console and Ahrefs, and give me a list of recommended keywords I should optimise my site for, and a content plan for how to get there.
+
+## The "before" picture
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/gsc-performance.webp"
+  alt="Google Search Console: 1 total click, 123 total impressions, 0.8% average CTR, average position 9.2"
+  width="1260"
+  height="830"
+  caption="Two weeks of Google Search Console: 123 impressions, one click."
+/>
+
+Barely a pulse on the internet radar. Then I looked at what those impressions were for.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/gsc-queries.webp"
+  alt="Google Search Console top queries: resell calendar 53 impressions, kotorić 4, resellcalendar 3, brokerengine 1, resell calender 1, all with zero clicks"
+  width="1368"
+  height="796"
+  caption="Every Google search that showed my site in those two weeks, all five of them: two product names, my surname, and two misspellings of a product name. Zero clicks on every row."
+/>
+
+People searched for my own product names and my surname, including a couple of typos. Not one came from somebody looking to hire a developer.
+
+Not that I can't get traffic. [DoNotStay](https://donotstay.app), my Chrome extension that spots red flags in hotel reviews, pulls over two thousand visitors a month on its website — not a cent spent on ads, thank-you-very-much. But that's because I invested time into researching what blog posts people might want to read in that space, and wrote them in collaboration with AI.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/donotstay-analytics.webp"
+  alt="Vercel Analytics for donotstay.app, last 30 days: 2,044 visitors and 2,594 page views, with a line chart of daily visitors"
+  width="1316"
+  height="556"
+  caption="DoNotStay, the 30 days to 9 December 2026: 2,044 visitors."
+/>
+
+On my personal site, traffic is basically nothing. Nearly non-existent. I need to build traffic with content first — but the right kind of content, to attract the right kind of visitor.
+
+## Time to nerd out on some SEO buzzwords
+
+I'm gonna assume you know how Google works and what a keyword is. There are four more concepts you'll need to know before you get the gist of SEO.
+
+- **Volume.** How many people search a keyword each month. Ahrefs knows.
+- **Keyword difficulty (KD).** How hard it would be to reach the first page of Google for it. Ahrefs knows.
+- **Domain rating (DR).** How many other websites link to a domain (like nike.com). Ahrefs knows.
+- **Intent.** Do those people want to buy what you sell? Ahrefs guesses. You and Claude have to go and look.
+
+## Long-tail keywords: how small websites can outrank bigger ones
+
+The saving grace for us indie makers and people with small websites is that we can outrank bigger websites by building really good pages that serve a particular niche well. This is getting harder because the web is so thoroughly saturated with content, but it's still possible.
+
+**The trick is to find the sweet spot:**
+
+1. **Volume of at least 500 per month** — a good number of people search for your keywords
+2. **Difficulty of at most 20** — not too many other websites are competing for your chosen keywords
+3. **Domain rating** — less important, because you can outcompete other sites with higher domain rating than yours if you provide better content than them. (But still a factor because if Google can serve two results with equal quality of content, the one with more links pointing to it usually beats some brand new domain name from some internet rando like damirkotoric.com)
+4. **Correct intent** — people searching for that keyword are there to complete the kind of action you want them to (buying your services, instead of selling theirs!)
+
+Difficulty here means "how hard is it for you to rank on page 1 of Google for that keyword?" Ahrefs [publishes the table](https://ahrefs.com/keyword-difficulty): for each difficulty score, how many other websites need to link to you before you reach page one of Google.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-kd-scale.webp"
+  alt="Ahrefs' published Keyword Difficulty scale: KD 10 needs 10 referring domains, KD 40 needs 56, KD 70 needs 202, KD 90 needs 756"
+  width="1476"
+  height="955"
+  caption="Ahrefs’ own difficulty scale, from their free KD checker. Each score maps to the number of linking sites a page needs to reach the first page of Google."
+/>
+
+Read it as a price list for a spot on page one. KD 10 costs you 10 links to reach Google's first page. KD 70 costs 202. The curve gets steep fast.
+
+With almost no sites linking to my site, anything above KD 20 is wishful thinking for me.
+
+It'll be hard for you to compete on a generic keyword like "web development". But you may have luck with "ai integration services", because it's far more specific. That's a long-tail keyword: a longer, more specific search that fewer people type and fewer sites fight over.
+
+<Compare>
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-web-development.webp"
+    alt="Ahrefs overview for web development: KD 78, super hard, about 310 referring domains to rank in the top 10, search volume 1.6M"
+    width="1472"
+    height="802"
+    caption="“web development” in Ahrefs, 9 December 2026: KD 78, 1.6M searches a month. About 310 sites would have to link to you before you reach page one."
+  />
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-ai-integration-services.webp"
+    alt="Ahrefs overview for ai integration services: KD 14, medium, about 16 referring domains to rank in the top 10, search volume 1.8K"
+    width="1472"
+    height="802"
+    caption="“ai integration services”: KD 14, 1.8K searches a month, and about 16 linking sites gets you to page 1 of Google search results."
+  />
+</Compare>
+
+## Let's try it on a real keyword
+
+I sell MVP builds — clients come to me with ideas and I put together their first app, so that's where I started. I looked up `mvp development` in Ahrefs.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-matching-terms.webp"
+  alt="Ahrefs matching terms for mvp development: 1,452 keywords, with difficulty and volume for each"
+  width="1384"
+  height="804"
+  caption="Ahrefs on “mvp development”, 7 December 2026: 1452 related searches, each with a difficulty score (KD) and a monthly volume (SV)."
+/>
+
+Plain `mvp development` gets 1200 searches a month at KD 33 — that's too difficult for me to compete for. [`mvp development services`](https://www.google.com/search?q=mvp+development+services), just above it, gets 1900 at KD 7: about 60% more searches for a fifth of the difficulty — doable!
+
+So, it's a potential winner, but first you have to go and check the intent.
+
+**Intent is key because if you win on search volume and keyword difficulty, but lose on intent, you've won a prize you didn't want.** I once started getting job applications sent to me after publishing a landing page targeting "freelance UX design". The page started getting traffic, but it was attracting the wrong audience: people out to find a job, not people looking to hire.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/serp-mvp-services.webp"
+  alt="Google results for mvp development services: an AI Overview quoting US agency prices of $40,000 to $120,000, then organic results from S-PRO, ScienceSoft and Freshcode"
+  width="1416"
+  height="2475"
+  column
+  caption="Searching “mvp development services”: Google opens with what US agencies charge, then every result is a firm."
+/>
+
+People searching for the above are ready to pay someone to build an MVP, which is what I sell. The right room. But every name in it is a firm, and that's who I'm up against. If my site gets onto that list of search results, it has to answer the question none of them can: why hire one person instead of a team. That's the argument my new [MVP landing page](/mvp-development) makes.
+
+KD 7 says those firms don't have many links either, so a page from one person has a shot.
+
+What KD doesn't count is the site behind each page. That's where domain rating comes in, with a score out of 100. Most of the sites on that page score between 33 and 96. Mine scores 14. One of them scores 2 and still made page one, so it can be done even with a less than great domain rating.
+
+## A keyword can look perfect but still be wrong for you
+
+I design as well as build, so I tried design keywords too. [`dashboard design`](https://www.google.com/search?q=dashboard+design) gets plenty of searches.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/serp-gallery.webp"
+  alt="Google results for dashboard design: Dribbble, Figma templates and a block of image results"
+  width="1416"
+  height="1426"
+  caption="Searching “dashboard design”: Dribbble, a Figma template pack, then rows of thumbnails. Scroll once and the page is a wall of pictures."
+/>
+
+Everyone here came for inspiration, not to hire a designer. And even if they had, my case studies are long reads. I've got nothing in the right shape to put on this page.
+
+**<Highlight>If the intent is wrong, search volume and keyword difficulty don't matter.</Highlight>**
+
+## Nobody searches your jargon
+
+`dashboard design` was a dead end. It's also what outsiders call this work. Designers say datavis, short for data visualisation. So I checked that too, short and spelled out.
+
+<Compare>
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-datavis-design.webp"
+    alt="Ahrefs overview for datavis design: no data for this keyword, difficulty unknown, search volume 0 to 10"
+    width="1488"
+    height="868"
+    caption="“datavis design”, what designers call it: 0–10 searches a month."
+  />
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-datavis-services.webp"
+    alt="Ahrefs overview for data visualization services: KD 4, easy, about 5 referring domains to rank in the top 10, 900 searches a month"
+    width="1488"
+    height="868"
+    caption="“data visualization services”, what buyers type: 900 a month, KD 4."
+  />
+</Compare>
+
+Nobody searches the insider term. The spelled-out version, [`data visualization services`](https://www.google.com/search?q=data+visualization+services), gets real traffic and needs only a handful of links to reach page one. I don't have a page for it yet, so that's the next one I'll build. And the results are consulting firms selling exactly that, so the intent checks out too. That makes `data visualization services` a good keyword for me.
+
+## Backlinks — AKA the new hustle
+
+Domain rating is Ahrefs' score for your whole website, not any one page: how many other sites link to it, and how strong those sites are. It's Ahrefs' number, not Google's. For example, Nike.com is stronger than secondhandnikedealer.com. The strongest domain names are close to 100, the middle of the pack for software companies ranges around 38 to 77, and most websites sit between 0 and 10. My domain scores a weak 14 so now I'm working on that by pumping out quality content more often, hoping other sites link to it and my domain rating rises.
+
+I also feature my products on places like Indie Hackers, Product Hunt and Reddit. Those sites have a high domain rating, and I assumed that a link from them would rub off on my websites. It doesn't. Anyone can post a link on those sites, so they can't vouch for each one. They mark the links people post as nofollow (a tag on the link that tells Google "don't count this as a vote for that site"), and Ahrefs only counts dofollow links (ordinary links without that tag, so they do count as a vote). Nofollow links bring visitors, but don't boost your DR.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-dofollow-links.webp"
+  alt="Ahrefs referring domains for damirkotoric.com: contra.com at DR 84 and indiehackers.com at DR 82, each with 0 dofollow links"
+  width="1540"
+  height="391"
+  caption="The strongest sites linking to my site, 9 December 2026. Contra (a freelancer platform, DR 84) and Indie Hackers (DR 82) both link to me, and the “Dofollow links” column reads 0 for each. Ahrefs only counts dofollow links towards domain rating, so neither one raises mine."
+/>
+
+**<Highlight>Domain rating isn't everything.</Highlight>** My website [DoNotStay](https://donotstay.app) scores 0.5 DR and got 368 clicks from Google in two weeks. This site scores 14 DR and got 1 miserable click from Google in the same time period. Just one. DoNotStay has a blog, with articles that shed light on accommodation-related topics people search for. This site has been barebones until now.
+
+Say you've created a phenomenal landing page. Great content, sexy design. Shareworthy stuff. That alone isn't enough.
+
+To get to the top of Google for anything competitive, you need people linking to your stuff. And the recipe for that is:
+
+1. **Have good stuff to link to.** A highly polished landing page to a well made app people want. Or, blog posts that are high quality, and genuinely useful to people.
+2. **Promote your stuff.** Your own posts on Reddit and X are nofollow, so they won't lift your domain rating. But they put your stuff in front of a lot of people, some of those people have websites, and when they link to you, that counts. So don't just randomly post anywhere. Find your niche audience on the right subreddits, and ideally, have your own audience following you on LinkedIn and X. Here's the kind of reach I mean:
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/promoting-on-reddit.webp"
+  alt="A Reddit thread. The maker of EdgeBar says his first app got 500k impressions and 350 downloads in its first week. Asked whether he promoted it, he answers: just two organic posts, one on Reddit and one on Twitter."
+  width="763"
+  height="687"
+  caption="A builder made a really nice app, then promoted it with one post on [/r/macapps](https://www.reddit.com/r/macapps/comments/1xir6ar/edgebar_turn_your_trackpad_edges_into_volume_and/), and another on X. By his count: 500k impressions and 350 downloads in the first week."
+/>
+
+## What the audit found
+
+**Only one proper backlink (one I didn't make myself).** Ahrefs says 800 sites link to me. My AI went through every one.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/ahrefs-referring-domains.webp"
+  alt="Ahrefs referring domains for damirkotoric.com: 800 domains, several flagged SPAM"
+  width="1452"
+  height="888"
+  caption="My backlink profile, sorted by domain rating."
+/>
+
+A handful aren't spam, and almost all of those are me: my own profiles, my own other sites, and my old Hacker News posts copied onto mirror sites. Only one is clearly somebody else choosing to link to me: an old list of dummy text generators that includes Twipsum, a tool I made. It links to my Twipsum page, which I've since deleted.
+
+So my one real link landed on a 404. It redirects to my portfolio now. **If you ever delete a page, redirect it somewhere.** Don't bother disavowing the junk (asking Google to ignore those links) though. Google already ignores it.
+
+With one link, I can only win searches where the top results barely have links either. To get more, I have to write things worth linking to. Like this post (hopefully 🤞🏼).
+
+**Nothing aimed at a buyer.** My site was a portfolio. Home, case studies, testimonials, contact. All good pages, all about me and my work.
+
+None of them answered what a buyer asks: what you do, what it costs, how long it takes, and why you over an agency. So I built the pages that do: [MVP development](/mvp-development) and [AI integration](/ai-integration-services).
+
+**The share card was broken on the MVP page.**
+
+<Compare>
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/share-card-before.webp"
+    alt="A link preview with no image: just a hostname and the page title on a grey card"
+    width="1140"
+    height="752"
+    caption="Before: no picture at all. Rebuilt with the fix undone, so it shows a preview address."
+  />
+  <Shot
+    src="/images/blog/seo-with-ahrefs-and-claude/share-card-after.webp"
+    alt="A link preview with the full share card: name, Product Engineer, and screenshots of shipped work"
+    width="1140"
+    height="752"
+    caption="After: the same MVP page, shared today."
+  />
+</Compare>
+
+Don't neglect your meta tags. They're often the first impression your site makes in search engines, AI chats and messaging apps. Check yours at [opengraph.xyz](https://www.opengraph.xyz).
+
+## AI sucks at context and hallucinates
+
+AI is great at solving specific tasks. But it's not great at understanding your business and seeing the forest for the trees. Claude's audit came back as a list, and most of it sounded right.
+
+One recommendation was wrong. Claude told me to write a post about how I integrate Figma MCP into my workflow. But the problem is — I don't! Claude hallucinated. It read the shape of my work, spotted a gap and suggested something vaguely plausible that happened to be false, without even stopping to ask me if it's true.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/claude-figma-mcp.webp"
+  alt="A Claude conversation. Claude says to start with a post called Figma MCP and Claude Code: my actual workflow. The reply reads: I've never used Figma MCP. Claude answers that the draft is out, because a workflow post about a tool never used would be fake."
+  width="1374"
+  height="976"
+  caption="The actual exchange. Claude tells me to start with a post called “Figma MCP and Claude Code: my actual workflow”. But I've never used Figma MCP."
+/>
+
+It does this ALL the time. Still. In December 2026, and running the latest AI models.
+
+**<Highlight>Catching hallucinations is half the job.</Highlight>**
+
+Once I'd caught it, we flipped the idea. I don't use Figma in my process at all, so that's the post I'll write: designing in code with Claude Code, no Figma.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/claude-no-figma.webp"
+  alt="Claude's reply listing two replacement posts: Checkout page design: what Booking.com's A/B tests taught me, and Designing in code with Claude Code, no Figma, described as my real workflow"
+  width="1432"
+  height="466"
+  caption="Same conversation, one message later. With the Figma MCP post out, Claude offers two replacements. The second is what I really do: designing in code, no Figma."
+/>
+
+Claude nearly got me on the AI integration page too. On the AI side I write code with AI, and I put AI into other people's products. That page sells the latter. The recommendation was to headline it "AI software development", which gets plenty of searches.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/serp-ai-software-development.webp"
+  alt="Google results for ai software development: an IBM explainer followed by images from Coursera, AWS and McKinsey"
+  width="1402"
+  height="877"
+  caption="Searching “ai software development”, the headline I nearly used: IBM explaining the tools, then course material from Coursera and AWS. Nobody here is for hire."
+/>
+
+To anyone typing that phrase it means writing software with AI tools, not adding AI to a product. Again, a wrong intent. So I checked the phrase for what I actually do. `ai integration services` gets about as many, with little competition, and the results are firms selling exactly that. [The page](/ai-integration-services) targets it now.
+
+The headline, the title and the URL all say AI integration now.
+
+## Don't let AI write on its own
+
+In late 2026, AI still writes terribly. Don't solely rely on it for content. Roll up your sleeves and get in there.
+
+Now, some people outright hate any and all AI-written posts. Even if AI wrote only parts of the post, like edits and image captions.
+
+My stance is that you shouldn't rely on AI to generate the post, not because of some luddite de-growth dream of returning to the "good times" before AI, or some Calvinist masochistic obsession with toil. But because of one factor, and one factor alone — quality.
+
+AI writes shite content on its own. It really does.
+
+**<Highlight>But AI is really good at helping you research, helping you source data, helping you verify that what you're saying is true, helping you edit the post so you get the message across in 10 smooth words rather than 20 jumbled ones.</Highlight>**
+
+AI also doesn't have any swagger or personality. If you tell it to be witty or edgy, and more natural sounding, it ends up acting like a boomer high school professor trying to be one of the cool kids, yo.
+
+That doesn't mean "AI content is bad". **But it does mean that right now "AI generating content alone without human intervention is bad".**
+
+And I'm no purist myself. For DoNotStay I researched what people search for in that space, then had AI write 90% of every post. I only chipped in 10%, but let's keep that our little secret 🤫 One of those posts is the most visited page on the site, ahead of the homepage.
+
+[Pangram](https://www.pangram.com) is a tool that can detect AI written content. And if you throw this post at it, you'll see I do lean on AI for writing. Will people hate me for it? Maybe. I don't care what's fashionable right now. I care about what helps me push out better content. And if it makes purists feel any better, I've spent well over a dozen hours on this post alone. Checking, rewriting, fixing context gaps, writing chunks myself, back-and-forths on editorial details, fact checking, asking AI to fact check, and on and on.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/pangram-report.webp"
+  alt="Pangram's result: AI Detected, 4,269 words scanned, 22% of this text is AI and 78% human, with the AI-generated content at the start and end"
+  width="446"
+  height="574"
+  caption="I lean quite a bit on AI for this post. Pangram puts it at 22% AI, 78% human. Sorry, not sorry!"
+/>
+
+Google's own approach to AI content is **<Highlight>"[rewarding high-quality content, however it is produced](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content)"</Highlight>**. That's my approach too. I share the dislike of AI slop, but I'm also not a luddite. I imagine that in the future we might be able to one-shot written content with The New Yorker style editorial quality and integrity. But we're not there yet, so for now elbow grease is required. I just distribute the elbow grease differently than in the past in order to pump out the highest quality blog posts I can muster.
+
+## Have AI do the boring bits
+
+Claude built or fixed the plumbing too: sitemap, structured data, llms.txt, metadata on every page, including the fix for that broken share card on the MVP page. These boring, administrative bits are what AI is genuinely good at.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/llms-txt-vscode.webp"
+  alt="llms.txt open in Visual Studio Code: a heading with my name, a one-line summary, then Services and Work sections listing each page with its link and a sentence about it"
+  width="2560"
+  height="1666"
+  caption="My llms.txt, open in VS Code. A plain-text summary of the site, written for AI models: who I am, what I sell, and a link to every page with a sentence on what's there. The site builds this file from the same data as the pages, so the two never drift apart."
+/>
+
+AI is also good at generating share cards. Use AI for that. I did.
+
+<Shot
+  src="/images/blog/seo-with-ahrefs-and-claude/og.jpg"
+  alt="The share card for this post: my avatar and name, the title How I do SEO with Ahrefs and Claude, and a wireframe of a Google results page with one result selected and labelled damirkotoric.com"
+  width="1200"
+  height="630"
+  caption="This post's share card, drawn by Claude in code. Roughly what I asked for:"
+/>
+
+> Make the share image for this post, 1200 by 630, drawn in code so it matches my site: same dark background, same font. Left side: my avatar and name, and the post title in big bold white type. Right side: an illustration, not a screenshot. Draw a browser window showing a Google results page as a wireframe. The search box reads "mvp development services". Under it, four results drawn as plain outlined bars. Put a pink selection box around the second one with a "damirkotoric.com" label on it, like a selected layer in a design tool. Keep everything straight, nothing on an angle.
+
+## What has changed so far
+
+Nothing yet. Search is slow. It'll take weeks and months to see the needle move. I'll post the numbers when there are some to report. Subscribe below and I'll send them to you.
+
+I've seen for myself that I can use AI to help me make sense of SEO and bring traffic to one of my websites. And I've shared that formula here.
+
+Now I need to prove my newfound SEO chops again. This time with my own personal brand, and I'll be putting a lot more meat into the formula this time, by writing more, and using AI to augment my content creation, rather than just going full auto on AI chugging out a content factory of word slop — though that one was fun to create, I gotta admit.

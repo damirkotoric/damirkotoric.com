@@ -46,3 +46,8 @@ next-env.d.ts
 
 # Wallet pass signing key + certs (never commit)
 /certs/
+
+# Static export of the pre-redesign site
+/archive/.next/
+/archive/out/
+/public/old/
