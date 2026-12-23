@@ -10,6 +10,7 @@ import { Watch } from "@/components/practice/watch";
 import { FilmReading } from "@/components/practice/film-reading";
 import { filmSchema } from "@/lib/film-schema";
 import { Exhibit } from "@/components/practice/exhibit";
+import { FilterScreens } from "@/components/practice/filter-screens";
 import { Gallery } from "@/components/practice/artifacts";
 import { DecisionStrip } from "@/components/practice/decisions";
 import { getProjectBySlug } from "@/lib/portfolio-data";
@@ -80,6 +81,7 @@ function OriginalWork({ slug }: { slug: EssayKey }) {
         <figcaption>{story.caption}</figcaption>
       </figure>
     );
+  if (slug === "filters-in-a-busy-workflow") return <FilterScreens />;
   if (!story.gallery.length) return null;
   const project = getProjectBySlug(d.project);
   const images = project?.sections.flatMap((s) => s.imageBlocks.flatMap((b) => b.images));

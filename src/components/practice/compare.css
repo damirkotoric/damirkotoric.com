@@ -1,108 +1,165 @@
-.dk-board {
-  position: relative;
-  --button-space: clamp(16px, 2vw, 30px);
-}
-.dk-board-view {
-  display: grid;
-}
-.dk-board-view > * {
-  grid-area: 1 / 1;
-  min-width: 0;
-}
-.dk-comparison-stage[inert] {
-  visibility: hidden;
-}
-.dk-deal-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 380px));
-  align-content: center;
-  justify-content: center;
-  gap: 7%;
-  background: var(--mist);
-  border-radius: var(--round);
-  padding: 5% 6% calc(84px + var(--button-space));
-}
-.dk-deal-cards strong {
-  font: 600 clamp(24px, 2.2vw, 36px)/1.1 var(--display);
-  letter-spacing: -.035em;
-}
-.dk-card-crop {
+.dk-detail-crop {
   position: relative;
   overflow: hidden;
-  margin-block: clamp(16px, 1.75vw, 28px);
-  box-shadow: 0 8px 24px #0001, 0 1px 3px #0002;
-  border-radius: 5px;
 }
-.dk-card-crop img {
+.dk-detail-crop img {
   position: absolute;
   max-width: none;
   height: auto;
 }
+.dk-deal-cards {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12%;
+  padding: 6.5% 9% 5%;
+  margin-top: clamp(32px, 4vw, 64px);
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 105%, #303237, transparent 78%), #1b1c20;
+  border-radius: var(--round);
+}
+.dk-deal-cards > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+}
+.dk-deal-cards strong {
+  font: 600 clamp(32px, 4cqi, 54px)/1 var(--display);
+  letter-spacing: -.04em;
+}
 .dk-deal-cards p {
-  font-size: clamp(16px, 1.28vw, 20px);
+  margin-block: 4% 10%;
+  font-size: clamp(17px, 1.88cqi, 23px);
   line-height: 1.45;
-  color: var(--sub);
+  letter-spacing: -.02em;
+  color: #c2c4cb;
   text-wrap: pretty;
 }
-/* Keep the action on its board and leave the divider draggable underneath. */
-.dk-board-action {
+.dk-card-study {
+  position: relative;
+  aspect-ratio: 468/355;
+  container-type: inline-size;
+}
+.dk-card-study .dk-detail-crop {
+  border-radius: 1.6% / 3%;
+  box-shadow: 0 14px 32px #07081040;
+}
+.dk-card-study svg {
   position: absolute;
-  inset: 64% 0 var(--button-space);
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  pointer-events: none;
+  width: 100%;
+  inset: 0;
+  fill: none;
+  stroke: #ffcd16;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 4;
+  overflow: visible;
 }
-.dk-board-action button {
-  pointer-events: auto;
-  position: sticky;
-  bottom: calc(var(--button-space) + env(safe-area-inset-bottom, 0px));
-  display: inline-flex;
+.dk-card-study span {
+  color: #ffda43;
+  position: absolute;
+  top: 81%;
+  right: 47%;
+  transform: rotate(-5deg);
+  font: 650 8.8cqi/1.1 var(--hand);
+}
+.dk-deal-cards > div + div .dk-card-study span {
+  right: auto;
+  left: 38%;
+  transform: rotate(3deg);
+}
+.dk-components {
+  container-type: inline-size;
+}
+.dk-components figure {
+  border-radius: var(--round);
+  overflow: hidden;
+  color: #15161b;
+}
+.dk-components h3 {
+  font-size: clamp(30px, 4.1cqi, 60px);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.dk-components p {
+  margin-top: .9em;
+  font-size: clamp(17px, 1.8cqi, 25px);
+  line-height: 1.46;
+  letter-spacing: -.02em;
+  color: #404349;
+  text-wrap: pretty;
+}
+.dk-limit {
+  display: grid;
+  grid-template-columns: 39% 51%;
   align-items: center;
-  padding: 10px 10px 10px 24px;
-  gap: 16px;
-  border-radius: 99px;
-  color: white;
-  background: rgb(34 35 38 / 74%);
-  -webkit-backdrop-filter: blur(22px) saturate(1.45);
-  backdrop-filter: blur(22px) saturate(1.45);
-  box-shadow: 0 6px 26px #10111421, inset 0 0 0 1px #ffffff24;
-  font: 580 17px/1.2 var(--text);
-  letter-spacing: -0.025em;
+  gap: 10%;
+  padding: 8% 8% 11%;
+  background: linear-gradient(120deg, #f8f5ef 15%, #ece3d4);
 }
-.dk-board-action svg {
-  width: 36px;
-  height: 36px;
-  padding: 5px;
-  border-radius: 50%;
-  background: #0675e5;
+.dk-limit-cell {
+  position: relative;
+  background: white;
+  border-radius: 4.5% / 6%;
+  box-shadow: 0 2cqi 4cqi -1cqi #38230b35;
 }
-.dk-board-action [aria-expanded="true"] { position: static; }
-.dk-board-action [aria-expanded="true"] svg { transform: rotate(45deg); }
-@media (max-width: 760px) {
-  .dk-board-action {
-    position: static;
-    margin-top: 16px;
-  }
-  .dk-board-action button {
-    position: static;
-    font-size: 15px;
-    padding: 8px 8px 8px 18px;
-    gap: 12px;
-  }
-  .dk-board-action svg { width: 34px; height: 34px; }
+.dk-limit-cell > :first-child {
+  border-radius: 4.5% 4.5% 0 0 / 8% 8% 0 0;
+  border-bottom: 1px solid #eee;
+}
+.dk-limit-cell > :nth-child(2) { border-radius: 0 0 4.5% 4.5% / 0 0 27% 27%; }
+.dk-limit-menu {
+  position: absolute;
+  width: 54.7%;
+  right: 3.3%;
+  top: 96.5%;
+  border-radius: .45cqi;
+  box-shadow: 0 1cqi 2.5cqi #39260f24, 0 .2cqi .5cqi #39260f16;
+}
+.dk-contact-record {
+  margin-top: clamp(24px, 3vw, 52px);
+  background: linear-gradient(150deg, #eef6ff, #c2daf4);
+  padding-top: 6%;
+}
+.dk-contact-record figcaption {
+  margin: auto;
+  width: min(82%, 35em);
+  font-size: clamp(17px, 1.8cqi, 25px);
+  text-align: center;
+}
+.dk-contact-record-screens {
+  position: relative;
+  margin: 5% auto 0;
+  width: 87%;
+  height: 43cqi;
+}
+.dk-contact-record-screens .dk-detail-crop {
+  width: 82%;
+  border-radius: 2cqi 2cqi 0 0;
+  box-shadow: 0 2cqi 5cqi #0f27483b, 0 0 0 1px #142c4a12;
+}
+.dk-contact-record-screens > .dk-detail-crop + .dk-detail-crop {
+  position: absolute;
+  top: 13%;
+  right: 0;
+  width: 34%;
+}
+@media (max-width: 840px) {
   .dk-deal-cards {
-    grid-template-columns: minmax(0, 340px);
-    padding: 24px 6%;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10% 8% 8%;
+    row-gap: 38px;
   }
-}
-@media (hover: hover) {
-  .dk-board-action button:hover svg { background: #1685f7; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .dk-board-action svg { transition: transform .3s var(--ease), background-color .2s; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .dk-board-action button { background: #303135; }
+  .dk-deal-cards > div {
+    display: block;
+    max-width: 435px;
+    margin-inline: auto;
+  }
+  .dk-limit { display: block; padding: 10% 8% 18%; }
+  .dk-limit-cell { margin: 9% auto 0; max-width: 450px; }
+  .dk-contact-record { padding-top: 10%; }
+  .dk-contact-record figcaption { width: 84%; text-align: left; }
+  .dk-contact-record-screens { margin-top: 9%; width: min(84%, 410px); height: min(116cqi, 535px); }
+  .dk-contact-record-screens > :first-child { display: none; }
+  .dk-contact-record-screens > .dk-detail-crop + .dk-detail-crop { width: 100%; top: 0; }
 }

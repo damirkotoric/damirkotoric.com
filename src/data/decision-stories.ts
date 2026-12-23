@@ -94,9 +94,8 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
       "Clearing just CommBank would still hide everything due more than a week from now. I put “2 active” at the top of the panel, right beside Clear. One click gets you back to the full list.",
       "On the deal board, I also put saved filters at the top. If you need the same combination every morning, you can give it a name and use it again.",
     ],
-    gallery: ["tasks-filters-open", "deals-filters-open"],
-    caption:
-      "Two original BrokerEngine designs from 2021. Enlarge Tasks to see both selections, or the deal board to see saved filters. The rows and counts are sample data.",
+    gallery: [],
+    caption: "",
     related: ["saved-filters-first", "keep-the-task-list-visible", "pin-or-like-a-loan"],
   },
   "one-sign-in-flow": {

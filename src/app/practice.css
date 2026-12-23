@@ -3234,8 +3234,7 @@ a.dk-byline:hover strong {
   overflow-wrap: break-word;
   line-height: 1.06;
 }
-.dk-chapter-copy > :not(h2),
-.dk-appendix > p {
+.dk-chapter-copy > :not(h2) {
   font-size: clamp(18px, 1.42vw, 23px);
   line-height: 1.55;
   color: var(--sub);
@@ -3287,40 +3286,6 @@ a.dk-byline:hover strong {
 .dk-conclusion .dk-era {
   text-align: left;
   text-wrap: pretty;
-}
-.dk-appendix {
-  border-top: 1px solid var(--edge);
-}
-.dk-appendix summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-block: 28px;
-  font-weight: 540;
-  font-size: clamp(19px, 1.6vw, 24px);
-  letter-spacing: -0.025em;
-}
-.dk-appendix summary::-webkit-details-marker {
-  display: none;
-}
-.dk-appendix[open] summary svg {
-  transform: rotate(45deg);
-}
-.dk-appendix > p {
-  margin-bottom: 36px;
-}
-.dk-appendix > div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px 24px;
-  margin-top: 12px;
-}
-.dk-appendix .dk-photo-grid {
-  margin-top: 0;
-  min-width: 0;
-}
-.dk-appendix :is(.dk-enlarge img, video) {
-  max-height: min(32vw, 510px);
 }
 .dk-comparison-stage {
   position: relative;
@@ -3383,7 +3348,7 @@ a.dk-byline:hover strong {
   position: absolute;
   box-shadow: 0 3px 18px #14141624;
 }
-.dk-comparison figcaption:not([hidden]) {
+.dk-comparison figcaption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3437,15 +3402,9 @@ a.dk-byline:hover strong {
     flex: auto;
     width: 100%;
   }
-  .dk-appendix > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-  .dk-appendix .dk-enlarge img,
   .dk-enlarge img {
     max-height: 100vw;
   }
-  .dk-appendix video,
   .dk-motion-example video {
     max-height: 67svh;
   }

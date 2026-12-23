@@ -9,6 +9,7 @@ import { track } from "@/lib/analytics";
 import { watchPlayback } from "@/lib/playback";
 import { Artwork } from "./artwork";
 import type { Detail } from "./detail-link";
+import { FilterScreens } from "./filter-screens";
 import { Exhibit } from "./exhibit";
 import { MarkedLead } from "./marked-lead";
 import { WatchBookmark } from "./watch-bookmark";
@@ -171,6 +172,7 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
           />
         )}
       </div>
+      {id === "filters-in-a-busy-workflow" && <FilterScreens />}
     </article>
   );
 }

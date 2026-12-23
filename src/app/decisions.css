@@ -180,8 +180,7 @@
 .dk-product-decisions .dk-project-decisions {
   margin-top: 0;
 }
-.dk-product-decisions,
-.dk-study .dk-project-decisions:has(+ .dk-appendix) {
+.dk-product-decisions {
   padding-bottom: calc(var(--pad) * 0.78);
 }
 .dk-project-decisions .dk-section-head h2 {
@@ -1362,70 +1361,6 @@
     transition: none;
   }
 }
-.dk-group-gallery summary {
-  gap: 22px;
-  line-height: 1.25;
-}
-.dk-group-gallery summary svg {
-  flex-shrink: 0;
-  margin-inline-end: 6px;
-}
-.dk-group-gallery summary small {
-  display: block;
-  color: var(--sub);
-  font-size: 14px;
-  letter-spacing: -0.015em;
-  font-weight: 450;
-  margin-bottom: 7px;
-}
-.dk-gallery-part {
-  border-top: 1px solid var(--edge);
-  padding-block: clamp(42px, 5.5vw, 94px);
-}
-.dk-gallery-part:last-child {
-  padding-bottom: 0;
-}
-.dk-gallery-part .dk-chapter-copy h2 {
-  font-size: clamp(29px, 2.92vw, 46px);
-}
-.dk-gallery-part .dk-chapter-copy > div {
-  font-size: clamp(17px, 1.28vw, 21px);
-}
-.dk-gallery-art {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 24px;
-  align-items: start;
-}
-.dk-gallery-art > .dk-photo-grid:only-child {
-  grid-column: 1/-1;
-  justify-self: center;
-  width: min(100%, 900px);
-}
-.dk-gallery-art > .dk-photo-grid:only-child :is(.dk-enlarge img, video) {
-  max-height: min(56vw, 700px);
-}
-/* A single screenshot shares a row with its introduction. */
-@media (min-width: 860px) {
-  .dk-gallery-part:has(.dk-photo-grid:only-child .dk-enlarge) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    align-items: center;
-    gap: clamp(38px, 6vw, 130px);
-  }
-  .dk-gallery-part:has(.dk-photo-grid:only-child .dk-enlarge) .dk-chapter-copy {
-    margin: 0;
-  }
-}
-.dk-gallery-art .dk-photo-grid + .dk-photo-grid {
-  margin-top: 0;
-}
-.dk-gallery-art .dk-video-link {
-  margin: 0;
-  align-self: stretch;
-  width: 100%;
-  min-height: 105px;
-}
 .dk-listening .dk-listening-note p.dk-demo-hint {
   min-height: 2lh;
 }
@@ -1433,16 +1368,6 @@
   .dk-listening .dk-listening-note p.dk-demo-hint {
     margin-top: 1em;
     min-height: 2lh;
-  }
-  .dk-gallery-art {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-  .dk-gallery-art > .dk-photo-grid :is(.dk-enlarge img, video) {
-    max-height: min(105vw, 735px);
-  }
-  .dk-gallery-art > .dk-photo-grid:only-child :is(.dk-enlarge img, video) {
-    max-height: min(105vw, 735px);
   }
 }
 

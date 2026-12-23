@@ -451,8 +451,21 @@ for (const path of ["/portfolio", "/ai-integration-services"]) {
   assert(card?.includes('class="dk-beyondwords-art"') && card.includes('class="dk-cover-info"'));
 }
 const brokerIntro = pages.get("/portfolio/brokerengine").split('class="dk-wrap dk-study"')[1].split('<section class="dk-chapter">')[0];
-assert.match(brokerIntro, /class="dk-project-meta".*<figure class="dk-comparison".*<\/figure>\s*<aside class="dk-era"/s);
+assert.match(brokerIntro, /class="dk-project-meta".*<figure class="dk-comparison".*<\/figure>\s*<figure class="dk-deal-cards".*<\/figure>\s*<aside class="dk-era"/s);
 assert.equal(attrs(brokerIntro, "aside").filter(a => a.class === "dk-era").length, 1);
+const brokerStudy = pages.get("/portfolio/brokerengine");
+assert.equal(attrs(brokerStudy, "input").filter((input) => input.type === "range").length, 2);
+assert(!brokerStudy.includes("Compare deal cards") && !brokerStudy.includes("Design Overhaul"));
+for (const [path, page] of pages) {
+  if (!path.startsWith("/portfolio/")) continue;
+  assert(!page.includes("dk-appendix"), "Unsorted gallery on " + path);
+  assert.equal(attrs(page, "button").filter(b => b.class === "dk-more-screens").length,
+    attrs(page, "dialog").filter(d => d.class?.includes("dk-project-screens")).length, path);
+}
+const filterStory = pages.get("/decisions/filters-in-a-busy-workflow");
+for (const file of ["pipeline", "filter-before", "filter-after", "tasks-filters-open", "deals-filters-open"]) {
+  assert(filterStory.includes("/brokerengine/" + file + ".avif"), "Missing filter design " + file);
+}
 const envato = pages.get("/portfolio/envato");
 for (const path of ["/portfolio/envato", "/portfolio/nametag", "/decisions/three-platforms-two-variants"]) {
   assert(pages.get(path).includes('<aside class="dk-era"'), "Missing historical context on " + path);

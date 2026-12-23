@@ -290,3 +290,59 @@
 @keyframes dk-veil-in {
   from { opacity: 0; }
 }
+
+/* Each chapter names the work behind its button. */
+.dk-more-screens {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  margin: clamp(24px, 2.6vw, 44px) auto 0;
+  padding: 10px 10px 10px 24px;
+  gap: 16px;
+  border-radius: 99px;
+  color: white;
+  background: rgb(36 37 41 / 75%);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow: 0 6px 26px #10111420, inset 0 0 0 1px #ffffff30;
+  font: 580 clamp(15px, 1.35vw, 19px)/1.25 var(--text);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.dark .dk-more-screens { background: rgb(85 86 92 / 64%); }
+.dk-more-screens svg {
+  width: 36px;
+  height: 36px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #0675e5;
+}
+.dk-more-screens:hover svg { background: #1685f7; }
+.dk-detail.dk-project-screens,
+.dk-detail:has(.dk-filter-screens) { width: min(94vw, 1280px); }
+.dk-screen-group {
+  padding: var(--sheet-space);
+  --round: clamp(12px, 1.5vw, 22px);
+}
+.dk-screen-group + .dk-screen-group { border-top: 1px solid var(--edge); }
+.dk-screen-group h3 {
+  font-size: clamp(32px, 4vw, 54px);
+  padding-right: 40px;
+}
+.dk-screen-group .dk-detail-lead { margin-bottom: clamp(26px, 3.5vw, 54px); }
+.dk-screen-group .dk-enlarge img,
+.dk-filter-screens .dk-enlarge img { max-height: none; }
+.dk-filter-screens { margin-top: clamp(38px, 5vw, 68px); }
+.dk-filter-screens h3 { margin: 0 0 .32em; }
+.dk-filter-screens > p { color: var(--sub); margin-bottom: 2em; }
+.dk-filter-screens figcaption { font-size: clamp(16px, 1.4vw, 19px); }
+@media (max-width: 600px) {
+  /* Focus on the expanded right-hand panel. Zoom still opens the full screen. */
+  .dk-filter-screens .dk-filter-panel .dk-enlarge img {
+    aspect-ratio: 0.52;
+    object-position: right top;
+  }
+  .dk-filter-panel .dk-enlarge span { left: 12px; right: auto; }
+  .dk-screen-group { padding: 48px 16px 28px; }
+  .dk-more-screens { gap: 10px; padding: 8px 8px 8px 18px; }
+}

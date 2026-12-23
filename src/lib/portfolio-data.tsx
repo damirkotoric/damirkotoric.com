@@ -944,7 +944,7 @@ export const portfolioProjects: PortfolioProject[] = [
           "Cosmitto is a marketplace where corporate training providers list their courses and organisations search, compare, and book training — from workshops to online learning to university short courses. My job was to translate the founders' pitch deck into a complete, development-ready design for the MVP.",
         imageBlocks: [
           {
-            layout: "grid-2",
+            layout: "full",
             images: [
               {
                 src: "/images/portfolio/cosmitto/search.avif",
@@ -1011,7 +1011,7 @@ export const portfolioProjects: PortfolioProject[] = [
             ],
           },
           {
-            layout: "grid-2",
+            layout: "full",
             images: [
               {
                 src: "/images/portfolio/cosmitto/booking-flow.avif",
@@ -1073,7 +1073,7 @@ export const portfolioProjects: PortfolioProject[] = [
             ],
           },
           {
-            layout: "grid-2",
+            layout: "full",
             images: [
               {
                 src: "/images/portfolio/creative-ai/sliders.avif",
@@ -1185,7 +1185,7 @@ export const portfolioProjects: PortfolioProject[] = [
             ],
           },
           {
-            layout: "grid-2",
+            layout: "full",
             images: [
               {
                 src: "/images/portfolio/creative-ai/ideaverse-finetune.avif",
@@ -2109,7 +2109,7 @@ export const portfolioProjects: PortfolioProject[] = [
             ],
           },
           {
-            layout: "grid-2",
+            layout: "full",
             images: [
               {
                 src: "/images/portfolio/oracy/code.avif",
@@ -2381,7 +2381,7 @@ export const portfolioProjects: PortfolioProject[] = [
           "Built out faceted search with custom filter components, a news and blog section, and the email newsletter design. I wrote the UX copy myself, balancing the hustle culture vernacular of the resell community with professional SaaS credibility.",
         imageBlocks: [
           {
-            layout: "grid-2",
+            layout: "full",
             images: [
               {
                 src: "/images/portfolio/resell-calendar/news-overview.avif",
@@ -2433,7 +2433,7 @@ export const portfolioProjects: PortfolioProject[] = [
           "Created the typographic logomark — designed to remain legible at favicon scale — selected the Oxanium typeface, and customised UntitledUI as the component library foundation. The design system included light and dark mode support, and I designed meta tags for every page to optimise social sharing and SEO.",
         imageBlocks: [
           {
-            layout: "grid-2-fluid",
+            layout: "full",
             images: [
               {
                 src: "/images/portfolio/resell-calendar/branding.avif",

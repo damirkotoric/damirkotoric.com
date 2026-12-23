@@ -5,17 +5,19 @@ import { extras } from "@/data/project-gallery";
 import { MarkedLead } from "@/components/practice/marked-lead";
 import { isPreview } from "@/lib/preview";
 import Link from "@/components/route-link";
-import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Breadcrumb, Frame } from "./practice/frame";
 import { ProjectDecisions } from "./practice/decisions";
 import { decisionsForProject } from "@/data/decisions";
 import { Endorsement } from "./practice/quotes";
+import { DealCards, ComponentDetails } from "./practice/brokerengine";
 import { Comparison } from "./practice/compare";
 import { Gallery, type Artifact } from "./practice/artifacts";
 import { ProjectFilm } from "./practice/project-film";
 import type { PortfolioProject } from "@/lib/portfolio-data";
 import { stories } from "@/data/chapters";
 import { cases } from "@/data/projects";
+import { ProjectScreens } from "./practice/project-screens";
 import { NextProject } from "./practice/next-project";
 
 function key({ src }: Artifact) {
@@ -27,15 +29,13 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
   const edit = cases[p.slug];
   const images = p.sections.flatMap((block) => block.imageBlocks.flatMap((b) => b.images));
   const used = new Set(story ? [story.cover, ...story.chapters.flatMap((c) => c.plates.flat())] : []);
-  const more = extras[p.slug];
   const groups = p.sections
     .map((section) => ({
       heading: section.heading,
-      context: more?.notes[section.heading] ?? section.description,
+      context: extras[p.slug]?.[section.heading] ?? section.description,
       media: section.imageBlocks.flatMap((b) => b.images).filter((img) => !used.has(key(img))),
     }))
     .filter((g) => g.media.length);
-  const count = groups.reduce((total, g) => total + g.media.length, 0);
   const select = (keys: string[]) =>
     keys.map((k) => images.find((i) => key(i) === k)).filter((v): v is Artifact => !!v);
   const dedication = p.slug === "oracy" || p.slug === "teaching-at-general-assembly";
@@ -61,7 +61,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
                 </div>
               </div>
               {section.imageBlocks.map((block, index) => (
-                <Gallery images={block.images} key={index} />
+                <Gallery images={block.images} key={index} full={block.layout === "full"} />
               ))}
             </section>
           </Fragment>
@@ -72,7 +72,14 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
   }
   return (
     <>
-      {story.cover === "comparison" ? <Comparison /> : <Gallery images={select([story.cover])} eager />}
+      {story.cover === "comparison" ? (
+        <>
+          <Comparison />
+          <DealCards />
+        </>
+      ) : (
+        <Gallery images={select([story.cover])} eager />
+      )}
       {story.coverEra && <EraNote id={story.coverEra} />}
       {story.chapters.map((c) => (
         <section className="dk-chapter" key={c.title}>
@@ -83,9 +90,26 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
               {c.era && <EraNote id={c.era} />}
             </div>
           </div>
+          {c.feature === "deal" && <Comparison view="deal" />}
+          {c.feature === "components" && <ComponentDetails />}
           {c.plates.map((keys) => (
             <Gallery key={keys[0]} images={select(keys)} />
           ))}
+          {c.more && (
+            <ProjectScreens label={c.more[0]}>
+              {c.more.slice(1).map((heading) => {
+                const group = groups.find((item) => item.heading === heading);
+                if (!group) throw new Error("Missing project screens for " + p.slug + " / " + heading);
+                return (
+                  <section key={heading} className="dk-screen-group">
+                    <Heading as="h3">{heading}</Heading>
+                    <div className="dk-detail-lead">{group.context}</div>
+                    <Gallery images={group.media} full />
+                  </section>
+                );
+              })}
+            </ProjectScreens>
+          )}
         </section>
       ))}
       <section className="dk-conclusion" data-project={p.slug}>
@@ -108,30 +132,6 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
         </div>
       </section>
       <ProjectDecisions project={p.slug} />
-      {count > 0 && (
-        <details className="dk-appendix dk-group-gallery">
-          <summary>
-            <span>
-              <small>{"Project gallery · " + count + (count === 1 ? " item" : " items")}</small>
-              {more?.label ?? "Additional screens"}
-            </span>
-            <Plus aria-hidden="true" />
-          </summary>
-          {groups.map((g) => (
-            <section className="dk-gallery-part" key={g.heading}>
-              <div className="dk-chapter-copy">
-                <Heading as="h2">{g.heading}</Heading>
-                <div>{g.context}</div>
-              </div>
-              <div className="dk-gallery-art">
-                {g.media.map((i) => (
-                  <Gallery images={[i]} key={i.src} />
-                ))}
-              </div>
-            </section>
-          ))}
-        </details>
-      )}
     </>
   );
 }
