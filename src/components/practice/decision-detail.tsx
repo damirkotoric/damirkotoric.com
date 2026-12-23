@@ -38,8 +38,8 @@ const explanations: Record<EssayKey, [string, string]> = {
     "original review",
   ],
   "filters-in-a-busy-workflow": [
-    "I put the field name on the left and its value on the right. Once a broker knows how to filter deals by settlement date, they can filter tasks by assignee the same way.",
-    "value on the right",
+    "A broker filters the list, takes a call and comes back. Where did the other tasks go? I marked each active filter with a blue dot and put the total beside Clear.",
+    "a blue dot",
   ],
   "one-sign-in-flow": [
     "People know their email address. They might have forgotten whether they signed up. I gave everyone the same starting point and let Nametag work out who needed onboarding.",
@@ -152,7 +152,7 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
               )}
             </button>
           )}
-          <Link replace href={id ? detail.href : detail.href.split("#")[0]} className="dk-text-link">
+          <Link replace href={detail.href} className="dk-text-link">
             {id ? "Full story" : "View project"} <ArrowRight aria-hidden="true" />
           </Link>
         </div>
@@ -165,7 +165,7 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
             src={"/images/decisions/" + d.slug + ".jpg"}
             width={840}
             height={560}
-            alt=""
+            alt={d.artAlt ?? ""}
             sizes="(max-width: 760px) 90vw, 430px"
             loading="eager"
           />

@@ -10,7 +10,17 @@ export const topics = {
   learn: "Research",
 } as const;
 export type Topic = keyof typeof topics;
-type Entry = { project: string; era?: EraKey; topic: Topic; title: string; summary: string; highlight?: string; note?: string };
+type Entry = {
+  project: string;
+  era?: EraKey;
+  topic: Topic;
+  title: string;
+  summary: string;
+  highlight?: string;
+  note?: string;
+  artAlt?: string;
+  original?: string;
+};
 
 export const decisions = {
   "undo-audiobook-skips": {
@@ -58,10 +68,47 @@ export const decisions = {
   "filters-in-a-busy-workflow": {
     project: "brokerengine",
     topic: "find",
-    title: "Use one filter layout for deals and tasks.",
+    title: "Show which filters are active.",
     summary:
-      "Brokers switch between a deal board and a task list. I kept field names on the left and values on the right, so brokers only had to learn the layout once.",
-    highlight: "values on the right",
+      "A broker checking CommBank tasks due in the next seven days is looking at a fraction of their work. I marked each active filter with a blue dot and put the count beside Clear.",
+    highlight: "marked each active filter",
+    artAlt: "The Due filter is open with In Next 7 Days checked and a blue dot beside Due.",
+  },
+  "saved-filters-first": {
+    project: "brokerengine",
+    topic: "find",
+    title: "Put saved searches at the top.",
+    summary: "I put saved searches above the individual filters on the deal board.",
+    note: "How big is a big loan? A broker who checks “Big loans & urgent” every morning shouldn’t have to remember the dollar cut-off. I put saved filters above the individual fields so they could run that search by name.",
+    original: "/images/portfolio/brokerengine/deals-filters-open.avif",
+    artAlt: "The open Saved Filters menu includes Big loans & urgent with five matches and controls to edit or delete it.",
+  },
+  "keep-the-task-list-visible": {
+    project: "brokerengine",
+    topic: "find",
+    title: "Open a task beside the queue.",
+    summary: "I kept the task list visible while a broker checked the details of a deal.",
+    note: "A broker about to call a new lead needs the deal details. I put them on the right and kept “Call New Lead” highlighted in the queue on the left. When the call ends, the next job is still in sight.",
+    original: "/images/portfolio/brokerengine/tasks.avif",
+    artAlt: "Call New Lead is highlighted in the Critical list. The selected task and its linked deal appear alongside it.",
+  },
+  "pin-or-like-a-loan": {
+    project: "brokerengine",
+    topic: "find",
+    title: "Keep pins separate from favourites.",
+    summary: "I gave brokers separate controls for liking a loan and pinning it to the top of the list.",
+    note: "A loan you like might be a poor fit for today’s client. I gave each loan a heart for favourites and a pin to keep it at the top. Brokers could change their shortlist without losing their favourites.",
+    original: "/images/portfolio/brokerengine/home-loans.avif",
+    artAlt: "Home loans grouped under Pinned and Liked, with a pin and a heart beside each loan.",
+  },
+  "recognise-a-note": {
+    project: "brokerengine",
+    topic: "respond",
+    title: "Make a note look like a sticky note.",
+    summary: "I turned the editor yellow as soon as a broker started a note.",
+    note: "Comments and notes shared the same writing tools. Once you start typing, the prompt disappears. I kept the Note label in the toolbar and turned the whole field yellow on focus, so the distinction lasted through the last word.",
+    original: "/images/portfolio/brokerengine/compose-component.avif",
+    artAlt: "The Comment editor has a white background. The Note editor underneath is yellow before a word has been typed.",
   },
   "one-sign-in-flow": {
     project: "nametag",

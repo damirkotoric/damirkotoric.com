@@ -5,6 +5,8 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { PDFDocument, PDFName } from "pdf-lib";
+import { require as tsRequire } from "tsx/cjs/api";
+const registry = tsRequire("../src/data/decisions.ts", import.meta.url);
 const port = Number(process.env.PREVIEW_PORT || 3000);
 assert(Number.isInteger(port) && port > 0 && port <= 65535, "Invalid PREVIEW_PORT");
 const host = "http://127.0.0.1:" + port;
@@ -521,8 +523,8 @@ const unique = new Set(decisions);
 assert.equal(unique.size, decisions.length, "Duplicate decision cards");
 assert(unique.has("/products/beamy#decision-watch-bookmark"));
 assert(pages.get("/craft").includes('id="watch-bookmark"'));
-assert.equal(unique.size, 26, "Review the expected number of published design decisions");
-assert.equal(essays.length, 13, "Review the number of standalone decisions");
+assert.equal(unique.size, registry.decisionList.length, "Decision index and registry disagree");
+assert.equal(essays.length, registry.essays.length, "Standalone decisions missing from sitemap");
 assert.equal(essays.length + notes.length, decisions.length);
 assert(pages.get("/").includes('id="decisions"'));
 assert(cardsOn("/").length >= 3 && cardsOn("/").every((p) => unique.has(p)));
@@ -533,10 +535,20 @@ let decisionCount = 0;
 for (const path of projectPaths) {
   const html = pages.get(path);
   const decisionsInProject = attrs(html, "article").filter((a) => a.id?.startsWith("decision-"));
-  assert(
-    decisionsInProject.length > 0 && html.includes('id="decisions"'),
-    "Decisions section missing on " + path,
+  const expected = registry.decisionsForProject(path.split("/").pop());
+  assert.deepEqual(
+    decisionsInProject.map((d) => d.id),
+    expected.map((d) => "decision-" + d.slug),
+    "Wrong decisions on " + path,
   );
+  assert.equal(html.includes('id="decisions"'), expected.length > 0, "Unexpected decisions section on " + path);
+  if (path.startsWith("/portfolio/")) {
+    const jump = html.replaceAll("<!-- -->", "").match(/href="#decisions">([0-9]+) design decisions?\b/);
+    assert.equal(Number(jump?.[1] ?? 0), expected.length, "Wrong decision count on " + path);
+  }
+  for (const { original } of expected) {
+    if (original) assert(linksOn(path).some((a) => a.href === original), "Missing original " + original);
+  }
   decisionCount += decisionsInProject.length;
   const shown = html.replace(/<details\b[^>]*>.*?<\/details>/gs, "");
   for (const d of decisionsInProject) {

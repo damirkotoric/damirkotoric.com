@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { DetailLink } from "./detail-link";
 import { ArrowRight, Plus } from "lucide-react";
 import Link from "@/components/route-link";
+import { getImageDimensions } from "@/lib/image-dimensions";
+import { ZoomImage } from "./zoom";
 import { Artwork } from "@/components/practice/artwork";
 import {
   decisionList,
@@ -33,19 +35,21 @@ function DecisionArt({
   eager?: boolean;
   format?: keyof typeof decisionSizes;
 }) {
-  return (
-    <span className="dk-decision-art">
-      <Artwork
-        src={"/images/decisions/" + d.slug + ".jpg"}
-        width={840}
-        height={560}
-        alt=""
-        sizes={decisionSizes[format]}
-        fetchPriority={eager ? "auto" : "low"}
-        loading={eager ? "eager" : "lazy"}
-      />
-    </span>
+  const preview = (
+    <Artwork
+      src={"/images/decisions/" + d.slug + ".jpg"}
+      width={840}
+      height={560}
+      alt={format === "project" ? d.artAlt ?? "" : ""}
+      sizes={decisionSizes[format]}
+      fetchPriority={eager ? "auto" : "low"}
+      loading={eager ? "eager" : "lazy"}
+    />
   );
+  if (format !== "project" || !d.original) return <span className="dk-decision-art">{preview}</span>;
+  const dimensions = getImageDimensions(d.original);
+  if (!dimensions) throw new Error("Missing decision screenshot " + d.original);
+  return <ZoomImage src={d.original} alt={d.artAlt ?? d.title} {...dimensions} preview={preview} />;
 }
 
 export function DecisionCard({

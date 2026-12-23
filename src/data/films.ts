@@ -37,7 +37,7 @@ export const films = {
   },
   "filters-in-a-busy-workflow": {
     "project": "BrokerEngine",
-    "title": "Use one filter layout for deals and tasks.",
+    "title": "Show which filters are active.",
     "duration": 25.6
   },
   "camera-permission": {

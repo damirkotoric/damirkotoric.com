@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { X, Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 
 type Props = {
@@ -9,13 +9,14 @@ type Props = {
   alt: string;
   width: number;
   height: number;
+  preview?: ReactNode;
   caption?: string;
   single?: boolean;
   eager?: boolean;
 };
 
 /** Keep the original available to visitors without JS, or when the image is opened in a new tab. */
-export function ZoomImage({ src, alt, width, height, caption, single, eager }: Props) {
+export function ZoomImage({ src, alt, width, height, preview, caption, single, eager }: Props) {
   const modal = useRef<HTMLDialogElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -48,18 +49,20 @@ export function ZoomImage({ src, alt, width, height, caption, single, eager }: P
           modal.current.showModal();
         }}
       >
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading={eager ? "eager" : "lazy"}
-          sizes={
-            single
-              ? "(max-width:1550px) 88vw, 1344px"
-              : "(max-width:760px) 90vw, (max-width:1550px) 44vw, 672px"
-          }
-        />
+        {preview ?? (
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={eager ? "eager" : "lazy"}
+            sizes={
+              single
+                ? "(max-width:1550px) 88vw, 1344px"
+                : "(max-width:760px) 90vw, (max-width:1550px) 44vw, 672px"
+            }
+          />
+        )}
         <span aria-hidden="true">
           <Maximize2 size={18} />
         </span>

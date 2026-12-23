@@ -280,6 +280,21 @@ export const portfolioProjects: PortfolioProject[] = [
             ],
           },
           {
+            layout: "grid-2",
+            images: [
+              {
+                src: "/images/portfolio/brokerengine/tasks-filters-open.avif",
+                alt: "Tasks with Due and Lender expanded, In Next 7 Days and CommBank checked, and two active filters beside Clear.",
+                zoomable: true,
+              },
+              {
+                src: "/images/portfolio/brokerengine/deals-filters-open.avif",
+                alt: "The deal board with Saved Filters expanded above Loan Amount, Type and Dates.",
+                zoomable: true,
+              },
+            ],
+          },
+          {
             layout: "full",
             images: [
               {
@@ -313,8 +328,8 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/brokerengine/card-payment-system.avif",
-                alt: "Card payment system",
-                caption: "Card payment system with validation states",
+                alt: "Figma components for comparing credit cards, limits and purchase rates",
+                caption: "Brokers could edit a single value or apply it to every option in the comparison.",
                 zoomable: true,
               },
               {

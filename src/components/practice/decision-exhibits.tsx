@@ -211,37 +211,61 @@ function Authentication() {
 }
 
 function Filters() {
+  // Pixel bounds of the open sections in the original 2880 × 1600 designs.
+  const sections = [
+    {
+      label: "Due",
+      screen: "tasks",
+      y: 438,
+      height: 431,
+      alt: "Due is expanded. In Next 7 Days is checked.",
+      hint: "The tick shows the date range. The blue dot marks Due as active.",
+    },
+    {
+      label: "Lender",
+      screen: "tasks",
+      y: 892,
+      height: 493,
+      alt: "Lender is expanded with CommBank checked and five other banks unchecked.",
+      hint: "CommBank narrows the list again. The count at the top includes both filters.",
+    },
+    {
+      label: "Saved filters",
+      screen: "deals",
+      y: 114,
+      height: 573,
+      alt: "Four saved filters on the deal board, including Big loans & urgent.",
+      hint: "On the deal board, brokers can reopen a saved search by name.",
+    },
+  ];
   return (
     <Choose
-      name="Compare the two sets of filters"
+      name="Inspect the original BrokerEngine filters"
       kind="filters"
-      options={["Before", "After"].map((label, i) => ({
+      options={sections.map(({ label, screen, y, height, alt, hint }) => ({
         label,
-        hint: i
-          ? "Both panels now pair each field with its value. Notice which choices differ."
-          : "Colour swatches on the board. A long list of saved conditions in Tasks.",
+        hint,
         content: (
-          <div className="dk-filter-samples" key={label}>
-            {["Deal board", "Task list"].map((name, n) => (
-              <figure key={name}>
-                <figcaption>{name}</figcaption>
-                <div>
-                  <Image
-                    loading="eager"
-                    unoptimized
-                    src={"/images/portfolio/brokerengine/filter-" + label.toLowerCase() + ".avif"}
-                    alt={label + " · " + name + " filter design"}
-                    width={3200}
-                    height={3704}
-                    className={"sample-" + i + "-" + n}
-                  />
-                </div>
-              </figure>
+          <div className="dk-filter-samples">
+            {[
+              { top: 0, size: 112, description: screen === "tasks" ? "Filter, 2 active, Clear" : "Deal board filter" },
+              { top: y, size: height, description: alt },
+            ].map(({ top, size, description }) => (
+              <div key={top} style={{ aspectRatio: "609 / " + size }}>
+                <Image
+                  loading="eager"
+                  unoptimized
+                  src={"/images/portfolio/brokerengine/" + screen + "-filters-open.avif"}
+                  alt={description}
+                  width={2880}
+                  height={1600}
+                  style={{ transform: "translateY(" + (-100 * top) / 1600 + "%)" }}
+                />
+              </div>
             ))}
           </div>
         ),
       }))}
-      initial={1}
     />
   );
 }

@@ -222,6 +222,10 @@ export const imageDimensions: Record<string, { width: number; height: number }> 
     "width": 3200,
     "height": 3704
   },
+  "/images/portfolio/brokerengine/home-loans.avif": {
+    "width": 2880,
+    "height": 1600
+  },
   "/images/portfolio/brokerengine/messaging.avif": {
     "width": 3200,
     "height": 2400
