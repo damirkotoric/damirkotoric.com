@@ -206,6 +206,10 @@ export const imageDimensions: Record<string, { width: number; height: number }> 
     "width": 3200,
     "height": 1920
   },
+  "/images/portfolio/brokerengine/deals-filters-open.avif": {
+    "width": 2880,
+    "height": 1600
+  },
   "/images/portfolio/brokerengine/figma-files.avif": {
     "width": 6080,
     "height": 2116
@@ -233,6 +237,10 @@ export const imageDimensions: Record<string, { width: number; height: number }> 
   "/images/portfolio/brokerengine/responsive-contact.avif": {
     "width": 3200,
     "height": 2400
+  },
+  "/images/portfolio/brokerengine/tasks-filters-open.avif": {
+    "width": 2880,
+    "height": 1600
   },
   "/images/portfolio/brokerengine/tasks.avif": {
     "width": 3200,

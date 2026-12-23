@@ -67,13 +67,13 @@
   },
   "filters-in-a-busy-workflow": {
     "text": [
-      "A mortgage broker might want to see deals with a particular lender, then check the tasks for that lender. Why should they have to learn two ways to filter?",
-      "In the original design, the deal board offered checkboxes and coloured tags. On the task list, brokers had to read through saved filter conditions.",
-      "In my redesign, the deal filters open on the right and the task filters sit on the left. Inside both panels I put the field name on the left and its current value on the right. Find Lender in either panel and you can see at a glance that it’s set to Any."
+      "Imagine you’re a mortgage broker checking what’s due for CommBank in the next seven days. You set the due date and pick the lender. Then the phone rings.",
+      "When you come back, do you remember which tasks you’ve hidden? I put a blue dot beside each active filter. You can scan the headings to find both selections.",
+      "I also put the count at the top. Seeing “2 active” tells you this is only part of your list. Clear brings all the tasks back in one go."
     ],
-    "visual": "The original deal and task filters appear together. The camera moves in on the redesigned deal board and highlights the Lender row between Role and Tags. On the task list, Lender sits between Assignee and Task Type. In both rows, Any appears next to a downward arrow on the right.",
-    "credit": "Original BrokerEngine screens from the case study, shown before and after the redesign. The yellow highlights are annotations for this video.",
-    "description": "Where’s the lender filter? A closer look at the original BrokerEngine deal board and task list, before and after my redesign."
+    "visual": "The full BrokerEngine task list gives way to close-ups of two expanded filters. In Next 7 Days is checked under Due and CommBank is checked under Lender. A blue dot sits beside each heading. The top of the panel reads “Filter · 2 active” beside a blue Clear button.",
+    "credit": "Original BrokerEngine task list design, 2021. The yellow marks are annotations for this film. The task rows and counts are sample data.",
+    "description": "A mortgage broker checks the next seven days of tasks for one lender. How can they tell what’s missing when they come back?"
   },
   "camera-permission": {
     "text": [
