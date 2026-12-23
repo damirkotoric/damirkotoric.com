@@ -30,7 +30,7 @@ export const cases: Record<string, ProjectEdit> = {
     highlight: "what needed attention",
     subject: "A three-year redesign for mortgage brokers",
     outcome:
-      "I redesigned deal tracking, tasks and communication. During the engagement, Australian Finance Group bought a 70% stake in BrokerEngine.",
+      "In December 2021, Australian Finance Group announced it had bought 70% of BrokerEngine.",
     category: "Product design",
     service: "automation",
   },
