@@ -1408,6 +1408,20 @@
 .dk-gallery-art > .dk-photo-grid:only-child :is(.dk-enlarge img, video) {
   max-height: min(56vw, 700px);
 }
+/* A single screenshot shares a row with its introduction. */
+@media (min-width: 860px) {
+  .dk-gallery-part:has(.dk-photo-grid:only-child .dk-enlarge) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(38px, 6vw, 130px);
+  }
+  .dk-gallery-part:has(.dk-photo-grid:only-child .dk-enlarge) .dk-chapter-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin: 0;
+  }
+}
 .dk-gallery-art .dk-photo-grid + .dk-photo-grid {
   margin-top: 0;
 }
@@ -1424,6 +1438,10 @@
   .dk-listening .dk-listening-note p.dk-demo-hint {
     margin-top: 1em;
     min-height: 2lh;
+  }
+  .dk-gallery-part .dk-chapter-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
   .dk-gallery-art {
     grid-template-columns: minmax(0, 1fr);

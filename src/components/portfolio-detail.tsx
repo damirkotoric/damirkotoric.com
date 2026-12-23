@@ -85,7 +85,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
           ))}
         </section>
       ))}
-      <section className="dk-conclusion">
+      <section className="dk-conclusion" data-project={p.slug}>
         <div className="dk-chapter-copy">
           <Heading as="h2">{story.resultTitle}</Heading>
           <div>

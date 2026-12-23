@@ -3260,6 +3260,24 @@ a.dk-byline:hover strong {
 .dk-conclusion h2 {
   text-wrap: pretty;
 }
+/* The announcement names both companies, so the marks are decorative. */
+.dk-conclusion[data-project="brokerengine"] h2::after {
+  --acquirer: url("/images/logos/logo-afg.svg");
+  --company: url("/images/logos/logo-brokerengine.png");
+  content: "";
+  display: block;
+  margin-top: clamp(20px, 1.8vw, 30px);
+  width: min(100%, clamp(258px, 22vw, 358px));
+  aspect-ratio: 7 / 1;
+  background:
+    var(--acquirer) left center / 25% auto no-repeat,
+    linear-gradient(var(--edge), var(--edge)) 32% center / 1px 85% no-repeat,
+    var(--company) right center / 61% auto no-repeat;
+}
+.dark .dk-conclusion[data-project="brokerengine"] h2::after {
+  --acquirer: url("/images/logos/logo-afg-dark.svg");
+  --company: url("/images/logos/logo-brokerengine-dark.svg");
+}
 .dk-conclusion .dk-chapter-copy > div {
   color: var(--ink);
 }
