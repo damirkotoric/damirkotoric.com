@@ -392,7 +392,7 @@ const hero = home.split('class="dk-intro-copy"')[1]?.split("</section>")[0];
 assert(hero?.includes("apps for the web, iOS and Android."), "Missing core platforms in the hero");
 assert.equal(attrs(hero, "span").filter((el) => el.class?.includes("dk-float-label")).length, 4,
   "Each product link needs a badge above the portrait");
-assert.match(hero, /<a [^>]*href="\/contact"[^>]*>Hire\s*</);
+assert.match(hero, /<a [^>]*href="\/contact"[^>]*>Hire me\s*</);
 assert(home.includes('id="work-with-me"') && home.includes("monthly retainer"));
 const strip = home.split('class="dk-clients"')[1]?.split("</nav>")[0];
 assert(strip, "Missing project logos");

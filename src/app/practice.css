@@ -653,6 +653,12 @@ body:has(.dk) {
 .dk-intro-copy .dk-button {
   padding-inline: 26px;
   gap: 13px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.dk-intro-copy .dk-button svg {
+  width: 22px;
+  height: 22px;
 }
 .dk-stage {
   position: relative;
@@ -1001,7 +1007,6 @@ body:has(.dk) {
     gap: 17px;
   }
   .dk-intro-copy .dk-button {
-    font-size: 15px;
     min-height: 50px;
     padding: 0 17px;
     gap: 8px;
@@ -1172,7 +1177,6 @@ body:has(.dk) {
   .dk-rankdat { left: 7%; }
   .dk-donotstay { left: 69%; }
   .dk-intro-copy .dk-button {
-    font-size: 14px;
     padding-inline: 14px;
     min-height: 50px;
     gap: 7px;

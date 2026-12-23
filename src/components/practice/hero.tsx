@@ -1,4 +1,3 @@
-import { HIRE_LABEL } from "@/data/offer";
 import Link from "@/components/route-link";
 import { ArrowRight } from "lucide-react";
 import { Stage } from "./stage";
@@ -48,7 +47,7 @@ export function Hero() {
             </p>
             <div className="dk-actions">
               <Link nearby href="/contact" className="dk-button">
-                {HIRE_LABEL} <ArrowRight />
+                Hire me <ArrowRight aria-hidden="true" />
               </Link>
               <Showreel anchor />
             </div>
