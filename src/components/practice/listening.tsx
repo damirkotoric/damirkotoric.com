@@ -112,7 +112,7 @@ export function Listening({
           <span className="dk-beamy-logo" role="img" aria-label="Beamy" />
           <Heading as={feature ? "h3" : "h2"} id={id}>{essay ? "Hear where you left off." : "An undo button for your ears."}</Heading>
           <p>
-            {essay ? "Lost your place in a book?" : "Skipped a chapter by mistake?"}{" "}
+            {essay ? "Lost your place in a book?" : "Scrubbed too far by mistake?"}{" "}
             Undo takes you <strong className="dk-brush">back to your place</strong>, then rewinds two extra seconds so you hear a few familiar words.
           </p>
           <p className="dk-demo-hint" id={id + "-instruction"}>
