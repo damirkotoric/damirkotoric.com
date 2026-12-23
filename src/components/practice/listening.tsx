@@ -113,7 +113,7 @@ export function Listening({
           <Heading as={feature ? "h3" : "h2"} id={id}>{essay ? "Hear where you left off." : "An undo button for your ears."}</Heading>
           <p>
             {essay ? "Lost your place in a book?" : "Scrubbed too far by mistake?"}{" "}
-            Undo takes you <strong className="dk-brush">back to your place</strong>, then rewinds two extra seconds so you hear a few familiar words.
+            Undo takes you <strong className="dk-brush">back to your place</strong> and replays the last two seconds. Those familiar words help you pick up the thread of the story.
           </p>
           <p className="dk-demo-hint" id={id + "-instruction"}>
             {returnTo !== null ? (
