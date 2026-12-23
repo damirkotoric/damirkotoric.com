@@ -78,7 +78,7 @@ export default function Privacy() {
           </p>
           <Heading as="h2">Embedded video</Heading>
           <p>
-            The Envato design sprint video loads YouTube’s privacy-enhanced player when you press play.
+            Both videos in the Envato case study load YouTube’s privacy-enhanced player only when you press play.
             YouTube then receives information about your browser and connection.{" "}
             <a href="https://policies.google.com/privacy">Google’s privacy policy</a> explains how it uses that information.
           </p>

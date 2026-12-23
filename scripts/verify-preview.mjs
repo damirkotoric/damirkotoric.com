@@ -451,7 +451,10 @@ for (const path of ["/portfolio", "/ai-integration-services"]) {
 const envato = pages.get("/portfolio/envato");
 const envatoIntro = envato.split('class="dk-wrap dk-study"')[1]?.split("</header>")[0];
 assert(envatoIntro?.includes("30+ apps") && envatoIntro.includes("Envato Market API"));
-const cover = attrs(envato, "a").find((a) => a.class === "dk-project-film");
+const [cover, apiDemo] = attrs(envato, "a").filter((a) => a.class === "dk-project-film");
+assert.equal(apiDemo?.href, "https://www.youtube.com/watch?v=CembsWLRlIs");
+assert(envato.includes('src="/media/work/envato-api.jpg"'));
+assert((await get("/media/work/envato-api.jpg")).headers.get("content-type")?.startsWith("image/jpeg"));
 assert.equal(cover?.href, "https://www.youtube.com/watch?v=V431PtS6Wfw");
 assert.equal(attrs(envato, "a").filter((a) => a.href === cover.href).length, 1);
 assert(envato.includes('src="/images/portfolio/envato/_og.jpg"') && !envato.includes("<iframe"));

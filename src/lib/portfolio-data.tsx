@@ -1,6 +1,6 @@
 export type ImageBlock = {
   layout: "full" | "grid-2" | "grid-2-fluid" | "grid-3" | "grid-3-fluid";
-  images: { src: string; alt: string; caption?: string; zoomable?: boolean }[];
+  images: { src: string; alt: string; caption?: string; zoomable?: boolean; youtubePoster?: string }[];
 };
 
 import type { ReactNode } from "react";
@@ -1329,7 +1329,8 @@ export const portfolioProjects: PortfolioProject[] = [
               },
               {
                 src: "https://www.youtube.com/watch?v=CembsWLRlIs",
-                alt: "Video of the Envato Market API in action",
+                alt: "Developing Apps with the Envato API",
+                youtubePoster: "/media/work/envato-api.jpg",
               },
             ],
           },

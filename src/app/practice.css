@@ -3086,6 +3086,10 @@ a.dk-byline:hover strong {
   border-radius: var(--round);
   background: #111;
 }
+/* Match the player minimum when the two columns get narrow. */
+.dk-photo-grid:has(.dk-project-film) .dk-enlarge img {min-height: 200px;}
+.dk-figure .dk-project-film {border-radius: var(--r);}
+.dk-figure .dk-project-player figcaption {position: static; text-align: right; padding: 0;}
 .dk-project-film img {object-fit: cover;}
 .dk-project-film span {
   position: relative;

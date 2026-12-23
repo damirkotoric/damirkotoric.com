@@ -4,9 +4,9 @@ import { ArrowUpRight, Play } from "lucide-react";
 import { useState } from "react";
 import { Artwork } from "./artwork";
 
-type Props = { youtubeId: string; title: string; poster: string };
+type Props = { youtubeId: string; title: string; poster: string; eager?: boolean };
 
-export function ProjectFilm({ youtubeId, title, poster }: Props) {
+export function ProjectFilm({ youtubeId, title, poster, eager = true }: Props) {
   const [playing, setPlaying] = useState(false);
   const url = "https://www.youtube.com/watch?v=" + youtubeId;
 
@@ -22,7 +22,7 @@ export function ProjectFilm({ youtubeId, title, poster }: Props) {
         setPlaying(true);
       }}
     >
-      <Artwork src={poster} alt="" loading="eager" fetchPriority="high" fill />
+      <Artwork src={poster} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} fill />
       <span><Play fill="currentColor" aria-hidden="true" /></span>
     </a>
   );
