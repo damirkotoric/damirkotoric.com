@@ -1,9 +1,11 @@
+import type { EraKey } from "./era-notes";
 import type { ServiceKey } from "./services";
 
 /* Headlines lead with the product decision. Figures come from Damir’s own
  * case studies. Financing and acquisition are context for his role. */
 export type ProjectEdit = {
   heading: string;
+  era?: EraKey;
   summary: string;
   highlight: string;
   subject: string;
@@ -24,6 +26,7 @@ export const cases: Record<string, ProjectEdit> = {
     service: "product",
   },
   brokerengine: {
+    era: "brokerengine",
     heading: "One mortgage. Fifteen stages.",
     summary:
       "A broker might be looking after dozens of deals at once. I spent three years redesigning the product so they could see what needed attention without opening every file.",

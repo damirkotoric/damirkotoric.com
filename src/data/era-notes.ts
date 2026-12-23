@@ -1,5 +1,9 @@
 // Reuse the same historical detail wherever someone can open the story.
 export const eraNotes = {
+  brokerengine: {
+    when: "Back in 2021",
+    text: "I started the redesign before Figma had AI tools. I managed all nine Figma files and the entire component library, designing hundreds of custom components by hand, down to their hover, disabled and error states.",
+  },
   nametag: {
     when: "Back in 2022",
     text: "Figma didn’t have variable modes yet. For a button with five states, sharing across two platforms cut my workload from 15 variants to 10.",

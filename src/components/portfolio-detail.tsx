@@ -150,6 +150,7 @@ export function PortfolioDetail({
           <p className="dk-body-lead">
             {edit ? <MarkedLead text={edit.summary} phrase={edit.highlight} /> : p.description}
           </p>
+          {edit?.era && <EraNote id={edit.era} />}
           <dl className="dk-project-meta">
             <div>
               <dt>{/Project/.test(p.client) ? "Project" : "Client"}</dt>

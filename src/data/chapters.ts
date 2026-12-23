@@ -46,7 +46,7 @@ export const stories: Record<string, Story> = {
       },
       {
         title: "Three years of small decisions.",
-        copy: "I extended Ant Design with hundreds of components across nine Figma files. A payment field had to show what happened when a card failed. A contact had to be usable on a phone. Agreeing on those states once saved the team from designing them on every screen.",
+        copy: "I extended Ant Design to cover the details brokers ran into every day. How should a payment form flag a declined card? How much of a contact record fits on a phone? Once I worked those details into the library, the team could reuse the same behaviour across screens.",
         plates: [["card-payment-system", "responsive-contact"]],
       },
     ],

@@ -448,6 +448,8 @@ for (const path of ["/portfolio", "/ai-integration-services"]) {
   const card = page.split('id="work-beyondwords"')[1]?.split("</a>")[0];
   assert(card?.includes('class="dk-beyondwords-art"') && card.includes('class="dk-cover-info"'));
 }
+const brokerIntro = pages.get("/portfolio/brokerengine").split('class="dk-wrap dk-study"')[1]?.split("</header>")[0];
+assert.match(brokerIntro, /class="dk-body-lead".*<aside class="dk-era".*class="dk-project-meta"/s);
 const envato = pages.get("/portfolio/envato");
 for (const path of ["/portfolio/envato", "/portfolio/nametag", "/decisions/three-platforms-two-variants"]) {
   assert(pages.get(path).includes('<aside class="dk-era"'), "Missing historical context on " + path);
