@@ -1,4 +1,3 @@
-import { PageIndex } from "@/components/practice/page-index";
 import { Fragment } from "react";
 import { EraNote } from "@/components/practice/era-note";
 import { Heading } from "@/components/practice/heading";
@@ -179,7 +178,6 @@ export function PortfolioDetail({
               </div>
             )}
           </dl>
-          <PageIndex name={p.title} />
         </header>
         <ProjectStory project={p} />
       </article>

@@ -1,4 +1,3 @@
-import { PageIndex } from "@/components/practice/page-index";
 import { Heading } from "@/components/practice/heading";
 import Image from "next/image";
 import { MarkedLead } from "@/components/practice/marked-lead";
@@ -88,7 +87,6 @@ export default async function Product({ params }: Props) {
             Try the demo <ArrowRight />
           </Link>
         </div>
-        <PageIndex name={p.name} />
       </header>
       <ProductTour product={slug} key={slug} />
       {slug !== "stylespin" && "decision" in p && (

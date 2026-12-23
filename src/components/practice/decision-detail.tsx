@@ -2,7 +2,7 @@ import { EraNote } from "@/components/practice/era-note";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import Link from "@/components/route-link";
-import { decisionFor, topics, type EssayKey } from "@/data/decisions";
+import { decisionFor, type EssayKey } from "@/data/decisions";
 import { filmAsset, films, filmSource, filmTime, hasFilm } from "@/data/films";
 import { useDemoPlayback } from "@/hooks/use-demo-playback";
 import { track } from "@/lib/analytics";
@@ -135,7 +135,7 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
   return (
     <article className="dk-detail-story" data-layout={id || demo ? "demo" : "note"}>
       <header>
-        <p className="dk-decision-by">{project} · {topics[d.topic]}</p>
+        {project && <p className="dk-decision-by">{project}</p>}
         <h2 id="detail-title">{d.title}</h2>
       </header>
       <div className="dk-detail-copy">

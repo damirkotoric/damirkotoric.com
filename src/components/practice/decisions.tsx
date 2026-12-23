@@ -66,11 +66,7 @@ export function DecisionCard({
     <div className="dk-decision-choice">
       <DetailLink detail={d.slug} project={projectLabel(d.project)} href={decisionPath(d)} className="dk-decision-card">
         <DecisionArt d={d} eager={eager} format={level === "h2" ? "index" : "strip"} />
-        <span className="dk-decision-by">
-          {projectLabel(d.project)}
-          <span aria-hidden="true"> · </span>
-          {topics[d.topic]}
-        </span>
+        <span className="dk-decision-by">{projectLabel(d.project)}</span>
         <Heading>
           {d.title}
           <Plus aria-hidden="true" />
@@ -150,10 +146,7 @@ export function ProjectDecisions({
               aria-labelledby={"label-" + d.slug}
             >
               <div className="dk-decision-row dk-short-note">
-                <div>
-                  <span className="dk-decision-by">{topics[d.topic]}</span>
-                  <h3 id={"label-" + d.slug}>{d.title}</h3>
-                </div>
+                <h3 id={"label-" + d.slug}>{d.title}</h3>
                 <p>{d.note || d.summary}</p>
               </div>
               {exhibits[d.slug]}
@@ -167,7 +160,6 @@ export function ProjectDecisions({
             >
               <DecisionArt d={d} />
               <div>
-                <span className="dk-decision-by">{topics[d.topic]}</span>
                 <h3 id={"label-" + d.slug}>{d.title}</h3>
                 <p>{d.note || d.summary}</p>
                 {!d.note && (

@@ -42,12 +42,52 @@
   outline: 1px solid var(--edge);
   outline-offset: -1px;
 }
-.dk-project-next-art .dk-beyondwords-art { aspect-ratio: 3 / 2; }
 .dk-project-next-art > img {
   display: block;
   width: 100%;
 }
+/* The separator is the baseline for the screens, including on narrow pages. */
+.dk-project-next a.dk-next-with-screens {
+  padding-block: 0;
+  column-gap: clamp(16px, 3vw, 56px);
+}
+.dk-next-with-screens > div:first-child {
+  padding-block: calc(var(--pad) * .78);
+}
+.dk-next-screens {
+  position: relative;
+  align-self: end;
+  width: 100%;
+  container-type: inline-size;
+  aspect-ratio: 10 / 7;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 76%, transparent);
+}
+.dk-next-screens[data-project="gsq-open-data-portal"] {
+  aspect-ratio: 100 / 77;
+}
+.dk-next-screens > span {
+  position: absolute;
+  bottom: -5%;
+  overflow: hidden;
+  border-radius: 1.5cqi 1.5cqi 0 0;
+  box-shadow: 0 10px 32px #0003, 0 0 0 1px #80808038;
+}
+.dk-next-screens > .dk-next-phone {
+  border-radius: 10% 10% 0 0 / 6% 6% 0 0;
+}
+.dk-next-screens[data-project="oracy"] > span {
+  border-radius: 6cqi 6cqi 0 0;
+}
+.dk-next-screens img {
+  display: block;
+  max-width: none;
+  height: auto;
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dk-next-screens > span { transition: transform .6s var(--ease); }
+  .dk-project-next a:hover .dk-next-screens > span { transform: translateY(-2%); }
+  .dk-project-next a:hover .dk-next-screens > span:last-child { transform: translate(-1%, -4%); }
   .dk-project-next-art > img { transition: transform .6s var(--ease); }
   .dk-project-next a:hover .dk-project-next-art > img { transform: scale(1.045); }
   .dk-project-next a:hover .dk-round-link { transform: translateX(6px); }
@@ -55,5 +95,7 @@
 @media (max-width: 755px) {
   .dk-project-next a { grid-template-columns: minmax(0, 1fr); }
   .dk-project-next-art { grid-row: 1; }
+  .dk-project-next a.dk-next-with-screens { row-gap: 12px; }
+  .dk-next-with-screens > div:first-child { padding-bottom: 0; }
   .dk-project-next h2 { font-size: clamp(34px, 11vw, 56px); }
 }

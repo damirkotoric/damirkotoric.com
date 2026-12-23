@@ -56,7 +56,7 @@ export const stories: Record<string, Story> = {
       "Read AFG’s announcement",
       "https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/",
     ],
-    resultTitle: "A new majority owner.",
+    resultTitle: "The pitch to AFG.",
   },
   harvard: {
     cover: "giza-hero",

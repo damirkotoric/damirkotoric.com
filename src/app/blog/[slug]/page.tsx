@@ -1,4 +1,3 @@
-import { PageIndex } from "@/components/practice/page-index";
 import { Heading } from "@/components/practice/heading";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -81,7 +80,6 @@ export default async function Article({ params }: Props) {
               </>
             )}
           </div>
-          <PageIndex />
         </header>
         <div className="dk-prose dk-wrap">{post.content}</div>
       </article>

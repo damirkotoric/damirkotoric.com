@@ -3383,7 +3383,7 @@ a.dk-byline:hover strong {
   position: absolute;
   box-shadow: 0 3px 18px #14141624;
 }
-.dk-comparison figcaption {
+.dk-comparison figcaption:not([hidden]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3397,7 +3397,7 @@ a.dk-byline:hover strong {
   background: var(--mist);
   gap: 3px;
 }
-.dk-comparison button,
+.dk-comparison [role="group"] button,
 .dk-segments button {
   min-height: 40px;
   padding-inline: 18px;

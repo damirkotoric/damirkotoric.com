@@ -3,8 +3,8 @@ import type { EraKey } from "@/data/era-notes";
 // explains it. A longer piece gets its own route and a link back to the work.
 export const topics = {
   start: "Onboarding",
-  find: "Navigation",
-  respond: "Feedback",
+  find: "Finding & organising",
+  respond: "Interaction design",
   data: "Data & AI",
   scale: "Design systems",
   learn: "Research",

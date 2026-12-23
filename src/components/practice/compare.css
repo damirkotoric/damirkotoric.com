@@ -1,0 +1,108 @@
+.dk-board {
+  position: relative;
+  --button-space: clamp(16px, 2vw, 30px);
+}
+.dk-board-view {
+  display: grid;
+}
+.dk-board-view > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.dk-comparison-stage[inert] {
+  visibility: hidden;
+}
+.dk-deal-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  align-content: center;
+  justify-content: center;
+  gap: 7%;
+  background: var(--mist);
+  border-radius: var(--round);
+  padding: 5% 6% calc(84px + var(--button-space));
+}
+.dk-deal-cards strong {
+  font: 600 clamp(24px, 2.2vw, 36px)/1.1 var(--display);
+  letter-spacing: -.035em;
+}
+.dk-card-crop {
+  position: relative;
+  overflow: hidden;
+  margin-block: clamp(16px, 1.75vw, 28px);
+  box-shadow: 0 8px 24px #0001, 0 1px 3px #0002;
+  border-radius: 5px;
+}
+.dk-card-crop img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.dk-deal-cards p {
+  font-size: clamp(16px, 1.28vw, 20px);
+  line-height: 1.45;
+  color: var(--sub);
+  text-wrap: pretty;
+}
+/* Keep the action on its board and leave the divider draggable underneath. */
+.dk-board-action {
+  position: absolute;
+  inset: 64% 0 var(--button-space);
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  pointer-events: none;
+}
+.dk-board-action button {
+  pointer-events: auto;
+  position: sticky;
+  bottom: calc(var(--button-space) + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 10px 10px 24px;
+  gap: 16px;
+  border-radius: 99px;
+  color: white;
+  background: rgb(34 35 38 / 74%);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow: 0 6px 26px #10111421, inset 0 0 0 1px #ffffff24;
+  font: 580 17px/1.2 var(--text);
+  letter-spacing: -0.025em;
+}
+.dk-board-action svg {
+  width: 36px;
+  height: 36px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #0675e5;
+}
+.dk-board-action [aria-expanded="true"] { position: static; }
+.dk-board-action [aria-expanded="true"] svg { transform: rotate(45deg); }
+@media (max-width: 760px) {
+  .dk-board-action {
+    position: static;
+    margin-top: 16px;
+  }
+  .dk-board-action button {
+    position: static;
+    font-size: 15px;
+    padding: 8px 8px 8px 18px;
+    gap: 12px;
+  }
+  .dk-board-action svg { width: 34px; height: 34px; }
+  .dk-deal-cards {
+    grid-template-columns: minmax(0, 340px);
+    padding: 24px 6%;
+    gap: 32px;
+  }
+}
+@media (hover: hover) {
+  .dk-board-action button:hover svg { background: #1685f7; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dk-board-action svg { transition: transform .3s var(--ease), background-color .2s; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dk-board-action button { background: #303135; }
+}

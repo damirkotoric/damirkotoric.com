@@ -30,7 +30,7 @@ export const cases: Record<string, ProjectEdit> = {
     highlight: "what needed attention",
     subject: "A three-year redesign for mortgage brokers",
     outcome:
-      "In December 2021, Australian Finance Group announced it had bought 70% of BrokerEngine.",
+      "One of BrokerEngine’s co-founders used my designs to show Australian Finance Group where he wanted to take the product. In December 2021, AFG announced it had bought 70% of BrokerEngine.",
     category: "Product design",
     service: "automation",
   },
