@@ -520,7 +520,9 @@ assert.equal(essays.length, 13, "Review the number of standalone decisions");
 assert.equal(essays.length + notes.length, decisions.length);
 assert(pages.get("/").includes('id="decisions"'));
 assert(cardsOn("/").length >= 3 && cardsOn("/").every((p) => unique.has(p)));
-assert(linksOn("/").some((a) => a.href === "/decisions/undo-audiobook-skips"));
+assert(unique.has("/decisions/undo-audiobook-skips"));
+assert(linksOn("/").some((a) => a["data-film-play"] === "undo-audiobook-skips"));
+assert(!home.includes("Why two seconds?"));
 let decisionCount = 0;
 for (const path of projectPaths) {
   const html = pages.get(path);

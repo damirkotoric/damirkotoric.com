@@ -7,7 +7,6 @@ import { Watch } from "./watch";
 import { useHydrated } from "@/hooks/use-hydrated";
 
 import { useId, useRef, useState, type CSSProperties } from "react";
-import { DetailLink } from "./detail-link";
 import Link from "@/components/route-link";
 import { Artwork } from "@/components/practice/artwork";
 import { ArrowRight, Play, Pause, Check, RotateCcw, RotateCw } from "lucide-react";
@@ -286,11 +285,8 @@ export function Listening({
         </div>
         {!detail && (
           <div className="dk-listen-actions">
-            {feature && <Watch slug="undo-audiobook-skips" variant="solid" />}
             {feature ? (
-              <DetailLink detail="undo-audiobook-skips" className="dk-text-link">
-                Why two seconds? <ArrowRight />
-              </DetailLink>
+              <Watch slug="undo-audiobook-skips" variant="solid" />
             ) : (
               <Link nearby className="dk-text-link" href="/products/beamy">Explore Beamy <ArrowRight /></Link>
             )}
