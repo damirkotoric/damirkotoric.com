@@ -70,6 +70,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
   return (
     <>
       {story.cover === "comparison" ? <Comparison /> : <Gallery images={select([story.cover])} eager />}
+      {story.coverEra && <EraNote id={story.coverEra} />}
       {story.chapters.map((c) => (
         <section className="dk-chapter" key={c.title}>
           <div className="dk-chapter-copy">
@@ -150,7 +151,6 @@ export function PortfolioDetail({
           <p className="dk-body-lead">
             {edit ? <MarkedLead text={edit.summary} phrase={edit.highlight} /> : p.description}
           </p>
-          {edit?.era && <EraNote id={edit.era} />}
           <dl className="dk-project-meta">
             <div>
               <dt>{/Project/.test(p.client) ? "Project" : "Client"}</dt>

@@ -4796,11 +4796,18 @@ body:has([data-route-pending])::before {
   gap: clamp(12px, 1.3vw, 20px);
   align-items: start;
   max-width: 42em;
-  margin-block: clamp(32px, 3.4vw, 48px);
+  --era-space: clamp(32px, 3.4vw, 48px);
+  margin-block: var(--era-space);
   color: var(--ink);
   font: 430 clamp(16px, 1.15vw, 18px)/1.48 var(--text);
   letter-spacing: -0.015em;
   text-wrap: pretty;
+}
+.dk-study > .dk-era {
+  margin-block: calc(2 * var(--era-space));
+}
+.dk-study > .dk-era + .dk-chapter {
+  padding-top: 0;
 }
 .dk-era:last-child {
   margin-bottom: 0;

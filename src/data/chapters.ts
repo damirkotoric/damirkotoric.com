@@ -4,6 +4,7 @@ import type { EraKey } from "@/data/era-notes";
 export type Chapter = { title: string; copy: string; era?: EraKey; plates: string[][] };
 export type Story = {
   cover: string;
+  coverEra?: EraKey;
   chapters: Chapter[];
   source?: [string, string];
   resultTitle: string;
@@ -33,6 +34,7 @@ export const stories: Record<string, Story> = {
   },
   brokerengine: {
     cover: "comparison",
+    coverEra: "brokerengine",
     chapters: [
       {
         title: "Which deal needs me next?",
