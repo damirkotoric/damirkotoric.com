@@ -4,15 +4,15 @@ BrokerEngine  ·  Show which filters are active.
 
 Text version
 
-Imagine you’re a mortgage broker checking what’s due for CommBank in the next seven days. You set the due date and pick the lender. Then the phone rings.
+CommBank calls. You’re a mortgage broker with five tasks, but the bank only needs to know what’s due for them in the next seven days. Pick the date range, then choose CommBank. Two tasks are left.
 
-When you come back, do you remember which tasks you’ve hidden? I put a blue dot beside each active filter. You can scan the headings to find both selections.
+After the call, where are your other tasks? I put a blue dot beside each active filter so you can spot the two that are still on, even when the sections are closed.
 
-I also put the count at the top. Seeing “2 active” tells you this is only part of your list. Clear brings all the tasks back in one go.
+The count at the top sits beside Clear. One click brings all five tasks back. Now you can see the ANZ identity check that’s due today.
 
 On screen
 
-The full BrokerEngine task list gives way to close-ups of two expanded filters. In Next 7 Days is checked under Due and CommBank is checked under Lender. A blue dot sits beside each heading. The top of the panel reads “Filter · 2 active” beside a blue Clear button.
+An example list shows five tasks for three lenders. Close-ups of the original filters show In Next 7 Days and CommBank checked. Blue dots sit beside Due and Lender. Clicking Clear next to “2 active” brings three hidden tasks back into the example list.
 
 Sound
 
@@ -28,6 +28,6 @@ Sound
 
 Credits
 
-Original BrokerEngine task list design, 2021. The yellow marks are annotations for this film. The task rows and counts are sample data.
+Original BrokerEngine filter designs, 2021. The task list and transitions illustrate how the filters work. Names and dates in the example are fictional.
 
 damirkotoric.com/decisions/filters-in-a-busy-workflow#film

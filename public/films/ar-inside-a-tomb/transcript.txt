@@ -4,15 +4,15 @@ Harvard’s Giza Project  ·  Overlay the colour on the carving.
 
 Text version
 
-Much of the paint on the carvings at Giza has faded.
+At Giza, much of the paint on the tomb walls has worn away. What did the carvings look like in colour?
 
-I designed an augmented reality guide for the tombs. Hold the phone up to a carving to see how Egyptologists thought its colours might once have looked. Compare the interpretation with the stone around the screen.
+I designed a phone guide for Harvard’s Giza Project with Archimedes Digital. Hold the camera up to the wall and the guide shows how Egyptologists think the colours once looked.
 
-With Archimedes Digital and Harvard’s Giza Project, we tested the prototype inside the tombs.
+We tested the prototype inside the tombs. I wanted to see if the colour would help visitors spot details in the stone. Once you’ve picked out the row of birds on the screen, you know what to look for when you lower the phone.
 
 On screen
 
-A hand holds a phone beside a carving. In footage from the tombs, people move a phone in front of walls and inscriptions. Colour appears on the phone while the stone remains visible around it. The closing shot widens to show the room.
+A hand holds a phone up to a tomb wall. Field footage shows the team lining up the phone with the carvings. In the closing shot, the screen shows a row of birds with blue, pale yellow and black feathers against a faded stone wall.
 
 Sound
 

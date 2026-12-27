@@ -36,23 +36,23 @@
   },
   "ar-inside-a-tomb": {
     "text": [
-      "Much of the paint on the carvings at Giza has faded.",
-      "I designed an augmented reality guide for the tombs. Hold the phone up to a carving to see how Egyptologists thought its colours might once have looked. Compare the interpretation with the stone around the screen.",
-      "With Archimedes Digital and Harvard’s Giza Project, we tested the prototype inside the tombs."
+      "At Giza, much of the paint on the tomb walls has worn away. What did the carvings look like in colour?",
+      "I designed a phone guide for Harvard’s Giza Project with Archimedes Digital. Hold the camera up to the wall and the guide shows how Egyptologists think the colours once looked.",
+      "We tested the prototype inside the tombs. I wanted to see if the colour would help visitors spot details in the stone. Once you’ve picked out the row of birds on the screen, you know what to look for when you lower the phone."
     ],
-    "visual": "A hand holds a phone beside a carving. In footage from the tombs, people move a phone in front of walls and inscriptions. Colour appears on the phone while the stone remains visible around it. The closing shot widens to show the room.",
+    "visual": "A hand holds a phone up to a tomb wall. Field footage shows the team lining up the phone with the carvings. In the closing shot, the screen shows a row of birds with blue, pale yellow and black feathers against a faded stone wall.",
     "credit": "Harvard’s Giza Project, through Archimedes Digital. Original prototype footage from the team’s on-site testing in Giza. The colours represent an Egyptological interpretation.",
-    "description": "Inside the tombs at Giza, a phone shows an interpretation of a carving’s lost colours. Watch the on-site prototype test."
+    "description": "What’s left of a painted carving after the paint wears away? Inside a tomb at Giza, we tested a phone guide that puts the colour back on screen."
   },
   "three-platforms-two-variants": {
     "text": [
-      "I was the only designer at Nametag. Even a single claim button could be available, waiting, busy, claimed or expired. I needed to design those states for three platforms.",
-      "Web and Android shared a Material foundation in Figma. I kept a separate set of iOS components. I still designed the screens for each platform individually.",
-      "To change the expired state, I had two components to update. The web and Android screens inherited one change. The other was specific to iOS."
+      "On Nametag, people could claim digital rewards. When an offer expired, the button needed to show that it was too late to claim it.",
+      "I was designing the website and exploring Android and iOS apps. Web and Android could share one button in Figma. I kept the iOS version separate so it could follow Apple’s conventions.",
+      "That meant two edits. Changing the shared button updated my web and Android screens together. A second edit brought the iPhone design up to date."
     ],
-    "visual": "Three screens fan out. Several states of a claim appear on an original design board. A diagram connects a Material component to web and Android. A separate branch connects an iOS component to the iPhone design. The button changes from Claim to Expired on the two branches.",
+    "visual": "A desktop and two phones show a reward. A button changes from Claim to Expired against the original Nametag design board. Lines connect a shared button to the web and Android designs. One edit travels down both lines. A separate edit updates the iOS design. All three now show Expired.",
     "credit": "Nametag design library. The claim example is simplified. The native apps were design explorations. The team ultimately focused on the web.",
-    "description": "A change to one claim button travels through the Figma components for web, Android and iOS."
+    "description": "A reward has expired. How do you update the Claim button across three designs without drawing it three times?"
   },
   "percentage-points": {
     "text": [
@@ -67,24 +67,23 @@
   },
   "filters-in-a-busy-workflow": {
     "text": [
-      "Imagine you’re a mortgage broker checking what’s due for CommBank in the next seven days. You set the due date and pick the lender. Then the phone rings.",
-      "When you come back, do you remember which tasks you’ve hidden? I put a blue dot beside each active filter. You can scan the headings to find both selections.",
-      "I also put the count at the top. Seeing “2 active” tells you this is only part of your list. Clear brings all the tasks back in one go."
+      "CommBank calls. You’re a mortgage broker with five tasks, but the bank only needs to know what’s due for them in the next seven days. Pick the date range, then choose CommBank. Two tasks are left.",
+      "After the call, where are your other tasks? I put a blue dot beside each active filter so you can spot the two that are still on, even when the sections are closed.",
+      "The count at the top sits beside Clear. One click brings all five tasks back. Now you can see the ANZ identity check that’s due today."
     ],
-    "visual": "The full BrokerEngine task list gives way to close-ups of two expanded filters. In Next 7 Days is checked under Due and CommBank is checked under Lender. A blue dot sits beside each heading. The top of the panel reads “Filter · 2 active” beside a blue Clear button.",
-    "credit": "Original BrokerEngine task list design, 2021. The yellow marks are annotations for this film. The task rows and counts are sample data.",
-    "description": "A mortgage broker checks the next seven days of tasks for one lender. How can they tell what’s missing when they come back?"
+    "visual": "An example list shows five tasks for three lenders. Close-ups of the original filters show In Next 7 Days and CommBank checked. Blue dots sit beside Due and Lender. Clicking Clear next to “2 active” brings three hidden tasks back into the example list.",
+    "credit": "Original BrokerEngine filter designs, 2021. The task list and transitions illustrate how the filters work. Names and dates in the example are fictional.",
+    "description": "A broker filters five tasks down to two. After the call, how can they tell which work is hidden?"
   },
   "camera-permission": {
     "text": [
-      "Would you tap Allow? Imagine the first thing a museum guide asks for is your camera.",
-      "I showed the visitor what it was for. Point the phone at a painting. A numbered marker opens a note about a detail.",
-      "In the guide, the demonstration came before the request for camera access. The camera helps recognise the artwork.",
-      "Now you know what you’re saying yes to."
+      "You open a museum guide. Why does it need your camera?",
+      "I put a preview first. A phone recognises the painting, then numbered dots appear over details in the scene. Tap one to read about the door knockers.",
+      "You can watch that preview with your own camera off. Only then does the guide ask for access. You can decide whether exploring the painting that way is worth it."
     ],
-    "visual": "A visitor holds a phone up to a painted wall. An illustrated permission prompt gives way to the recorded prototype. Numbered points appear over the painting. A note identifies the door knockers in the scene. The last two screens are the original onboarding designs.",
+    "visual": "A visitor holds up a phone at Zhejiang University Museum. A camera prompt gives way to the recorded prototype. A series of dots appears over a painting. The original onboarding screens show an example and then the camera access request. We return to the visitor looking at the painting.",
     "credit": "Prototype and onboarding designs for Zhejiang University Museum. Damir Kotorić and team.",
-    "description": "A museum guide needs your camera. A demonstration gives you a reason to grant access before the question appears."
+    "description": "Why would a museum guide need your camera? I gave visitors a preview before they had to decide."
   },
   "one-sign-in-flow": {
     "text": [
