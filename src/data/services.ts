@@ -11,8 +11,8 @@ export const services = {
       "Product redesign for complex SaaS and consumer apps. I design and build improvements to your existing product, drawing on my work at Booking.com and BrokerEngine.",
     headline: "Start where people get stuck.",
     pitch:
-      "I help teams improve the parts of their product that cost them customers. Give me one expensive problem and access to the people who have it.",
-    highlight: "one expensive problem",
+      "In a checkout test at Booking.com, some guests tapped Pay expecting one more review screen. I’ll look for surprises like that in your product and test the redesign against the original.",
+    highlight: "test the redesign against the original",
     example: "brokerengine",
     exampleName: "BrokerEngine",
     artifact:
