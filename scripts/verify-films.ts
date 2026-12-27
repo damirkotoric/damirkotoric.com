@@ -4,7 +4,7 @@ import { strict as assert } from "node:assert";
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { imageSize } from "image-size";
-import { films, chapters, type FilmId } from "../src/data/films";
+import { films, chapters, isDecisionFilm, type FilmId } from "../src/data/films";
 import { decisions } from "../src/data/decisions";
 import { tours, tourSource } from "../src/data/tours";
 import words from "../src/data/film-text.json";
@@ -33,7 +33,7 @@ for (const slug of Object.keys(films) as FilmId[]) {
   const { duration } = films[slug];
   const path = (file: string) => resolve("public", "films", slug, file);
   const transcript = readFileSync(path("transcript.txt"), "utf8");
-  if (slug !== "reel") {
+  if (isDecisionFilm(slug)) {
     assert.equal(films[slug].title, decisions[slug].title, slug + " video and decision titles differ");
     assert.ok(transcript.split("\n")[2].endsWith(decisions[slug].title), slug + " transcript title differs");
   }

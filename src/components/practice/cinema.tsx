@@ -33,6 +33,7 @@ import {
   filmSource,
   filmTime,
   hasFilm,
+  isDecisionFilm,
   programme,
   type FilmId,
 } from "@/data/films";
@@ -76,7 +77,7 @@ function fromLocation() {
   if (hash === "#reel" && pathname === "/") return "reel";
   if (hash === "#film" && pathname.startsWith("/decisions/")) {
     const key = pathname.split("/")[2];
-    if (hasFilm(key) && key !== "reel") return key;
+    if (hasFilm(key) && isDecisionFilm(key)) return key;
   }
 }
 
@@ -200,7 +201,7 @@ function Screening({
   const showreel = id === "reel";
   const movie = films[id];
   const max = movie.duration;
-  const index = showreel ? -1 : programme.indexOf(id);
+  const index = isDecisionFilm(id) ? programme.indexOf(id) : -1;
   const next = (step = 1) => programme[(index + programme.length + step) % programme.length];
   const stage = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -220,16 +221,21 @@ function Screening({
   const [panel, setPanel] = useState<Panel | null>(null);
   const tall = portrait && !portraitFailed;
   const chapter = Math.max(0, chapters.filter((c) => c.time <= elapsed).length - 1);
+  const decision = isDecisionFilm(id);
   const destination = showreel
     ? chapters[chapter].href
-    : location.pathname === "/decisions/" + id
-      ? "#try"
-      : "/decisions/" + id;
+    : !decision
+      ? "/work"
+      : location.pathname === "/decisions/" + id
+        ? "#try"
+        : "/decisions/" + id;
   const call = showreel
     ? chapters[chapter].label
-    : destination === "#try"
-      ? exhibitAction[id]
-      : "Read the decision";
+    : !decision
+      ? "See the work"
+      : destination === "#try"
+        ? exhibitAction[id]
+        : "Read the decision";
 
   useEffect(() => {
     const update = () => setFull(!!document.fullscreenElement);
@@ -368,6 +374,10 @@ function Screening({
           >
             <ListVideo size={20} /> Chapters
           </button>
+        ) : !decision ? (
+          <div className="dk-programme">
+            <span className="dk-screen-edition">{movie.title}</span>
+          </div>
         ) : (
           <div className="dk-programme">
             <button

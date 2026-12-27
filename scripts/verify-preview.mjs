@@ -321,7 +321,8 @@ for (const path of ["/services", "/contact"]) {
 assert(pages.get("/contact").includes('<option value="automation">Automate a workflow</option>'));
 // Keep distributed PDFs accessible at their original URLs after retiring the download links.
 const sheets = [
-  ["/product-redesign", "Product-redesign", "testing-the-pay-button"],
+  // The overview PDF went out before the redesign film, so it still links the checkout decision.
+  ["/product-redesign", "Product-redesign", "redesign", "testing-the-pay-button"],
   ["/mvp-development", "MVP-development", "undo-audiobook-skips"],
   ["/ai-integration-services", "AI-integration", "evidence-in-ai-reviews"],
   ["/data-visualization-services", "Data-visualization", "percentage-points"],
@@ -342,7 +343,7 @@ async function overviewLinks(bytes) {
   );
   return links.filter((href) => !href.startsWith("mailto:"));
 }
-for (const [path, suffix, film] of sheets) {
+for (const [path, suffix, film, sheetFilm = film] of sheets) {
   const name = "Damir-Kotoric" + (suffix ? "-" + suffix : "") + ".pdf";
   const expected = "/working-together/" + name;
   const links = linksOn(path);
@@ -360,7 +361,7 @@ for (const [path, suffix, film] of sheets) {
     );
     assert(pages.get(path).includes("Watch video"), "Missing video label on " + path);
     assert(
-      links.some((a) => a.href === "/decisions/" + film),
+      links.some((a) => a.href === (film === "redesign" ? "/work" : "/decisions/" + film)),
       "Missing article on " + path,
     );
   }
@@ -388,10 +389,10 @@ for (const [path, suffix, film] of sheets) {
       if (hash) assert(pages.get(pathname).includes('id="' + hash.slice(1) + '"'), href);
     }
     const movies = urls.filter((href) => /#(film|reel)$/.test(href));
-    assert.equal(movies.length, film ? 2 : 1, name + " video links");
-    const watch = film ? "/decisions/" + film : "/";
+    assert.equal(movies.length, sheetFilm ? 2 : 1, name + " video links");
+    const watch = sheetFilm ? "/decisions/" + sheetFilm : "/";
     assert(movies.every((href) => new URL(href).pathname === watch), name + " film destination");
-    assert(linksOn(watch).some((a) => a["data-film-play"] === (film ?? "reel")), name + " film player");
+    assert(linksOn(watch).some((a) => a["data-film-play"] === (sheetFilm ?? "reel")), name + " film player");
     pdfs.add(name);
   }
 }
