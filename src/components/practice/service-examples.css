@@ -115,3 +115,11 @@
 .dk-ai-story { display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center; margin-bottom:clamp(32px,5vw,84px); }
 .dk-ai-story p { font-size:clamp(18px,1.6vw,26px); color:var(--sub); letter-spacing:-.023em; line-height:1.5; }
 @media(max-width:780px){.dk-ai-story{grid-template-columns:1fr;gap:20px;}}
+
+.dk-mvp-example {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}

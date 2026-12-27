@@ -7,6 +7,7 @@ import { isPreview } from "@/lib/preview";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Breadcrumb, Frame } from "./practice/frame";
+import { DecisionExhibit } from "./practice/decision-exhibits";
 import { ProjectDecisions } from "./practice/decisions";
 import { decisionsForProject } from "@/data/decisions";
 import { Endorsement } from "./practice/quotes";
@@ -60,7 +61,7 @@ function StoryScreens({ images, full, nested }: { images: Artifact[]; full?: boo
       </>
     );
   }
-  return <Gallery images={images} />;
+  return <Gallery images={images} enlarge={nested} />;
 }
 
 function ProjectStory({ project: p }: { project: PortfolioProject }) {
@@ -101,6 +102,16 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
                   {section.era && <EraNote id={section.era} />}
                 </div>
               </div>
+              {p.slug === "orpheus" && section.heading === "Design System & Internationalisation" && (
+                <>
+                  <DecisionExhibit type="direction" />
+                  <p className="dk-archive-note">
+                    Look closely at the Arabic in the{" "}
+                    <a href="/images/portfolio/orpheus/internationalisation.avif" target="_blank" rel="noopener noreferrer">original layout study<span className="sr-only"> (image, opens in a new tab)</span></a>.
+                    The letters appear in reverse order. It’s a good reason to check the words with a reader of the language, even when the layout looks right.
+                  </p>
+                </>
+              )}
               {section.imageBlocks.map((block, index) => (
                 <StoryScreens images={block.images} key={index} full={block.layout === "full"} />
               ))}
@@ -140,7 +151,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
                 if (!group) throw new Error("Missing project screens for " + p.slug + " / " + heading);
                 return (
                   <section key={heading} className="dk-screen-group">
-                    <Heading as="h3">{heading}</Heading>
+                    <Heading as="h3">{heading === "SaaS Design" ? "Setting up an editor’s account" : heading}</Heading>
                     <div className="dk-detail-lead">{group.context}</div>
                     <StoryScreens images={group.media} full nested />
                   </section>
@@ -159,6 +170,16 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
               <a className="dk-text-link" href={story.source[1]} target="_blank" rel="noopener noreferrer">
                 {story.source[0]} <ArrowUpRight />
               </a>
+            )}
+            {p.slug === "beyondwords" && (
+              <Link nearby className="dk-text-link" href="/ai-integration-services">
+                How I build AI features <ArrowRight />
+              </Link>
+            )}
+            {["nsw-climate-data-portal", "gsq-open-data-portal"].includes(p.slug) && (
+              <Link nearby className="dk-text-link" href="/work?category=Data#index">
+                More data projects <ArrowRight />
+              </Link>
             )}
             {isPreview && p.slug === "booking-com" && (
               <Link nearby className="dk-text-link" href="/blog/checkout-usability-test">

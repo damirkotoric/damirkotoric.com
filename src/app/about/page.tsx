@@ -43,7 +43,7 @@ export default function About() {
           <p className="dk-eyebrow">About me</p>
           <Heading as="h1">Hi, I’m Damir.</Heading>
           <p className="dk-body-lead">
-            I’ve been designing products <strong className="dk-brush">since 2009</strong>. These days I use AI to turn ideas into working apps.
+            I’ve been designing products <strong className="dk-brush">since 2009</strong>. These days I help founders <Link className="underline underline-offset-4" href="/mvp-development">launch their first app</Link> and work with teams to improve products people already use.
           </p>
           <p className="dk-body-lead">
             I’ve worked remotely since 2018, collaborating with people across Europe, Australia and North America.

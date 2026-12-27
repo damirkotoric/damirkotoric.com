@@ -55,6 +55,16 @@ async function compile() {
     .resize(1320)
     .webp({ quality: 86 })
     .toFile(asset("/fit/red-monastery-courtyard.webp"));
+  for (const [name, left, top, width, height] of [
+    ["dome", 185, 2910, 884, 268],
+    ["wall", 1039, 3367, 656, 200],
+  ] as const) {
+    await sharp(asset("/images/portfolio/orpheus/red-monastery.avif"))
+      .extract({ left, top, width, height })
+      .resize(1320, 402)
+      .webp({ quality: 89 })
+      .toFile(asset(`/fit/red-monastery-${name}.webp`));
+  }
   let made = 0;
   sharp.concurrency(1);
   async function next() {

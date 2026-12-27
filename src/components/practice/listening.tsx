@@ -20,10 +20,12 @@ const clock = (v: number) => Math.floor(bound(v) / 60) + ":" + String(Math.floor
 export function Listening({
   detail = false,
   feature = false,
+  product = false,
   essay = false,
 }: {
   detail?: boolean;
   feature?: boolean;
+  product?: boolean;
   essay?: boolean;
 }) {
   const ready = useHydrated();
@@ -112,26 +114,31 @@ export function Listening({
         <div className="dk-listening-note">
           <span className="dk-beamy-logo" role="img" aria-label="Beamy" />
           <Heading as={feature ? "h3" : "h2"} id={id}>
-            {feature ? films["undo-audiobook-skips"].title : essay ? "Hear where you left off." : "An undo button for your ears."}
+            {feature ? films["undo-audiobook-skips"].title : product ? "Lost your place?" : essay ? "Hear where you left off." : "An undo button for your ears."}
           </Heading>
+          {product ? (
+            <p>Undo replays the <strong className="dk-brush">last two seconds</strong> so you recognise the sentence.</p>
+          ) : (
           <p>
             {essay ? "Lost your place in a book?" : "Scrubbed too far by mistake?"}{" "}
             Undo takes you <strong className="dk-brush">back to your place</strong> and replays the last two seconds. Those familiar words help you pick up the thread of the story.
           </p>
+          )}
           <p className="dk-demo-hint" id={id + "-instruction"}>
             {returnTo !== null ? (
               <>
-                You left at <strong>{clock(returnTo)}</strong>. Tap <strong>Undo</strong> to resume at{" "}
+                You left at <strong>{clock(returnTo)}</strong>. Tap <strong>Undo</strong> to go back to{" "}
                 <strong>{clock(returnTo - 2)}</strong>.
               </>
             ) : restored !== null ? (
               <>
                 {restored >= 2
-                  ? <>You left at <strong>{clock(restored)}</strong>. Beamy picked up at <strong>{clock(restored - 2)}</strong>.</>
+                  ? <>You left at <strong>{clock(restored)}</strong>. Beamy rewound to <strong>{clock(restored - 2)}</strong>.</>
                   : <>Beamy went back to the start.</>}
+                {!playing && !error && time <= restored && <> Press <strong>Play</strong> to listen.</>}
               </>
             ) : (
-              <>Drag the timeline in either direction, then tap <strong>Undo</strong>.</>
+              <>{!playing && !error ? <>Press <strong>Play</strong>, then drag</> : "Drag"} the timeline and tap <strong>Undo</strong>.</>
             )}
           </p>
         </div>

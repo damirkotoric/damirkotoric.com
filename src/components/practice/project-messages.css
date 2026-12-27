@@ -386,11 +386,13 @@
   .dk-hire .dk-actions {flex-direction:column;align-items:flex-start;}
   .dk-board-cursor {font-size: 9px;}
 }
+.dk-prototype-intro { display:flex; flex:1; flex-direction:column; border-radius:16px; }
+.dk-pay-options > a:is(:focus-visible,:hover) { outline:2px solid #146cf4; outline-offset:2px; }
 .dk-pay-options { display:grid; grid-template-columns:1fr 1fr; padding:4cqw; gap:4cqw; height:100%; font:480 2.55cqw/1.2 var(--text); letter-spacing:-.025em; }
-.dk-pay-options > div { display:flex; flex-direction:column; gap:1.35cqw; padding:3cqw; background:white; border-radius:2.4cqw; box-shadow:0 1cqw 2cqw #07163218; }
+.dk-pay-options > a { display:flex; flex-direction:column; gap:1.35cqw; padding:3cqw; background:white; border-radius:2.4cqw; box-shadow:0 1cqw 2cqw #07163218; }
 .dk-pay-options small { font-size:2.3cqw; font-weight:600; }
 .dk-pay-options strong { font:620 3.6cqw/1.1 var(--display); margin-block:1cqw; }
 .dk-pay-options b { background:#0954b7; color:white; text-align:center; margin-top:auto; padding:2.1cqw; border-radius:1cqw; }
-.dk-pay-options > div + div { background:linear-gradient(#07223a55,#07223a00 13%,#07223a 55%),url(/media/week/stay.webp) center 76% / cover; color:white; }
-.dk-pay-options > div + div strong { margin-top:auto; }
-.dk-pay-options > div + div b { background:white; color:#0b3361; border-radius:6cqw; margin-top:1cqw; }
+.dk-pay-options > a + a { background:linear-gradient(#07223a55,#07223a00 13%,#07223a 55%),url(/media/week/stay.webp) center 76% / cover; color:white; }
+.dk-pay-options > a + a strong { margin-top:auto; }
+.dk-pay-options > a + a b { background:white; color:#0b3361; border-radius:6cqw; margin-top:1cqw; }

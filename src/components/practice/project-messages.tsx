@@ -56,7 +56,7 @@ export function Message({ client = false, at, children }: { client?: boolean; at
 export function AuditMessage() {
   return (
     <Message at="10:42 AM">
-      <p>On mobile, <b>Pay now</b> charges the card straight away. Guests never get to check the dates. I marked the gap on the board.</p>
+      <p>On mobile, <b>Pay now</b> charges the card straight away. Guests can see their dates, but there’s no separate review after they tap. I marked the gap on the board.</p>
       <p><span className="dk-mention">@Maya</span>, do we always charge the full amount?</p>
     </Message>
   );
@@ -65,7 +65,7 @@ export function AuditMessage() {
 export function PrototypeMessage() {
   return (
     <Message at="2:16 PM">
-      <p>I built two versions with AI. A takes payment straight away. B lets you check the dates first and says <b>Pay €225.50 now</b>.</p>
+      <p>I built two versions with AI. A takes payment straight away. B adds a review screen with the dates and a button that says <b>Pay €225.50 now</b>.</p>
       <p><span className="dk-mention">@Maya</span>, can you try both on your phone?</p>
     </Message>
   );
@@ -92,22 +92,22 @@ function BoardCursor({ name }: { name: "Maya" | "Damir" }) {
 }
 
 function PrototypeAttachment() {
-  return <div className="dk-pay-options" aria-hidden="true">
-    <div>
+  return <div className="dk-pay-options">
+    <Link nearby href="/services/week-one?version=A#prototype" aria-label="Open checkout A, one tap pays for the stay">
       <small>A · One tap</small>
       <strong>Your booking</strong>
       <span>The Courtyard</span><span>22–24 May · 2 adults</span>
       <span>Visa •••• 4444</span><strong>€225.50</strong>
       <b>Pay now</b>
-    </div>
-    <div>
+    </Link>
+    <Link nearby href="/services/week-one?version=B#prototype" aria-label="Open checkout B, review before payment">
       <small>B · Review first</small>
       <strong>The Courtyard</strong>
       <span>22 May → 24 May</span>
       <span>2 nights × €112.75</span>
       <span>Visa ending in 4444</span>
       <b>Pay €225.50 now</b>
-    </div>
+    </Link>
   </div>;
 }
 
@@ -139,7 +139,20 @@ const updates = [
 export function ProjectPreview({ prototype = false }: { prototype?: boolean }) {
   return (
     <ProjectStages initial={prototype ? 1 : 0}>
-      {updates.map(({ slug, date, note, label }) => (
+      {updates.map(({ slug, date, note, label }) => slug === "prototype" ? (
+        <div key={slug} className="dk-thread-preview">
+          <Link className="dk-prototype-intro" href="/services/week-one#prototype" nearby aria-label={label + " in the sample project"}>
+            <Channel>
+              <Day>{date}</Day>
+              {note}
+              <span className="dk-attachment-action">{label} <ArrowUpRight size={16} aria-hidden="true" /></span>
+            </Channel>
+          </Link>
+          <div className="dk-message-preview dk-preview-prototype">
+            <PrototypeAttachment />
+          </div>
+        </div>
+      ) : (
         <Link
           key={slug}
           href={"/services/week-one#" + slug}
@@ -153,7 +166,7 @@ export function ProjectPreview({ prototype = false }: { prototype?: boolean }) {
             <span className="dk-attachment-action">{label} <ArrowUpRight size={16} aria-hidden="true" /></span>
           </Channel>
           <div className={"dk-message-preview dk-preview-" + slug}>
-            {slug === "build" ? <BuildAttachment /> : slug === "prototype" ? <PrototypeAttachment /> : (
+            {slug === "build" ? <BuildAttachment /> : (
               <Artwork
                 src="/media/week/checkout-audit.webp"
                 width={1152}

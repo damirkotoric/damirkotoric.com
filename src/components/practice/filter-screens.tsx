@@ -1,4 +1,5 @@
-import { Gallery } from "./artifacts";
+import { getImageDimensions } from "@/lib/image-dimensions";
+import { ZoomImage } from "./zoom";
 
 const screens = [
   ["pipeline", "A single mortgage has its own checklist of documents, tasks and deadlines. Brokers need to find the right work across dozens of these deals."],
@@ -12,10 +13,15 @@ export function FilterScreens() {
   return (
     <section className="dk-filter-screens">
       <h3>From one mortgage to a whole pipeline.</h3>
-      <p>The names and figures in these designs are examples.</p>
+      <p>These are screenshots from the design files. Open one to zoom in. The names and numbers are placeholders, including the task counts.</p>
       {screens.map(([file, caption]) => {
         const src = "/images/portfolio/brokerengine/" + file + ".avif";
-        return <Gallery key={file} images={[{ src, alt: caption, caption }]} />;
+        const { width, height } = getImageDimensions(src) ?? { width: 2880, height: 1600 };
+        return (
+          <div key={file} className="dk-photo-grid">
+            <ZoomImage src={src} width={width} height={height} alt={caption} caption={caption} single />
+          </div>
+        );
       })}
     </section>
   );

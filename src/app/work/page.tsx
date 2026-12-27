@@ -52,7 +52,7 @@ export default function Work() {
       preview: poster(slug),
       title: products[slug].name,
       line: products[slug].line,
-      year: "My product",
+      year: products[slug].year,
       category: { ai: "AI", data: "Data", mvp: "Product design" }[products[slug].service],
     })),
     ...projects,
@@ -82,7 +82,7 @@ export default function Work() {
         </div>
         <nav aria-label="On this page">
           <a href="#products">
-            My products <ArrowDown />
+            Products <ArrowDown />
           </a>
           <a href="#selected">
             Client work <ArrowDown />

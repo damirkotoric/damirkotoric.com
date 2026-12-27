@@ -74,7 +74,7 @@ export function Artwork({ image, single, eager }: { image: Artifact; single?: bo
     />
   );
 }
-export function Gallery({ images, eager = false, full = false }: { images: Artifact[]; eager?: boolean; full?: boolean }) {
+export function Gallery({ images, eager = false, full = false, enlarge = false }: { images: Artifact[]; eager?: boolean; full?: boolean; enlarge?: boolean }) {
   if (!images.length) return null;
   const count = images.length;
   if (full && count > 1) {
@@ -83,7 +83,7 @@ export function Gallery({ images, eager = false, full = false }: { images: Artif
   return (
     <div className={"dk-photo-grid" + (count === 3 ? " is-trio" : "")}>
       {images.map((img, i) => (
-        <Artwork key={img.src} image={img} single={count === 1} eager={eager && i === 0} />
+        <Artwork key={img.src} image={img} single={count === 1 && !enlarge} eager={eager && i === 0} />
       ))}
     </div>
   );

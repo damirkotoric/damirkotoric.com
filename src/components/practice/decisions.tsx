@@ -1,3 +1,4 @@
+import { ClaimMessages } from "./claim-messages";
 import { Heading } from "@/components/practice/heading";
 import type { ReactNode } from "react";
 import { DetailLink } from "./detail-link";
@@ -35,6 +36,9 @@ function DecisionArt({
   eager?: boolean;
   format?: keyof typeof decisionSizes;
 }) {
+  if (d.slug === "the-last-collectible") {
+    return <span className="dk-decision-art"><ClaimMessages decorative={format !== "project"} /></span>;
+  }
   const preview = (
     <Artwork
       src={"/images/decisions/" + d.slug + ".jpg"}
@@ -118,8 +122,8 @@ export function DecisionTitle({ simple = false }: { simple?: boolean }) {
   return (
     <div className="dk-section-head">
       <Heading as="h2">Design decisions</Heading>
-      <Link nearby href="/decisions" className="dk-text-link">
-        {simple ? "All design decisions" : "Explore all " + decisionList.length} <ArrowRight />
+      <Link nearby href={simple ? "/decisions" : "/decisions#library"} className="dk-text-link">
+        {simple ? "All design decisions" : "Browse decisions across projects"} <ArrowRight />
       </Link>
     </div>
   );
@@ -138,11 +142,13 @@ export function HomeDecisions() {
 export function ProjectDecisions({
   project,
   exhibits,
+  introduced,
 }: {
   project: string;
   exhibits?: Partial<Record<DecisionKey, ReactNode>>;
+  introduced?: DecisionKey;
 }) {
-  const set = decisionsForProject(project);
+  const set = decisionsForProject(project).filter((d) => d.slug !== introduced);
   if (!set.length) return null;
   return (
     <section className="dk-project-decisions" id="decisions" aria-label="Design decisions">
@@ -172,19 +178,20 @@ export function ProjectDecisions({
               <DecisionArt d={d} />
               <div>
                 <h3 id={"label-" + d.slug}>{d.title}</h3>
-                <p>{d.note || d.summary}</p>
+                <p>{d.slug === "undo-audiobook-skips"
+                  ? "Listen for “my father” in the opening line of The Great Gatsby. After an accidental skip, you’ll hear those words again. That’s how you know you’re back in the right place."
+                  : d.note || d.summary}</p>
                 {!d.note && (
                   <div className="dk-decision-actions">
                     {hasFilm(d.slug) && <Watch variant="solid" slug={d.slug} />}
-                    <DetailLink
-                      detail={d.slug}
-                      project={projectLabel(d.project)}
+                    <Link
+                      nearby
                       href={decisionPath(d)}
                       className="dk-text-link"
                       aria-label={"Read the decision. " + d.title}
                     >
-                      Read the decision <Plus aria-hidden="true" />
-                    </DetailLink>
+                      Read the decision <ArrowRight aria-hidden="true" />
+                    </Link>
                   </div>
                 )}
               </div>

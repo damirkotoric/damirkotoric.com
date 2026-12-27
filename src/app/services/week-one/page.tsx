@@ -71,7 +71,7 @@ export default async function SampleProject() {
           <Breadcrumb section="Services" />
           <Heading as="h1">A project in Slack.</Heading>
           <p className="dk-body-lead">A travel team asks why guests are surprised when their card is charged. Follow <strong className="dk-brush">two weeks of work</strong>. In week one, try two working prototypes. In week two, test the new checkout with full payments and deposits.</p>
-          <p className="dk-origin">I wrote these sample messages around a finding from my <Link nearby href="/work/booking-com">research at Booking.com</Link>. The company in this example is fictional.</p>
+          <p className="dk-origin">I wrote these sample messages around a finding from my <Link nearby href="/work/booking-com">research at Booking.com</Link>. The team is fictional and the checkout uses test cards.</p>
         </header>
         <div className="dk-project-log">
           <Timeline stages={stages} />
@@ -84,7 +84,7 @@ export default async function SampleProject() {
               <AuditMessage />
               <div className="dk-attachment">
                 <h2>Product audit</h2>
-                <p>I used AI to group the support messages, checked the originals and mapped them to the screens. Open the board to walk through it with me.</p>
+                <p>I used AI to group anonymised support messages, checked the originals and mapped them to the screens. Open the board to walk through it with me.</p>
                 <AuditBoard />
               </div>
               <Message client at="11:05 AM">
@@ -116,7 +116,7 @@ export default async function SampleProject() {
                 <Study />
                 <div className="dk-research-links">
                   <Watch slug="testing-the-pay-button" variant="line" />
-                  <DetailLink detail="testing-the-pay-button" className="dk-text-link">The original research <ArrowRight /></DetailLink>
+                  <Link nearby href="/decisions/testing-the-pay-button" className="dk-text-link">The original research <ArrowRight /></Link>
                 </div>
               </div>
               <Message client at="11:18 AM">

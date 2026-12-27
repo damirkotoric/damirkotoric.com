@@ -133,7 +133,7 @@ export function contextualReply(text: string, state: Conversation, page: Page, i
   if (/\b(?:log(?:ged|ging|s)?|record(?:ed|ing|s)?|sav(?:e[ds]?|ing)|stor(?:e[ds]?|ing)|keep|read|see|private|privacy|share[ds]?)\b/i.test(text)
     && /\b(?:chat|chats|conversations?|messages?|transcripts?|what i (?:type|ask|write))\b/i.test(text)) {
     if (isPreview) return { text: "Chats aren’t saved in this preview." };
-    return { text: "Damir saves chats to see what people ask and improve the site. Please leave out private details. The Privacy link below explains what he receives and how to request deletion." };
+    return { text: "Damir gets an email with each question you send in the chat and my reply. This includes suggested questions you tap. Refreshing clears the chat on your screen. Copies stay in his inbox until he deletes them. Please leave out private details." };
   }
   if (/what (?:pages|.*(?:looked at|visited|browsed)|do you know about me)|where have (?:i|we) been|browsing history|tracking me|what (?:are you tracking|can you see)/i.test(text)) {
     const recent = visited.length ? "Recent pages in this tab include " + new Intl.ListFormat("en").format(visited.map(name => "“" + name + "”")) + ". " : "";

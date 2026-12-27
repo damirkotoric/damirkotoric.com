@@ -318,7 +318,7 @@ body:has(.dk-ask-dialog[open]) { overflow: hidden; }
 .dk-drawer .dk-chat {
   flex: 1;
   min-height: 0;
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 0;
 }
 .dk-drawer .dk-thread { margin: 0; padding: 24px 22px; outline-offset: -4px; }
@@ -433,7 +433,7 @@ body:has(.dk:not(.dk-assistant-shell) :is(textarea,input,select):focus, dialog:m
   text-align: center;
   text-wrap: balance;
 }
-.dk-drawer .dk-chat-privacy { margin: 0 14px 16px; }
+.dk-drawer .dk-chat-privacy { margin: 12px 22px 0; text-align: left; text-wrap: pretty; }
 .dk-chat-privacy a {
   padding: 5px 3px;
   text-decoration: underline;
@@ -441,6 +441,6 @@ body:has(.dk:not(.dk-assistant-shell) :is(textarea,input,select):focus, dialog:m
 }
 .dk-chat-privacy a:hover { color: var(--ink); }
 @media (max-height: 510px) {
-  .dk-drawer .dk-chat-privacy { margin-bottom: 2px; }
+  .dk-drawer .dk-chat-privacy { margin-block: 5px 2px; }
   .dk-drawer .dk-thread { padding-block: 8px; }
 }

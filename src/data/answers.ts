@@ -1,5 +1,6 @@
 import { AVAILABILITY } from "./availability";
 import { BUILD_PRICE, BUILD_USD, MAINTENANCE_PRICE, PRICE, RETAINER_TERMS, DAYS, REFUND, REFUND_PERCENT, PRICE_USD } from "./offer";
+import { isPreview } from "@/lib/preview";
 import { EMAIL } from "./socials";
 import { workflows, monthlySaving, dollars, number } from "./workflows";
 
@@ -222,42 +223,44 @@ export const topics: Topic[] = [
   {
     id: "rankdat",
     examples: ["rankdat", "real automation example", "automation case studies", "real world example automation result"],
-    text: "Damir built Rankdat for his own research. Upload a spreadsheet and it matches country names, checks the figures and calculates the rankings. If it can’t match a name, it stops the import for review. Rankdat has published 26 rankings covering 1,846 country entries.",
+    text: "Damir built Rankdat to compare countries using public data. When he uploads a spreadsheet, it checks the figures and flags country names it can’t match before calculating the rankings. He’s published 26 rankings covering 1,846 country entries.",
     choices: ["Show me the weekly traffic report", "How much time did that save?", "What does a build cost?"],
   },
   {
     id: "weeklyReport",
     examples: ["Damir’s weekly traffic report", "his automated SEO report"],
-    text: "Damir built a tool that compares traffic across his portfolio, Beamy and DoNotStay. It brings Vercel, Google and Bing into one weekly report. Google’s numbers arrive late, so it uses the latest seven complete days and the seven before that.",
+    text: "Here’s the visitor count from Damir’s 21 December 2026 report, comparing one week with the next.\n\nPortfolio   91 → 85\nBeamy   27 → 49\nDoNotStay   638 → 278\n\nBeamy was the only site to gain visitors. The full report combines Vercel, Google and Bing, so Damir can check whether search traffic changed too.",
     choices: ["How much time did that save?", "What does a build cost?"],
   },
   {
     id: "donotstay",
     examples: ["donotstay", "do not stay", "donotstay hotel reviews", "hotel verdict", "how much time does donotstay save"],
-    text: "Damir spent 10–20 minutes per hotel reading reviews. That adds up fast when you’re picky about sleep. He built DoNotStay. One click, about 10 seconds, verdict and evidence. That’s 30–60 minutes down to 30 seconds for three hotels.",
+    text: "Damir used to spend 10–20 minutes per hotel looking for complaints about noise. His Chrome extension, DoNotStay, scans the reviews in about 10 seconds and shows the guest’s own words behind each warning.",
     choices: ["Estimate my savings"],
   },
   {
     id: "contact",
     examples: ["contact damir", "talk to human", "ask him directly", "send an email", "email address", "speak to damir", "get in touch", "how do I hire him"],
-    text: "You can send Damir an editable summary here or email him at " + EMAIL + ". Only the message you approve goes to him.",
+    text: "To get a reply, send Damir a separate enquiry with your email address. You can edit it before sending, or email him directly at " + EMAIL + ".",
     handoff: true,
   },
   {
     id: "secretary",
     examples: ["are you real", "are you an ai", "how does this chat work", "who am i talking to", "are you damir", "is chat private"],
-    text: "I’m Damir’s AI assistant. He gets the credit. I get to do the maths. I match questions to answers from his site, right in your browser. Damir saves chats to improve the site.",
+    text: isPreview
+      ? "I’m Damir’s AI assistant. I look up answers from this site in your browser. Chats aren’t saved in this preview."
+      : "I’m Damir’s AI assistant. I look up answers from this site in your browser. Damir gets an email with your chat questions and my replies, so please leave out private details.",
     choices: ["What can Damir help with?", "Estimate my savings"],
   },
   {
     id: "beamy",
     examples: ["beamy", "audiobooks", "audio player mac iphone"],
-    text: "Beamy is Damir’s audiobook player. Start a book on your iPhone, pick it up on your Mac. And if your thumb skips a chapter by accident, there’s a rather handy undo.",
+    text: "Damir built Beamy to listen to his own audiobook files. There’s no Beamy account or Beamy server. It uses your iCloud account to sync your place, so you can pause on your iPhone and carry on from the same sentence on your Mac.",
   },
   {
     id: "stylespin",
     examples: ["stylespin", "fashion shoots", "clothes clothing product photos"],
-    text: "StyleSpin turns a plain photo of a garment into a fashion shoot. If a whole catalogue is waiting on a photographer, that’s a useful trick.",
+    text: "Damir built StyleSpin for people selling clothes online. They could upload a photo of a garment on a hanger and see how it might look on a person. He started in 2025 and stopped working on it in 2026.",
   },
   ...workflows.map((item): Topic => {
     const { hours, value } = monthlySaving(item.volume, item.before - item.after, item.rate);

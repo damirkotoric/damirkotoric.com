@@ -1,7 +1,8 @@
 "use client";
 
 import { Heading } from "@/components/practice/heading";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { usePageQuery } from "@/hooks/use-page-query";
 import Link from "@/components/route-link";
 import { isServiceKey, services } from "@/data/services";
 import type { Brief } from "@/lib/inquiry";
@@ -12,19 +13,9 @@ import { useAssistantInputs } from "@/components/practice/assistant-session";
 import { CopyEmail } from "@/components/practice/navigation";
 import { BUILD_PRICE, MAINTENANCE_PRICE, PRICE, DAYS, NOTICE } from "@/data/offer";
 
-// A client-side navigation can render the form just before the URL changes.
-// Read it again after navigation while keeping the form in the static HTML.
-function watchHistory(update: () => void) {
-  window.addEventListener("popstate", update);
-  return () => window.removeEventListener("popstate", update);
-}
-function requestedService() {
-  return new URLSearchParams(window.location.search).get("service");
-}
-
 export function ContactBrief() {
   const [choice, setChoice] = useState<Brief["service"]>();
-  const requested = useSyncExternalStore(watchHistory, requestedService, () => null);
+  const requested = usePageQuery().get("service");
   const selected = choice ?? (isServiceKey(requested) ? requested : "unsure");
   const automation = selected === "automation";
   const { select } = useAssistantInputs();

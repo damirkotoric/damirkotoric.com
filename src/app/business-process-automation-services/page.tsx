@@ -28,7 +28,7 @@ function TimeHero() {
         <p>{service.pitch}</p>
       </div>
       <div className="dk-actions">
-        <a href="#estimate" className="dk-button">Calculate my savings <ArrowDown /></a>
+        <Link href="#estimate" className="dk-button">Calculate my savings <ArrowDown /></Link>
         <Link nearby href="/contact?service=automation" className="dk-text-link">
           {HIRE_LABEL} <ArrowUpRight />
         </Link>
@@ -58,9 +58,7 @@ export default function Automation() {
     <ServicePage service="automation">
       <TimeHero />
       <TimeEstimate />
-      <AutomationStories />
-      <WorkflowExamples><AskSection /></WorkflowExamples>
-      <section className="dispatch-story">
+      <section className="dispatch-story" id="process">
         <div className="dk-wrap dk-section dk-rollout">
           <Heading as="h2">How I work with your team.</Heading>
           <p>Follow a freight order from the first email to the dispatch queue.</p>
@@ -78,6 +76,8 @@ export default function Automation() {
           </ol>
         </div>
       </section>
+      <AutomationStories />
+      <WorkflowExamples><AskSection /></WorkflowExamples>
     </ServicePage>
   );
 }

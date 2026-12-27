@@ -32,13 +32,13 @@ export const cases: Record<string, ProjectEdit> = {
     outcome:
       "One of BrokerEngine’s co-founders used my designs to show Australian Finance Group where he wanted to take the product. In December 2021, AFG announced it had bought 70% of BrokerEngine.",
     category: "Product design",
-    service: "automation",
+    service: "product",
   },
   harvard: {
     heading: "A window into ancient Giza.",
     summary:
-      "What if you could hold a phone up to a tomb wall and see the original colours? Working with Harvard’s Giza Project through Archimedes Digital, I designed an augmented reality prototype and tested it with the team in Egypt.",
-    highlight: "original colours",
+      "Much of the paint has worn off the tomb walls at Giza. I worked with Harvard’s Giza Project and Archimedes Digital on a phone app that shows how the carvings might have looked. We tested the prototype inside the tombs.",
+    highlight: "how the carvings might have looked",
     subject: "Testing augmented reality inside the tombs of Giza",
     outcome:
       "In 2020, as travel stopped, The Guardian featured the team’s 3D scan of Meresankh III’s tomb in a collection of virtual tours of Egypt.",
@@ -74,7 +74,7 @@ export const cases: Record<string, ProjectEdit> = {
     highlight: "petabytes",
     subject: "Making climate data usable at regional scale",
     outcome:
-      "I tested the structure and homepage remotely with 20 target users. The tree test returned 71% success and the click test averaged 80% task completion.",
+      "I tested the structure and homepage remotely with 20 target users. In the tree test, people found the right branch 71% of the time. On the homepage, they completed 80% of the first-click tasks. The tasks differed, so these scores tell us where to investigate. They can’t measure an improvement between versions.",
     category: "Data",
     service: "data",
   },

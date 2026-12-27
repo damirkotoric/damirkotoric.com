@@ -196,10 +196,14 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
       </>,
     ] as const] : []),
     ...(service ? [[services[service].question, services[service].answer]] : []),
+    ...(service === "ai" ? [[
+      "Can we test the idea without sharing customer data?",
+      "Yes. We can start with fictional examples that reflect the work people do in your product. Before we try real data, we’ll agree on what to remove, what the AI provider can see and who can read the results.",
+    ]] : []),
     ...(service === "automation" ? [
       [
         "Can you automate an entire job?",
-        "Yes. Any highly repetitive job is a candidate for automation. In the freight billing example, 10 clerks each spend six hours a day entering delivery notes. A direct link removes that job. One coordinator checks the deliveries that need a second look.",
+        "Sometimes we can automate a whole task. Take freight billing. A direct link can copy each delivery note into the billing system. If an order number is missing or a rate looks wrong, someone still needs to check it before the invoice goes out.",
       ],
       [
         "Can we keep our old software?",
@@ -225,10 +229,17 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
         <Link nearby href="/services/week-one">See a sample project in Slack</Link>.
       </>,
     ] as const,
-    [
+    service === "mvp" ? [
+      "Do I need my own engineering team?",
+      "No. I can build the first version with you. Before we start, we’ll agree on where the code lives, whose accounts we’ll use to publish the app and who will look after it once it’s live. For an iPhone app, I prepare the listing and submit the build. Apple decides when to approve it.",
+    ] : [
       "Will you work with our engineers?",
       "Yes. I can work with your existing design system, improve it or build one from scratch. I use AI to build features your team can try. Your engineers and I review the changes together before release.",
     ],
+    ...(service === "product" ? [[
+      "Do you need access to customer data?",
+      "We can start with a walkthrough and fictional records. Before I use an AI tool with your code or data, we’ll agree with your engineers on which tools are allowed, what they can see and what stays inside your systems.",
+    ] as const] : []),
     [
       "What should I send you?",
       service === "automation"

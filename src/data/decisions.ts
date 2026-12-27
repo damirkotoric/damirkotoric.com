@@ -79,7 +79,7 @@ export const decisions = {
     topic: "find",
     title: "Put saved searches at the top.",
     summary: "I put saved searches above the individual filters on the deal board.",
-    note: "How big is a big loan? A broker who checks “Big loans & urgent” every morning shouldn’t have to remember the dollar cut-off. I put saved filters above the individual fields so they could run that search by name.",
+    note: "A mortgage broker starts every morning with big loans that need a quick answer. I put saved searches at the top of the deal board. One click on “Big loans & urgent” brings up the same criteria each morning, with today’s matches.",
     original: "/images/portfolio/brokerengine/deals-filters-open.avif",
     artAlt: "The open Saved Filters menu includes Big loans & urgent with five matches and controls to edit or delete it.",
   },
@@ -106,7 +106,7 @@ export const decisions = {
     topic: "respond",
     title: "Make a note look like a sticky note.",
     summary: "I turned the editor yellow as soon as a broker started a note.",
-    note: "Comments and notes shared the same writing tools. Once you start typing, the prompt disappears. I kept the Note label in the toolbar and turned the whole field yellow on focus, so the distinction lasted through the last word.",
+    note: "A broker can write a comment or leave a note on a deal. Both editors looked alike once the first keystroke cleared the prompt. I made the note field yellow and kept its label visible so brokers could tell which one they were writing.",
     original: "/images/portfolio/brokerengine/compose-component.avif",
     artAlt: "The Comment editor has a white background. The Note editor underneath is yellow before a word has been typed.",
   },
@@ -124,7 +124,7 @@ export const decisions = {
     title: "Does the app keep my photos?",
     summary:
       "Before asking for camera access, I explained what happened to the images. Location needed a different explanation.",
-    note: "A visitor pointing a phone down a busy street might wonder who gets to see the pictures. Before asking for camera access, I explained that the images stayed private. I gave location its own screen because the answer was different. The app used your location to find nearby stories and saved it with a story you wrote. You could confirm the location before sharing.",
+    note: "In this Boston walking guide, you point your phone down a street to see stories about it. Before asking for camera access, I explained that the images stayed private. I asked for location separately because the app could save it with a story you wrote. You could check the location before sharing.",
     original: "/images/portfolio/boston-north-end/permissions.jpg",
     artAlt: "Two screens from the Boston prototype explain what the camera sees and when a location is saved.",
   },
@@ -174,7 +174,7 @@ export const decisions = {
     title: "Keep the original beside the AI photo.",
     summary:
       "I’d pair the generated styling shot with the original so shoppers can check the cut of the garment.",
-    note: "I’d use the generated photo to show how to wear the jumper. For a listing, I’d keep the original alongside it. The sleeve bunches up on the model, which makes it hard to judge the length.",
+    note: "A seller uploads a photo of a jumper. StyleSpin shows it on a person, but the sleeves bunch up. Are they that short, or did the AI push them up? I’d show shoppers both photos so they can check the cut for themselves.",
   },
   "ar-inside-a-tomb": {
     project: "harvard",
@@ -189,15 +189,17 @@ export const decisions = {
     topic: "respond",
     title: "Keep the bookmark clear of your finger.",
     summary:
-      "I used the Apple Watch wrist setting to put the bookmark where the listener can see it fill up.",
-    note: "On my left wrist, my right index finger covered the bookmark as I held the book cover. Now Beamy uses the watch’s wrist setting. The bookmark fills on the left for me and on the right for someone wearing the watch on their right wrist. As soon as it fills, Beamy saves your place and the bookmark flies into the menu.",
+      "In this Apple Watch preview, the bookmark moves to the side your finger leaves free.",
+    note: "In this Apple Watch preview, you hold the book cover to save your place. On my left wrist, my right index finger hid the bookmark as it filled up. I used the watch’s wrist setting to move it to the other side. Switch wrists below to see it move.",
   },
   "a-queue-for-large-downloads": {
     project: "gsq-open-data-portal",
     topic: "find",
     title: "Give downloads a place of their own.",
     summary: "I gave surveyors a queue so they could choose files in the field and download them back at the office.",
-    note: "A surveyor might find a useful file hours before they have a reliable connection. I put a download queue beside search so they could collect files in the field and download them later without repeating the search.",
+    note: "A surveyor in Queensland finds a geological map on a patchy connection. The five files add up to 7.8 GB. I put a queue beside search so the surveyor could save the selection in the field and download it back at the office.",
+    original: "/images/portfolio/gsq/downloads.avif",
+    artAlt: "Three datasets selected for download, with individual files listed under each dataset.",
   },
   "listening-without-an-account": {
     project: "beamy",
@@ -205,7 +207,7 @@ export const decisions = {
     title: "Skip sign-up and sync with iCloud.",
     summary:
       "I used the listener’s existing iCloud account so they could open their first book without creating a password.",
-    note: "I used iCloud to sync listening progress. That let me take sign-up out of the way so listeners could go straight to adding their first book.",
+    note: "You can open a book in Beamy without signing up. There’s no Beamy server. Your books and listening position sync through your iCloud account, so you can switch devices without sending me a copy of your library.",
   },
   "the-last-collectible": {
     project: "nametag",
@@ -213,7 +215,7 @@ export const decisions = {
     title: "Explain why a claim failed.",
     summary:
       "I gave each claim state its own message so people could tell whether it was worth trying again.",
-    note: "Someone else can claim the last item while you’re looking at it. I gave each state its own message. A disconnected wallet means you can reconnect and try again. A sold-out or expired drop means you can stop trying.",
+    note: "On Nametag, you could claim digital collectibles while supplies lasted. If a claim failed, I wanted you to know whether you could fix it or someone else had taken the last copy.",
   },
   "a-seat-in-the-test": {
     era: "research",
@@ -222,7 +224,7 @@ export const decisions = {
     title: "Let the team sit in on the test.",
     summary:
       "I let the team watch interviews live and ask questions privately so the participant could talk to just one interviewer.",
-    note: "I let colleagues watch interviews live and send questions privately. The participant had one person to talk to, and I could decide which questions were worth interrupting for.",
+    note: "At Envato, the people building a feature often had questions for the person testing it. I let the team watch the interview live and send me questions privately. That way the participant could talk to one person, and I could ask a follow-up at the right moment.",
   },
   "tune-an-idea": {
     era: "creative",
@@ -231,7 +233,9 @@ export const decisions = {
     title: "Let designers save a version before experimenting.",
     summary:
       "I gave designers a way to keep a promising result before trying a different direction.",
-    note: "In Ideaverse, designers could save an image, tweak it and compare versions with a teammate. I wanted them to feel free to experiment without losing the version they liked.",
+    note: "In Ideaverse, a designer could adjust sliders to explore different visual styles. One change could take them a long way from an idea they liked. I let them save a version first so they could compare the two with a teammate.",
+    original: "/images/portfolio/creative-ai/ideaverse-collaborate.avif",
+    artAlt: "Ideaverse shows the current set of images alongside earlier versions and comments from collaborators.",
   },
   "the-third-course": {
     project: "cosmitto",
@@ -239,7 +243,9 @@ export const decisions = {
     title: "Offer the upgrade on course three.",
     summary:
       "I tied the upgrade to the moment a training provider wanted to list more than two courses.",
-    note: "I let providers list two courses before asking them to choose a bigger plan. By the third, they could weigh the subscription price against the value of putting that course in front of buyers.",
+    note: "On Cosmitto, training providers could list two courses on their existing plan. I showed the price of an upgrade when they wanted to add a third. By then they knew what it took to publish a course and could decide if the next listing was worth it.",
+    original: "/images/portfolio/cosmitto/portal-upgrade.avif",
+    artAlt: "Cosmitto’s Premium upgrade screen shows the price and lists unlimited courses as a benefit.",
   },
   "one-player-two-themes": {
     era: "oracy",
@@ -248,7 +254,9 @@ export const decisions = {
     title: "Keep Play in the same place after dark.",
     summary:
       "In Oracy, the player changed with the light. Its controls stayed where a listener’s fingers knew to find them.",
-    note: "When the screen dimmed for night listening, we kept the cover, timeline and controls in place. Someone reaching for Pause in the dark could trust their muscle memory.",
+    note: "Cipriano Freitas and I built Oracy to play public domain audiobooks. I wanted to listen in bed without lighting up the room. We darkened the player and kept the cover, timeline and Pause button exactly where they were.",
+    original: "/images/portfolio/oracy/app.avif",
+    artAlt: "The same audiobook in Oracy’s light and dark themes. Pause sits in the centre on both screens.",
   },
   "buying-and-receiving": {
     project: "krakatoa",
@@ -256,14 +264,16 @@ export const decisions = {
     title: "Track purchases and transfers separately.",
     summary:
       "I split purchases from transfers so buyers could see what they’d paid for and what had reached Steam.",
-    note: "Payment can clear before an item arrives in Steam. I gave receipts and transfers separate places in the dashboard so a buyer could check delivery even after the purchase was complete.",
+    note: "On Krakatoa, you could pay for an item and still be waiting for it to arrive in your Steam account. I separated purchases from transfers so buyers could see that payment had cleared and check where the item was.",
+    original: "/images/portfolio/krakatoa/dashboard-1.avif",
+    artAlt: "The Krakatoa buyer dashboard shows the purchase history and item transfers separately.",
   },
   "the-location-is-the-key": {
     project: "storyverse",
     topic: "find",
     title: "Unlock each story where it happened.",
     summary: "I put the pin on the map and saved the story for the moment the reader arrived.",
-    note: "In this concept, the map shows a pin. The story opens when you get there and can see what the writer saw. That leaves out people who can’t visit, so I’d reserve it for stories where the setting matters.",
+    note: "Imagine reading a story about a house while you’re standing outside it. In my Storyverse concept, the map shows where to go and the story opens when you arrive. That leaves out people who can’t visit, so I’d use it only when the setting matters.",
   },
   "teach-the-handoff": {
     era: "teaching",
@@ -272,7 +282,7 @@ export const decisions = {
     title: "Let students lead the next workshop.",
     summary:
       "I had students lead their own sessions so I could see how they managed the room.",
-    note: "A finished diagram tells me very little about how someone handled a quiet room or a difficult question. After we practised together, I stepped back and watched the students lead their own design sprints.",
+    note: "I taught 18 students at General Assembly how to run a design sprint. A few weeks later they led their own. I could see how they handled the room, something I’d never learn from the diagrams they handed in.",
   },
 } as const satisfies Record<string, Entry>;
 

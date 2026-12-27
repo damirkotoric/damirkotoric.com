@@ -137,7 +137,7 @@ for (const path of paths) {
       const parents = attrs(trail, "a").map((link) => link.href);
       assert.equal(parents[0], active.href, "Breadcrumb disagrees with main navigation on " + path);
       if (path.startsWith("/decisions/")) assert.deepEqual(parents, ["/craft", "/decisions"]);
-      if (path.startsWith("/products/")) assert.deepEqual(parents, ["/work", "/work#products"]);
+      if (path.startsWith("/products/")) assert.deepEqual(parents, ["/work"]);
     } else {
       assert(!trail, "Unexpected breadcrumb on " + path);
     }
@@ -212,7 +212,7 @@ for (const path of paths) {
     assert.equal((main.match(/class="wf-node"/g) || []).length, 3);
     assert.equal((main.match(/class="dispatch-stage"/g) || []).length, 5);
     assert(stories.includes("Time to check reviews for one hotel"));
-    assert.match(stories, /dk-stay-gauge.*Questionable.*68<.*dk-stay-severity">Medium<.*<blockquote>/s);
+    assert.match(stories, /dk-stay-gauge.*Questionable.*68<.*dk-stay-severity">Moderate<.*<blockquote>/s);
     assert.match(main, /<span>Before<\/span>\s*<strong>10–20 minutes<\/strong>/);
     assert.match(main, /<span>Now<\/span>\s*<strong class="dk-brush">10 seconds<\/strong>/);
     const filmed = new Set(["logistics", "hospitality", "construction", "manufacturing"]);
@@ -265,7 +265,7 @@ for (const path of paths) {
     assert(estimate.includes("Include maintenance") && estimate.includes("$3,000"));
     const toggle = attrs(estimate, "input").find((el) => el.role === "switch");
     assert(toggle && !("checked" in toggle));
-    assert(estimate.includes("Get in touch") && attrs(estimate, "a").some((a) => a.href === "#ask"));
+    assert(estimate.includes("Ask Damir") && attrs(estimate, "a").some((a) => a.href === "#ask"));
     assert.doesNotMatch(main, /At 800 orders a month, your team could get/);
     assert.doesNotMatch(main, /2,000 invoices|333 hours|120 events a month|900 loan files/);
     const contactLinks = attrs(readable, "a").filter(a => a.href?.startsWith("/contact"));
@@ -634,11 +634,14 @@ assert(!home.includes("Why two seconds?"));
 let decisionCount = 0;
 for (const path of projectPaths) {
   const html = pages.get(path);
-  const decisionsInProject = attrs(html, "article").filter((a) => a.id?.startsWith("decision-"));
+  const inline = attrs(html, "section").filter((a) => a.id?.startsWith("decision-"));
+  const intro = path === "/products/beamy" ? ["decision-listening-without-an-account"] : [];
+  assert.deepEqual(inline.map(a => a.id), intro, "Unexpected introductory decision on " + path);
+  const decisionsInProject = [...inline, ...attrs(html, "article").filter((a) => a.id?.startsWith("decision-"))];
   const expected = registry.decisionsForProject(path.split("/").pop());
   assert.deepEqual(
     decisionsInProject.map((d) => d.id),
-    expected.map((d) => "decision-" + d.slug),
+    [...intro, ...expected.map(d => "decision-" + d.slug).filter(id => !intro.includes(id))],
     "Wrong decisions on " + path,
   );
   assert.equal(html.includes('id="decisions"'), expected.length > 0, "Unexpected decisions section on " + path);
@@ -667,6 +670,13 @@ for (const path of projectPaths) {
   }
 }
 assert.equal(decisionCount, unique.size, "Decision rows and cards disagree");
+const beamyStory = pages.get("/products/beamy");
+const beamyWords = beamyStory.replace(/<[^>]+>/g, "");
+const privacyIntro = beamyWords.indexOf("No Beamy account. No Beamy server.");
+assert(privacyIntro > 0 && privacyIntro < beamyWords.indexOf("I chose iCloud"), "Introduce the account and hosting decisions before explaining them");
+assert(beamyStory.indexOf('id="decision-listening-without-an-account"') < beamyStory.indexOf('id="demo"'));
+assert(linksOn("/products/beamy").some(a => a.href === "https://apps.apple.com/app/id6825644259" && a.target === "_blank"));
+assert(pages.get("/work/nametag").includes("Wallet disconnected") && pages.get("/work/nametag").includes("All copies claimed"), "Show both kinds of failed claim");
 for (const path of essays) {
   assert(unique.has(path), "Missing from decision index " + path);
   assert(

@@ -1,5 +1,5 @@
 import { services } from "@/data/services";
-import { Channel, Message } from "./project-messages";
+import { Channel, Day, Message } from "./project-messages";
 
 const conversations = [
   <>
@@ -43,7 +43,10 @@ export function MvpSteps() {
             <h3>{heading}</h3>
             <p>{body}</p>
           </div>
-          <Channel name="waitlist">{conversations[index]}</Channel>
+          <Channel name="waitlist">
+            <Day>{["Week 1 · Monday", "Week 1 · Thursday", "Week 4 · Pilot launch"][index]}</Day>
+            {conversations[index]}
+          </Channel>
         </li>
       ))}
     </ol>

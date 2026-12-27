@@ -13,6 +13,7 @@ import "../tour.css";
 import { WatchBookmark } from "@/components/practice/watch-bookmark";
 import { OutfitCheck } from "@/components/practice/outfit-check";
 import { Example } from "@/components/practice/examples";
+import { services } from "@/data/services";
 import { products, productKeys, poster, isProductKey } from "@/data/products";
 import { NextProject } from "@/components/practice/next-project";
 import { getProjectBySlug } from "@/lib/portfolio-data";
@@ -45,6 +46,7 @@ export default async function Product({ params }: Props) {
   if (!isProductKey(slug)) notFound();
   const p = products[slug];
   const related = getProjectBySlug(p.related);
+  const introduced = slug === "beamy" ? "listening-without-an-account" : undefined;
   const url = SITE_URL + "/products/" + slug;
   return (
     <Frame invite={false} entry={{ type: "case_opened", item: slug }}>
@@ -66,38 +68,46 @@ export default async function Product({ params }: Props) {
               url: p.url,
               mainEntityOfPage: url,
               screenshot: SITE_URL + poster(slug),
-              ...(slug === "beamy" ? { installUrl: "https://apps.apple.com/app/id6825644259" } : {}),
+              ...("store" in p ? { installUrl: p.store } : {}),
             },
           ],
         }}
       />
       <header className="dk-wrap dk-pagehead dk-product-head">
-        <Breadcrumb section="Work" via={{ href: "/work#products", label: "My products" }}>
-          {p.name}
-        </Breadcrumb>
+        <Breadcrumb section="Work">{p.name}</Breadcrumb>
         <Heading as="h1">
           {p.headline.includes(p.highlight) ? <MarkedLead text={p.headline} phrase={p.highlight} /> : p.headline}
         </Heading>
         <p className="dk-body-lead"><MarkedLead text={p.summary} phrase={p.highlight} /></p>
         <div className="dk-actions">
-          <a className="dk-button" href={p.url} target="_blank" rel="noopener noreferrer">
-            {p.cta} <ArrowUpRight />
+          <a className="dk-button" href={"store" in p ? p.store : p.url} target="_blank" rel="noopener noreferrer">
+            {slug === "beamy" ? "App Store" : slug === "donotstay" ? "Chrome Web Store" : p.cta} <ArrowUpRight />
           </a>
           <Link href="#demo" className="dk-button dk-secondary">
-            Try the demo <ArrowRight />
+            {p.demo} <ArrowRight />
           </Link>
         </div>
+        {slug === "beamy" && (
+          <p className="dk-product-terms">Add up to three books for free. A one-time purchase removes the limit.</p>
+        )}
+        {slug === "donotstay" && (
+          <p className="dk-product-terms">Use Chrome on your computer to check a place on Booking.com or Airbnb. Your first five checks are free. No account needed.</p>
+        )}
       </header>
       <ProductTour product={slug} key={slug} />
       {slug !== "stylespin" && "decision" in p && (
-        <section className="dk-section" id="demo">
+        <section className="dk-section dk-product-example" id={introduced ? "decision-" + introduced : undefined}>
           <div className="dk-wrap">
             <div className="dk-chapter-copy">
               <Heading as="h2">{p.decision}</Heading>
               <p>{p.detail}</p>
+              {slug === "beamy" && (
+                <p>
+                  I chose iCloud so you could start with the Apple Account you already use. You can listen offline on your iPhone, iPad or Mac, and I never need a copy of your files.
+                </p>
+              )}
             </div>
           </div>
-          <Example name={slug} detail />
           {slug === "beamy" && (
             <div className="dk-wrap dk-devices">
               <div className="dk-device-layout">
@@ -116,26 +126,34 @@ export default async function Product({ params }: Props) {
                   sizes="(max-width:900px) 23vw,290px"
                 />
               </div>
-              <a
-                className="dk-text-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://apps.apple.com/app/id6825644259"
-              >
-                Beamy on the App Store <ArrowUpRight />
-              </a>
+
             </div>
           )}
+          <div id={slug === "donotstay" ? undefined : "demo"}>
+            <Example name={slug} detail />
+          </div>
         </section>
       )}
       <div className="dk-wrap dk-product-decisions" id={slug === "stylespin" ? "demo" : undefined}>
         <ProjectDecisions
           project={slug}
+          introduced={introduced}
           exhibits={{
             "the-cost-of-a-good-photo": <OutfitCheck />,
             "watch-bookmark": <WatchBookmark />,
           }}
         />
+      </div>
+      <div className="dk-wrap dk-actions dk-product-install">
+        {"store" in p && (
+          <a className="dk-button" target="_blank" rel="noopener noreferrer" href={p.url}>
+            {p.cta} <ArrowUpRight />
+          </a>
+        )}
+        <Link nearby className="dk-text-link" href={services[p.service].path}>
+          {p.service === "mvp" ? "Build an app with me"
+            : p.service === "ai" ? "How I build AI features" : "How I design interactive charts"} <ArrowRight />
+        </Link>
       </div>
       {related && <NextProject project={related} intro={p.relatedIntro} />}
     </Frame>

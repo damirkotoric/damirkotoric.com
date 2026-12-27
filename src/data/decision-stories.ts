@@ -60,12 +60,12 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     first: [
       "I was looking in the wrong place.",
       "In a Booking.com prototype I took travellers out of the main booking flow, into a separate payment experience and back again. I wanted to see whether that handoff felt disorienting.",
-      "People were comfortable with the handoff. What caught my attention was how confidently someone could press Pay and still expect another chance to check the booking.",
+      "Most travellers could use the form. But one had forgotten how many nights they’d booked. Another wanted a summary before paying. I realised the question I should have asked was when they thought the charge would go through.",
     ],
     second: [
-      "Give a colleague the moment itself.",
+      "How I shared the finding.",
       "I wrote a short summary and linked individual findings to points in the recordings. Someone skimming the report could see the concern. A teammate wondering whether people had simply missed a label could go back and watch.",
-      "There was a difference between knowing how to advance the interface and knowing the instant money would move. A successful tap could tell us the first part.",
+      "I could count every tap on Pay and still have no idea how many people expected to see one more screen.",
     ],
     third: [
       "The question I’d put in the next test.",
@@ -81,13 +81,13 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     searchTitle: "Showing active filters in BrokerEngine",
     first: [
       "The phone rings.",
-      "Imagine you’re a mortgage broker. You’ve picked CommBank under Lender and the next seven days under Due. You’re about to work through the list when a client calls about a different bank.",
-      "You come back ten minutes later. Can you tell why that client’s task is missing?",
+      "You’re a mortgage broker. CommBank calls to ask what’s due this week. You filter your five tasks by date and lender, and read out the two that match.",
+      "After the call you need to check an ID for ANZ. Where did that task go?",
     ],
     second: [
       "Leave a clue beside each heading.",
-      "The tick beside CommBank tells you exactly which lender you chose. It’s also several rows down a long list. Close that section and the tick disappears.",
-      "I put a blue dot beside Lender and another beside Due. You can scan the headings to find the two sections worth opening.",
+      "In BrokerEngine, lenders appeared in a long list of checkboxes. Once you closed the list, you couldn’t see the tick beside CommBank. That’s why the ANZ task seemed to disappear.",
+      "I put a blue dot beside each filter in use. When you need the ANZ task, the dot beside Lender tells you where to look. Choose “All lenders” and the ANZ task reappears alongside the others due this week.",
     ],
     third: [
       "Make it easy to start over.",
@@ -122,13 +122,13 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
   "semantic-colours": {
     searchTitle: "Semantic colour tokens at BeyondWords",
     first: [
-      "Imagine changing the brand purple.",
-      "A button, a link and a selected row can happen to use the same colour today. If every one of them points directly at Purple 600, a request to darken a button becomes a question about every place that swatch appears.",
+      "What else will change?",
+      "Imagine an editor asks for a darker Publish button. You change the purple it uses. Now the links in every article are darker too. They all use the same swatch.",
       "At BeyondWords I was building the component library on shadcn and Tailwind. The team needed to be able to tell what a colour did when they saw its name in a design or in code.",
     ],
     second: [
-      "Put a role between a swatch and a screen.",
-      "I documented a hierarchy. At the bottom is a precise colour value. A palette gives that value a name. The interface asks for a role, such as interactive, with related roles for hover, active and inverse states.",
+      "Give each use a name.",
+      "In the example above, Button fill and Link text both start at Purple 600. Assign Purple 900 to Button fill and only the button changes. In the actual library, I also gave hover and pressed states their own names.",
       "That extra layer means two controls can look identical today without having to change together next month.",
     ],
     third: [
@@ -144,12 +144,12 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     searchTitle: "Designing Undo for audiobook skips in Beamy",
     first: [
       "I wanted the listener to recognise the sentence.",
-      "My first instinct with an Undo button is to put everything back exactly as it was. But imagine I dropped you into the middle of a sentence in an audiobook. How would you know it was the right sentence?",
-      "Say you’re 12 minutes into a chapter and accidentally jump to minute 38. Undo takes you all the way back to minute 12, then rewinds two more seconds. Playback resumes at 11:58. You hear a few words you recognise and the sentence carries on.",
+      "Imagine an eleven-hour audiobook squeezed onto a timeline 330 points wide. Move your thumb a single point and you’ve skipped two minutes of the story.",
+      "Undo could return you to the exact instant you left. But if the first thing you hear is the second half of a word, how do you know you’re back in the right place?",
     ],
     second: [
-      "A tiny slip can cost you a whole conversation.",
-      "Imagine an eleven-hour book on a timeline 330 points wide. Each point represents two minutes of audio. Your thumb barely moves and suddenly you’re listening to people you haven’t met yet.",
+      "Why two seconds?",
+      "I wanted you to hear a few familiar words without sitting through a whole passage again. If you left at 12:00, Beamy starts at 11:58. By the time the narrator picks up the sentence, you already know where you are.",
       "I tried showing Undo only for jumps of a minute or more. But a slip of five seconds can cost you the punchline. Now if you move the playhead, even a little, you can undo it.",
     ],
     third: [
@@ -249,9 +249,9 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
   "right-to-left-layouts": {
     searchTitle: "Right-to-left layouts in a digital archive",
     first: [
-      "Which way takes you to the next record?",
+      "Which way is the next photo?",
       "Orpheus is a publishing platform for digital archives. A researcher looking through photographs of Egypt’s Red Monastery can open the same collection as a colleague who reads another language.",
-      "In English and Greek, you read the collection title from left to right. The arrow at the end of the line points right. Switch to Arabic and the title starts on the right. The arrow now takes you left.",
+      "In English and Greek, you read the collection title from left to right. The arrow beside “Next photo” points right. Switch to Arabic and the title starts on the right. The arrow now points left.",
     ],
     second: [
       "The doorway is still on the left.",
@@ -261,10 +261,10 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     third: [
       "How I checked the layouts.",
       "I chose Noto for its coverage of Latin, Greek, Arabic and minority scripts. I worked with the developers on a shared component library in Storybook so we could compare layouts in different languages.",
-      "A useful test is a long Arabic title alongside a catalogue number. The title reads right to left, but the digits in the number still run left to right.",
+      "Try it with the sample record above. When you switch to Arabic, the title reads right to left. The digits in the photo number still run left to right. Only advancing to another photograph should change that number.",
     ],
-    gallery: ["internationalisation", "storybook"],
-    caption: "The collection layouts in multiple languages and the UI library in Storybook.",
+    gallery: ["storybook"],
+    caption: "The Orpheus design library in Storybook, showing the colours shared across the interface.",
     related: ["three-platforms-two-variants", "semantic-colours", "ar-inside-a-tomb"],
   },
   "ar-inside-a-tomb": {

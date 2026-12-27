@@ -27,9 +27,9 @@
 .dv-pair label:hover {background:#ffffff24;}
 .dv-pair select { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
 .dv-pair strong {display:block; margin: .23em 0 .36em; font:580 clamp(44px,7.8vw,128px)/1 var(--display); letter-spacing:-.05em;}
-.dv-people { display:grid; grid-template-columns:repeat(10,1fr); gap:clamp(4px,1vw,15px); margin:auto; max-width:350px; }
+.dv-people { --gap-colour:#ffdc53; --dot-empty:#232938; display:grid; grid-template-columns:repeat(10,1fr); gap:clamp(4px,1vw,15px); margin:auto; max-width:350px; }
 .dv-people i { background:currentColor; border-radius:50%; aspect-ratio:1; box-shadow:0 0 26px color-mix(in srgb,currentColor 32%,transparent); }
-.dv-people [data-state=empty] { color:#232938; box-shadow:none; }
+.dv-people [data-state=empty] { color:var(--dot-empty); box-shadow:none; }
 .dv-people [data-state=extra],.dv-gap strong {color:#ffdc53;}
 @media(prefers-reduced-motion:no-preference){.dv-people i { transition:color .45s,box-shadow .45s; }}
 .dv-study .dk-ranking > p { color:var(--sub); font-size:clamp(14px,1.25vw,18px); margin:12px auto 0; max-width:none; text-wrap:balance; }

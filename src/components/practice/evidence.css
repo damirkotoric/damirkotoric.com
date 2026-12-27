@@ -63,14 +63,6 @@
   object-fit:cover;
 }
 .dk-stay-room strong { letter-spacing:-.024em; font-weight:670; font-size:1.17em; }
-.dk-stay-view img + img { opacity:0; }
-.dk-stay-room strong + strong { display:none; }
-.dk-review-demo:has(details[open]) .dk-stay-view img + img { opacity:1; }
-.dk-review-demo:has(details[open]) .dk-stay-room strong:first-child { display:none; }
-.dk-review-demo:has(details[open]) .dk-stay-room strong + strong { display:block; }
-@media (prefers-reduced-motion:no-preference) {
- .dk-stay-view img + img { transition:opacity .38s; }
-}
 .dk-inspector { border-left:1px solid #dcdce1; }
 .dk-inspector-brand { display:flex; align-items:center; gap:8px; font-weight:730; letter-spacing:-.034em; font-size:1.1em; }
 /* DoNotStay’s Questionable verdict. The ring and counter share one clock. */
@@ -170,6 +162,7 @@
 }
 .dk-inspector mark { color:inherit; background:#fff0b9; }
 .dk-inspector small { font-size:13px; margin-top:18px; }
+.dk-inspector small a { display:inline-block; color:#164e87; font-weight:550; text-decoration:underline; text-underline-offset:3px; }
 @container (max-width:738px) {
   .dk-review-demo { display:block; max-width:530px; }
   .dk-stay-example, .dk-inspector { padding:clamp(17px,5cqw,30px); }

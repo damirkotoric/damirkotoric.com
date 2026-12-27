@@ -1,34 +1,70 @@
 "use client";
+import { usePageQuery } from "@/hooks/use-page-query";
 import { useHydrated } from "@/hooks/use-hydrated";
 
 import { useId, useState } from "react";
-import { ArrowUpRight, ChevronDown, Plus } from "lucide-react";
+import Link from "@/components/route-link";
+import { Watch } from "./watch";
+import { ArrowRight, ArrowUpRight, ChevronDown, Plus } from "lucide-react";
 import snapshot from "@/data/volunteering.json";
 import { track } from "@/lib/analytics";
 
 // Published Rankdat snapshot, updated in December 2025. The indicator refers to
-// 2019, not the date the site imported the series. Keep precision when comparing.
+// 2019. Use integer tenths throughout: the comparison must be reproducible
+// from the two rates the reader can see in the chart and table.
 const data = snapshot.map(([name, year, percent]) => ({
   name: String(name),
   year: Number(year),
-  value: Number(percent),
+  tenths: Math.round(Number(percent) * 10),
 }));
 const options = [...data].sort((a, b) => a.name.localeCompare(b.name, "en"));
-const show = (n: number) => n.toFixed(1);
+const show = (tenths: number) => (tenths / 10).toFixed(1);
+const original = ["Indonesia", "New Zealand"];
+function selectedCountries(query: URLSearchParams) {
+  const names = query.get("countries")?.split(",");
+  return names?.length === 2 && names[0] !== names[1] &&
+    names.every(name => data.some(d => d.name === name)) ? names : original;
+}
+
+// Each dot holds ten tenths of a percentage point. A boundary dot
+// may contain the common part, the difference, and an empty segment.
+function dot(index: number, rate: number, other: number) {
+  const portion = (n: number) => Math.max(0, Math.min(n - index * 10, 10)) * 10;
+  const filled = portion(rate);
+  const shared = Math.min(filled, portion(other));
+  if (!filled) return <i key={index} data-state="empty" />;
+  if (shared === 100) return <i key={index} data-state="filled" />;
+  if (!shared && filled === 100) return <i key={index} data-state="extra" />;
+  return (
+    <i key={index} data-state="partial" style={{
+      background: `conic-gradient(currentColor ${shared}%, var(--gap-colour) ${shared}% ${filled}%, var(--dot-empty) ${filled}%)`,
+    }} />
+  );
+}
+
 export function Ranking({ people = false }: { people?: boolean }) {
   const ready = useHydrated();
   const id = useId();
-  const [pair, setPair] = useState(["Indonesia", "New Zealand"]);
+  const [selection, setPair] = useState<string[]>();
+  const query = usePageQuery();
+  const pair = selection ?? selectedCountries(query);
+  const params = pair.every((n, i) => n === original[i]) ? "" : "?" + new URLSearchParams({ countries: pair.join(",") });
   const rows = pair.map((name) => data.find((d) => d.name === name)!);
-  const gap = Math.abs(rows[0].value - rows[1].value);
-  const higher = rows[0].value > rows[1].value ? rows[0] : rows[1];
-  const counts = rows.map(row => Math.round(row.value));
-  const extra = Math.abs(counts[0] - counts[1]);
+  const gap = Math.abs(rows[0].tenths - rows[1].tenths);
+  const higher = rows[0].tenths > rows[1].tenths ? rows[0] : rows[1];
+  const whole = rows.every(row => row.tenths % 10 === 0);
+  const gapLabel = <><strong>{gap / 10} percentage {gap === 10 ? "point" : "points"}</strong> higher in {higher.name}.</>;
   const choose = (i: number, name: string) => {
-    setPair((p) => p.map((n, j) => (j === i ? name : n)));
+    const next = pair.map((n, j) => (j === i ? name : n));
+    const url = new URL(location.href);
+    if (next.every((country, index) => country === original[index])) url.searchParams.delete("countries");
+    else url.searchParams.set("countries", next.join(","));
+    history.replaceState(history.state, "", url);
+    setPair(next);
     track("demo_used", { item: "rankdat_compare" });
   };
   return (
+    <>
     <section className="dk-ranking" aria-label="Try a Rankdat comparison">
       {people ? <>
         <div className="dv-pair">
@@ -39,16 +75,20 @@ export function Ranking({ people = false }: { people?: boolean }) {
                 {options.map(o=><option disabled={o.name===pair[1-i]} key={o.name}>{o.name}</option>)}
               </select>
             </label>
-            <strong>{Number(show(row.value))}%</strong>
+            <strong>{Number(show(row.tenths))}%</strong>
             <div className="dv-people" aria-hidden="true">
-              {Array.from({length:100},(_,j)=><i key={j} data-state={j>=counts[i] ? "empty" : j>=counts[1-i] ? "extra" : "filled"} />)}
+              {Array.from({ length: 100 }, (_, j) => dot(j, row.tenths, rows[1-i].tenths))}
             </div>
           </div>)}
         </div>
         <p className="dv-gap" role="status" aria-atomic="true">
-          {extra ? <><strong>{extra} more {extra===1?"volunteer":"volunteers"}</strong> per 100 people in {higher.name}.</> : "Both round to the same number of volunteers per 100 people."}
+          {!gap ? "Both countries have the same rate." : whole
+            ? <><strong>{gap / 10} more {gap === 10 ? "volunteer" : "volunteers"}</strong> per 100 people in {higher.name}.</>
+            : gapLabel}
         </p>
-        <p>{extra > 0 && "Yellow marks the difference. "}The dots show 2019 rates for ages 15 and over, rounded to the nearest person.</p>
+        <p>{gap > 0 && "Yellow marks the difference. "}2019 figures for ages 15 and over.
+          {!whole && " Each dot represents one percentage point. The gap uses the rates shown, rounded to one decimal place."}
+        </p>
       </> : <>
       <div className="dk-rank-header">
         <h3>Volunteering through organisations</h3>
@@ -76,10 +116,10 @@ export function Ranking({ people = false }: { people?: boolean }) {
                   ))}
                 </select>
               </span>
-              <strong>{show(row.value)}%</strong>
+              <strong>{show(row.tenths)}%</strong>
             </label>
             <div aria-hidden="true">
-              <div style={{ width: (row.value / 60) * 100 + "%" }} />
+              <div style={{ width: (row.tenths / 600) * 100 + "%" }} />
             </div>
           </div>
         ))}
@@ -92,9 +132,11 @@ export function Ranking({ people = false }: { people?: boolean }) {
         </div>
       </div>
       <p className="dk-compare-result" role="status" aria-live="polite" aria-atomic="true">
-        <strong>{show(gap)}</strong> {Number(show(gap)) === 1 ? "percentage point" : "percentage points"}{" "}
-        {gap === 0 ? "difference." : "higher in " + higher.name + "."}
+        {!gap ? "Both countries have the same rate." : (
+          <><strong>{gap / 10}</strong> {gap === 10 ? "percentage point" : "percentage points"} higher in {higher.name}.</>
+        )}
       </p>
+      {!whole && <p className="dk-rate-note">The gap uses the rates shown, rounded to one decimal place.</p>}
       </>}
       <div className="dk-rank-foot">
         <a
@@ -121,7 +163,7 @@ export function Ranking({ people = false }: { people?: boolean }) {
                 {data.map((d) => (
                   <tr key={d.name}>
                     <th scope="row">{d.name}</th>
-                    <td>{show(d.value)}%</td>
+                    <td>{show(d.tenths)}%</td>
                   </tr>
                 ))}
               </tbody>
@@ -130,5 +172,14 @@ export function Ranking({ people = false }: { people?: boolean }) {
         </details>
       </div>
     </section>
+    {people && (
+      <div className="dk-actions">
+        <Watch slug="percentage-points" variant="solid" />
+        <Link nearby className="dk-text-link" href={"/decisions/percentage-points" + params}>
+          Why I used percentage points <ArrowRight />
+        </Link>
+      </div>
+    )}
+    </>
   );
 }

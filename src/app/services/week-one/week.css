@@ -510,7 +510,7 @@ html:has(.dk-canvas[open]) { overflow:hidden; }
   text-align: center;
   color: #2d4765;
   letter-spacing: -0.013em;
-  margin-top: 23px;
+  margin-bottom: 23px;
 }
 .dk-week-booked {
   padding: 21px 0 12px;
@@ -690,7 +690,7 @@ html:has(.dk-canvas[open]) { overflow:hidden; }
   }
   .dk-week-trial-safety {
     font-size: 12px;
-    margin-top: 20px;
+    margin-bottom: 20px;
   }
   .dk-week-booking-end > .dk-week-booked-msg {
     font-size: 13px;

@@ -141,6 +141,10 @@ function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () =
 
   return (
     <div className="dk-chat">
+      <div className="dk-chat-privacy">
+        <span id={notice}>{isPreview ? "Preview chats aren’t saved." : "Damir gets an email with each question you send here and the reply. That includes suggested questions. Leave out private details."}</span>{" "}
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy<span className="sr-only"> (opens in a new tab)</span></a>
+      </div>
       <div className="dk-thread" ref={log} tabIndex={0} aria-label="Chat history" role="region"
         onScroll={({ currentTarget: box }) => {
           follow.current = box.scrollTop >= scrollPosition.current - 4 || box.scrollHeight - box.clientHeight - box.scrollTop < 12;
@@ -166,7 +170,7 @@ function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () =
           </button>
         ) : !!prompts?.length && (
           <div className="dk-suggestions">
-            {prompts.map((prompt) => <button type="button" key={prompt} onClick={() => submit(prompt)} disabled={busy}>{prompt}</button>)}
+            {prompts.map((prompt) => <button type="button" key={prompt} aria-describedby={notice} onClick={() => submit(prompt)} disabled={busy}>{prompt}</button>)}
           </div>
         )}
       </div>
@@ -192,10 +196,6 @@ function Chat({ inline = false, onHandoff }: { inline?: boolean; onHandoff: () =
           <ArrowUp size={21} aria-hidden="true" />
         </button>
       </form>
-      <div className="dk-chat-privacy">
-        <span id={notice}>{isPreview ? "Preview chats aren’t saved." : "Chats are saved to improve this site."}</span>{" "}
-        <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy<span className="sr-only"> (opens in a new tab)</span></a>
-      </div>
     </div>
   );
 }
@@ -363,7 +363,7 @@ export function AskInContext({ prompt, figures }: { prompt: string; figures?: Ca
         button.closest("dialog")?.close();
         entry.launch(button, prompt, figures);
       }}>
-      <Orb />{prompt}
+      <Orb />{figures ? "Ask AI about the numbers" : "Ask AI about maintenance"}
     </button>
   );
 }
@@ -372,7 +372,7 @@ export function EstimateContact({ message }: { message: string }) {
   const [question, setQuestion] = useState<string | null>(null);
   const [previous, setPrevious] = useState(message);
   const ready = useHydrated();
-  if (!ready) return <a className="dk-button" href="#ask">Get in touch <ArrowUpRight /></a>;
+  if (!ready) return <a className="dk-button" href="#ask">Ask Damir <ArrowUpRight /></a>;
   return (
     <>
       <button type="button" className="dk-button" aria-haspopup="dialog" onClick={() => {
@@ -382,7 +382,7 @@ export function EstimateContact({ message }: { message: string }) {
         }
         dialog.current?.showModal();
       }}>
-        Get in touch <ArrowUpRight aria-hidden="true" />
+        Ask Damir <ArrowUpRight aria-hidden="true" />
       </button>
       <dialog ref={dialog} className="dk-ask-dialog dk-estimate-contact" aria-label="Ask Damir about your estimate"
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>

@@ -1,6 +1,5 @@
 import { DataStory, DataProjects } from "./data-story";
 import { Heading } from "@/components/practice/heading";
-import { DetailLink } from "./detail-link";
 import type { ReactNode } from "react";
 import Link from "@/components/route-link";
 import { MarkedLead } from "@/components/practice/marked-lead";
@@ -50,12 +49,12 @@ function DecisionFilm({ film, lazy }: { film: EssayKey; lazy: boolean }) {
     <figure className="dk-featured-film">
       <FilmPoster id={film} lazy={lazy} />
       <figcaption>
-        <DetailLink detail={film} className="dk-featured-caption">
+        <Link nearby href={"/decisions/" + film} className="dk-featured-caption">
           <strong>{films[film].project}</strong>
           <span className="sr-only">{films[film].title}</span>
           <span aria-hidden="true"> · </span>{film === "evidence-in-ai-reviews" ? "How AI reads hotel reviews" : "Read the decision"}
           <ArrowRight size={16} aria-hidden="true" />
-        </DetailLink>
+        </Link>
       </figcaption>
     </figure>
   );
@@ -128,10 +127,13 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
         {key === "mvp" ? (
           <figure className="dk-featured-film" id="example">
             <ProductTour product="beamy" compact />
-            <figcaption>
+            <figcaption className="dk-mvp-example">
               <Link nearby href="/products/beamy" className="dk-featured-caption">
-                <strong>Beamy</strong> · Explore the app <ArrowRight size={16} aria-hidden="true" />
+                <strong>How I built Beamy</strong> <ArrowRight size={16} aria-hidden="true" />
               </Link>
+              <a className="dk-featured-caption" href="https://apps.apple.com/app/id6825644259" target="_blank" rel="noopener noreferrer">
+                View on the App Store <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </figcaption>
           </figure>
         ) : <DecisionFilm film={examples[key]} lazy={false} />}
@@ -151,7 +153,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
         <div id={key === "ai" ? "hard-part" : "example"}>
           <div className="dk-wrap dk-ai-story">
             <h2>Will I get any sleep?</h2>
-            <p>A hotel can score 9.2 and still keep you up until midnight. Before booking, I used to spend 10–20 minutes reading reviews for clues about noise. I built DoNotStay to do that reading for me and show me the reviews behind its answer.</p>
+            <p>A hotel can score 9.2 and still keep you awake. I used to spend 10–20 minutes searching reviews for clues about noise. I built DoNotStay, a Chrome extension that flags recurring complaints while I’m still on the listing.</p>
           </div>
           <Example name={s.example} />
           <div className="dk-wrap dk-example-note">

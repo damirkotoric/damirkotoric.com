@@ -8,6 +8,7 @@ import { briefQuestion, inquirySchema, rateConfirmation, serviceLabel, type Brie
 import { isServiceKey, serviceKeys } from "@/data/services";
 import { EMAIL } from "@/data/socials";
 import { attribution } from "./track";
+import { useAssistantInputs } from "./assistant-session";
 import { ContactLimitNotice, ContactTrap } from "./contact-guard";
 import { track } from "@/lib/analytics";
 
@@ -22,6 +23,10 @@ export function ProjectBrief({ selected, onSelect }: {
   const [sending, setSending] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [error, setError] = useState<"validation" | "delivery" | "limited" | null>(null);
+  const { estimates } = useAssistantInputs();
+  const [project, setProject] = useState("");
+  const description = useRef<HTMLTextAreaElement>(null);
+  const estimate = selected === "automation" ? estimates.summary : undefined;
   const started = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
   const inFlight = useRef(false);
@@ -147,15 +152,30 @@ export function ProjectBrief({ selected, onSelect }: {
           <label>
             {briefQuestion(selected)}
             <textarea
+              ref={description}
               name="project"
+              value={project}
+              onChange={event => setProject(event.target.value)}
               maxLength={2600}
               rows={5}
               required
               placeholder={selected === "automation"
                 ? "Which step takes the most time? How often does it come up, and which tools do you use?"
-                : "Who’s it for? What should change first?"}
+                : selected === "mvp"
+                  ? "Who will use the first version? What should they be able to do? A rough idea is fine."
+                  : selected === "ai"
+                    ? "What task would you like AI to help with? Please leave out private customer details."
+                    : "Who’s it for? What should change first?"}
             />
           </label>
+          {estimate && !project.includes(estimate) && project.length + estimate.length + 2 <= 2600 && (
+            <button type="button" className="dk-text-link dk-add-estimate" onClick={() => {
+              setProject(project ? project.trimEnd() + "\n\n" + estimate : estimate);
+              description.current?.focus();
+            }}>
+              Add my estimate to the message
+            </button>
+          )}
           <label className="dk-rate-confirmation">
             <input type="checkbox" key={budgetType} name="budget" value={budgetType} required />
             {rateConfirmation(selected)}

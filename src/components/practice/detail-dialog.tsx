@@ -26,7 +26,7 @@ function Trial() {
       <h2 id="detail-title">How the trial works.</h2>
       <p className="dk-detail-lead">
         You pay <strong className="dk-brush">{dollars(PRICE_USD)} USD</strong> for the first month up front.
-        In week one, I spend three days working on your product. You get a build to try and a short Slack update.
+        In week one, I spend three days building a working prototype of one part of your product. You get a link to try it and a short Slack update.
       </p>
       <dl>
         <div>
@@ -39,6 +39,9 @@ function Trial() {
           <dd>Week one is part of your first month. {RETAINER_TERMS}</dd>
         </div>
       </dl>
+      <p className="dk-trial-agreement">
+        Before you pay, we’ll agree where the code lives, what you keep if we stop and how the final invoice works if notice runs into another month.
+      </p>
       {!onContact && (
         <div className="dk-actions">
           <Link replace href="/contact" className="dk-button">{HIRE_LABEL} <ArrowRight /></Link>
@@ -52,12 +55,12 @@ function Trial() {
  * step to dismiss the sheet. Real navigation replaces only that step. */
 export function DetailProvider({ children }: { children: ReactNode }) {
   const modal = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
+  const opener = useRef<{ link: HTMLElement; url: string; top: number } | null>(null);
   const [active, setActive] = useState<Detail | null>(null);
   const outside = useRef(false);
 
   function show(detail: Detail, link: HTMLAnchorElement) {
-    opener.current = link;
+    opener.current = { link, url: location.href, top: window.scrollY };
     history.pushState({ dkDetail: detail }, "");
     setActive(detail);
     const source = attribution();
@@ -85,7 +88,19 @@ export function DetailProvider({ children }: { children: ReactNode }) {
       dialog.scrollTop = 0;
     } else if (dialog.open) {
       dialog.close();
-      opener.current?.focus({ preventScroll: true });
+      const previous = opener.current;
+      if (!previous?.link.isConnected || location.href !== previous.url) return;
+      previous.link.focus({ preventScroll: true });
+      // On Back, the router may still refocus a fragment like #library even
+      // though the visitor opened a card many screens farther down the page.
+      if (!location.hash) return;
+      const frame = requestAnimationFrame(() => {
+        if (dialog.open || !previous.link.isConnected || location.href !== previous.url) return;
+        if (document.activeElement?.id !== location.hash.slice(1)) return;
+        window.scrollTo({ top: previous.top, behavior: "instant" });
+        previous.link.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(frame);
     }
   }, [active]);
 

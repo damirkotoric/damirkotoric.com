@@ -1,5 +1,5 @@
 import { Heading } from "@/components/practice/heading";
-import { ArrowDown } from "lucide-react";
+import { BrowseDecisions } from "@/components/practice/decision-filter";
 import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { DecisionIndex } from "@/components/practice/decisions";
 import { FeaturedFilm } from "@/components/practice/featured-film";
@@ -53,9 +53,7 @@ export default function Decisions() {
             <p className="dk-body-lead">
               What do guests expect when they tap Pay? How far back should Undo take you? These {programme.length} short videos and {decisionList.length - programme.length} notes show <strong className="dk-brush">how I found out</strong>.
             </p>
-            <a href="#library" className="dk-text-link">
-              Browse by topic or project <ArrowDown />
-            </a>
+            <BrowseDecisions />
           </div>
           <FeaturedFilm />
         </header>

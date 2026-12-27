@@ -2,18 +2,22 @@
 import { Heading } from "@/components/practice/heading";
 import { Artwork } from "./artwork";
 import { useState } from "react";
-import { useHydrated } from "@/hooks/use-hydrated";
+import { usePageQuery } from "@/hooks/use-page-query";
 import Link from "@/components/route-link";
 import { ArrowUpRight } from "lucide-react";
 type Item = { preview: string; href: string; slug: string; title: string; year: string; category: string; line: string };
 const categories = ["All", "Product design", "Data", "AI", "Culture", "Practice"];
 export function Archive({ projects }: { projects: Item[] }) {
-  const ready = useHydrated();
+  const params = usePageQuery();
   const [choice, setChoice] = useState<string>();
-  const selected = choice ?? (ready ? history.state?.dkCategory : undefined);
-  const category = categories.includes(selected) ? selected : "All";
+  const selected = choice ?? params.get("category");
+  const category = selected && categories.includes(selected) ? selected : "All";
   function setCategory(value: string) {
-    history.replaceState({ ...history.state, dkCategory: value }, "");
+    const url = new URL(location.href);
+    if (value === "All") url.searchParams.delete("category");
+    else url.searchParams.set("category", value);
+    url.hash = "index";
+    history.replaceState(history.state, "", url);
     setChoice(value);
   }
   const filtered = projects.filter((p) => category === "All" || p.category === category);
@@ -36,10 +40,12 @@ export function Archive({ projects }: { projects: Item[] }) {
         {filtered.map((p) => (
           <li key={p.slug}>
             <Link className="dk-project-link" href={p.href}>
-              <span>{p.year}</span>
+              <span className="dk-index-peek">
+                <Artwork src={p.preview} sizes="(max-width: 600px) 25vw, (max-width: 960px) 19vw, 14vw" width={1200} height={630} alt="" />
+              </span>
               <h3>{p.title}</h3>
-              <span>{p.line}</span>
-              <span className="dk-index-peek"><Artwork src={p.preview} sizes="(max-width:600px) 90px, 180px" width={1200} height={630} alt="" /></span>
+              <span className="dk-index-line">{p.line}</span>
+              <span className="dk-index-year">{p.year}</span>
               <ArrowUpRight size={22} aria-hidden="true" />
             </Link>
           </li>

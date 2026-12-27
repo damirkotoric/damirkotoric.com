@@ -205,12 +205,23 @@ function useSession() {
 }
 
 const Session = createContext<ReturnType<typeof useSession> | null>(null);
-const Inputs = createContext<Pick<Entry, "remember" | "select"> | null>(null);
+// Keep calculator edits in this visit only. Neither costs nor volumes belong
+// in a link, persistent storage or a contact request the visitor hasn't sent.
+export type EstimateInputs = Record<"volume" | "rate" | "before" | "after" | "reviewPercent", string>;
+type EstimateVisit = {
+  current?: string;
+  drafts: Record<string, { values: EstimateInputs; maintenance: boolean }>;
+  summary?: string;
+};
+function useVisitInputs({ remember, select }: Pick<Entry, "remember" | "select">) {
+  const [estimates, setEstimates] = useState<EstimateVisit>({ drafts: {} });
+  return useMemo(() => ({ remember, select, estimates, setEstimates }), [remember, select, estimates]);
+}
+const Inputs = createContext<ReturnType<typeof useVisitInputs> | null>(null);
 export function AssistantSession({ children }: { children: ReactNode }) {
   const session = useSession();
-  const { remember, select } = session.entry;
   // Changes to an answer in progress should never rerender the calculators or the brief.
-  const inputs = useMemo(() => ({ remember, select }), [remember, select]);
+  const inputs = useVisitInputs(session.entry);
   return <Session.Provider value={session}><Inputs.Provider value={inputs}>{children}</Inputs.Provider></Session.Provider>;
 }
 export function useAssistantInputs() {
