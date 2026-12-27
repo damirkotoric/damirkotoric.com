@@ -30,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // A rebuild doesn't establish that text changed. Only supply dates we know.
   const paths = [
     "",
-    "/portfolio",
+    "/work",
     "/about",
     "/craft",
     "/decisions",
@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/testimonials",
     "/kaboom",
     ...serviceKeys.map((key) => services[key].path),
-    ...getAllProjectSlugs().map((slug) => "/portfolio/" + slug),
+    ...getAllProjectSlugs().map((slug) => "/work/" + slug),
     ...productKeys.map((key) => "/products/" + key),
     ...(posts.length ? ["/blog"] : []),
   ];

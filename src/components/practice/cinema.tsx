@@ -71,7 +71,7 @@ const start = (video?: HTMLVideoElement | null) => {
 };
 function fromLocation() {
   const { hash, pathname } = location;
-  if (hash === "#reel" && ["/", "/portfolio"].includes(pathname)) return "reel";
+  if (hash === "#reel" && pathname === "/") return "reel";
   if (hash === "#film" && pathname.startsWith("/decisions/")) {
     const key = pathname.split("/")[2];
     if (hasFilm(key) && key !== "reel") return key;

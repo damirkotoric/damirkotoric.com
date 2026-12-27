@@ -37,7 +37,7 @@ export async function GET() {
       entry("Contact", "/contact", "Project enquiries via the form or " + EMAIL),
     ].join("\n"),
     "## Case studies",
-    portfolioProjects.map((p) => entry(p.title, "/portfolio/" + p.slug, p.description)).join("\n"),
+    portfolioProjects.map((p) => entry(p.title, "/work/" + p.slug, p.description)).join("\n"),
     "## Independent products",
     productKeys.map((k) => entry(products[k].name, "/products/" + k, products[k].line)).join("\n"),
     "## Craft",
@@ -52,7 +52,7 @@ export async function GET() {
     [
       entry("About", "/about", "Experience and remote collaboration"),
       entry("Testimonials", "/testimonials", "What clients and colleagues say"),
-      entry("Work", "/portfolio", "Project index"),
+      entry("Work", "/work", "Project index"),
     ].join("\n"),
     ...(posts.length
       ? ["## Writing", posts.map((p) => entry(p.title, "/blog/" + p.slug, p.description)).join("\n")]

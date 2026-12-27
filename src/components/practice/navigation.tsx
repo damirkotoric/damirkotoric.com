@@ -49,7 +49,7 @@ const links = Object.entries(sections);
 function isActive(href: string, path: string) {
   if (path === href || path.startsWith(href + "/")) return true;
   if (href === "/craft") return path === "/decisions" || path.startsWith("/decisions/");
-  if (href === "/portfolio") return path.startsWith("/products/");
+  if (href === "/work") return path.startsWith("/products/");
   if (href === "/services")
     return [
       "/product-redesign",
@@ -178,7 +178,7 @@ export function SiteNav({ contact }: { contact: string }) {
   useEffect(() => {
     if (path !== "/" || !window.matchMedia("(max-width: 859px)").matches || !canPrepare()) return;
     const prepareWork = () => {
-      if (document.visibilityState === "visible" && canPrepare()) router.prefetch("/portfolio");
+      if (document.visibilityState === "visible" && canPrepare()) router.prefetch("/work");
     };
     if (typeof window.requestIdleCallback === "function") {
       const handle = window.requestIdleCallback(prepareWork, { timeout: 1000 });

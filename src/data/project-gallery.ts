@@ -16,7 +16,7 @@ export const extras: Record<string, Record<string, string>> = {
     "Design System":
       "I extended Ant Design with hundreds of components in nine Figma files. For each I specified the default, hover, active, disabled and error states.",
     "Messaging & Communication":
-      "A short note, a client reply and a request for documents all start here. I designed the composer as part of the threaded conversation, with internal comments kept separate.",
+      "A broker chasing a payslip might need to contact the client, ask a teammate to check the document and leave a note on the deal. Here’s how I helped brokers keep track of who they were writing to and what they were discussing.",
   },
   beyondwords: {
     "Semantic Colours":
@@ -39,8 +39,8 @@ export const extras: Record<string, Record<string, string>> = {
       "I looked at the words people followed, their first click on the homepage and where they hesitated in moderated sessions. The report brought those observations together for the team.",
   },
   "gsq-open-data-portal": {
-    "The Challenge":
-      "A person out in the field might start with a location. Someone in the office might already know the record they need. The portal had to support both routes through the same catalogue.",
+    "Inside the Queensland portal":
+      "On the homepage, someone with a report number can start typing straight away. A surveyor can start further down, by choosing a region on the map. In this technical session, MiningQld introduces the Geological Survey of Queensland’s data portal.",
     "Design & Delivery":
       "Queensland’s Single Website Experience framework gave me an established palette and interface conventions. I could spend the short prototype window on the map, search and downloads within the constraints of CKAN.",
   },

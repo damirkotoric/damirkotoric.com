@@ -55,7 +55,7 @@ export default function Decisions() {
               {programme.length} short videos and {decisionList.length - programme.length} notes on the choices
               behind my work. <strong className="dk-brush">Try the designs</strong> and see why I made each call.
             </p>
-            <Link nearby href="/portfolio" className="dk-text-link">
+            <Link nearby href="/work" className="dk-text-link">
               Browse by project <ArrowRight />
             </Link>
           </div>

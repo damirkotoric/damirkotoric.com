@@ -32,21 +32,21 @@ const milestones = [
     year: "2021–2024",
     title: "BrokerEngine",
     slug: "brokerengine",
-    story: "I spent three years redesigning BrokerEngine with its founders and engineers. Across all 15 stages of a mortgage application, brokers could see which deals were stuck, what was missing and who to chase.",
+    story: "I led the redesign of BrokerEngine alongside its founders and engineers. Across all 15 stages of a mortgage application, brokers could see which deals were stuck, what was missing and who to chase.",
     art: "mortgage",
   },
   {
     year: "2020",
     title: "Link Digital",
     slug: "nsw-climate-data-portal",
-    story: <>I designed two open data portals. Researchers could search New South Wales climate data by region and explore <Link href="/portfolio/gsq-open-data-portal">Queensland’s geological surveys</Link> on a map.</>,
+    story: <>I designed two open data portals. Researchers could search New South Wales climate data by region and explore <Link href="/work/gsq-open-data-portal">Queensland’s geological surveys</Link> on a map.</>,
     art: "map",
   },
   {
     year: "2018–2020",
     title: "Archimedes Digital",
     slug: "harvard",
-    story: <>I went remote in 2018. For Harvard’s Giza Project, I spent a week in Cairo testing how an <Link href="/portfolio/harvard">app could bring the colour back to ancient carvings</Link> inside the tombs. I also designed <Link href="/portfolio/orpheus">Orpheus</Link>, a digital archive you can browse in English or Arabic.</>,
+    story: <>I went remote in 2018. For Harvard’s Giza Project, I spent a week in Cairo testing how an <Link href="/work/harvard">app could bring the colour back to ancient carvings</Link> inside the tombs. I also designed <Link href="/work/orpheus">Orpheus</Link>, a digital archive you can browse in English or Arabic.</>,
     art: "giza",
   },
   {
@@ -100,7 +100,7 @@ export function Timeline() {
       <SectionHead title="The journey so far" />
       <ol className="dk-history">
         {milestones.map(({ year, title, slug, story, art, artLink }, index) => {
-          const destination = slug ? { href: `/portfolio/${slug}`, label: title } : artLink;
+          const destination = slug ? { href: `/work/${slug}`, label: title } : artLink;
           const sketch = <Artwork src={`/images/timeline/${art}.webp`} width={440} height={320} alt="" />;
           return (
             <li key={title}>
@@ -116,7 +116,7 @@ export function Timeline() {
               <span className="dk-history-date">{year}</span>
               <div className="dk-history-entry">
                 {slug ? (
-                  <Link href={`/portfolio/${slug}`}>
+                  <Link href={`/work/${slug}`}>
                     <Heading as="h3">{title}</Heading>
                     <ArrowUpRight aria-hidden="true" />
                   </Link>

@@ -26,9 +26,9 @@ export const cases: Record<string, ProjectEdit> = {
   brokerengine: {
     heading: "One mortgage. Fifteen stages.",
     summary:
-      "A broker might be looking after dozens of deals at once. I spent three years redesigning the product so they could see what needed attention without opening every file.",
+      "A mortgage broker can have dozens of deals on the go. I redesigned the deal board, task lists and client conversations so brokers could see what needed attention without opening every file.",
     highlight: "what needed attention",
-    subject: "A three-year redesign for mortgage brokers",
+    subject: "Redesigning the workspace for mortgage brokers",
     outcome:
       "One of BrokerEngine’s co-founders used my designs to show Australian Finance Group where he wanted to take the product. In December 2021, AFG announced it had bought 70% of BrokerEngine.",
     category: "Product design",
@@ -81,9 +81,9 @@ export const cases: Record<string, ProjectEdit> = {
   "gsq-open-data-portal": {
     heading: "Geology at the scale of a field trip.",
     summary:
-      "A field surveyor with a poor connection and a team in a city office need different ways into the same data. I designed a map, a search flow and a download manager for Queensland’s open data portal.",
-    highlight: "poor connection",
-    subject: "Finding and downloading geological data",
+      "A surveyor on a remote site has one bar of reception. The team in the city has dual monitors and a fibre connection. I researched how both use geological data, then designed and tested Queensland’s portal so they could choose files in the field and download them back at the office.",
+    highlight: "choose files in the field and download them back at the office",
+    subject: "Researching, designing and testing Queensland’s geological data portal",
     outcome:
       "I took the design from stakeholder meetings to a clickable prototype in under 40 hours using Queensland’s existing design system.",
     category: "Data",

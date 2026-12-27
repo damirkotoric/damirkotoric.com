@@ -149,7 +149,7 @@ export const services = {
     name: "Process automation",
     path: "/business-process-automation-services",
     action: "Automate a workflow",
-    line: `Automate repetitive work for ${BUILD_PRICE} a month.`,
+    line: `${BUILD_PRICE} USD a month to build. Optional maintenance is ${MAINTENANCE_PRICE} a month after launch.`,
     seo: "Business process automation services",
     description:
       `I automate workflows for ${BUILD_PRICE} a month. Optional maintenance is ${MAINTENANCE_PRICE} a month after launch. Estimate your savings and see 12 examples.`,

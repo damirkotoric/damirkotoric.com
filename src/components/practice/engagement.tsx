@@ -147,17 +147,6 @@ export function Retainer({ service }: { service?: ServiceKey }) {
   const price = "$" + PRICE_USD.toLocaleString("en-US");
   return (
     <section id="pricing" className="dk-wrap dk-price dk-section" aria-labelledby="price-title">
-      {!service && (
-        <div className="dk-price-options">
-          <div>
-            <Heading as="h2">Workflow automation</Heading>
-            <p>{BUILD_PRICE} USD a month during the build. Optional maintenance is {MAINTENANCE_PRICE} a month after launch.</p>
-          </div>
-          <Link className="dk-text-link" href={services.automation.path + "#pricing"}>
-            See the automation build <ArrowRight />
-          </Link>
-        </div>
-      )}
       <div className="dk-price-intro">
         <Availability />
         <Heading as="h2" id="price-title">{service ? "One monthly retainer." : "Ongoing product work."}</Heading>
@@ -172,7 +161,7 @@ export function Retainer({ service }: { service?: ServiceKey }) {
         >
           {HIRE_LABEL} <ArrowUpRight />
         </Link>
-        <TeamOverview service={service} />
+        {service && <TeamOverview service={service} />}
       </div>
       <div className="dk-price-detail">
         <p>

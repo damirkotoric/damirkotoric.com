@@ -69,7 +69,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/portfolio/twipsum",
-        destination: "/portfolio",
+        destination: "/work",
         permanent: true,
       },
       {
@@ -84,54 +84,55 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/portfolio/designing-the-payment-ux-at-booking-com",
-        destination: "/portfolio/booking-com",
+        destination: "/work/booking-com",
         permanent: true,
       },
       {
         source: "/portfolio/ai-design-generator",
-        destination: "/portfolio/creative-ai",
+        destination: "/work/creative-ai",
         permanent: true,
       },
       {
         source: "/portfolio/ideaverse",
-        destination: "/portfolio/creative-ai",
+        destination: "/work/creative-ai",
         permanent: true,
       },
       {
         source: "/portfolio/boston-north-end-public-art",
-        destination: "/portfolio/boston-north-end",
+        destination: "/work/boston-north-end",
         permanent: true,
       },
       {
         source: "/portfolio/design-sprint-at-envato",
-        destination: "/portfolio/envato",
+        destination: "/work/envato",
         permanent: true,
       },
       {
         source: "/portfolio/giza-ar",
-        destination: "/portfolio/harvard",
+        destination: "/work/harvard",
         permanent: true,
       },
       {
         source: "/portfolio/parthenon-ar-app",
-        destination: "/portfolio/harvard",
+        destination: "/work/harvard",
         permanent: true,
       },
       {
         source: "/portfolio/historic-blenheim-ar",
-        destination: "/portfolio/harvard",
+        destination: "/work/harvard",
         permanent: true,
       },
       {
         source: "/portfolio/new-alexandria",
-        destination: "/portfolio/harvard",
+        destination: "/work/harvard",
         permanent: true,
       },
       {
         source: "/portfolio/tripureshwor-web-360-tour",
-        destination: "/portfolio/orpheus",
+        destination: "/work/orpheus",
         permanent: true,
       },
+      { source: "/portfolio/:path*", destination: "/work/:path*", permanent: true },
     ];
   },
 };

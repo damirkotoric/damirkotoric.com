@@ -1,5 +1,5 @@
 export const sections = {
-  Work: "/portfolio",
+  Work: "/work",
   Services: "/services",
   Craft: "/craft",
   About: "/about",

@@ -80,7 +80,7 @@ export function Outcomes() {
       <ul>
         {outcomes.map(({ slug, name, figure, detail }) => (
           <li key={slug}>
-            <Link href={"/portfolio/" + slug} onPointerEnter={positionLight} onPointerMove={positionLight} onFocus={positionLight}>
+            <Link href={"/work/" + slug} onPointerEnter={positionLight} onPointerMove={positionLight} onFocus={positionLight}>
               <Figure value={figure} />
               <span>
                 <b>{name} <ArrowUpRight size={18} aria-hidden="true" /></b>

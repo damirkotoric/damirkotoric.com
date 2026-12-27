@@ -127,7 +127,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
         {key !== "mvp" && (
           <div className="dk-wrap dk-example-note">
             <p>{s.artifact}</p>
-            <Link nearby className="dk-text-link" href={(s.example === "brokerengine" ? "/portfolio/" : "/products/") + s.example}>
+            <Link nearby className="dk-text-link" href={(s.example === "brokerengine" ? "/work/" : "/products/") + s.example}>
               Explore {s.exampleName} <ArrowRight />
             </Link>
           </div>
@@ -149,7 +149,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
         <Endorsement name={s.quote} />
       </div>
       <section className="dk-wrap dk-section dk-related">
-        <SectionHead title="Related work" href="/portfolio" more="All projects" />
+        <SectionHead title="Related work" href="/work" more="All projects" />
         <div className="dk-duo">
           {s.cases.map((slug) => (
             <Cover key={slug} slug={slug} />

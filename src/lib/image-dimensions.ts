@@ -146,6 +146,10 @@ export const imageDimensions: Record<string, { width: number; height: number }> 
     "width": 2044,
     "height": 1150
   },
+  "/images/portfolio/boston-north-end/permissions.jpg": {
+    "width": 1824,
+    "height": 1216
+  },
   "/images/portfolio/boston-north-end/prototype.mp4": {
     "width": 1824,
     "height": 1336

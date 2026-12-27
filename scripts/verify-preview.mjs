@@ -68,7 +68,7 @@ for (const route of [
   "/about",
   "/services",
   "/services/week-one",
-  "/portfolio",
+  "/work",
   "/contact",
   "/blog",
   "/ai-integration-services",
@@ -76,7 +76,7 @@ for (const route of [
   "/data-visualization-services",
   automation,
   "/product-redesign",
-  "/portfolio/brokerengine",
+  "/work/brokerengine",
   "/products/beamy",
   "/craft",
   "/decisions",
@@ -127,7 +127,7 @@ for (const path of paths) {
   if (path !== "/kaboom") {
     const nav = readable.match(/<nav\b[^>]*aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || "";
     const hrefs = attrs(nav, "a").map((a) => a.href);
-    for (const url of ["/portfolio", "/craft", "/services", "/about", "/blog"]) {
+    for (const url of ["/work", "/craft", "/services", "/about", "/blog"]) {
       assert(hrefs.includes(url), "Missing server-rendered link to " + url + " on " + path);
     }
     const active = attrs(nav, "a").find((link) => link["aria-current"] === "page");
@@ -137,7 +137,7 @@ for (const path of paths) {
       const parents = attrs(trail, "a").map((link) => link.href);
       assert.equal(parents[0], active.href, "Breadcrumb disagrees with main navigation on " + path);
       if (path.startsWith("/decisions/")) assert.deepEqual(parents, ["/craft", "/decisions"]);
-      if (path.startsWith("/products/")) assert.deepEqual(parents, ["/portfolio", "/portfolio#products"]);
+      if (path.startsWith("/products/")) assert.deepEqual(parents, ["/work", "/work#products"]);
     } else {
       assert(!trail, "Unexpected breadcrumb on " + path);
     }
@@ -306,7 +306,7 @@ const linksOn = (path) => attrs(pages.get(path), "a");
 for (const from of ["/", "/services"]) {
   assert(linksOn(from).some((a) => a.class === "dk-row" && a.href === automation));
 }
-assert(linksOn("/portfolio/brokerengine").some((a) => a.href === automation));
+assert(linksOn("/work/brokerengine").some((a) => a.href === automation));
 assert((await (await get("/llms.txt")).text()).includes(base + automation));
 for (const path of ["/services", "/contact"]) {
   assert.match(pages.get(path), /30 days’ notice/);
@@ -320,8 +320,6 @@ const sheets = [
   ["/ai-integration-services", "AI-integration", "evidence-in-ai-reviews"],
   ["/data-visualization-services", "Data-visualization", "percentage-points"],
   [automation, "Business-process-automation", "evidence-in-ai-reviews"],
-  ["/services"],
-  ["/services/week-one"],
 ];
 const pdfs = new Set();
 async function overviewLinks(bytes) {
@@ -364,7 +362,13 @@ for (const [path, suffix, film] of sheets) {
     const origin = live ? base : host;
     assert.deepEqual(urls, originalLinks.map((href) => href.replace(base, origin)), name);
     for (const href of new Set(urls)) {
-      const { pathname, hash } = new URL(href);
+      const link = new URL(href);
+      // Already distributed service PDFs need to keep working after the Work move.
+      if (link.pathname.startsWith("/portfolio/")) {
+        const redirect = await get(link.pathname, 308);
+        link.pathname = new URL(redirect.headers.get("location"), host).pathname;
+      }
+      const { pathname, hash } = link;
       assert(pages.has(pathname), name + " links to a missing page " + pathname);
       if (hash) assert(pages.get(pathname).includes('id="' + hash.slice(1) + '"'), href);
     }
@@ -378,6 +382,15 @@ for (const [path, suffix, film] of sheets) {
 }
 assert(linksOn("/").some((a) => a.href === "/services/week-one"));
 const week = pages.get("/services/week-one");
+assert(!pages.get("/services").includes('class="dk-price-options"'));
+for (const path of ["/services", "/services/week-one"]) {
+  assert(!linksOn(path).some(a => a.href?.startsWith("/working-together/")));
+}
+const handover = linksOn("/services/week-one").find(a => a.class === "dk-delivery-file");
+assert.equal(handover["aria-haspopup"], "dialog");
+assert(!handover.download);
+assert.equal(attrs(week, "input").filter(i => i.type === "checkbox").length >= 6, true);
+assert(week.includes("Duplicate taps and slow responses") && week.includes("Before releasing"));
 for (const id of ["audit", "prototype", "research", "system", "build", "handover"]) {
   assert(week.includes('id="' + id + '"'), "Missing sample stage " + id);
   if (["audit", "prototype", "build"].includes(id)) {
@@ -401,7 +414,7 @@ assert(strip, "Missing project logos");
 const logoLinks = attrs(strip, "a");
 assert.equal(new Set(logoLinks.map((a) => a.href)).size, 8);
 for (const link of logoLinks) {
-  assert(link["aria-label"] && link.href.startsWith("/portfolio/") && pages.has(link.href),
+  assert(link["aria-label"] && link.href.startsWith("/work/") && pages.has(link.href),
     "Logo must link to a published project: " + link.href);
 }
 assert.doesNotMatch(pages.get("/about"), /toptal\.com/i);
@@ -445,29 +458,75 @@ for (const icon of new Set(attrs(tools, "img").map((img) => img.src))) {
   assert(response.headers.get("content-type")?.startsWith("image/"));
   await response.body?.cancel();
 }
-for (const path of ["/portfolio", "/ai-integration-services"]) {
+for (const path of ["/work", "/ai-integration-services"]) {
   const page = pages.get(path);
   const card = page.split('id="work-beyondwords"')[1]?.split("</a>")[0];
   assert(card?.includes('class="dk-beyondwords-art"') && card.includes('class="dk-cover-info"'));
 }
-const brokerIntro = pages.get("/portfolio/brokerengine").split('class="dk-wrap dk-study"')[1].split('<section class="dk-chapter">')[0];
-assert.match(brokerIntro, /class="dk-project-meta".*<figure class="dk-comparison".*<\/figure>\s*<figure class="dk-deal-cards".*<\/figure>\s*<aside class="dk-era"/s);
+const brokerIntro = pages.get("/work/brokerengine").split('class="dk-wrap dk-study"')[1].split('<section class="dk-chapter">')[0];
+assert.match(brokerIntro, /class="dk-project-meta".*<figure class="dk-comparison".*<\/figure>\s*<aside class="dk-era"/s);
 assert.equal(attrs(brokerIntro, "aside").filter(a => a.class === "dk-era").length, 1);
-const brokerStudy = pages.get("/portfolio/brokerengine");
+const brokerStudy = pages.get("/work/brokerengine");
+assert(!brokerIntro.includes("dk-deal-cards"));
+assert.doesNotMatch(brokerStudy, /three[ -]year/i);
+assert.match(brokerStudy.replace(/<[^>]*>/g, ""), /Which deal needs me next.*Easy to miss.*What’s due on that deal/s);
+assert.match(brokerStudy, /dk-deal-cards.*dk-comparison-stage/s);
 assert.equal(attrs(brokerStudy, "input").filter((input) => input.type === "range").length, 2);
 assert(!brokerStudy.includes("Compare deal cards") && !brokerStudy.includes("Design Overhaul"));
 for (const [path, page] of pages) {
-  if (!path.startsWith("/portfolio/")) continue;
+  if (!path.startsWith("/work/")) continue;
   assert(!page.includes("dk-appendix"), "Unsorted gallery on " + path);
   assert.equal(attrs(page, "button").filter(b => b.class === "dk-more-screens").length,
     attrs(page, "dialog").filter(d => d.class?.includes("dk-project-screens")).length, path);
+}
+assert(!pages.get("/work").includes('data-film-play="reel"'));
+assert(!paths.some(path => path.startsWith("/portfolio")));
+let archiveCount = 0;
+for (const path of paths.filter(path => path === "/work" || path.startsWith("/work/"))) {
+  const legacy = path.replace("/work", "/portfolio");
+  const redirect = await get(legacy, 308);
+  assert.equal(new URL(redirect.headers.get("location"), host).pathname, path);
+  if (path === "/work") continue;
+  const archive = await readFile("public/old" + legacy + ".html", "utf8");
+  const study = pages.get(path).split('aria-label="Next project"')[0];
+  assert(!study.includes("Next project ·"));
+  assert(!study.match(/<a class="dk-enlarge"[^>]*><img[^>]+class="dk-full-image"/));
+  // The original broker filters now live in the linked decision.
+  const proof = (study + (path === "/work/brokerengine" ? pages.get("/decisions/filters-in-a-busy-workflow") : ""))
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replaceAll("%2F", "/");
+  const media = new Set();
+  for (const tag of ["img", "video", "source", "iframe", "a"]) {
+    for (const item of attrs(archive, tag)) {
+      for (const ref of [item.src, item.poster, item.href].filter(Boolean)) {
+        const url = new URL(ref, base);
+        if (url.pathname.startsWith("/images/portfolio/")) {
+          media.add(url.pathname.replace(/^\/images\/portfolio\/([^/]+)\/([^/]+)\.gif$/, "/media/work/$1-$2.mp4"));
+        } else if (url.hostname.endsWith("youtube.com")) {
+          media.add(url.searchParams.get("v") || url.pathname.split("/").at(-1));
+        }
+      }
+    }
+  }
+  for (const file of media) assert(proof.includes(file), "Missing archived media on " + path + " " + file);
+  archiveCount += media.size;
+}
+console.log("Checked " + archiveCount + " archived media references and the Work redirects.");
+const queensland = pages.get("/work/gsq-open-data-portal");
+assert(attrs(queensland, "a").some(a => a.class === "dk-project-film" && a.href.endsWith("Q_6VEOBCUGU")));
+assert(!queensland.includes("<iframe"));
+assert(attrs(queensland, "img").some(img => decodeURIComponent(img.src).includes("/gsq/dataset.avif")));
+assert.equal(attrs(brokerStudy, "figure").filter(f => f.class === "dk-closeup").length, 3);
+for (const [path, page] of pages) {
+  if (!path.startsWith("/work/") || path === "/work/beyondwords") continue;
+  const intro = page.split('class="dk-wrap dk-study"')[1]?.split('<section class="dk-chapter">')[0];
+  assert(intro?.includes('<aside class="dk-era"'), "Missing context below the hero on " + path);
 }
 const filterStory = pages.get("/decisions/filters-in-a-busy-workflow");
 for (const file of ["pipeline", "filter-before", "filter-after", "tasks-filters-open", "deals-filters-open"]) {
   assert(filterStory.includes("/brokerengine/" + file + ".avif"), "Missing filter design " + file);
 }
-const envato = pages.get("/portfolio/envato");
-for (const path of ["/portfolio/envato", "/portfolio/nametag", "/decisions/three-platforms-two-variants"]) {
+const envato = pages.get("/work/envato");
+for (const path of ["/work/envato", "/work/nametag", "/decisions/three-platforms-two-variants"]) {
   assert(pages.get(path).includes('<aside class="dk-era"'), "Missing historical context on " + path);
 }
 const envatoIntro = envato.split('class="dk-wrap dk-study"')[1]?.split("</header>")[0];
@@ -479,7 +538,7 @@ assert((await get("/media/work/envato-api.jpg")).headers.get("content-type")?.st
 assert.equal(cover?.href, "https://www.youtube.com/watch?v=V431PtS6Wfw");
 assert.equal(attrs(envato, "a").filter((a) => a.href === cover.href).length, 1);
 assert(envato.includes('src="/images/portfolio/envato/_og.jpg"') && !envato.includes("<iframe"));
-for (const path of ["/", "/portfolio"]) {
+for (const path of ["/", "/work"]) {
   const page = pages.get(path);
   const beamy = page.split('id="work-beamy"')[1]?.split("</a>")[0];
   assert(beamy?.includes('href="/products/beamy"'), "Missing Beamy link on " + path);
@@ -506,7 +565,7 @@ for (const [from, to] of [["/", "/craft"], ["/craft", "/decisions"], ["/decision
 }
 assert.equal((pages.get("/craft").match(/<dd>100<\/dd>/g) || []).length, 4);
 const essays = paths.filter((p) => p.startsWith("/decisions/"));
-const projectPaths = paths.filter((p) => /^\/(?:products|portfolio)\//.test(p));
+const projectPaths = paths.filter((p) => /^\/(?:products|work)\//.test(p));
 const nextProjects = new Map();
 for (const path of projectPaths) {
   const html = pages.get(path);
@@ -516,21 +575,21 @@ for (const path of projectPaths) {
   const links = attrs(cards[0], "a");
   assert.equal(links.length, 1);
   const target = links[0].href;
-  assert(target.startsWith("/portfolio/") && pages.has(target) && target !== path, path);
+  assert(target.startsWith("/work/") && pages.has(target) && target !== path, path);
   assert(attrs(cards[0], "img").some(image => image.src), "Missing project artwork on " + path);
   nextProjects.set(path, target);
 }
-assert.equal(nextProjects.get("/portfolio/envato"), "/portfolio/beyondwords");
-assert.equal(nextProjects.get("/products/beamy"), "/portfolio/oracy");
+assert.equal(nextProjects.get("/work/envato"), "/work/beyondwords");
+assert.equal(nextProjects.get("/products/beamy"), "/work/oracy");
 const visited = new Set();
-let current = "/portfolio/booking-com";
+let current = "/work/booking-com";
 while (!visited.has(current)) {
   visited.add(current);
   current = nextProjects.get(current);
   assert(current);
 }
-assert.equal(current, "/portfolio/booking-com");
-assert.equal(visited.size, projectPaths.filter(path => path.startsWith("/portfolio/")).length);
+assert.equal(current, "/work/booking-com");
+assert.equal(visited.size, projectPaths.filter(path => path.startsWith("/work/")).length);
 const notes = decisions.filter((p) => p.includes("#decision-"));
 const unique = new Set(decisions);
 assert.equal(unique.size, decisions.length, "Duplicate decision cards");
@@ -555,7 +614,7 @@ for (const path of projectPaths) {
     "Wrong decisions on " + path,
   );
   assert.equal(html.includes('id="decisions"'), expected.length > 0, "Unexpected decisions section on " + path);
-  if (path.startsWith("/portfolio/")) {
+  if (path.startsWith("/work/")) {
     const jump = html.replaceAll("<!-- -->", "").match(/href="#decisions">([0-9]+) design decisions?\b/);
     assert.equal(Number(jump?.[1] ?? 0), expected.length, "Wrong decision count on " + path);
   }

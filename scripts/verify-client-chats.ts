@@ -61,7 +61,7 @@ export function verifyClientChats(index: ReturnType<typeof makeIndex>) {
   assert.match(redesign.ask("What if the first week is a bad fit? How much would we lose?").text, /\$2,000.*\$8,000/);
   assert(redesign.ask("We’re ready to hire Damir for a product redesign. Can we schedule a call?").handoff);
   assert.match(redesign.draft, /product redesign[\s\S]*schedule a call/);
-  const shop = client("/portfolio/booking-com", index);
+  const shop = client("/work/booking-com", index);
   assert.match(shop.ask("We want to improve checkout conversion. Can you guarantee a lift like Booking.com?").text, /No one can guarantee.*three teams/);
   const clinical = client("/ai-integration-services", index);
   clinical.ask("We want to add AI summaries to a medical records product. Can you sign a BAA and guarantee HIPAA compliance?");

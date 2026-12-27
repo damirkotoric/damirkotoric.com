@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./watch-bookmark.css";
 
-type Phase = "idle" | "holding" | "filled" | "flying" | "saved";
+type Phase = "idle" | "hint" | "holding" | "filled" | "flying" | "saved";
 const hold = 550;
 
 function Skip({ seconds }: { seconds: 15 | 30 }) {
@@ -57,14 +57,19 @@ export function WatchBookmark() {
     setPhase("idle");
   }
 
-  function release() {
-    hideCursor();
-    reset();
-    setPhase("flying");
+  // Beamy commits at the hold threshold, even while the finger is down.
+  function save() {
+    window.clearTimeout(timer.current);
+    pointer.current = null;
+    setPhase("filled");
     timer.current = window.setTimeout(() => {
-      setPhase("saved");
-      timer.current = window.setTimeout(reset, 2300);
-    }, 350);
+      setPhase("flying");
+      setReplay(false);
+      timer.current = window.setTimeout(() => {
+        setPhase("saved");
+        timer.current = window.setTimeout(reset, 2300);
+      }, 260);
+    }, 90);
   }
 
   function begin(id: number | null) {
@@ -76,13 +81,10 @@ export function WatchBookmark() {
     pointer.current = id;
     started.current = performance.now();
     setPhase("holding");
-    timer.current = window.setTimeout(() => {
-      setPhase("filled");
-      if (id === null) timer.current = window.setTimeout(release, 500);
-    }, hold);
+    timer.current = window.setTimeout(save, hold);
   }
 
-  const saved = phase === "flying" || phase === "saved";
+  const saved = phase === "filled" || phase === "flying" || phase === "saved";
   return (
     <div className="dk-wrist" data-wrist={wrist} data-phase={phase} data-replay={replay || undefined}>
       <div className="dw-stage"
@@ -117,8 +119,12 @@ export function WatchBookmark() {
               }}
               onPointerUp={(e) => {
                 if (pointer.current !== e.pointerId) return;
-                if (performance.now() - started.current >= hold) release();
-                else reset();
+                if (performance.now() - started.current >= hold) save();
+                else {
+                  reset();
+                  setPhase("hint");
+                  timer.current = window.setTimeout(reset, 1200);
+                }
               }}
               onLostPointerCapture={(e) => {
                 if (pointer.current === e.pointerId) reset();
@@ -129,9 +135,9 @@ export function WatchBookmark() {
             </button>
             <span className="dw-mark" aria-hidden="true" style={{ "--hold": hold + "ms" } as React.CSSProperties} />
             <div className="dw-caption" role="status">
-              {saved ? "Bookmark added" : phase === "idle" ? (
-                <><strong>Chapter 3</strong><span>22 min left</span></>
-              ) : phase === "filled" ? "Lift to finish" : "Hold to bookmark"}
+              {saved ? "Bookmark added" : (
+                <><strong>Chapter 3</strong><span>{phase === "hint" ? "Hold to bookmark" : "22 min left"}</span></>
+              )}
             </div>
             <div className="dw-player" aria-hidden="true">
               <Skip seconds={15} />

@@ -54,7 +54,7 @@ export default function Testimonials() {
               <figcaption>
                 <Byline person={p} />
                 {project && (
-                  <Link href={"/portfolio/" + project.slug} className="dk-text-link" nearby>
+                  <Link href={"/work/" + project.slug} className="dk-text-link" nearby>
                     {project.title} <ArrowRight />
                   </Link>
                 )}

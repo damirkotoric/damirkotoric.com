@@ -34,7 +34,7 @@ export function Archive({ projects }: { projects: Item[] }) {
       <ul>
         {filtered.map((p) => (
           <li key={p.slug}>
-            <Link className="dk-project-link" href={"/portfolio/" + p.slug}>
+            <Link className="dk-project-link" href={"/work/" + p.slug}>
               <span>{p.year}</span>
               <h3>{p.title}</h3>
               <span>{p.line}</span>

@@ -245,16 +245,16 @@ assert.match(staffing.text, /10 clerks.*eliminate that role.*one coordinator[\s\
 assert.match(answer("How much does it cost?", staffing.state, match).text, /\$10,000 USD a month/);
 assert.match(contextualReply("What changes for our team?", {}, other)?.text ?? "", /disappear.*team handles/);
 assert.match(chat("Can we do this without cutting headcount?").text, /\$910 a month/);
-const casePage = pageContext("/portfolio/booking-com");
+const casePage = pageContext("/work/booking-com");
 assert(contextualReply(showExample, {}, casePage)?.text.includes("Damir"));
-for (const path of ["/", "/contact", "/services", "/kaboom", "/about", "/portfolio", "/decisions", "/craft", "/products/donotstay", ...serviceKeys.map(key => services[key].path)]) {
+for (const path of ["/", "/contact", "/services", "/kaboom", "/about", "/work", "/decisions", "/craft", "/products/donotstay", ...serviceKeys.map(key => services[key].path)]) {
   const page = pageContext(path);
   for (const question of welcome(page).choices ?? []) {
     const reply = contextualReply(question, {}, page) ?? answer(question, {}, match, page.service === "automation");
     assert.doesNotMatch(reply.text, /reliable answer/, path + " " + question);
   }
 }
-const visited = ["/", "/about", "/services", "/portfolio", "/private-team-note", "/products/donotstay", services.automation.path, "/contact"].reduce<string[]>((seen, path) => visit(seen, pageContext(path)), []);
+const visited = ["/", "/about", "/services", "/work", "/private-team-note", "/products/donotstay", services.automation.path, "/contact"].reduce<string[]>((seen, path) => visit(seen, pageContext(path)), []);
 assert.equal(visited.length, 6);
 assert(!visited.includes("Home"));
 const history = contextualReply("What pages have I visited?", {}, other, "automation", visited)?.text ?? "";

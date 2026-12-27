@@ -198,7 +198,7 @@
 }
 [data-phase="holding"] .dw-mark::after { animation-name: dw-fill; animation-timing-function: linear; }
 [data-phase="holding"] .dw-mark, [data-phase="filled"] .dw-mark { opacity: 1; }
-[data-phase="flying"] .dw-mark { animation: dw-fly 260ms 90ms ease-in both; }
+[data-phase="flying"] .dw-mark { animation: dw-fly 260ms ease-in both; }
 @keyframes dw-fill { from { transform: scaleY(0); } }
 @keyframes dw-fly {
   from { opacity: 1; }

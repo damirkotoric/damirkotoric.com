@@ -13,8 +13,8 @@ const introductions: Record<string, string> = {
   beyondwords: "I designed a voice editor that lets publishers turn written articles into audio.",
   nametag: "I was the sole designer on a browser extension that grew from a prototype to 60,000 users.",
   "nsw-climate-data-portal": "How do you pick out one region’s climate records from petabytes of data?",
-  brokerengine: "I spent three years redesigning how mortgage brokers manage applications across 15 stages.",
-  "gsq-open-data-portal": "I designed a map that helps geologists find and download field surveys across Queensland.",
+  brokerengine: "I redesigned how mortgage brokers track deals, assign tasks and follow up with clients.",
+  "gsq-open-data-portal": "I researched, designed and tested a portal for geologists working everywhere from remote sites to city offices.",
   "boston-north-end": "We used augmented reality to tell the stories of immigrant families on the streets where they lived.",
   cosmitto: "I designed a marketplace where teams could find training and compare providers.",
   "creative-ai": "In 2016, I joined a team in Berlin to see if we could make a poster just by describing it.",
@@ -105,13 +105,12 @@ function ProjectScreen({ screen }: { screen: Screen }) {
 }
 
 export function NextProject({ project, intro }: { project: PortfolioProject; intro?: string }) {
-  const { slug, title, year, ogImage } = project;
+  const { slug, title, ogImage } = project;
   const layers = screens[slug];
   return (
     <nav className="dk-wrap dk-project-next" aria-label="Next project">
-      <Link nearby className={layers ? "dk-next-with-screens" : undefined} href={"/portfolio/" + slug}>
+      <Link nearby className={layers ? "dk-next-with-screens" : undefined} href={"/work/" + slug}>
         <div>
-          <span>Next project · {year}</span>
           <Heading as="h2">{slug === "harvard" ? "Harvard’s Giza Project" : title}</Heading>
           <p>{intro ?? introductions[slug] ?? project.description}</p>
           <span className="dk-round-link" aria-hidden="true"><ArrowRight /></span>

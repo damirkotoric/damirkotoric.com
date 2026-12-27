@@ -1,5 +1,37 @@
 // Reuse the same historical detail wherever someone can open the story.
 export const eraNotes = {
+  booking: {
+    when: "At Booking.com, 2017–2018",
+    text: "A change to the payment step had to work across four platforms, more than 50 currencies and over a dozen ways to pay. Each experiment ran for about a month before we decided whether to roll it out.",
+  },
+  harvard: {
+    when: "Back in 2018",
+    text: "Apple had just added image recognition to ARKit. In Giza, the test for our prototype was whether a visitor could hold up a phone in a tomb and see colour line up with the carving on the wall.",
+  },
+  boston: {
+    when: "Back in 2019",
+    text: "For our walking tour of Boston’s North End, a visitor had to trust a new app with both their location and their camera. We had to explain why while they were still standing in the square.",
+  },
+  nsw: {
+    when: "Back in 2020",
+    text: "We had to work within both the NSW Government design system and CKAN, the software behind the catalogue. Testing the words with users gave us a way to improve the search before changing any code.",
+  },
+  orpheus: {
+    when: "In 2019–2020",
+    text: "Our archive had to work in English, Greek and Arabic. I worked with developers in Storybook to check how the same components read when the whole page changed direction.",
+  },
+  storyverse: {
+    when: "Back in 2016",
+    text: "That was the year Pokémon GO brought location-based games to the streets. I was exploring what a walk could unlock for a reader, with stories you could only open where they happened.",
+  },
+  krakatoa: {
+    when: "Back in 2022",
+    text: "Midjourney had just opened its public beta. For the first time I handed over a prompt as part of a design so the team could make new backgrounds as the catalogue grew.",
+  },
+  resell: {
+    when: "Back in 2023",
+    text: "Resell Calendar was taking shape as a community. Working with the founder and engineers, I had to design for the person who arrived after a raffle closed as well as the person watching the countdown.",
+  },
   brokerengine: {
     when: "Back in 2021",
     text: "I started the redesign before Figma had AI tools. I managed all nine Figma files and the entire component library, designing hundreds of custom components by hand, down to their hover, disabled and error states.",

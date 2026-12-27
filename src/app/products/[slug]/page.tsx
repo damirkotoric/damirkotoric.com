@@ -72,7 +72,7 @@ export default async function Product({ params }: Props) {
         }}
       />
       <header className="dk-wrap dk-pagehead dk-product-head">
-        <Breadcrumb section="Work" via={{ href: "/portfolio#products", label: "My products" }}>
+        <Breadcrumb section="Work" via={{ href: "/work#products", label: "My products" }}>
           {p.name}
         </Breadcrumb>
         <Heading as="h1">

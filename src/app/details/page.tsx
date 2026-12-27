@@ -36,7 +36,7 @@ export default function Details() {
               I give a shared link the same attention as the first screen. A colleague sending a case study
               should be able to see which project they’ve picked.
             </p>
-            <Link nearby className="dk-text-link" href="/portfolio/booking-com">
+            <Link nearby className="dk-text-link" href="/work/booking-com">
               Open the case study <ArrowRight />
             </Link>
           </div>

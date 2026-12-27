@@ -13,10 +13,13 @@ import { Endorsement } from "./practice/quotes";
 import { DealCards, ComponentDetails } from "./practice/brokerengine";
 import { Comparison } from "./practice/compare";
 import { Gallery, type Artifact } from "./practice/artifacts";
+import { Closeup } from "./practice/closeup";
+import { screenDetails } from "@/data/screen-details";
 import { ProjectFilm } from "./practice/project-film";
 import type { PortfolioProject } from "@/lib/portfolio-data";
 import { stories } from "@/data/chapters";
 import { cases } from "@/data/projects";
+import { ProjectCover } from "./practice/project-cover";
 import { ProjectScreens } from "./practice/project-screens";
 import { NextProject } from "./practice/next-project";
 
@@ -24,10 +27,47 @@ function key({ src }: Artifact) {
   return src.split("/").pop()!.split(".")[0];
 }
 
+function StoryScreens({ images, full, nested }: { images: Artifact[]; full?: boolean; nested?: boolean }) {
+  if (images[0]?.src.endsWith("/booking-ui-1.avif")) {
+    return (
+      <div className="dk-booking-journey" style={{ backgroundImage: "url(/images/portfolio/booking/booking-bg.avif)" }}>
+        <Gallery images={images} />
+      </div>
+    );
+  }
+  if (full && images.length > 1) {
+    return images.map((image) => <StoryScreens key={image.src} images={[image]} nested={nested} />);
+  }
+  if (images.length === 1) {
+    const image = images[0];
+    if (image.src.endsWith("/brokerengine-ui.avif")) {
+      return (
+        <div className="dk-original-view dk-loan-options">
+          <video muted playsInline preload="none" aria-hidden="true"
+            poster="/images/portfolio/brokerengine/_brokerengine-bg-poster.avif"
+            src="/images/portfolio/brokerengine/_brokerengine-bg.mp4" />
+          <Gallery images={images} />
+        </div>
+      );
+    }
+    const detail = screenDetails[image.src.replace("/images/portfolio/", "").replace(/\.avif$/, "")];
+    if (detail) return (
+      <>
+        {detail.overview && <Gallery images={images} />}
+        <div className="dk-photo-grid">
+          <Closeup image={image} detail={detail} nested={nested} />
+        </div>
+      </>
+    );
+  }
+  return <Gallery images={images} />;
+}
+
 function ProjectStory({ project: p }: { project: PortfolioProject }) {
   const story = stories[p.slug];
   const edit = cases[p.slug];
   const images = p.sections.flatMap((block) => block.imageBlocks.flatMap((b) => b.images));
+  if (p.coverImage) images.push(p.coverImage);
   const used = new Set(story ? [story.cover, ...story.chapters.flatMap((c) => c.plates.flat())] : []);
   const groups = p.sections
     .map((section) => ({
@@ -45,8 +85,9 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
         {p.coverFilm ? (
           <ProjectFilm {...p.coverFilm} poster={p.ogImage.src} />
         ) : (
-          <Gallery images={[p.coverImage ?? p.ogImage]} eager />
+          <ProjectCover slug={p.slug} image={p.coverImage ?? p.ogImage} />
         )}
+        {p.coverEra && <EraNote id={p.coverEra} />}
         {p.sections.map((section, i) => (
           <Fragment key={section.heading}>
             {dedication && i === p.sections.length - 1 && <ProjectDecisions project={p.slug} />}
@@ -61,7 +102,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
                 </div>
               </div>
               {section.imageBlocks.map((block, index) => (
-                <Gallery images={block.images} key={index} full={block.layout === "full"} />
+                <StoryScreens images={block.images} key={index} full={block.layout === "full"} />
               ))}
             </section>
           </Fragment>
@@ -73,27 +114,24 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
   return (
     <>
       {story.cover === "comparison" ? (
-        <>
-          <Comparison />
-          <DealCards />
-        </>
+        <Comparison />
       ) : (
-        <Gallery images={select([story.cover])} eager />
+        <ProjectCover slug={p.slug} image={select([story.cover])[0]} />
       )}
-      {story.coverEra && <EraNote id={story.coverEra} />}
+      {p.coverEra && <EraNote id={p.coverEra} />}
       {story.chapters.map((c) => (
         <section className="dk-chapter" key={c.title}>
           <div className="dk-chapter-copy">
             <Heading as="h2">{c.title}</Heading>
             <div>
               <p>{c.copy}</p>
-              {c.era && <EraNote id={c.era} />}
             </div>
           </div>
+          {c.feature === "cards" && <DealCards />}
           {c.feature === "deal" && <Comparison view="deal" />}
           {c.feature === "components" && <ComponentDetails />}
           {c.plates.map((keys) => (
-            <Gallery key={keys[0]} images={select(keys)} />
+            <StoryScreens key={keys[0]} images={select(keys)} />
           ))}
           {c.more && (
             <ProjectScreens label={c.more[0]}>
@@ -104,7 +142,7 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
                   <section key={heading} className="dk-screen-group">
                     <Heading as="h3">{heading}</Heading>
                     <div className="dk-detail-lead">{group.context}</div>
-                    <Gallery images={group.media} full />
+                    <StoryScreens images={group.media} full nested />
                   </section>
                 );
               })}
@@ -117,7 +155,6 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
           <Heading as="h2">{story.resultTitle}</Heading>
           <div>
             <p>{edit.outcome}</p>
-            {story.resultEra && <EraNote id={story.resultEra} />}
             {story.source && (
               <a className="dk-text-link" href={story.source[1]} target="_blank" rel="noopener noreferrer">
                 {story.source[0]} <ArrowUpRight />

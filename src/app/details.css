@@ -330,19 +330,11 @@
   padding-right: 40px;
 }
 .dk-screen-group .dk-detail-lead { margin-bottom: clamp(26px, 3.5vw, 54px); }
-.dk-screen-group .dk-enlarge img,
-.dk-filter-screens .dk-enlarge img { max-height: none; }
 .dk-filter-screens { margin-top: clamp(38px, 5vw, 68px); }
 .dk-filter-screens h3 { margin: 0 0 .32em; }
 .dk-filter-screens > p { color: var(--sub); margin-bottom: 2em; }
 .dk-filter-screens figcaption { font-size: clamp(16px, 1.4vw, 19px); }
 @media (max-width: 600px) {
-  /* Focus on the expanded right-hand panel. Zoom still opens the full screen. */
-  .dk-filter-screens .dk-filter-panel .dk-enlarge img {
-    aspect-ratio: 0.52;
-    object-position: right top;
-  }
-  .dk-filter-panel .dk-enlarge span { left: 12px; right: auto; }
   .dk-screen-group { padding: 48px 16px 28px; }
   .dk-more-screens { gap: 10px; padding: 8px 8px 8px 18px; }
 }

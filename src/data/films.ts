@@ -85,37 +85,37 @@ export const chapters = [
   {
     "time": 2.5,
     "label": "Envato",
-    "href": "/portfolio/envato"
+    "href": "/work/envato"
   },
   {
     "time": 6.0,
     "label": "Booking.com",
-    "href": "/portfolio/booking-com"
+    "href": "/work/booking-com"
   },
   {
     "time": 9.5,
     "label": "Harvard’s Giza Project",
-    "href": "/portfolio/harvard"
+    "href": "/work/harvard"
   },
   {
     "time": 13.0,
     "label": "Zhejiang University Museum",
-    "href": "/portfolio/zhejiang-museum-ar"
+    "href": "/work/zhejiang-museum-ar"
   },
   {
     "time": 16.5,
     "label": "BrokerEngine",
-    "href": "/portfolio/brokerengine"
+    "href": "/work/brokerengine"
   },
   {
     "time": 20.0,
     "label": "BeyondWords",
-    "href": "/portfolio/beyondwords"
+    "href": "/work/beyondwords"
   },
   {
     "time": 23.5,
     "label": "Nametag",
-    "href": "/portfolio/nametag"
+    "href": "/work/nametag"
   },
   {
     "time": 27.0,

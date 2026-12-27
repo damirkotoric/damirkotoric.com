@@ -1,26 +1,27 @@
-import type { EraKey } from "@/data/era-notes";
 /** Image keys refer to the original project archive. Editors can lead with a
  * small selection and leave the remaining assets available for a closer look. */
 export type Chapter = {
   title: string;
   copy: string;
-  era?: EraKey;
-  feature?: "deal" | "components";
+  feature?: "cards" | "deal" | "components";
   plates: string[][];
   more?: [label: string, ...sections: string[]];
 };
 export type Story = {
   cover: string;
-  coverEra?: EraKey;
   chapters: Chapter[];
   source?: [string, string];
   resultTitle: string;
-  resultEra?: EraKey;
 };
 export const stories: Record<string, Story> = {
   "booking-com": {
     cover: "payment-prototype",
     chapters: [
+      {
+        title: "What’s left to check?",
+        copy: "By the time you reach payment, you’ve picked a place, checked the dates and chosen a room. You’ve also seen a booking overview. I wanted to know whether that felt like a final review to the person about to pay.",
+        plates: [["booking-ui-1", "booking-ui-2", "booking-ui-4", "booking-ui-3"]],
+      },
       {
         title: "One button, two intentions.",
         copy: "In a remote test I watched people enter a separate payment flow and return to the booking. People were comfortable with that handoff. The surprise came at the last tap. They expected to review the details once more before any money moved.",
@@ -42,22 +43,27 @@ export const stories: Record<string, Story> = {
   },
   brokerengine: {
     cover: "comparison",
-    coverEra: "brokerengine",
     chapters: [
       {
         title: "Which deal needs me next?",
-        copy: "A mortgage passes through fifteen stages. On the old deal page, the stage was on the left and its deadline was tucked away in the top right. I put them together so a broker could see at a glance what was due next.",
+        copy: "It’s Monday morning. A broker opens the board to decide who to call first. Each card represents a mortgage, and each one has room for three dates. How do you spot the deadline that matters?",
+        feature: "cards",
+        plates: [],
+      },
+      {
+        title: "What’s due on that deal?",
+        copy: "The red clock tells a broker which deal to open. Inside, they need to know what’s due. The old page put the stage on the left and its deadline in the top right. I moved the deadline directly under the stage name.",
         feature: "deal",
         plates: [],
       },
       {
         title: "The work between stages.",
-        more: ["Explore the message composer", "Messaging & Communication"],
+        more: ["Explore messages, comments and notes", "Messaging & Communication"],
         copy: "A deal can stall while somebody waits for a document or a reply. I designed a task view across deals and a threaded conversation for each client. That gave the team a place for internal comments alongside the messages they sent out.",
-        plates: [["tasks"], ["messaging"], ["comments"]],
+        plates: [["tasks"]],
       },
       {
-        title: "Three years of small decisions.",
+        title: "A library built around brokers.",
         more: ["Inside the component library", "Design System"],
         copy: "I extended Ant Design to handle the details brokers ran into every day. Once I’d worked out how a control should behave, I added it to the library so the team could reuse it across BrokerEngine.",
         feature: "components",
@@ -77,7 +83,7 @@ export const stories: Record<string, Story> = {
         title: "A week in Cairo.",
         more: ["See the Giza field test", "Giza AR"],
         copy: "Harvard Egyptologists had worked out how the carvings might originally have looked. I designed a way for a visitor to see their interpretation in place. During a week-long hackathon we took the prototype into the tombs to try it against the real inscriptions.",
-        plates: [["giza-concepts"]],
+        plates: [["giza-concepts"], ["cover"]],
       },
       {
         title: "For visitors half a world away.",
@@ -140,7 +146,6 @@ export const stories: Record<string, Story> = {
       {
         title: "What we shared across platforms.",
         more: ["See the mobile concepts and library", "iOS & Android Concepts", "Design System"],
-        era: "nametag",
         copy: "I used Material Design for the web and Android concepts. On iPhone I gave buttons, icons and navigation their familiar iOS shapes. We eventually focused on the browser extension so people could show their collections on Twitter and Discord.",
         plates: [["mobile-concepts-1"], ["ds-components"]],
       },
@@ -178,19 +183,23 @@ export const stories: Record<string, Story> = {
     cover: "map-region-selector",
     chapters: [
       {
-        title: "Two ways to find a dataset.",
-        more: ["Explore the portal", "The Challenge"],
-        copy: "A surveyor might know exactly where a site is but have no idea what the dataset is called. A researcher might know precisely which record they need. I designed a map for the first person and a set of search filters for the second.",
+        title: "Where does the search start?",
+        more: ["Watch the GSQ technical session", "Inside the Queensland portal"],
+        copy: "My research focused on what people knew before they opened the portal. A surveyor might know the patch of land but have no idea what the report was called. An analyst might already have a report number. I designed and tested two ways into the catalogue, starting with a place on the map or a search term.",
         plates: [["faceted-search"]],
       },
       {
-        title: "A place for large downloads.",
+        title: "One sheet or the whole survey?",
+        copy: "This geological map of Queensland comes in five files. I put the total size, 7.8 GB, on the download button and listed each file’s size below. A surveyor who only needs one sheet can take just that file or add it to the queue for later.",
+        plates: [["dataset"]],
+      },
+      {
+        title: "Back at the office.",
         more: ["See Queensland’s design framework", "Design & Delivery"],
-        copy: "Geological files can be large and field connections unreliable. A dedicated download manager gave people a single place to keep track of the files they had chosen, using familiar controls from Queensland’s design system.",
-        plates: [["downloads"], ["dataset"]],
+        copy: "A day in the field might turn up files from several different surveys. I kept them together in a download queue so the team could review the list and remove anything they didn’t need before starting the transfer.",
+        plates: [["downloads"]],
       },
     ],
     resultTitle: "From the first meeting to a prototype.",
-    resultEra: "queensland",
   },
 };

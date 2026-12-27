@@ -19,7 +19,7 @@ export function ClientStrip() {
     <nav className="dk-clients" aria-label="Selected organisations I’ve worked with">
       <div className="dk-wrap">
         {clients.map(([logo, label, slug]) => (
-          <Link key={logo} href={"/portfolio/" + slug} aria-label={label + " project"}>
+          <Link key={logo} href={"/work/" + slug} aria-label={label + " project"}>
             <span
               aria-hidden="true"
               className={"dk-logo logo-" + logo}

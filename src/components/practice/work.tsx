@@ -30,7 +30,7 @@ export function BookingArt() {
 
 export function BookingFeature() {
   return (
-    <Link id="work-booking-com" className="dk-booking" href="/portfolio/booking-com" nearby>
+    <Link id="work-booking-com" className="dk-booking" href="/work/booking-com" nearby>
       <div className="dk-bk-copy">
         <span
           className="dk-logo logo-booking"
@@ -89,7 +89,7 @@ export function Cover({ slug }: { slug: string }) {
     : giza
       ? "/images/portfolio/harvard/giza-hero.avif"
       : project.ogImage.src;
-  return <Tile slug={slug} href={"/portfolio/" + slug} preview={giza ? "/media/selected/harvard.mp4" : slug === "envato" ? "/media/selected/envato.mp4" : undefined}
+  return <Tile slug={slug} href={"/work/" + slug} preview={giza ? "/media/selected/harvard.mp4" : slug === "envato" ? "/media/selected/envato.mp4" : undefined}
     title={giza ? "Harvard’s Giza Project" : project.title}
     line={giza ? "Testing augmented reality inside a tomb in Giza." : cases[slug]?.subject ?? project.description}>
     {slug === "beyondwords" ? <BeyondWordsArt /> : <Still src={slug === "envato" ? "/media/selected/envato.webp" : source} />}
@@ -138,7 +138,7 @@ export function SelectedWork() {
         <Cover slug="harvard" />
       </div>
       <div className="dk-align-centre">
-        <Link nearby href="/portfolio" className="dk-button dk-secondary">
+        <Link nearby href="/work" className="dk-button dk-secondary">
           View all work <ArrowRight />
         </Link>
       </div>

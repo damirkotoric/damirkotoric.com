@@ -6,12 +6,8 @@
   border-block: 1px solid var(--edge);
   padding-block: calc(var(--pad) * .78);
 }
-.dk-project-next a > div > span:first-child {
-  color: var(--sub);
-  font-size: clamp(14px, 1.1vw, 17px);
-}
 .dk-project-next h2 {
-  margin-block: .22em .32em;
+  margin-block: 0 .32em;
   font-size: clamp(36px, 5.25vw, 86px);
   line-height: 1;
   text-wrap: balance;
@@ -61,7 +57,11 @@
   container-type: inline-size;
   aspect-ratio: 10 / 7;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 76%, transparent);
+  /* Ease into and out of the fade across both overlapping screens. */
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 60%,
+    rgb(0 0 0 / .97) 65%, rgb(0 0 0 / .87) 70%, rgb(0 0 0 / .71) 75%,
+    rgb(0 0 0 / .5) 80%, rgb(0 0 0 / .29) 85%, rgb(0 0 0 / .13) 90%,
+    rgb(0 0 0 / .03) 95%, transparent);
 }
 .dk-next-screens[data-project="gsq-open-data-portal"] {
   aspect-ratio: 100 / 77;

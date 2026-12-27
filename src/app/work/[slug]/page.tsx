@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     title: p.seoTitle + " — " + FULL_NAME,
     description: p.description,
-    path: "/portfolio/" + slug,
+    path: "/work/" + slug,
     image: projectShareImage(p),
   });
 }
@@ -28,7 +28,7 @@ export default async function PortfolioProjectPage({ params }: Props) {
   const { slug } = await params;
   const p = getProjectBySlug(slug);
   if (!p) notFound();
-  const url = SITE_URL + "/portfolio/" + slug;
+  const url = SITE_URL + "/work/" + slug;
   const next = getNextProject(slug);
   return (
     <>
@@ -52,7 +52,7 @@ export default async function PortfolioProjectPage({ params }: Props) {
               "@type": "BreadcrumbList",
               itemListElement: [
                 ["Home", SITE_URL],
-                ["Work", SITE_URL + "/portfolio"],
+                ["Work", SITE_URL + "/work"],
                 [p.title, url],
               ].map(([name, item], index) => ({ "@type": "ListItem", position: index + 1, name, item })),
             },

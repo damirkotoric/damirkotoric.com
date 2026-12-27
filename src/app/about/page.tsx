@@ -71,7 +71,7 @@ export default function About() {
             <p className="dk-body-lead">
               This sample conversation is based on checkout research I did at Booking.com.
             </p>
-            <Link nearby className="dk-text-link" href="/portfolio/booking-com">
+            <Link nearby className="dk-text-link" href="/work/booking-com">
               Read the Booking.com case study <ArrowRight />
             </Link>
           </div>

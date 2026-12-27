@@ -1,0 +1,82 @@
+.dk-detail-crop {
+  position: relative;
+  overflow: hidden;
+}
+.dk-detail-crop img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.dk-deal-cards, .dk-closeup {
+  --annotation-copy: #d1d3da;
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 105%, #303237, transparent 78%), #1b1c20;
+  border-radius: var(--round);
+}
+.dark :is(.dk-deal-cards, .dk-closeup) {
+  --annotation-copy: #e5e8ee;
+  background: radial-gradient(ellipse at 50% 115%, #475160, transparent 85%), #333944;
+  box-shadow: inset 0 0 0 1px #ffffff1c;
+}
+.dk-closeup {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 40% 52%;
+  gap: 8%;
+  container-type: inline-size;
+  padding: 6.5% 7%;
+}
+.dk-closeup figcaption :is(h3, h4) {
+  color: #fff;
+  font: 600 clamp(28px, 4.4cqi, 56px)/1.07 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.dk-closeup figcaption p {
+  color: var(--annotation-copy);
+  font: 430 clamp(17px, 1.95cqi, 23px)/1.47 var(--text);
+  letter-spacing: -.02em;
+  margin-top: .9em;
+  text-wrap: pretty;
+}
+/* Keep the expand affordance off the screenshot and the hand-drawn notes. */
+.dk-closeup .dk-enlarge {
+  position: static;
+  isolation: auto;
+  background: transparent;
+  overflow: visible;
+}
+.dk-closeup .dk-enlarge::after { border: 0; border-radius: var(--round); }
+.dk-closeup .dk-enlarge span { right: 10px; bottom: 10px; }
+.dk-closeup .dk-enlarge img { max-height: none; transition: none; }
+.dk-annotated-screen {
+  position: relative;
+  padding-bottom: 22%;
+}
+.dk-annotated-screen[data-above] { padding-block: 22% 0; }
+.dk-annotated-screen .dk-detail-crop {
+  border-radius: clamp(6px, 1cqi, 14px);
+  box-shadow: 0 12px 30px #08081038;
+}
+.dk-ink-note {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.dk-ink-note text {
+  font: 650 25px var(--hand);
+  fill: #ffda43;
+}
+@media (max-width: 840px) {
+  .dk-closeup {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    padding: 9% 6% 50px;
+  }
+  .dk-closeup > * { width: min(100%, 460px); margin-inline: auto; }
+  .dk-closeup figcaption :is(h3, h4) { font-size: clamp(27px, 8cqi, 36px); }
+  .dk-closeup .dk-enlarge span { width: 34px; height: 34px; }
+}

@@ -1,13 +1,22 @@
 "use client";
 
 import { ArrowUpRight, Play } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Artwork } from "./artwork";
 
 type Props = { youtubeId: string; title: string; poster: string; eager?: boolean };
 
 export function ProjectFilm({ youtubeId, title, poster, eager = true }: Props) {
   const [playing, setPlaying] = useState(false);
+  const player = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (!playing) return;
+    const dialog = player.current?.closest("dialog");
+    function stop() { setPlaying(false); }
+    dialog?.addEventListener("close", stop);
+    player.current?.focus({ preventScroll: true });
+    return () => dialog?.removeEventListener("close", stop);
+  }, [playing]);
   const url = "https://www.youtube.com/watch?v=" + youtubeId;
 
   // The poster works as a normal link without JS. Only contact YouTube on play.
@@ -36,7 +45,7 @@ export function ProjectFilm({ youtubeId, title, poster, eager = true }: Props) {
         allow="autoplay; encrypted-media; picture-in-picture"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"
-        ref={(frame) => frame?.focus({ preventScroll: true })}
+        ref={player}
       />
       <figcaption>
         <a href={url} target="_blank" rel="noopener noreferrer">

@@ -2,7 +2,6 @@ import { Heading } from "@/components/practice/heading";
 import { pageMetadata } from "@/lib/page-metadata";
 import { FULL_NAME, SITE_URL } from "@/data/socials";
 import { Frame } from "@/components/practice/frame";
-import { Showreel } from "@/components/practice/watch";
 import { Archive } from "@/components/practice/archive";
 import { BookingFeature, Cover, ProductCover } from "@/components/practice/work";
 import { portfolioProjects } from "@/lib/portfolio-data";
@@ -16,7 +15,7 @@ export const metadata = pageMetadata({
   title: "Product design portfolio and case studies — " + FULL_NAME,
   description:
     "Explore the products I’ve designed and built, including Beamy and DoNotStay, and client work for Booking.com, Harvard and Envato.",
-  path: "/portfolio",
+  path: "/work",
   image: {
     url: "/images/share/portfolio.jpg",
     width: 1200,
@@ -50,13 +49,13 @@ export default function Work() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          url: SITE_URL + "/portfolio",
+          url: SITE_URL + "/work",
           name: "Work by " + FULL_NAME,
           mainEntity: {
             "@type": "ItemList",
             itemListElement: [
               ...productKeys.map((key) => ({ title: products[key].name, href: "/products/" + key })),
-              ...items.map((item) => ({title: item.title, href: "/portfolio/" + item.slug})),
+              ...items.map((item) => ({title: item.title, href: "/work/" + item.slug})),
             ].map((p, i) => ({
               "@type": "ListItem",
               name: p.title,
@@ -69,7 +68,6 @@ export default function Work() {
       <header className="dk-wrap dk-workhead">
         <div className="dk-section-head">
           <Heading as="h1">Work</Heading>
-          <Showreel anchor />
         </div>
         <nav aria-label="On this page">
           <a href="#products">

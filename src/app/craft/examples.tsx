@@ -174,7 +174,7 @@ export function Previews({ projects }: { projects: Project[] }) {
             <span className="og-message"><UserRound size={16} /></span>
           </div>
         )}
-        <Link className={search ? "search-example" : "chat-example"} href={"/portfolio/" + project.slug}>
+        <Link className={search ? "search-example" : "chat-example"} href={"/work/" + project.slug}>
           {!search && (
             <Image
               key={project.slug}
@@ -186,7 +186,7 @@ export function Previews({ projects }: { projects: Project[] }) {
             />
           )}
           <span>
-            <small>damirkotoric.com{search && " › portfolio › " + project.slug}</small>
+            <small>damirkotoric.com{search && " › work › " + project.slug}</small>
             <b>{project.title}</b>
             {search && <span>{project.description}</span>}
           </span>
@@ -226,36 +226,46 @@ export function Ticket() {
         />
         <span aria-hidden="true">{size}%</span>
       </label>
-      <div
-        className="train-ticket"
-        style={{ fontSize: size + "%" }}
-        role="group"
-        aria-label="Example train ticket"
-      >
-        <div>
-          <TrainFront aria-hidden="true" /> Intercity 624
-        </div>
-        <strong>
-          Amsterdam <ArrowRight aria-label="to" role="img" /> Rotterdam
-        </strong>
-        <dl>
-          <div>
-            <dt>Departure</dt>
-            <dd>09:15</dd>
-          </div>
-          <div>
-            <dt>Coach</dt>
-            <dd>6</dd>
-          </div>
-          <div>
-            <dt>Seat</dt>
-            <dd>24A</dd>
-          </div>
-        </dl>
-        <p>
-          Platform changed from <s>4</s> to <b>12</b>
-        </p>
+      <div className="ticket-stage">
+        <TrainTicket size={200} measure />
+        <TrainTicket size={size} />
       </div>
+    </div>
+  );
+}
+
+function TrainTicket({ size, measure = false }: { size: number; measure?: boolean }) {
+  return (
+    <div
+      className="train-ticket"
+      style={{ fontSize: size + "%" }}
+      aria-hidden={measure || undefined}
+      role="group"
+      aria-label="Example train ticket"
+    >
+      <div>
+        <TrainFront aria-hidden="true" /> Intercity 624
+      </div>
+      <strong>
+        Amsterdam <ArrowRight aria-label="to" role="img" /> Rotterdam
+      </strong>
+      <dl>
+        <div>
+          <dt>Departure</dt>
+          <dd>09:15</dd>
+        </div>
+        <div>
+          <dt>Coach</dt>
+          <dd>6</dd>
+        </div>
+        <div>
+          <dt>Seat</dt>
+          <dd>24A</dd>
+        </div>
+      </dl>
+      <p>
+        Platform changed from <s>4</s> to <b>12</b>
+      </p>
     </div>
   );
 }

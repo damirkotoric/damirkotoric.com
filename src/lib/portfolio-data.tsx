@@ -26,6 +26,7 @@ export type PortfolioProject = {
   liveUrl?: string;
   ogImage: { src: string; alt: string };
   coverImage?: { src: string; alt: string };
+  coverEra?: EraKey;
   coverFilm?: { youtubeId: string; title: string };
   cardImage?: string | null;
   featured?: boolean;
@@ -129,6 +130,15 @@ export const portfolioProjects: PortfolioProject[] = [
             layout: "full",
             images: [
               {
+                src: "/images/portfolio/beyondwords/beyondwords-ui.avif",
+                alt: "The BeyondWords editor with voice settings beside an article and its audio",
+              },
+            ],
+          },
+          {
+            layout: "full",
+            images: [
+              {
                 src: "/images/portfolio/beyondwords/articles.avif",
                 alt: "Articles management interface",
                 zoomable: true,
@@ -190,11 +200,12 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "brokerengine",
+    coverEra: "brokerengine",
     title: "BrokerEngine",
     seoTitle: "BrokerEngine SaaS redesign case study",
     description:
-      "A three-year redesign of the pipeline, tasks and messaging in BrokerEngine, a mortgage broker platform.",
-    descriptionRich: <>I redesigned the product over three years. During that time AFG bought a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% stake</a>.</>,
+      "I redesigned deal tracking, tasks and messaging for mortgage brokers and built the component library behind them.",
+    descriptionRich: <>I redesigned BrokerEngine’s deal pipeline, tasks and messaging. AFG bought a <a href="https://www.afgonline.com.au/afg-acquires-brokerengine-to-drive-further-growth-in-the-australian-mortgage-broker-market/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">70% stake</a>.</>,
     role: "Lead Product Designer",
     year: "2021–2024",
     client: "BrokerEngine",
@@ -209,7 +220,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Design Overhaul",
         description:
-          "BrokerEngine is a deal management platform for mortgage brokers — think JIRA meets Intercom for real estate. Over three years, I led a systematic redesign that stripped back the noise — using colour more purposefully, whitespace more generously, and leaning on typography instead of borders and boxes.",
+          "BrokerEngine is a deal management platform for mortgage brokers — think JIRA meets Intercom for real estate. I led a systematic redesign that stripped back the noise — using colour more purposefully, whitespace more generously, and leaning on typography instead of borders and boxes.",
         imageBlocks: [
           {
             layout: "grid-2",
@@ -316,6 +327,15 @@ export const portfolioProjects: PortfolioProject[] = [
             layout: "full",
             images: [
               {
+                src: "/images/portfolio/brokerengine/brokerengine-ui.avif",
+                alt: "Comparing home loan scenarios, repayments and fees in the Products workspace",
+              },
+            ],
+          },
+          {
+            layout: "full",
+            images: [
+              {
                 src: "/images/portfolio/brokerengine/figma-files.avif",
                 alt: "Nine Figma project files",
                 caption: "Nine Figma project files covering the full product",
@@ -367,9 +387,9 @@ export const portfolioProjects: PortfolioProject[] = [
                 zoomable: true,
               },
               {
-                src: "/images/portfolio/brokerengine/compose-component.avif",
-                alt: "Compose component",
-                caption: "The compose component — quick notes to document requests",
+                src: "/images/portfolio/brokerengine/comments.avif",
+                alt: "Comments system",
+                caption: "Team collaboration through inline comments",
                 zoomable: true,
               },
             ],
@@ -378,9 +398,9 @@ export const portfolioProjects: PortfolioProject[] = [
             layout: "full",
             images: [
               {
-                src: "/images/portfolio/brokerengine/comments.avif",
-                alt: "Comments system",
-                caption: "Team collaboration through inline comments",
+                src: "/images/portfolio/brokerengine/compose-component.avif",
+                alt: "Compose component",
+                caption: "The compose component — quick notes to document requests",
                 zoomable: true,
               },
             ],
@@ -396,6 +416,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "nametag",
+    coverEra: "nametag",
     title: "Nametag",
     seoTitle: "Nametag from alpha to 60,000 users",
     description:
@@ -417,6 +438,15 @@ export const portfolioProjects: PortfolioProject[] = [
         description:
           "Nametag adds a web3 layer on top of Twitter and Discord, letting users showcase their digital collections directly on their social media profiles. I joined when the product was an early alpha prototype and led the design through to a fully shipped product with 60,000 users and a 4.9-star rating on the Chrome Web Store.",
         imageBlocks: [
+          {
+            layout: "full",
+            images: [
+              {
+                src: "/images/portfolio/nametag/nametag-1.avif",
+                alt: "Introducing Nokens and NFTs on the Nametag homepage",
+              },
+            ],
+          },
           {
             layout: "full",
             images: [
@@ -606,6 +636,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "booking-com",
+    coverEra: "booking",
     title: "Booking.com",
     seoTitle: "Booking.com mobile checkout and payment research",
     description:
@@ -627,6 +658,27 @@ export const portfolioProjects: PortfolioProject[] = [
         description:
           "Booking.com processes tens of millions of euros in transactions daily across 140 countries, 50+ currencies, and 40+ languages. The platform supports over a dozen payment methods — from credit cards to PayPal instalments to WeChat Pay — with multiple ways to structure each payment. I led the initial effort to redesign this system, creating a future-proof payment experience across mobile web, desktop web, iOS, and Android.",
         imageBlocks: [
+          {
+            layout: "full",
+            images: [
+              {
+                src: "/images/portfolio/booking/booking-ui-1.avif",
+                alt: "Search results for a stay in Dubrovnik",
+              },
+              {
+                src: "/images/portfolio/booking/booking-ui-2.avif",
+                alt: "The property page for Apartments Emi",
+              },
+              {
+                src: "/images/portfolio/booking/booking-ui-3.avif",
+                alt: "The booking overview with dates and guest details",
+              },
+              {
+                src: "/images/portfolio/booking/booking-ui-4.avif",
+                alt: "Room options, cancellation terms and prices",
+              },
+            ],
+          },
           {
             layout: "full",
             images: [
@@ -720,10 +772,11 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "gsq-open-data-portal",
+    coverEra: "queensland",
     title: "Queensland Open Data Portal",
     seoTitle: "Queensland Open Data Portal UX design",
     description:
-      "Designed a geological data portal for the Queensland Government, serving the state's $38B mining industry.",
+      "I researched, designed and tested Queensland’s open data portal for people working with geological surveys in the field and in the office.",
     role: "Product Designer",
     year: "2020",
     client: "Queensland Government",
@@ -736,7 +789,7 @@ export const portfolioProjects: PortfolioProject[] = [
     testimonialName: "John Corlett",
     sections: [
       {
-        heading: "The Challenge",
+        heading: "Inside the Queensland portal",
         description:
           "Queensland's mining industry is worth $38 billion. The Department of Natural Resources, Mines and Energy needed to make vast geological datasets publicly accessible to support strategic decision-making across that sector. The portal's audience spans corporate teams in city offices to field surveyors on remote sites — each with different needs, connectivity constraints, and technical literacy.",
         imageBlocks: [
@@ -745,17 +798,8 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "https://www.youtube.com/watch?v=Q_6VEOBCUGU",
-                alt: "GSQ Open Data Portal video walkthrough",
-              },
-            ],
-          },
-          {
-            layout: "full",
-            images: [
-              {
-                src: "/images/portfolio/gsq/cover.avif",
-                alt: "GSQ Open Data Portal — bridging the gap between scientists and industry",
-                zoomable: true,
+                alt: "GSQ Technical Session by MiningQld",
+                youtubePoster: "/images/portfolio/gsq/cover.avif",
               },
             ],
           },
@@ -764,8 +808,7 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/gsq/dataset.avif",
-                alt: "Dataset detail page",
-                caption: "Dataset detail page — designed to surface critical information while remaining accessible to non-experts",
+                alt: "Queensland Geology map with a 7.8 GB download, individual files, dataset details and an activity history.",
                 zoomable: true,
               },
             ],
@@ -823,6 +866,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "boston-north-end",
+    coverEra: "boston",
     title: "Boston North End Public Art",
     seoTitle: "Boston North End AR museum app design",
     description:
@@ -842,7 +886,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "The Concept",
         description:
-          "Boston's North End is one of the city's most historic neighbourhoods — home to generations of 20th century immigrants whose stories are embedded in its streets and buildings. I designed an AR app that turns the neighbourhood into an open-air museum, letting visitors point their phone at locations and discover the stories behind them. The most critical design challenge was permission priming: the app needs both camera and geolocation access to function. Getting users past that gate without breaking trust determined whether the experience worked at all.",
+          "In Boston’s North End, generations of immigrant families have stories tied to particular streets and buildings. I designed a walking tour that lets visitors find those stories on a map, hold up a phone to see what happened on the street in front of them and add a memory of their own for review.",
         imageBlocks: [
           {
             layout: "full",
@@ -892,7 +936,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "North Square",
         description:
-          "North Square is the neighbourhood's central gathering point, recently restored with a bronze plaque map installed in the ground. I designed an AR feature that interacts with this physical map — point your phone at the bronze cast and see story markers appear over their real-world locations. Clickable prototype delivered in one week from kickoff.",
+          "In North Square, visitors could gather around a bronze map set into the pavement. I placed story markers on the bronze so people could point out a building to each other before setting off. Once they left the square, the street map on their phones took over. I delivered the clickable prototype a week after kickoff.",
         imageBlocks: [
           {
             layout: "full",
@@ -921,6 +965,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "cosmitto",
+    coverEra: "cosmitto",
     title: "Cosmitto",
     seoTitle: "Cosmitto: training marketplace product design",
     description:
@@ -1029,7 +1074,6 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        era: "cosmitto",
         heading: "Outcome",
         description:
           "Cosmitto launched within a few months. I worked with the founders from their first brief through developer handoff and QA.",
@@ -1039,6 +1083,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "creative-ai",
+    coverEra: "creative",
     title: "creative.ai",
     seoTitle: "creative.ai: AI design tool UX from 2016",
     description:
@@ -1057,7 +1102,6 @@ export const portfolioProjects: PortfolioProject[] = [
     testimonialName: "Roelof Pieters",
     sections: [
       {
-        era: "creative",
         heading: "The Vision",
         description:
           "I joined creative.ai in Berlin to design two tools. In the first, a designer could type a few keywords to generate a poster or website, then borrow the visual style of another image.",
@@ -1262,6 +1306,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "envato",
+    coverEra: "envato",
     title: "Envato",
     seoTitle: "Envato: UX design and design sprints",
     description:
@@ -1277,7 +1322,6 @@ export const portfolioProjects: PortfolioProject[] = [
     testimonialName: "Fiorella Rizzà",
     sections: [
       {
-        era: "envato",
         heading: "Design Sprints",
         description:
           "On the Layers sprint, we sat down with Obox to sketch a landing page. Five days later it was live. We used the same format to prototype a new way to browse stock photos for Unstock.",
@@ -1402,6 +1446,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "harvard",
+    coverEra: "harvard",
     title: "Harvard",
     seoTitle: "Harvard: AR and digital humanities design",
     description:
@@ -1707,6 +1752,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "nsw-climate-data-portal",
+    coverEra: "nsw",
     title: "NSW Climate Data Portal",
     seoTitle: "NSW Climate Data Portal UX design",
     description:
@@ -1851,6 +1897,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "krakatoa",
+    coverEra: "krakatoa",
     title: "Krakatoa",
     seoTitle: "Krakatoa: web3 gaming marketplace design",
     description:
@@ -2054,6 +2101,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "oracy",
+    coverEra: "oracy",
     title: "Oracy",
     seoTitle: "Oracy: audiobook player design and build",
     description:
@@ -2071,7 +2119,6 @@ export const portfolioProjects: PortfolioProject[] = [
     },
     sections: [
       {
-        era: "oracy",
         heading: "The Idea",
         description:
           "I wanted a web player that felt as comfortable to use in bed at night as it did in daylight. The archive.org API gave us access to thousands of public domain audiobooks.",
@@ -2135,6 +2182,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "orpheus",
+    coverEra: "orpheus",
     title: "Orpheus",
     seoTitle: "Orpheus: digital archiving platform design",
     description:
@@ -2305,6 +2353,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "resell-calendar",
+    coverEra: "resell",
     title: "Resell Calendar",
     seoTitle: "Resell Calendar: 0-to-1 product design",
     description:
@@ -2468,6 +2517,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "storyverse",
+    coverEra: "storyverse",
     title: "Storyverse",
     seoTitle: "Storyverse: location-based storytelling app concept",
     description:
@@ -2558,6 +2608,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "teaching-at-general-assembly",
+    coverEra: "teaching",
     title: "Teaching at General Assembly",
     seoTitle: "Teaching UX Design at General Assembly",
     description:
@@ -2594,7 +2645,6 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        era: "teaching",
         heading: "Teaching Philosophy",
         description:
           "After each bit of theory, I gave the students a chance to practise. A few weeks later I could step back and watch them run their own design sprints and service blueprint sessions.",
@@ -2718,6 +2768,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "zhejiang-museum-ar",
+    coverEra: "museum",
     title: "Zhejiang Museum AR App",
     seoTitle: "Zhejiang Museum AR app design",
     description:
@@ -2762,7 +2813,6 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        era: "museum",
         heading: "The AR Experience",
         description:
           "I showed visitors a short video of a painting coming to life before asking for camera access. Once they pointed their phone at the artwork, they could tap an annotation or explore a related artefact in 360°.",

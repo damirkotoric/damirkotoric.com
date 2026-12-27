@@ -2,6 +2,7 @@ import { ArrowUpRight, CirclePlay } from "lucide-react";
 import type { ImageBlock } from "@/lib/portfolio-data";
 import { getImageDimensions } from "@/lib/image-dimensions";
 import { ProjectFilm } from "./project-film";
+import Image from "next/image";
 import { ZoomImage } from "./zoom";
 
 export type Artifact = ImageBlock["images"][number];
@@ -46,6 +47,22 @@ export function Artwork({ image, single, eager }: { image: Artifact; single?: bo
       </figure>
     );
   }
+  if (single) {
+    return (
+      <figure className="dk-figure">
+        <Image
+          className="dk-full-image"
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={eager ? "eager" : "lazy"}
+          sizes="(max-width:1550px) 88vw, 1344px"
+        />
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+    );
+  }
   return (
     <ZoomImage
       src={src}
@@ -53,7 +70,6 @@ export function Artwork({ image, single, eager }: { image: Artifact; single?: bo
       width={width}
       height={height}
       caption={caption}
-      single={single}
       eager={eager}
     />
   );

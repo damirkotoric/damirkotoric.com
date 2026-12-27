@@ -1,12 +1,13 @@
+import { readFile } from "node:fs/promises";
 import { Heading } from "@/components/practice/heading";
 import { DetailLink } from "@/components/practice/detail-link";
 import { HIRE_LABEL } from "@/data/offer";
 import Link from "@/components/route-link";
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FULL_NAME, SITE_URL, PERSON_ID } from "@/data/socials";
 import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { Watch } from "@/components/practice/watch";
-import { TeamOverview } from "@/components/practice/overview";
+import { Handover } from "./handover";
 import { Channel, Day, Message, AuditMessage, PrototypeMessage, BuildMessage } from "@/components/practice/project-messages";
 import { StructuredData, author } from "@/lib/practice-schema";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -39,7 +40,9 @@ const stages = [
   {id:"handover", name:"Handover", date:"Friday, 18 April"},
 ];
 
-export default function SampleProject() {
+export default async function SampleProject() {
+  const file = "/media/week/checkout-handover.txt";
+  const text = await readFile(process.cwd() + "/public" + file, "utf8");
   return (
     <Frame className="dk-week" invite={false}>
       <StructuredData
@@ -56,7 +59,7 @@ export default function SampleProject() {
               isPartOf: { "@type": "WebSite", url: SITE_URL },
               relatedLink: [
                 SITE_URL + "/services",
-                SITE_URL + "/portfolio/booking-com",
+                SITE_URL + "/work/booking-com",
                 SITE_URL + "/decisions/testing-the-pay-button",
               ],
             },
@@ -68,7 +71,7 @@ export default function SampleProject() {
           <Breadcrumb section="Services" />
           <Heading as="h1">A project in Slack.</Heading>
           <p className="dk-body-lead">A travel team asks why guests are surprised when their card is charged. Follow <strong className="dk-brush">two weeks of work</strong>, from the first checkout audit to a build you can try.</p>
-          <p className="dk-origin">I wrote these sample messages around a finding from my <Link nearby href="/portfolio/booking-com">research at Booking.com</Link>. The company in this example is fictional.</p>
+          <p className="dk-origin">I wrote these sample messages around a finding from my <Link nearby href="/work/booking-com">research at Booking.com</Link>. The company in this example is fictional.</p>
         </header>
         <div className="dk-project-log">
           <Timeline stages={stages} />
@@ -153,10 +156,7 @@ export default function SampleProject() {
               </Message>
               <div className="dk-attachment">
                 <h2>Handover</h2>
-                <a href="/media/week/checkout-handover.txt" className="dk-delivery-file" download="Checkout-handover.txt">
-                  <div><strong>Checkout release checklist</strong><span>Payment rules, test cases and rollout plan</span></div>
-                  <Download size={22} aria-hidden="true" />
-                </a>
+                <Handover file={file} text={text} />
               </div>
             </section>
           </Channel>
@@ -168,7 +168,6 @@ export default function SampleProject() {
             <Link href="/contact" nearby className="dk-button">{HIRE_LABEL} <ArrowUpRight /></Link>
             <DetailLink detail="trial" className="dk-text-link">Pricing &amp; trial <ArrowRight /></DetailLink>
           </div>
-          <TeamOverview />
         </section>
       </div>
     </Frame>

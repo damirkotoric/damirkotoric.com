@@ -145,11 +145,11 @@ export function SiteFooter({ contact }: { contact: string }) {
           </nav>
           <nav aria-label="Work">
             <strong>Work</strong>
-            <Link href="/portfolio/booking-com">Booking.com</Link>
-            <Link href="/portfolio/beyondwords">BeyondWords</Link>
-            <Link href="/portfolio/brokerengine">BrokerEngine</Link>
-            <Link href="/portfolio/envato">Envato</Link>
-            <Link href="/portfolio">All work</Link>
+            <Link href="/work/booking-com">Booking.com</Link>
+            <Link href="/work/beyondwords">BeyondWords</Link>
+            <Link href="/work/brokerengine">BrokerEngine</Link>
+            <Link href="/work/envato">Envato</Link>
+            <Link href="/work">All work</Link>
           </nav>
           <nav aria-label="Products">
             <strong>Products</strong>

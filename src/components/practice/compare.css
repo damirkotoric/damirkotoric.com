@@ -1,22 +1,9 @@
-.dk-detail-crop {
-  position: relative;
-  overflow: hidden;
-}
-.dk-detail-crop img {
-  position: absolute;
-  max-width: none;
-  height: auto;
-}
 .dk-deal-cards {
   container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 12%;
   padding: 6.5% 9% 5%;
-  margin-top: clamp(32px, 4vw, 64px);
-  color: #fff;
-  background: radial-gradient(ellipse at 50% 105%, #303237, transparent 78%), #1b1c20;
-  border-radius: var(--round);
 }
 .dk-deal-cards > div {
   display: grid;
@@ -32,7 +19,7 @@
   font-size: clamp(17px, 1.88cqi, 23px);
   line-height: 1.45;
   letter-spacing: -.02em;
-  color: #c2c4cb;
+  color: var(--annotation-copy);
   text-wrap: pretty;
 }
 .dk-card-study {

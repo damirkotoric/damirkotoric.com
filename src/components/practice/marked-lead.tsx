@@ -6,7 +6,7 @@ export function MarkedLead({ text, phrase }: { text: string; phrase?: string }) 
   return (
     <>
       {text.slice(0, start)}
-      <strong className="dk-brush">{phrase}</strong>
+      <strong className="dk-brush" data-wrap={phrase.length > 36 || undefined}>{phrase}</strong>
       {text.slice(start + phrase.length)}
     </>
   );

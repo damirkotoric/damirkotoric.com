@@ -120,11 +120,13 @@ export const decisions = {
   },
   "a-bronze-map": {
     project: "boston-north-end",
-    topic: "find",
-    title: "Put the stories on the bronze map.",
+    topic: "start",
+    title: "Does the app keep my photos?",
     summary:
-      "I used the bronze map in North Square as the starting point for exploring Boston’s North End.",
-    note: "I wanted visitors to look at the map in the pavement together. In my prototype, pointing a phone at the bronze brings up story markers. I kept a separate street map for people exploring beyond the square.",
+      "Before asking for camera access, I explained what happened to the images. Location needed a different explanation.",
+    note: "A visitor pointing a phone down a busy street might wonder who gets to see the pictures. Before asking for camera access, I explained that the images stayed private. I gave location its own screen because the answer was different. The app used your location to find nearby stories and saved it with a story you wrote. You could confirm the location before sharing.",
+    original: "/images/portfolio/boston-north-end/permissions.jpg",
+    artAlt: "Two screens from the Boston prototype explain what the camera sees and when a location is saved.",
   },
   "semantic-colours": {
     project: "beyondwords",
@@ -188,7 +190,7 @@ export const decisions = {
     title: "Keep the bookmark clear of your finger.",
     summary:
       "I used the Apple Watch wrist setting to put the bookmark where the listener can see it fill up.",
-    note: "On my left wrist, my right index finger covered the bookmark as I held the book cover. Now Beamy uses the watch’s wrist setting. The bookmark fills on the left for me and on the right for someone wearing the watch on their right wrist. It flies into the menu once you lift your finger.",
+    note: "On my left wrist, my right index finger covered the bookmark as I held the book cover. Now Beamy uses the watch’s wrist setting. The bookmark fills on the left for me and on the right for someone wearing the watch on their right wrist. As soon as it fills, Beamy saves your place and the bookmark flies into the menu.",
   },
   "a-queue-for-large-downloads": {
     project: "gsq-open-data-portal",

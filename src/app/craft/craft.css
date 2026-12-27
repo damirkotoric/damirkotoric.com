@@ -415,6 +415,20 @@
   font-size: 0.94em;
   line-height: 1.58;
 }
+/* Size the stage to the largest ticket at the current width and font metrics. */
+.ticket-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+}
+.ticket-stage .train-ticket {
+  grid-area: 1 / 1;
+}
+.train-ticket[aria-hidden="true"] {
+  visibility: hidden;
+  user-select: none;
+}
 .train-ticket {
   color: #10283e;
   background: #fff;

@@ -25,7 +25,7 @@ export type Interest = { service: ServiceKey; weight: number };
 export type Page = { service?: ServiceKey; hint?: ServiceKey; example?: string; path: string; label?: string };
 
 const sections = new Map([
-  ["/", "Home"], ["/portfolio", "Work"], ["/decisions", "Design decisions"], ["/services", "Services"],
+  ["/", "Home"], ["/work", "Work"], ["/decisions", "Design decisions"], ["/services", "Services"],
   ["/about", "About"], ["/contact", "Contact"], ["/blog", "Writing"], ["/testimonials", "Testimonials"],
   ["/links", "Links"], ["/kaboom", "Kaboom!!"], ["/craft", "Craft"],
 ]);
@@ -36,7 +36,7 @@ export function pageContext(path: string, choice?: ServiceKey): Page {
   const service = path === "/contact" ? choice : serviceKeys.find((k) => services[k].path === path);
   const [, area, slug] = path.split("/");
   const decision = area === "decisions" && slug ? decisionFor(slug) : undefined;
-  const key = decision?.project ?? (area === "portfolio" || area === "products" ? slug : "");
+  const key = decision?.project ?? (area === "work" || area === "products" ? slug : "");
   const project = Object.hasOwn(cases, key) ? cases[key] : undefined;
   const product = isProductKey(key) ? products[key] : undefined;
   const excerpt = decision?.summary ?? project?.summary ?? product?.summary ?? (key && decisionsForProject(key)[0]?.summary);
@@ -99,7 +99,7 @@ export function welcome(page: Page, interest?: ServiceKey, hasFigures = false): 
   if (page.path === "/about" || page.path === "/testimonials") {
     return { text: "What would you like to know about Damir?", choices: [why, "Who has he worked with?", "Is he available?"] };
   }
-  if (page.path === "/portfolio" || page.path === "/decisions") {
+  if (page.path === "/work" || page.path === "/decisions") {
     return { text: "What kind of work would you like to see?", choices: ["Booking.com", "Show me a real automation example", "Which clients has he worked with?"] };
   }
   return {

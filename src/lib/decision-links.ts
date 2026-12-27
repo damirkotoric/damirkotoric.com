@@ -11,7 +11,7 @@ const names: Record<string, string> = {
   "boston-north-end": "Boston’s North End",
 };
 export function projectPath(project: string) {
-  return (isProductKey(project) ? "/products/" : "/portfolio/") + project;
+  return (isProductKey(project) ? "/products/" : "/work/") + project;
 }
 export function projectLabel(project: string) {
   if (isProductKey(project)) return products[project].name;
