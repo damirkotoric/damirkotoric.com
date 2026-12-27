@@ -51,7 +51,7 @@ const explanations: Record<EssayKey, [string, string]> = {
     "what they do",
   ],
   "percentage-points": [
-    "From 37% to 57% is a 54% increase. Reverse the comparison and it’s a 35% decrease. I show the gap in percentage points because it stays at 20 whichever country you pick first.",
+    "Picture 100 people in each country. In Indonesia, 57 volunteered. In New Zealand, 37 did. I marked the gap on the chart so you can see those 20 extra volunteers at a glance.",
     "percentage points",
   ],
   "after-the-last-entry": [

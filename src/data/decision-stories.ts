@@ -185,14 +185,14 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
   "percentage-points": {
     searchTitle: "Percent or percentage points on a chart?",
     first: [
-      "Both answers can be right.",
-      "The 2019 figures in this example put volunteering through organisations at 57% in Indonesia and 37% in New Zealand. Subtract the two numbers and the gap is 20 percentage points.",
-      "Now ask how much higher the first rate is relative to the second. Divide the gap by New Zealand’s 37% and you get about 54%. That’s a different question about the same two numbers.",
+      "How many more people volunteered?",
+      "In 2019, 57% of people aged 15 or older in Indonesia volunteered through organisations. In New Zealand, 37% did. Imagine a hundred people in each country. You’d count 20 more volunteers in Indonesia.",
+      "You could also say Indonesia’s rate was 54% higher. That sounds like a lot more than 20. Where did the 54 come from?",
     ],
     second: [
-      "I wanted a comparison you could reverse.",
-      "Swap the countries. The gap is still 20 points. But 20 divided by 57 comes to about 35%. A relative comparison needs a named baseline, and the answer changes when you switch it.",
-      "In this example I keep the two rates visible, use bars drawn from the same zero and spell out the gap in percentage points. The countries can change without asking the reader to keep track of an invisible denominator.",
+      "It depends on what you’re counting.",
+      "Compare those 20 extra volunteers with the 37 volunteers in New Zealand. Twenty is just over half of 37, or about 54%. You have to do that calculation backwards to get back to people.",
+      "I put the two rates on the same scale and marked the distance between them in percentage points. Now you can read the gap as people per hundred, whichever two countries you choose.",
     ],
     third: [
       "Keep the original question close.",

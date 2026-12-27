@@ -4,17 +4,17 @@ Rankdat  ·  Show the gap in percentage points.
 
 Text version
 
-In 2019, 57% of people aged 15 or older in Indonesia volunteered through organisations. The corresponding rate in New Zealand was 37%.
+In 2019, 57% of people aged 15 or older in Indonesia volunteered through organisations. In New Zealand, 37% did.
 
-That is a gap of twenty percentage points. Divide twenty by thirty-seven. Indonesia’s rate was about 54% higher than New Zealand’s.
+Picture 100 people in each country. That’s 57 volunteers in Indonesia and 37 in New Zealand. The difference is 20 people.
 
-Switch the baseline. Divide twenty by fifty-seven. New Zealand’s rate was about 35% lower than Indonesia’s.
+Those extra 20 are just over half of 37. That’s why Indonesia’s volunteering rate was about 54% higher than New Zealand’s.
 
-I keep both values on screen and show the gap in percentage points.
+I label the gap directly on the chart. Twenty percentage points means 20 more volunteers in Indonesia for every 100 people.
 
 On screen
 
-Two fields of a hundred dots show 57 filled in Indonesia and 37 in New Zealand. Twenty dots separate the two rates. Switching which country forms the baseline changes the percentage, while the gap in percentage points stays the same.
+Each country has a grid of 100 dots. Indonesia has 57 volunteers and New Zealand has 37. Twenty dots turn yellow in Indonesia’s grid. The grids become two bars with the gap marked between them.
 
 Sound
 

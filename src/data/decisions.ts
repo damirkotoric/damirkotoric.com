@@ -141,7 +141,7 @@ export const decisions = {
     topic: "data",
     title: "Show the gap in percentage points.",
     summary:
-      "I wanted readers to be able to swap the countries in a comparison. The gap between 37% and 57% stays at 20 percentage points whichever country comes first.",
+      "A gap of 20 percentage points means 20 more volunteers in every hundred people. I marked that distance between the two bars so readers could see it directly.",
     highlight: "20 percentage points",
   },
   "after-the-last-entry": {
