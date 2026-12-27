@@ -146,5 +146,16 @@
     "visual": "A workshop and sketches lead into seven client projects. A payment button changes to Paid. A phone overlays colour on a carving, followed by an illustrated mural, a mortgage pipeline, an audio editor and a social profile. The background turns black for four independent products. We see clothing on models, a hotel review, a chart and map of world economies, and an audiobook on a phone and Mac. Damir’s name contracts into the DK monogram.",
     "credit": "Original designs, archive footage and demonstrations by Damir Kotorić and collaborators. Giza and Zhejiang work through Archimedes Digital. The Booking.com checkout is a prototype. StyleSpin uses AI-generated models. The DoNotStay listing is a sample. Rankdat shows World Bank data.",
     "description": "A silent tour of seven client projects and four products I designed and built."
+  },
+  "redesign": {
+    "text": [
+      "They tapped Pay. Some expected one more check. Moments like this add up: €35M a year in estimated impact from our A/B tests at Booking.com.",
+      "Fifteen stages. Dozens of deals. One question: which deal needs me next? Its co-founder pitched AFG with my designs. AFG bought 70%.",
+      "Nametag. Alpha to 60,000 users.",
+      "Start where people get stuck."
+    ],
+    "visual": "A Pay now button, rebuilt from Damir’s Booking.com prototype, is tapped and changes to Paid. A counter rises to €35M. BrokerEngine’s deal board and deal page change from the old design on the left to the new one as a yellow line passes from right to left. Nametag’s original screen recording shows a Twitter profile switching to Nametag. The DK monogram closes the film.",
+    "credit": "Designs by Damir Kotorić. The Booking.com button is rebuilt from his prototype and the payment is a simulation. Booking.com estimated the €35M across mobile payments, accessibility and performance tests. BrokerEngine and Nametag screens are from his client work.",
+    "description": "Three redesigns in under a minute: a moment at the Booking.com checkout, BrokerEngine’s deal board and Nametag."
   }
 }

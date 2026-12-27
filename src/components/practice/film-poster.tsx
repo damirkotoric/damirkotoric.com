@@ -1,7 +1,7 @@
 import { DetailLink } from "./detail-link";
 import { Play } from "lucide-react";
 import { artSet } from "@/lib/art";
-import { filmAsset, films, filmSource, filmTime, type FilmId } from "@/data/films";
+import { filmAsset, films, filmSource, filmTime, isDecisionFilm, type FilmId } from "@/data/films";
 
 /** Keep one still on the page until the viewer requests playback. */
 export function FilmPoster({ id, from, lazy = false, inDetail = false }: { id: FilmId; inDetail?: boolean; from?: "right" | "left"; lazy?: boolean }) {
@@ -34,7 +34,7 @@ export function FilmPoster({ id, from, lazy = false, inDetail = false }: { id: F
       </span>
     </>
   );
-  if (inDetail && id !== "reel") {
+  if (inDetail && isDecisionFilm(id)) {
     return (
       <DetailLink detail={id} playFilm className="dk-featured-play" aria-label={label}>
         {content}

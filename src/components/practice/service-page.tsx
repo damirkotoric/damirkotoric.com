@@ -40,10 +40,9 @@ export function serviceMetadata(key: ServiceKey) {
   });
 }
 const examples = {
-  product: "testing-the-pay-button",
   ai: "evidence-in-ai-reviews",
   data: "percentage-points",
-} as const satisfies Record<Exclude<ServiceKey, "automation" | "mvp">, EssayKey>;
+} as const satisfies Record<Exclude<ServiceKey, "automation" | "mvp" | "product">, EssayKey>;
 
 function DecisionFilm({ film, lazy }: { film: EssayKey; lazy: boolean }) {
   return (
@@ -131,6 +130,15 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
             <figcaption>
               <Link nearby href="/products/beamy" className="dk-featured-caption">
                 <strong>Beamy</strong> · Explore the app <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </figcaption>
+          </figure>
+        ) : key === "product" ? (
+          <figure className="dk-featured-film">
+            <FilmPoster id="redesign" />
+            <figcaption>
+              <Link nearby href="/work" className="dk-featured-caption">
+                <strong>Booking.com, BrokerEngine and Nametag</strong> · See the work <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </figcaption>
           </figure>

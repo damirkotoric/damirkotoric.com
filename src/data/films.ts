@@ -1,6 +1,8 @@
 import type { EssayKey } from "./decisions";
 
-export type FilmId = EssayKey | "reel";
+/** Films that stand on their own, outside the programme of decisions. */
+export type Standalone = "reel" | "redesign";
+export type FilmId = EssayKey | Standalone;
 type FilmMeta = { project: string; title: string; duration: number };
 
 // Keep this intentionally small. Captions and transcripts load separately.
@@ -74,6 +76,11 @@ export const films = {
     "project": "Damir Kotorić",
     "title": "Product design & engineering",
     "duration": 44
+  },
+  "redesign": {
+    "project": "Damir Kotorić",
+    "title": "Product redesign",
+    "duration": 47.7
   }
 } as const satisfies Record<FilmId, FilmMeta>;
 export const chapters = [
@@ -161,7 +168,10 @@ export const exhibitAction: Record<EssayKey, string> = {
   "right-to-left-layouts": "Switch languages",
 };
 
-export const programme = (Object.keys(films) as FilmId[]).filter((id): id is EssayKey => id !== "reel");
+export function isDecisionFilm(id: FilmId): id is EssayKey {
+  return id !== "reel" && id !== "redesign";
+}
+export const programme = (Object.keys(films) as FilmId[]).filter(isDecisionFilm);
 export function hasFilm(id: string | undefined): id is FilmId {
   return !!id && Object.hasOwn(films, id);
 }
@@ -170,7 +180,9 @@ export function filmTime(t: number) {
   return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
 }
 export function filmPath(slug: FilmId) {
-  return slug === "reel" ? "/#reel" : "/decisions/" + slug + "#film";
+  if (slug === "reel") return "/#reel";
+  if (slug === "redesign") return "/product-redesign";
+  return "/decisions/" + slug + "#film";
 }
 export function filmAsset(slug: FilmId, file: string) {
   return "/films/" + slug + "/" + file;
