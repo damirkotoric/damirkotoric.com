@@ -87,48 +87,48 @@
   },
   "one-sign-in-flow": {
     "text": [
-      "People often remember their email address even if they can’t remember signing up for a product. I replaced the choice between signing in and signing up with one way to start.",
-      "At Nametag a person could choose email, a social account, a wallet or a QR code. The next step depended on whether we recognised the authenticated account.",
-      "A new person went into onboarding and could complete their profile later. A returning collector could go straight to their collection."
+      "Have I already signed up for Nametag? If I get that wrong, I could end up trying to create an account I already have.",
+      "I combined Sign in and Sign up. Collectors could choose a familiar way to continue, like email. Once they confirmed their address, Nametag could check whether they had an account.",
+      "For a first visit, collectors could get started and fill in a profile later. Returning collectors went straight back to their items."
     ],
-    "visual": "A pointer hesitates between two raised keys labelled Sign in and Sign up. The keys join to form a single Continue key. An original design shows authentication options. The email option branches into onboarding or an existing collection.",
+    "visual": "Two keys labelled Sign in and Sign up slide together to form one Continue key. The email option on the original Nametag screen leads to two possible destinations. A new collector can get started and a returning collector sees their items.",
     "credit": "Nametag authentication designs. The keys and the two paths are an illustration of the flow.",
-    "description": "Two keys become one. In Nametag, a new visitor and a returning collector can both start with the email address they know."
+    "description": "A collector remembers their email address but can’t remember signing up. See how one screen lets Nametag work out where to take them."
   },
   "semantic-colours": {
     "text": [
-      "A Publish button and a link might start out the same purple. Suppose the button needs to darken on hover, and the link needs to stay as it is.",
-      "At BeyondWords I documented a hierarchy. A value gets a place in the palette. The interface asks for a role, such as interactive. Related roles describe other states.",
-      "Here the button changes on hover and again when pressed. When it is disabled it goes neutral. The link keeps its original colour."
+      "Suppose an editor wants a darker Publish button. The button and the article link use the same purple. If I edit that shared swatch, both will change.",
+      "At BeyondWords I named colours for the jobs they do. In this example, Button fill and Link text both start at Purple 600. I can now set Button fill to Purple 900. The link stays at Purple 600.",
+      "I put examples in the design library so that anyone building a new screen could find the right colour by looking at what it was for."
     ],
-    "visual": "Printed purple samples fan out from a rivet. A colour value, its palette name and its interaction role line up. The pointer moves over the Publish button and presses it. The adjacent text link stays the same shade of purple.",
-    "credit": "BeyondWords colour system. The swatches and token mapping are illustrative. The design board shows the original documentation.",
-    "description": "A fan of swatches becomes a button and a link. See how naming colour by role lets a team change one without changing the other."
+    "visual": "A fan of purple swatches opens. The Publish button and the Read article link are connected to one swatch. Darkening it darkens both. Two labels appear, Button fill and Link text. Now the darker shade moves to the button alone. The final frame shows the original BeyondWords colour documentation.",
+    "credit": "BeyondWords design library. The swatch names and controls illustrate how the system works. The final image is the original design documentation.",
+    "description": "How would you darken the Publish button without changing every purple link? I gave each use of a colour its own name in the BeyondWords design system."
   },
   "after-the-last-entry": {
     "text": [
-      "The clock reaches zero. Entries are closed. Is the result ready? I expected the raffle to be processed instantly, but I had designed another screen just in case.",
-      "In the original handoff I wrote, “But in case you need it, there it is.”",
-      "While the draw is underway, participants learn to expect an email. Once the draw is complete, they can check their inbox. The deadline and the result are two different events."
+      "You’ve entered a raffle on Resell Calendar. The countdown tells you how long people have left to enter. You want to know whether you won.",
+      "I expected the draw to be instant, but what if the system was still picking a winner? Telling people to check their inbox at that point could send them looking for a message that hadn’t been sent.",
+      "I added a screen for the wait. You can leave the page while the draw runs. Once the results have gone out, the message changes to tell you to check your inbox."
     ],
-    "visual": "A paper ticket counts down to zero. The original Figma handoff appears, with its last line singled out. Two drawings show what to tell someone waiting for the draw and what to tell them once the email has gone out.",
+    "visual": "A raffle ticket counts down to zero. An original design board shows three screens. One says the draw is underway. The other confirms that results have been emailed. An envelope appears as the film explains why you can close the tab.",
     "credit": "Resell Calendar design handoff. The waiting state was a precaution in case processing took longer than expected.",
-    "description": "A countdown tells you when entries close. An extra screen in the handoff covers the moment before the raffle result is ready."
+    "description": "Your raffle ticket is in. The countdown ends. Should you check your inbox yet? Two Resell Calendar screens show how to tell."
   },
   "tree-test-or-first-click": {
     "text": [
-      "If someone can’t find a climate dataset, do they understand the words? Or are they looking in the wrong place? I ran two remote tests with 20 target users.",
-      "In a tree test, people navigate a hierarchy of words. The test returned 71% success. In a first-click test the layout is visible. It showed where people started. The click test averaged 80% task completion.",
-      "The methods ask different questions. The difference between the two numbers is not a nine-point improvement."
+      "Imagine looking for sea temperature data on the NSW Climate Data Portal. If you miss the link, what should the team change?",
+      "I ran two remote tests with 20 people. First I took the layout away. Could people find their way using only the words in the menu? Then I showed them a homepage and recorded where they clicked first.",
+      "If people get lost in the list, I can revisit the words and how they’re grouped. If a label makes sense in the list but people miss it on the page, I can move the link or make it stand out."
     ],
-    "visual": "A cursor moves over a small version of a data portal. A diagram removes the layout and leaves only words. Recorded clicks appear on the real homepage. Separate readouts show 71% success in a tree test and 80% average task completion in a click test.",
+    "visual": "A pointer searches a climate portal. A study report gives way to a list of category names. On the homepage, clusters of clicks show where people started. Two possible fixes illustrate what each test can uncover.",
     "credit": "NSW Climate Data Portal. The tree illustration is simplified. The homepage click map and research report are from the remote studies.",
-    "description": "Compare the two remote tests I used to separate a problem with navigation labels from a problem with the homepage layout."
+    "description": "A visitor misses the climate data they need. Do the words need changing, or is the right link just hard to see? I tested the labels and the homepage separately."
   },
   "right-to-left-layouts": {
     "text": [
       "Imagine you’re looking through the Red Monastery archive with a colleague. You ask them to look at the doorway on the left.",
-      "You’re browsing in English. They’re reading in Arabic, from right to left. In Orpheus, the title and the arrow to the next record follow the reader’s language.",
+      "You’re browsing in English. They’re reading in Arabic, from right to left. In Orpheus, the title and the arrow to the next photograph follow the reader’s language.",
       "The doorway stays on the left for both of you. You can point out the same detail in the photograph, whichever language you use."
     ],
     "visual": "An English record for the Red Monastery changes to Arabic. The next arrow moves from the left side of the card to the right and points left. A ring marks the same doorway in both photographs.",

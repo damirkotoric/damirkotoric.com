@@ -4,15 +4,15 @@ NSW Climate Data Portal  ·  Test the labels before the layout.
 
 Text version
 
-If someone can’t find a climate dataset, do they understand the words? Or are they looking in the wrong place? I ran two remote tests with 20 target users.
+Imagine looking for sea temperature data on the NSW Climate Data Portal. If you miss the link, what should the team change?
 
-In a tree test, people navigate a hierarchy of words. The test returned 71% success. In a first-click test the layout is visible. It showed where people started. The click test averaged 80% task completion.
+I ran two remote tests with 20 people. First I took the layout away. Could people find their way using only the words in the menu? Then I showed them a homepage and recorded where they clicked first.
 
-The methods ask different questions. The difference between the two numbers is not a nine-point improvement.
+If people get lost in the list, I can revisit the words and how they’re grouped. If a label makes sense in the list but people miss it on the page, I can move the link or make it stand out.
 
 On screen
 
-A cursor moves over a small version of a data portal. A diagram removes the layout and leaves only words. Recorded clicks appear on the real homepage. Separate readouts show 71% success in a tree test and 80% average task completion in a click test.
+A pointer searches a climate portal. A study report gives way to a list of category names. On the homepage, clusters of clicks show where people started. Two possible fixes illustrate what each test can uncover.
 
 Sound
 

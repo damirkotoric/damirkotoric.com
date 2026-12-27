@@ -4,15 +4,15 @@ BeyondWords  ·  Name colours by what they do.
 
 Text version
 
-A Publish button and a link might start out the same purple. Suppose the button needs to darken on hover, and the link needs to stay as it is.
+Suppose an editor wants a darker Publish button. The button and the article link use the same purple. If I edit that shared swatch, both will change.
 
-At BeyondWords I documented a hierarchy. A value gets a place in the palette. The interface asks for a role, such as interactive. Related roles describe other states.
+At BeyondWords I named colours for the jobs they do. In this example, Button fill and Link text both start at Purple 600. I can now set Button fill to Purple 900. The link stays at Purple 600.
 
-Here the button changes on hover and again when pressed. When it is disabled it goes neutral. The link keeps its original colour.
+I put examples in the design library so that anyone building a new screen could find the right colour by looking at what it was for.
 
 On screen
 
-Printed purple samples fan out from a rivet. A colour value, its palette name and its interaction role line up. The pointer moves over the Publish button and presses it. The adjacent text link stays the same shade of purple.
+A fan of purple swatches opens. The Publish button and the Read article link are connected to one swatch. Darkening it darkens both. Two labels appear, Button fill and Link text. Now the darker shade moves to the button alone. The final frame shows the original BeyondWords colour documentation.
 
 Sound
 
@@ -26,6 +26,6 @@ Sound
 
 Credits
 
-BeyondWords colour system. The swatches and token mapping are illustrative. The design board shows the original documentation.
+BeyondWords design library. The swatch names and controls illustrate how the system works. The final image is the original design documentation.
 
 damirkotoric.com/decisions/semantic-colours#film
