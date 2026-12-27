@@ -4,17 +4,17 @@ DoNotStay  ·  Show the review behind each warning.
 
 Text version
 
-This seaside hotel has a 9.2 rating. You have an early flight. Will you get any sleep?
+You have an early flight. Can you get a quiet room at this hotel?
 
-DoNotStay checks 126 reviews. Twelve mention the evening music. The summary tells you the trio plays until eleven.
+DoNotStay checks 126 reviews. Twelve mention evening music. The warning says the band plays until 11 pm.
 
-I kept the original review one tap away. “The trio played until eleven. Our garden room was quiet.”
+I made it possible to open the review behind each warning. One guest wrote, “The trio played until eleven. Our garden room was quiet.”
 
-The second sentence changes the decision. You might keep the hotel and ask for a garden room.
+The second sentence changes what you do next. You can ask for a garden room and still book the hotel.
 
 On screen
 
-On a hotel listing, the cursor clicks Check. A review rises out of a stack. DoNotStay opens beside the listing and flags live music until 11 pm. Expanding Evening music reveals the guest’s own words. A photo of a garden room appears.
+A hotel terrace appears beside a question about an early flight. A traveller clicks Check on the listing. The DoNotStay extension flags live music until 11 pm. Opening the warning reveals a guest’s review. The second sentence is highlighted beside a photo of a quiet room.
 
 Sound
 

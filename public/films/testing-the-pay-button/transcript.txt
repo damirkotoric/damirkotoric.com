@@ -4,17 +4,17 @@ Booking.com  ·  Ask when travellers expect to be charged.
 
 Text version
 
-They tapped Pay. Did they mean to?
+You’re booking a room on Booking.com. What happens when you tap Pay now?
 
-In my prototype a traveller chose when to pay. A tap on Pay now took them to a paid state.
+In our prototype, the booking was marked as paid. Some travellers expected one more chance to check their booking. No money changed hands in the test.
 
-Some travellers expected one more chance to review the booking.
+I’d pause the next test just before the tap. What do you expect to see next? When will the money leave your account?
 
-I’d pause the next test one moment before the tap. Which screen do you expect next? When will the money leave your account?
+A tap alone can’t tell me if someone meant to pay.
 
 On screen
 
-Original Booking.com prototype footage appears inside the black phone. The cards and the split view illustrate the research finding. No participant footage or real charges appear.
+A payment card shows €225.50. In the original phone prototype, Pay now becomes Paid. Two cards compare the payment confirmation with the booking review some travellers expected. The film rewinds to the moment before the tap and holds the button on screen.
 
 Sound
 

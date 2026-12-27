@@ -1,38 +1,38 @@
 {
   "evidence-in-ai-reviews": {
     "text": [
-      "This seaside hotel has a 9.2 rating. You have an early flight. Will you get any sleep?",
-      "DoNotStay checks 126 reviews. Twelve mention the evening music. The summary tells you the trio plays until eleven.",
-      "I kept the original review one tap away. “The trio played until eleven. Our garden room was quiet.”",
-      "The second sentence changes the decision. You might keep the hotel and ask for a garden room."
+      "You have an early flight. Can you get a quiet room at this hotel?",
+      "DoNotStay checks 126 reviews. Twelve mention evening music. The warning says the band plays until 11 pm.",
+      "I made it possible to open the review behind each warning. One guest wrote, “The trio played until eleven. Our garden room was quiet.”",
+      "The second sentence changes what you do next. You can ask for a garden room and still book the hotel."
     ],
-    "visual": "On a hotel listing, the cursor clicks Check. A review rises out of a stack. DoNotStay opens beside the listing and flags live music until 11 pm. Expanding Evening music reveals the guest’s own words. A photo of a garden room appears.",
+    "visual": "A hotel terrace appears beside a question about an early flight. A traveller clicks Check on the listing. The DoNotStay extension flags live music until 11 pm. Opening the warning reveals a guest’s review. The second sentence is highlighted beside a photo of a quiet room.",
     "credit": "Product footage from DoNotStay, designed and built by Damir Kotorić. The hotel and reviews are fictional. The timing is condensed.",
-    "description": "A hotel scores 9.2. Read the review behind an AI warning about evening music, then choose a room for an early night."
+    "description": "An early flight makes a quiet room essential. A guest’s full review turns a warning about late music into a reason to ask for a garden room."
   },
   "testing-the-pay-button": {
     "text": [
-      "They tapped Pay. Did they mean to?",
-      "In my prototype a traveller chose when to pay. A tap on Pay now took them to a paid state.",
-      "Some travellers expected one more chance to review the booking.",
-      "I’d pause the next test one moment before the tap. Which screen do you expect next? When will the money leave your account?"
+      "You’re booking a room on Booking.com. What happens when you tap Pay now?",
+      "In our prototype, the booking was marked as paid. Some travellers expected one more chance to check their booking. No money changed hands in the test.",
+      "I’d pause the next test just before the tap. What do you expect to see next? When will the money leave your account?",
+      "A tap alone can’t tell me if someone meant to pay."
     ],
-    "visual": "Original Booking.com prototype footage appears inside the black phone. The cards and the split view illustrate the research finding. No participant footage or real charges appear.",
+    "visual": "A payment card shows €225.50. In the original phone prototype, Pay now becomes Paid. Two cards compare the payment confirmation with the booking review some travellers expected. The film rewinds to the moment before the tap and holds the button on screen.",
     "credit": "Design study and prototype by Damir Kotorić at Booking.com. The payment shown is a simulation.",
-    "description": "The prototype showed a paid booking. Some travellers expected one more review screen. Watch the last tap, then see the two questions I’d ask."
+    "description": "Travellers tapped Pay in a hotel checkout test. Some expected a final review. How could we tell whether they meant to pay?"
   },
   "undo-audiobook-skips": {
     "text": [
-      "An undo button for your ears. The Great Gatsby is playing.",
+      "You’re listening to The Great Gatsby in Beamy. Listen for the words “my father”.",
       "“In my younger and more vulnerable years my father gave me some advice that I’ve…”",
-      "An accidental tap skips ahead more than a minute. “…when I realised by some unmistakable sign…”",
-      "Undo takes you back to your place at 0:04, then two seconds further. Listen for the words you recognise.",
+      "One stray tap skips ahead by over a minute. “…when I realised by some unmistakable sign…”",
+      "Undo starts two seconds before the slip. Here comes “my father” again.",
       "“…my father gave me some advice that I’ve been turning over in my mind ever since.”",
-      "Now you know you’re back."
+      "Those familiar words tell you you’re back in the right sentence."
     ],
-    "visual": "An illustration with the original audiobook recording. The time display jumps from 0:04 to 1:07. Undo goes back to 0:04, then back two more seconds to 0:02. The first words you hear again are “my father”.",
+    "visual": "The cover of The Great Gatsby shrinks into a player. The words light up as they are read. The clock jumps from 0:04 to 1:07. A tap on Undo takes the playhead back two seconds before the slip, to 0:02. The repeated words light up in teal as the original sentence continues.",
     "credit": "The Great Gatsby, Chapter I, by F. Scott Fitzgerald. Read by Kara Shallenberg for LibriVox. Cover by Francis Cugat.",
-    "description": "After an accidental skip, Beamy returns you to your old place and rewinds two extra seconds so you can hear the sentence pick up again."
+    "description": "A stray tap skips a minute of an audiobook. Listen for the words Beamy plays a second time when you tap Undo."
   },
   "ar-inside-a-tomb": {
     "text": [
