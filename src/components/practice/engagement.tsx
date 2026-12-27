@@ -6,7 +6,6 @@ import { services, serviceKeys, type ServiceKey } from "@/data/services";
 import { BUILD_PRICE, MAINTENANCE_PRICE, HIRE_LABEL, PRICE, PRICE_USD, BUILD_TRIAL_TERMS, DAYS, NOTICE, TRIAL_TERMS, RETAINER_TERMS } from "@/data/offer";
 import { SectionHead } from "./frame";
 import { ProjectPreview } from "./project-messages";
-import { TeamOverview } from "./overview";
 import { AskInContext } from "./assistant";
 import { Artwork } from "./artwork";
 import { Availability } from "./identity";
@@ -61,7 +60,7 @@ export function ServiceList({ home = false }: { home?: boolean }) {
             </p>
             <div className="dk-actions">
               <Link nearby href="/services/week-one" className="dk-button">
-                See week one <ArrowRight />
+                See a sample project <ArrowRight />
               </Link>
               <Link nearby href="/services" className="dk-text-link">
                 Services &amp; pricing <ArrowRight />
@@ -104,7 +103,7 @@ export function ServiceList({ home = false }: { home?: boolean }) {
 
 function AutomationPricing() {
   return (
-    <section id="pricing" className="dk-wrap dk-section dk-build-price" aria-labelledby="price-title">
+    <section id="pricing" tabIndex={-1} className="dk-wrap dk-section dk-build-price" aria-labelledby="price-title">
       <Availability />
       <h2 id="price-title">My <span className="dk-brush">monthly rates.</span></h2>
       <div className="dk-build-plans">
@@ -136,7 +135,6 @@ function AutomationPricing() {
         <Link nearby className="dk-button" href="/contact?service=automation">
           Get in touch <ArrowUpRight />
         </Link>
-        <TeamOverview service="automation" />
       </div>
     </section>
   );
@@ -146,7 +144,7 @@ export function Retainer({ service }: { service?: ServiceKey }) {
   if (service === "automation") return <AutomationPricing />;
   const price = "$" + PRICE_USD.toLocaleString("en-US");
   return (
-    <section id="pricing" className="dk-wrap dk-price dk-section" aria-labelledby="price-title">
+    <section id="pricing" tabIndex={-1} className="dk-wrap dk-price dk-section" aria-labelledby="price-title">
       <div className="dk-price-intro">
         <Availability />
         <Heading as="h2" id="price-title">{service ? "One monthly retainer." : "Ongoing product work."}</Heading>
@@ -161,7 +159,6 @@ export function Retainer({ service }: { service?: ServiceKey }) {
         >
           {HIRE_LABEL} <ArrowUpRight />
         </Link>
-        {service && <TeamOverview service={service} />}
       </div>
       <div className="dk-price-detail">
         <p>
@@ -231,13 +228,6 @@ export function CommonQuestions({ service }: { service?: ServiceKey }) {
     [
       "Will you work with our engineers?",
       "Yes. I can work with your existing design system, improve it or build one from scratch. I use AI to build features your team can try. Your engineers and I review the changes together before release.",
-    ],
-    service === "automation" ? [
-      "What if the first week doesn’t work out?",
-      "You pay " + BUILD_PRICE + " USD for the first month up front. " + BUILD_TRIAL_TERMS + " There’s no further commitment.",
-    ] : [
-      "Can we book just a week?",
-      "I book product work by the month. You pay for the first month up front. " + TRIAL_TERMS,
     ],
     [
       "What should I send you?",

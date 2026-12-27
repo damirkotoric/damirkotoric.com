@@ -62,9 +62,9 @@ export default function Services() {
             <Link nearby href="/contact" className="dk-button">
               {HIRE_LABEL} <ArrowUpRight />
             </Link>
-            <Link nearby href="#pricing" className="dk-button dk-secondary">
+            <a href="#pricing" className="dk-button dk-secondary">
               Pricing <ArrowDown />
-            </Link>
+            </a>
           </div>
         </div>
         <ProjectPreview />

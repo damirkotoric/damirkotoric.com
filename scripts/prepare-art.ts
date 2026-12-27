@@ -48,6 +48,13 @@ async function compile() {
   if (!brush.includes('fill="url(#ink)"')) throw new Error("Brush format changed. Check the ink layer.");
   await mkdir(join(root, "fit"), { recursive: true });
   await writeFile(join(root, "fit", "paint.svg"), brush);
+  // Use the same courtyard and doorway as in the Orpheus film. Serving the
+  // relevant part here avoids decoding the entire 3200 × 11320 archive page.
+  await sharp(asset("/images/portfolio/orpheus/red-monastery.avif"))
+    .extract({ left: 178, top: 330, width: 1452, height: 442 })
+    .resize(1320)
+    .webp({ quality: 86 })
+    .toFile(asset("/fit/red-monastery-courtyard.webp"));
   let made = 0;
   sharp.concurrency(1);
   async function next() {

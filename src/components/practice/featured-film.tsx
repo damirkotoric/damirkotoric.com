@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { DetailLink } from "./detail-link";
+import Link from "@/components/route-link";
 import { FilmPoster } from "./film-poster";
 import { films, programme } from "@/data/films";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -46,10 +46,10 @@ export function FeaturedFilm({ lazy = false }: { lazy?: boolean }) {
     >
       <FilmPoster inDetail lazy={lazy} id={id} from={swipe > 0 ? "right" : "left"} />
       <div className="dk-featured-control">
-        <DetailLink detail={id} className="dk-featured-caption" aria-live="polite" aria-atomic="true">
-          <strong>{movie.project}</strong>
+        <Link href={"/decisions/" + id} className="dk-featured-caption" aria-live="polite" aria-atomic="true">
+          <strong>{movie.project}</strong><span aria-hidden="true"> · </span> Read the story
           <span className="sr-only">{movie.title}</span>
-        </DetailLink>
+        </Link>
         {ready && (
           <div>
             <span className="dk-line-count">

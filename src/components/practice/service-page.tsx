@@ -1,3 +1,4 @@
+import { DataStory, DataProjects } from "./data-story";
 import { Heading } from "@/components/practice/heading";
 import { DetailLink } from "./detail-link";
 import type { ReactNode } from "react";
@@ -9,6 +10,12 @@ import { Cover } from "./work";
 import { Endorsement } from "./quotes";
 import { Retainer, CommonQuestions } from "./engagement";
 import { Example } from "./examples";
+import { ProductTour } from "./product-tour";
+import { MvpSteps } from "./mvp-steps";
+import { Checkout } from "@/app/services/week-one/try";
+import "@/app/services/week-one/week.css";
+import "@/app/products/tour.css";
+import "./service-examples.css";
 import { FilmPoster } from "./film-poster";
 import { films } from "@/data/films";
 import type { EssayKey } from "@/data/decisions";
@@ -34,10 +41,9 @@ export function serviceMetadata(key: ServiceKey) {
 }
 const examples = {
   product: "testing-the-pay-button",
-  mvp: "undo-audiobook-skips",
   ai: "evidence-in-ai-reviews",
   data: "percentage-points",
-} as const satisfies Record<Exclude<ServiceKey, "automation">, EssayKey>;
+} as const satisfies Record<Exclude<ServiceKey, "automation" | "mvp">, EssayKey>;
 
 function DecisionFilm({ film, lazy }: { film: EssayKey; lazy: boolean }) {
   return (
@@ -47,7 +53,7 @@ function DecisionFilm({ film, lazy }: { film: EssayKey; lazy: boolean }) {
         <DetailLink detail={film} className="dk-featured-caption">
           <strong>{films[film].project}</strong>
           <span className="sr-only">{films[film].title}</span>
-          <span aria-hidden="true"> · </span>Read the decision
+          <span aria-hidden="true"> · </span>{film === "evidence-in-ai-reviews" ? "How AI reads hotel reviews" : "Read the decision"}
           <ArrowRight size={16} aria-hidden="true" />
         </DetailLink>
       </figcaption>
@@ -65,7 +71,7 @@ export function ServicePage(props: Props) {
   const serviceType = key === "automation" ? "Business process automation" : s.name;
   const url = SITE_URL + s.path;
   return (
-    <Frame inviteService={key} className={key === "automation" ? "dk-automation-site" : undefined}>
+    <Frame inviteService={key} className={key === "automation" ? "dk-automation-site" : key === "data" ? "dk-data-site" : undefined}>
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -103,7 +109,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
   const s = services[key];
   return (
     <>
-      <header className="dk-wrap dk-pagehead dk-specialty">
+      {key === "data" ? <><DataStory /><DataProjects /></> : <header className="dk-wrap dk-pagehead dk-specialty">
         <div className="dk-specialty-copy">
           <Breadcrumb section="Services">{s.name}</Breadcrumb>
           <Heading as="h1">{s.headline}</Heading>
@@ -114,48 +120,73 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
             <Link nearby href={"/contact?service=" + key} className="dk-button">
               {HIRE_LABEL} <ArrowUpRight />
             </Link>
-            <Link href="#pricing" className="dk-text-link">
+            <a href="#pricing" className="dk-text-link">
               {PRICE} USD / month <ArrowDown />
-            </Link>
+            </a>
           </div>
         </div>
-        <DecisionFilm film={examples[key]} lazy={false} />
-      </header>
-      <div id={key === "ai" ? "hard-part" : "example"}>
-        {(key === "ai" || key === "data") && <h2 className="sr-only">{s.exampleName} example</h2>}
-        <Example name={s.example} />
-        {key !== "mvp" && (
+        {key === "mvp" ? (
+          <figure className="dk-featured-film" id="example">
+            <ProductTour product="beamy" compact />
+            <figcaption>
+              <Link nearby href="/products/beamy" className="dk-featured-caption">
+                <strong>Beamy</strong> · Explore the app <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </figcaption>
+          </figure>
+        ) : <DecisionFilm film={examples[key]} lazy={false} />}
+      </header>}
+      {s.example === "checkout" ? (
+        <section id="example" className="dk-wrap dk-checkout-study">
+          <div>
+            <Heading as="h2">When does the card get charged?</Heading>
+            <p>I made a sample hotel checkout so you can try both versions. In the first, one tap pays for the stay. In the redesign, guests can check their dates and see the exact charge before they pay.</p>
+            <Link nearby className="dk-text-link" href="/services/week-one#research">
+              See how I’d test it <ArrowRight />
+            </Link>
+          </div>
+          <Checkout comparison />
+        </section>
+      ) : s.example === "donotstay" && (
+        <div id={key === "ai" ? "hard-part" : "example"}>
+          <div className="dk-wrap dk-ai-story">
+            <h2>Will I get any sleep?</h2>
+            <p>A hotel can score 9.2 and still keep you up until midnight. Before booking, I used to spend 10–20 minutes reading reviews for clues about noise. I built DoNotStay to do that reading for me and show me the reviews behind its answer.</p>
+          </div>
+          <Example name={s.example} />
           <div className="dk-wrap dk-example-note">
             <p>{s.artifact}</p>
-            <Link nearby className="dk-text-link" href={(s.example === "brokerengine" ? "/work/" : "/products/") + s.example}>
+            <Link nearby className="dk-text-link" href={"/products/" + s.example}>
               Explore {s.exampleName} <ArrowRight />
             </Link>
           </div>
-        )}
-      </div>
+        </div>
+      )}
       <section className="dk-wrap dk-section dk-steps">
-        <Heading as="h2">How we’ll work.</Heading>
-        <ol>
-          {s.steps.map(([heading, body], i) => (
-            <li key={heading}>
-              <span aria-hidden="true">0{i + 1}</span>
-              <h3>{heading}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
+        <Heading as="h2">{key === "data" ? "From your data to a working tool." : "How we’ll work."}</Heading>
+        {key === "mvp" ? <MvpSteps /> : (
+          <ol>
+            {s.steps.map(([heading, body], i) => (
+              <li key={heading}>
+                <span aria-hidden="true">0{i + 1}</span>
+                <h3>{heading}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+        )}
       </section>
       <div className="dk-mist">
         <Endorsement name={s.quote} />
       </div>
-      <section className="dk-wrap dk-section dk-related">
+      {key !== "data" && <section className="dk-wrap dk-section dk-related">
         <SectionHead title="Related work" href="/work" more="All projects" />
         <div className="dk-duo">
           {s.cases.map((slug) => (
-            <Cover key={slug} slug={slug} />
+            <Cover key={slug} slug={slug} related />
           ))}
         </div>
-      </section>
+      </section>}
     </>
   );
 }

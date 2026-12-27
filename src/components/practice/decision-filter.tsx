@@ -1,16 +1,20 @@
 "use client";
 import { type ReactNode, useState, useEffect } from "react";
+import { ChevronDown } from "lucide-react";
 import { useHydrated } from "@/hooks/use-hydrated";
 
-type Props = { items: { id: string; topic: string; card: ReactNode }[]; categories: Record<string, string> };
+type Props = { items: { id: string; topic: string; project: string; projectName: string; card: ReactNode }[]; categories: Record<string, string> };
 export function DecisionFilter({ items, categories }: Props) {
   const ready = useHydrated();
   const [choice, change] = useState("all");
-  const visible = items.filter((i) => choice === "all" || i.topic === choice);
+  const projects = new Map(items.map(i => [i.project, i.projectName]));
+  const project = choice.startsWith("project-") ? choice.slice(8) : "";
+  const visible = items.filter(i => choice === "all" || i.topic === choice || i.project === project);
   useEffect(() => {
     const sync = () => {
-      const topic = location.hash.replace(/^#topic-/, "");
-      change(Object.hasOwn(categories, topic) ? topic : "all");
+      const topic = location.hash.replace(/^#(topic-)?/, "");
+      const valid = Object.hasOwn(categories, topic) || items.some(i => topic === "project-" + i.project);
+      change(valid ? topic : "all");
     };
     sync();
     window.addEventListener("hashchange", sync);
@@ -19,16 +23,17 @@ export function DecisionFilter({ items, categories }: Props) {
       window.removeEventListener("hashchange", sync);
       window.removeEventListener("popstate", sync);
     };
-  }, [categories]);
+  }, [categories, items]);
   function choose(key: string) {
     if (key === choice) return;
     change(key);
-    const target = location.pathname + location.search + (key === "all" ? "" : "#topic-" + key);
+    const hash = key.startsWith("project-") ? "#" + key : "#topic-" + key;
+    const target = location.pathname + location.search + (key === "all" ? "" : hash);
     history.pushState(null, "", target);
   }
   return (
     <>
-      <div className="dk-decision-bar">
+      <div id="library" className="dk-decision-bar">
         <div className="dk-decision-topics" role="group" aria-label="Filter design decisions">
           {Object.entries({ all: "All", ...categories }).map(([key, title]) => (
             <button
@@ -41,6 +46,20 @@ export function DecisionFilter({ items, categories }: Props) {
               {title}
             </button>
           ))}
+          <label className="dk-by-project" data-selected={!!project}>
+            {projects.get(project) ?? "Project"} <ChevronDown size={16} aria-hidden="true" />
+            <select
+              aria-label="Filter by project"
+              value={project}
+              disabled={!ready}
+              onChange={e => choose(e.target.value ? "project-" + e.target.value : "all")}
+            >
+              <option value="">All projects</option>
+              {[...projects].sort((a, b) => a[1].localeCompare(b[1], "en")).map(([id, name]) =>
+                <option key={id} value={id}>{name}</option>
+              )}
+            </select>
+          </label>
         </div>
         <p className="dk-kicker" role="status" aria-live="polite" aria-atomic="true">
           {visible.length} {visible.length === 1 ? "decision" : "decisions"}

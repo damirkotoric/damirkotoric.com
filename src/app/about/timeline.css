@@ -34,6 +34,7 @@
   }
   .dk-history li:nth-child(odd) .dk-keepsake { grid-area: 1 / 1; }
   .dk-history li:nth-child(even) {
+    text-align: right;
     grid-template-columns: minmax(0, 1fr) var(--art);
     padding-left: calc(50% - var(--bend) + 94px);
   }

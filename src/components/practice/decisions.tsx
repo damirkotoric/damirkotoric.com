@@ -15,7 +15,7 @@ import {
   type DecisionKey,
 } from "@/data/decisions";
 import { projectLabel, decisionPath } from "@/lib/decision-links";
-import { hasFilm } from "@/data/films";
+import { films, filmTime, hasFilm } from "@/data/films";
 import { Watch } from "./watch";
 import { Listening } from "./listening";
 import { DecisionFilter } from "./decision-filter";
@@ -46,7 +46,14 @@ function DecisionArt({
       loading={eager ? "eager" : "lazy"}
     />
   );
-  if (format !== "project" || !d.original) return <span className="dk-decision-art">{preview}</span>;
+  if (format !== "project" || !d.original) {
+    return (
+      <span className="dk-decision-art">
+        {preview}
+        {format !== "project" && hasFilm(d.slug) && <Watch variant="badge" slug={d.slug} />}
+      </span>
+    );
+  }
   const dimensions = getImageDimensions(d.original);
   if (!dimensions) throw new Error("Missing decision screenshot " + d.original);
   return <ZoomImage src={d.original} alt={d.artAlt ?? d.title} {...dimensions} preview={preview} />;
@@ -62,22 +69,24 @@ export function DecisionCard({
   eager?: boolean;
 }) {
   const Heading = level;
+  const project = projectLabel(d.project);
+  const film = hasFilm(d.slug) ? films[d.slug] : undefined;
   return (
-    <div className="dk-decision-choice">
-      <DetailLink detail={d.slug} project={projectLabel(d.project)} href={decisionPath(d)} className="dk-decision-card">
-        <DecisionArt d={d} eager={eager} format={level === "h2" ? "index" : "strip"} />
-        <span className="dk-decision-by">{projectLabel(d.project)}</span>
-        <Heading>
-          {d.title}
-          <Plus aria-hidden="true" />
-        </Heading>
-      </DetailLink>
-      {hasFilm(d.slug) && (
-        <div className="dk-tile-overlay">
-          <Watch variant="badge" slug={d.slug} />
-        </div>
-      )}
-    </div>
+    <DetailLink
+      playFilm={!!film}
+      detail={d.slug}
+      project={project}
+      href={decisionPath(d)}
+      aria-label={film ? `Watch video, ${filmTime(film.duration)}. ${project}. ${d.title}` : undefined}
+      className="dk-decision-card"
+    >
+      <DecisionArt d={d} eager={eager} format={level === "h2" ? "index" : "strip"} />
+      <span className="dk-decision-by">{project}</span>
+      <Heading>
+        {d.title}
+        {!film && <Plus aria-hidden="true" />}
+      </Heading>
+    </DetailLink>
   );
 }
 export function DecisionIndex() {
@@ -87,6 +96,8 @@ export function DecisionIndex() {
       items={decisionList.map((d, i) => ({
         id: d.slug,
         topic: d.topic,
+        project: d.project,
+        projectName: projectLabel(d.project),
         card: <DecisionCard d={d} level="h2" eager={i < 3} />,
       }))}
     />

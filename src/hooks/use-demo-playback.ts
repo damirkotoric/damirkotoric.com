@@ -4,7 +4,7 @@ import { useEffect, type RefObject } from "react";
 
 /** A demo yields to another demo or the full film. Ambient loops such as
  * the portrait have their own lifecycle and never interrupt a listener. */
-export function useDemoPlayback(ref: RefObject<HTMLMediaElement | null>) {
+export function useDemoPlayback(ref: RefObject<HTMLMediaElement | null>, viewport?: RefObject<Element | null>) {
   useEffect(() => {
     const player = ref.current;
     if (!player) return;
@@ -20,17 +20,27 @@ export function useDemoPlayback(ref: RefObject<HTMLMediaElement | null>) {
       if (target !== player && target instanceof HTMLMediaElement && target.hasAttribute("data-demo-media"))
         player.pause();
     };
+    // Audio has no visible box, so observe its controls. Scrolling back
+    // never starts sound without another explicit play gesture.
+    const visibility = viewport?.current && "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting && !document.fullscreenElement && document.pictureInPictureElement !== player)
+            player.pause();
+        })
+      : null;
+    if (viewport?.current) visibility?.observe(viewport.current);
     const observer = new MutationObserver(quiet);
     observer.observe(document.body, { subtree: true, attributeFilter: ["open"] });
     document.addEventListener("play", other, true);
     document.addEventListener("visibilitychange", quiet);
     window.addEventListener("pagehide", leave);
     return () => {
+      visibility?.disconnect();
       observer.disconnect();
       document.removeEventListener("play", other, true);
       document.removeEventListener("visibilitychange", quiet);
       window.removeEventListener("pagehide", leave);
       player.pause();
     };
-  }, [ref]);
+  }, [ref, viewport]);
 }

@@ -8,34 +8,31 @@ export const services = {
     line: "Fix the parts of a mature product that cost people time, trust or money.",
     seo: "Product redesign for SaaS and mobile teams",
     description:
-      "Product redesign for complex SaaS and consumer apps. I design and build improvements to your existing product, drawing on my work at Booking.com and BrokerEngine.",
+      "Product redesign for complex SaaS and consumer apps. I design and build improvements to your existing product, drawing on my work at Booking.com and BeyondWords.",
     headline: "Start where people get stuck.",
     pitch:
       "In a checkout test at Booking.com, some guests tapped Pay expecting one more review screen. I’ll look for surprises like that in your product and test the redesign against the original.",
     highlight: "test the redesign against the original",
-    example: "brokerengine",
-    exampleName: "BrokerEngine",
-    artifact:
-      "A broker handles dozens of deals, each with 15 stages. At BrokerEngine I redesigned the pipeline, filters and conversations around a single question. Which deal needs me next?",
+    example: "checkout",
     steps: [
       [
-        "Find the friction",
-        "I’ll walk through the task with your customers, look at support requests with your team and agree on a baseline we can measure.",
+        "Watch people use it",
+        "I’ll watch customers use your product and read the questions they send to support. Where do they lose confidence? What do they already love?",
       ],
       [
-        "Test one change",
-        "I’ll build a working version of the change with AI. We can compare it with the current version before committing to a full redesign.",
+        "Design the right scope",
+        "Sometimes a clearer checkout is enough. Sometimes the whole product needs a rethink. I’ll build a working prototype so customers can try the new design alongside the current one.",
       ],
       [
-        "Roll it out in pieces",
-        "I’ll bring the change into your existing components, cover the edge cases and agree with your engineers how to measure what happens after release.",
+        "Plan the launch",
+        "I’ll work with your engineers on the build, from the shared components to the awkward edge cases. We’ll decide what to launch together and how to tell if it helped.",
       ],
     ],
-    question: "Do we need to rebuild the whole product?",
+    question: "How do you decide what to keep?",
     answer:
-      "Usually the best place to start is one complete task. A full rebuild makes sense only if the existing product prevents us from fixing the underlying problem.",
-    cases: ["booking-com", "brokerengine"],
-    quote: "Craig Vaughan",
+      "I ask regular customers to show me their shortcuts and routines. If they can finish a task in seconds today, I want to see them do it just as quickly in the new design.",
+    cases: ["booking-com", "beyondwords"],
+    quote: "Veniamin Kleshchenkov",
   },
   mvp: {
     name: "MVP development",
@@ -50,64 +47,61 @@ export const services = {
       "I help founders choose what to launch first. I design it and use AI to build it. You get a working build to put in front of people every week.",
     highlight: "working build",
     example: "beamy",
-    exampleName: "Beamy",
-    artifact:
-      "I designed and built an audiobook player for the files you own. Getting a book into the library, finding your place on another device and undoing a slip all matter as much as pressing play.",
     steps: [
       [
-        "Narrow the first release",
-        "Bring the deck, demo or existing code. We’ll name the person you’re building for, the task they need to finish and what we can leave out.",
+        "Pick the first use case",
+        "Show me your pitch, prototype or code. We’ll pick the first group of customers and decide what they need on day one.",
       ],
       [
-        "Build the core flow",
-        "In week one I’ll build a working version of the key interaction. You can try it, show it to a customer and tell me where it falls short.",
+        "Put it in their hands",
+        "In the first week I’ll build something a customer can try. We’ll watch them use it and decide what needs work before launch.",
       ],
       [
-        "Ship the whole experience",
-        "I’ll work through onboarding, payments, errors, accessibility and the release itself. If it’s a native app, that includes preparing the store listing and submission.",
+        "Open for business",
+        "I’ll get sign-up, payments and support ready, check accessibility and handle the release. For a native app, that includes the store listing and submission.",
       ],
     ],
     question: "Can you take over an AI-generated prototype?",
     answer:
       "Yes. I’ll review it first, keep the parts that hold up and tell you which assumptions we need to test before customers rely on it.",
     cases: ["nametag", "resell-calendar"],
-    quote: "Bradley Zarich",
+    quote: "Chris Thelwell",
   },
   ai: {
     name: "AI integration",
     path: "/ai-integration-services",
     action: "Add an AI feature",
-    line: "Make a useful feature out of a model, with clear limits and a way to recover.",
+    line: "Bring the AI tasks people do in another tab into your product.",
     seo: "AI integration services for product teams",
     description:
       "I design and build AI features inside existing web and mobile products. Explore real interfaces for reviewing evidence, correcting mistakes and handling delays.",
-    headline: "What if the model gets it wrong?",
+    headline: "What are your users pasting into ChatGPT?",
     pitch:
-      "That’s one of the first screens I design. I build AI features into your product so people can check the evidence, correct a mistake and carry on working.",
-    highlight: "check the evidence",
+      "Maybe it’s a call transcript they need to turn into a brief. Or three quotes they want to compare. I design and build AI features that let people do that work inside your product.",
+    highlight: "inside your product",
     example: "donotstay",
     exampleName: "DoNotStay",
     artifact:
-      "I built DoNotStay so travellers could check an AI summary against the reviews. Open “Evening music” to see what a guest heard from their room.",
+      "Open “Evening music” to read the guest’s review. The same music that made one person’s night could ruin someone else’s sleep.",
     steps: [
       [
         "Choose a useful task",
-        "We’ll look for a repeated decision where a model can save someone time. If a simpler rule would work better, I’ll say so.",
+        "Show me what people copy out of your app and what they bring back. We’ll choose a task and measure how long it takes today.",
       ],
       [
-        "Design for uncertainty",
-        "I’ll prototype the full flow, including the wait, a poor answer and a way to go back. We’ll try examples drawn from your product with your approval.",
+        "Try it on real examples",
+        "With your approval, I’ll use examples from your product to build a prototype. We’ll watch people check sources, correct mistakes and use the result.",
       ],
       [
-        "Integrate and evaluate",
-        "I’ll connect the feature to your existing system and build a set of examples for checking quality, cost and response time as the model changes.",
+        "Connect it to your product",
+        "I’ll connect the feature to your data and permissions. We’ll keep a set of test cases to catch changes in accuracy, speed and cost over time.",
       ],
     ],
-    question: "Who pays for model usage?",
+    question: "What will it cost to run the AI feature?",
     answer:
-      "I cover the tools I use to do my work. Models serving your customers run on your accounts. We’ll agree how to monitor that cost before release.",
+      "It depends on how much information each request uses and how often people use the feature. I’ll test a typical batch and estimate your monthly bill before launch. You pay the AI provider directly. I cover my own development tools.",
     cases: ["beyondwords", "creative-ai"],
-    quote: "Patrick O'Flaherty",
+    quote: "Roelof Pieters",
   },
   data: {
     name: "Data visualization",
@@ -117,10 +111,9 @@ export const services = {
     seo: "Data visualization services for product teams",
     description:
       "Data visualization services for dashboards, open data portals and interactive reports. See work for the NSW and Queensland governments and explore Rankdat.",
-    headline: "What decision does this chart help you make?",
+    headline: "See the difference.",
     pitch:
-      "I design and build dashboards, reports and data portals. We’ll start with a question your users need to answer and work back to the data they can trust.",
-    highlight: "data they can trust",
+      "I design and build interactive charts, maps and dashboards so people can spot a change, see who it affects and trace it back to the source.",
     example: "rankdat",
     exampleName: "Rankdat",
     artifact:
@@ -149,7 +142,7 @@ export const services = {
     name: "Process automation",
     path: "/business-process-automation-services",
     action: "Automate a workflow",
-    line: `${BUILD_PRICE} USD a month to build. Optional maintenance is ${MAINTENANCE_PRICE} a month after launch.`,
+    line: "Stop copying the same details between emails, spreadsheets and software.",
     seo: "Business process automation services",
     description:
       `I automate workflows for ${BUILD_PRICE} a month. Optional maintenance is ${MAINTENANCE_PRICE} a month after launch. Estimate your savings and see 12 examples.`,
@@ -171,7 +164,7 @@ export const services = {
       ],
       [
         "Run both in parallel",
-        "Your current system stays in charge. I’ll run the same work through the new one and compare results, so we can catch mistakes without booking an order twice.",
+        "Once we have the address, I’ll run the order through both systems and compare the results. Only your current system can book the delivery.",
       ],
       [
         "Roll it out",

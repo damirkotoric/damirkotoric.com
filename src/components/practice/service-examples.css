@@ -1,0 +1,117 @@
+.dk-checkout-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(355px, .9fr);
+  align-items: center;
+  gap: 6%;
+  padding: clamp(40px, 5vw, 80px) 8%;
+  background: linear-gradient(115deg, #072e52 4%, #07396bd9 54%, #075c92a6),
+    url("/media/week/stay.webp") center 55% / cover;
+  border-radius: var(--round);
+  color: white;
+}
+.dk-checkout-study > div > h2 {
+  color: white;
+  font-size: clamp(39px, 4vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.dk-checkout-study > div > p {
+  color: #e3f1ff;
+  margin-block: 24px;
+  max-width: 31em;
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.5;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+.dk-checkout-study .dk-text-link { color: white; }
+.dk-checkout-study .dk-week-checkout {
+  padding: 0;
+  background: none;
+}
+.dk-checkout-study .dk-week-switch {
+  background: #e4efffc9;
+  backdrop-filter: blur(18px);
+}
+.dk-checkout-study .dk-week-trial-safety { color: white; }
+.dk-checkout-study .dk-week-switch button:focus-visible { outline-color: #ffda24; }
+.dk-checkout-study .dk-week-booking h2 { color: #101c35; }
+
+.dk-cover.cover-booking-com .dk-cover-visual {
+  background: radial-gradient(ellipse at 65% 105%, #378fe1, transparent 73%), linear-gradient(116deg, #002451, #0052ac);
+}
+.cover-booking-com .dk-booking-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+}
+.cover-booking-com .dk-shot-2 { left: 13%; top: 14%; rotate: -2deg; }
+.cover-booking-com .dk-shot-3 { left: 53%; top: 4%; rotate: 17deg; scale: .92; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cover-booking-com:hover .dk-shot-2 { translate: -1cqw -2cqw; }
+  .cover-booking-com:hover .dk-shot-3 { translate: 1cqw -1cqw; }
+}
+.dk-steps .dk-mvp-steps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.dk-mvp-steps > li {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 8vw, 138px);
+  padding-block: clamp(36px, 4vw, 70px);
+}
+.dk-mvp-steps > li:last-child { padding-bottom: 0; }
+.dk-mvp-steps > li > div:first-child > span {
+  color: var(--sub);
+  font-size: 15px;
+}
+.dk-mvp-steps > li h3 {
+  margin: 17px 0 14px;
+  font-size: clamp(30px, 3.1vw, 56px);
+  letter-spacing: -.048em;
+}
+.dk-mvp-steps .dk-channel {
+  --gutter: clamp(16px, 1.9vw, 30px);
+  --photo: clamp(32px, 2.6vw, 42px);
+  padding-bottom: var(--gutter);
+  font-size: clamp(15px, 1.12vw, 18px);
+  box-shadow: 0 12px 30px -16px #25143425;
+}
+.dk-mvp-steps .dk-channel-head { margin-bottom: var(--gutter); }
+.dk-mvp-steps .dk-message-content p { font: inherit; letter-spacing: inherit; color: inherit; }
+.dk-waitlist-preview {
+  margin: 12px var(--gutter) 21px var(--indent);
+  padding: 15px 18px;
+  display: grid;
+  color: #263624;
+  background: linear-gradient(115deg, #edf4dc, #cfe3cd);
+  border-radius: 15px;
+  width: fit-content;
+  font-size: .9em;
+}
+.dk-waitlist-preview strong {
+  font-size: 1.24em;
+  letter-spacing: -.03em;
+  margin-top: 9px;
+}
+@media (max-width: 860px) {
+  .dk-steps .dk-mvp-steps > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 23px;
+  }
+  .dk-checkout-study {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 38px 6%;
+  }
+  .dk-checkout-study > div { max-width: 480px; margin: auto; }
+  .dk-checkout-study > div > p { margin-block: 17px; }
+  .dk-checkout-study > div > h2 { font-size: clamp(32px, 7vw, 47px); }
+}
+.dk-ai-story { display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center; margin-bottom:clamp(32px,5vw,84px); }
+.dk-ai-story p { font-size:clamp(18px,1.6vw,26px); color:var(--sub); letter-spacing:-.023em; line-height:1.5; }
+@media(max-width:780px){.dk-ai-story{grid-template-columns:1fr;gap:20px;}}

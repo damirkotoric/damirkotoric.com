@@ -6,7 +6,7 @@ import { Archive } from "@/components/practice/archive";
 import { BookingFeature, Cover, ProductCover } from "@/components/practice/work";
 import { portfolioProjects } from "@/lib/portfolio-data";
 import { cases, archiveCategories, featuredSlugs } from "@/data/projects";
-import { products, productKeys } from "@/data/products";
+import { products, productKeys, poster } from "@/data/products";
 import { StructuredData } from "@/lib/practice-schema";
 import { ArrowDown } from "lucide-react";
 import { DecisionStrip, DecisionTitle } from "@/components/practice/decisions";
@@ -34,15 +34,29 @@ const lines: Record<string, string> = {
   "teaching-at-general-assembly": "Teaching a three-month UX course in Melbourne",
 };
 export default function Work() {
-  const items = portfolioProjects
+  const projects = portfolioProjects
     .map((p) => ({
       slug: p.slug,
+      preview: p.ogImage.src,
+      href: "/work/" + p.slug,
       title: p.title,
       year: p.year,
       category: cases[p.slug]?.category ?? archiveCategories[p.slug] ?? "Product design",
       line: cases[p.slug]?.subject ?? lines[p.slug] ?? p.role,
     }))
     .sort((a, b) => b.year.slice(-4).localeCompare(a.year.slice(-4)));
+  const items = [
+    ...productKeys.map((slug) => ({
+      slug,
+      href: "/products/" + slug,
+      preview: poster(slug),
+      title: products[slug].name,
+      line: products[slug].line,
+      year: "My product",
+      category: { ai: "AI", data: "Data", mvp: "Product design" }[products[slug].service],
+    })),
+    ...projects,
+  ];
   return (
     <Frame className="dk-work">
       <StructuredData
@@ -53,10 +67,7 @@ export default function Work() {
           name: "Work by " + FULL_NAME,
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: [
-              ...productKeys.map((key) => ({ title: products[key].name, href: "/products/" + key })),
-              ...items.map((item) => ({title: item.title, href: "/work/" + item.slug})),
-            ].map((p, i) => ({
+            itemListElement: items.map((p, i) => ({
               "@type": "ListItem",
               name: p.title,
               url: SITE_URL + p.href,
@@ -101,6 +112,7 @@ export default function Work() {
       <Archive projects={items} />
       <section className="dk-wrap dk-section dk-feature-decisions" id="decisions" aria-label="Design decisions">
         <DecisionTitle simple />
+        <p className="dk-decision-intro">A collection of short videos about the choices behind my work, from what a button promises to where an audiobook resumes.</p>
         <DecisionStrip ids={["testing-the-pay-button", "undo-audiobook-skips", "evidence-in-ai-reviews"]} />
       </section>
     </Frame>

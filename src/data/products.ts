@@ -68,7 +68,7 @@ export const products = {
     kind: "Data platform",
     decision: "Make the comparison explicit.",
     detail:
-      "57% is a rate. The distance from 37% to 57% is 20 percentage points. Those are different things to put on an axis. I wanted the chart to say exactly which question it was answering and keep the original numbers close by.",
+      "How many more people volunteered in Indonesia than in New Zealand? Out of every 100 people, 57 volunteered in Indonesia and 37 in New Zealand. I put the gap of 20 percentage points right beside the two rates so you can answer that question at a glance.",
     related: "nsw-climate-data-portal",
     relatedIntro: "Before I built Rankdat, I helped researchers find and download climate data for New South Wales.",
   },

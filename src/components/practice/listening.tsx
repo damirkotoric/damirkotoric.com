@@ -28,6 +28,7 @@ export function Listening({
 }) {
   const ready = useHydrated();
   const id = useId();
+  const device = useRef<HTMLDivElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const timeline = useRef<HTMLInputElement>(null);
   const origin = useRef<number | null>(null);
@@ -104,7 +105,7 @@ export function Listening({
     timeline.current?.focus({ preventScroll: true });
     track("demo_used", { item: "beamy_undo" });
   };
-  useDemoPlayback(audio);
+  useDemoPlayback(audio, device);
   return (
     <section className="dk-listening" aria-labelledby={id}>
       <div className="dk-wrap dk-listening-grid">
@@ -135,6 +136,7 @@ export function Listening({
           </p>
         </div>
         <div
+          ref={device}
           className="dk-listen-device"
           data-playing={playing}
           role="group"

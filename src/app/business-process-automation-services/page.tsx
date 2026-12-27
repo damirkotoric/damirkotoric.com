@@ -1,3 +1,4 @@
+import { LightTrail } from "./light-trail";
 import { Heading } from "@/components/practice/heading";
 import { freightExamples } from "./freight-examples";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -32,7 +33,7 @@ function TimeHero() {
           {HIRE_LABEL} <ArrowUpRight />
         </Link>
       </div>
-      <figure className="dk-flow">
+      <LightTrail>
         <div className="dk-light" aria-hidden="true">
           <Artwork
             src="/images/automation/time.webp"
@@ -47,7 +48,7 @@ function TimeHero() {
           <p><strong>{before}<span> min</span></strong>Per order by hand</p>
           <p><strong>{after}<span> min</span></strong>With automation</p>
         </div>
-      </figure>
+      </LightTrail>
     </header>
   );
 }
@@ -59,23 +60,19 @@ export default function Automation() {
       <TimeEstimate />
       <AutomationStories />
       <WorkflowExamples><AskSection /></WorkflowExamples>
-      <section className="dk-mist">
+      <section className="dispatch-story">
         <div className="dk-wrap dk-section dk-rollout">
           <Heading as="h2">How I work with your team.</Heading>
+          <p>Follow a freight order from the first email to the dispatch queue.</p>
           <ol>
             {service.steps.map(([heading, body], index) => (
               <li key={heading}>
-                {index < service.steps.length - 1 && (
-                  <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <path d="M0 0 C0 56 100 44 100 100" vectorEffect="non-scaling-stroke" />
-                  </svg>
-                )}
                 <span aria-hidden="true">{index + 1}</span>
                 <div>
                   <h3>{heading}</h3>
                   <p>{body}</p>
                 </div>
-                {freightExamples[index]}
+                <div className="dispatch-stage">{freightExamples[index]}</div>
               </li>
             ))}
           </ol>

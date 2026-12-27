@@ -9,7 +9,7 @@ import { track } from "@/lib/analytics";
 type Version = "A" | "B";
 type Screen = "booking" | "confirm" | "done";
 
-export function Checkout() {
+export function Checkout({ comparison = false }: { comparison?: boolean } = {}) {
   const [version, setVersion] = useState<Version>("A");
   const [screen, setScreen] = useState<Screen>("booking");
   const [seen, setSeen] = useState<Partial<Record<Version, boolean>>>({});
@@ -25,7 +25,7 @@ export function Checkout() {
   function begin(v: Version, focus = false) {
     setVersion(v);
     setScreen("booking");
-    announce("Version " + v + ". A two-night stay for two adults. Total €225.50.");
+    announce((comparison ? (v === "A" ? "Before" : "After") : "Version " + v) + ". A two-night stay for two adults. Total €225.50.");
     if (focus) go.current?.focus({ preventScroll: true });
   }
 
@@ -57,7 +57,7 @@ export function Checkout() {
             aria-pressed={version === v}
             onClick={() => begin(v)}
           >
-            {v === "A" ? "A · Original" : "B · Review first"}
+            {comparison ? (v === "A" ? "Before" : "After") : v === "A" ? "A · Original" : "B · Review first"}
             {seen[v] && <Check aria-label="Tried" size={15} />}
           </button>
         ))}
@@ -74,15 +74,34 @@ export function Checkout() {
                 That tap would charge <b>€225.50</b> to your card straight away.
               </p>
             </div>
+          ) : version === "B" ? (
+            <div className="dk-room-review">
+              <div className="dk-week-booking-head">
+                <h2>{review ? "Review & pay" : "The Courtyard"}</h2>
+                {review && <button type="button" aria-label="Back to booking" onClick={() => begin(version, true)}><ArrowLeft size={19} /></button>}
+              </div>
+              {review ? (
+                <>
+                  <p>The Courtyard · 2 adults</p>
+                  <dl>
+                    <div><dt>Check-in</dt><dd>22 May</dd></div>
+                    <div><dt>Check-out</dt><dd>24 May</dd></div>
+                    <div><dt>2 nights</dt><dd>2 × €112.75</dd></div>
+                  </dl>
+                  <p>We’ll charge your Visa ending in 4444 when you confirm below.</p>
+                </>
+              ) : (
+                <>
+                  <Image src="/media/week/stay.webp" width={640} height={542} alt="Courtyard hotel room" unoptimized />
+                  <strong>22 May → 24 May</strong>
+                  <p>Split, Croatia · 2 nights · 2 adults</p>
+                </>
+              )}
+            </div>
           ) : (
             <>
               <div className="dk-week-booking-head">
-                <h2>{review ? "Review & pay" : "Your booking"}</h2>
-                {review && (
-                  <button type="button" aria-label="Back to booking" onClick={() => begin(version, true)}>
-                    <ArrowLeft size={19} />
-                  </button>
-                )}
+                <h2>Your booking</h2>
               </div>
               <div className="dk-week-stay">
                 <Image src="/media/week/stay.webp" width={79} height={79} alt="" unoptimized />
@@ -127,7 +146,7 @@ export function Checkout() {
                 </>
               ) : (
                 <>
-                  Try version {other}
+                  {comparison ? (other === "B" ? "Try the redesign" : "Try the original") : "Try version " + other}
                   <ArrowRight size={18} />
                 </>
               )
@@ -143,7 +162,7 @@ export function Checkout() {
       </span>
       <noscript>
         <p>
-          In version A, tapping Pay now would charge the card immediately. Version B adds a review screen and
+          In the original, tapping Pay now would charge the card immediately. The redesign adds a review screen and
           shows the amount on the final button.
         </p>
       </noscript>

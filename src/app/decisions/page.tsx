@@ -1,6 +1,5 @@
 import { Heading } from "@/components/practice/heading";
-import Link from "@/components/route-link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { DecisionIndex } from "@/components/practice/decisions";
 import { FeaturedFilm } from "@/components/practice/featured-film";
@@ -52,12 +51,11 @@ export default function Decisions() {
             <Breadcrumb section="Craft" />
             <Heading as="h1">Design decisions.</Heading>
             <p className="dk-body-lead">
-              {programme.length} short videos and {decisionList.length - programme.length} notes on the choices
-              behind my work. <strong className="dk-brush">Try the designs</strong> and see why I made each call.
+              What do guests expect when they tap Pay? How far back should Undo take you? These {programme.length} short videos and {decisionList.length - programme.length} notes show <strong className="dk-brush">how I found out</strong>.
             </p>
-            <Link nearby href="/work" className="dk-text-link">
-              Browse by project <ArrowRight />
-            </Link>
+            <a href="#library" className="dk-text-link">
+              Browse by topic or project <ArrowDown />
+            </a>
           </div>
           <FeaturedFilm />
         </header>

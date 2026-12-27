@@ -1,7 +1,5 @@
 import { getTestimonialByName, testimonials, type TestimonialData } from "@/data/testimonials";
 import Image from "next/image";
-import Link from "@/components/route-link";
-import { ArrowRight } from "lucide-react";
 
 export const visibleQuotes = testimonials.filter((t) => !t.hidden);
 
@@ -37,9 +35,6 @@ export function Endorsement({ name }: { name: string }) {
       <figcaption>
         <Byline person={person} />
       </figcaption>
-      <Link nearby className="dk-text-link" href="/testimonials">
-        All {visibleQuotes.length} testimonials <ArrowRight />
-      </Link>
     </figure>
   );
 }

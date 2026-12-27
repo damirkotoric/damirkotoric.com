@@ -70,7 +70,7 @@ export default async function SampleProject() {
         <header className="dk-timeline-intro">
           <Breadcrumb section="Services" />
           <Heading as="h1">A project in Slack.</Heading>
-          <p className="dk-body-lead">A travel team asks why guests are surprised when their card is charged. Follow <strong className="dk-brush">two weeks of work</strong>, from the first checkout audit to a build you can try.</p>
+          <p className="dk-body-lead">A travel team asks why guests are surprised when their card is charged. Follow <strong className="dk-brush">two weeks of work</strong>. In week one, try two working prototypes. In week two, test the new checkout with full payments and deposits.</p>
           <p className="dk-origin">I wrote these sample messages around a finding from my <Link nearby href="/work/booking-com">research at Booking.com</Link>. The company in this example is fictional.</p>
         </header>
         <div className="dk-project-log">

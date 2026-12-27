@@ -203,8 +203,14 @@ for (const path of paths) {
     assert(stories && !stories.includes("data-industry="));
     assert.match(stories, /id="rankdat".*recycling-map.svg#SVN.*id="weekly-report".*id="hotel-reviews"/s);
     assert.doesNotMatch(stories, /Published rankings|Country entries/);
-    assert.equal(attrs(stories, "th").filter((cell) => cell.scope === "row").length, 39);
+    assert.equal(attrs(stories.split('id="weekly-report"')[0], "th").filter((cell) => cell.scope === "row").length, 39);
     assert(stories.includes("recycling-rate") && stories.includes("Read the review"));
+    const weekly = stories.split('id="weekly-report"')[1].split('id="hotel-reviews"')[0];
+    assert.equal(attrs(weekly, "button").length, 3);
+    assert.equal(attrs(weekly, "th").filter((cell) => cell.scope === "row").length, 6);
+    assert(weekly.includes("Weekly report") && weekly.includes("/media/donotstay-mark.svg"));
+    assert.equal((main.match(/class="wf-node"/g) || []).length, 3);
+    assert.equal((main.match(/class="dispatch-stage"/g) || []).length, 5);
     assert(stories.includes("Time to check reviews for one hotel"));
     assert.match(stories, /dk-stay-gauge.*Questionable.*68<.*dk-stay-severity">Medium<.*<blockquote>/s);
     assert.match(main, /<span>Before<\/span>\s*<strong>10–20 minutes<\/strong>/);
@@ -313,7 +319,7 @@ for (const path of ["/services", "/contact"]) {
   assert.doesNotMatch(pages.get(path), /(?:three|3)[ -]month minimum|\$30,000/i);
 }
 assert(pages.get("/contact").includes('<option value="automation">Automate a workflow</option>'));
-// The PDF someone forwards should tell the same story as the service page.
+// Keep distributed PDFs accessible at their original URLs after retiring the download links.
 const sheets = [
   ["/product-redesign", "Product-redesign", "testing-the-pay-button"],
   ["/mvp-development", "MVP-development", "undo-audiobook-skips"],
@@ -321,6 +327,12 @@ const sheets = [
   ["/data-visualization-services", "Data-visualization", "percentage-points"],
   [automation, "Business-process-automation", "evidence-in-ai-reviews"],
 ];
+for (const [path, html] of pages) {
+  assert(!linksOn(path).some((a) => a.href?.startsWith("/working-together/")), "Overview on " + path);
+  assert(!html.includes("Can we book just a week?"));
+}
+const redesign = pages.get("/product-redesign");
+assert(redesign.includes("dk-checkout-study") && !redesign.includes("dk-comparison-stage"));
 const pdfs = new Set();
 async function overviewLinks(bytes) {
   const pdf = await PDFDocument.load(bytes);
@@ -334,11 +346,14 @@ for (const [path, suffix, film] of sheets) {
   const name = "Damir-Kotoric" + (suffix ? "-" + suffix : "") + ".pdf";
   const expected = "/working-together/" + name;
   const links = linksOn(path);
-  const files = links.filter((a) => a.href?.startsWith("/working-together/"));
-  assert.equal(files.length, 1, "Expected one overview on " + path);
-  assert.equal(files[0].href, expected);
-  assert.equal(files[0].download, name);
-  if (film) {
+  if (path !== automation) assert(links.some(a => a.href === "#pricing"), path + " missing price link");
+  assert.equal(attrs(pages.get(path), "section").filter(a => a.id === "pricing").length, 1, path);
+  if (path === "/mvp-development") {
+    const mvp = pages.get(path);
+    assert(mvp.includes("/images/portfolio/beamy/beamy.mp4") && mvp.includes("beamy.en.vtt"));
+    assert(!mvp.includes("dk-listening") && !mvp.includes('data-film-play="undo-audiobook-skips"'));
+    assert.equal(mvp.match(/aria-label="Sample Slack channel, waitlist"/g)?.length, 3);
+  } else {
     assert(
       links.some((a) => a["data-film-play"] === film),
       "Missing video for " + path,
@@ -537,7 +552,7 @@ assert(envato.includes('src="/media/work/envato-api.jpg"'));
 assert((await get("/media/work/envato-api.jpg")).headers.get("content-type")?.startsWith("image/jpeg"));
 assert.equal(cover?.href, "https://www.youtube.com/watch?v=V431PtS6Wfw");
 assert.equal(attrs(envato, "a").filter((a) => a.href === cover.href).length, 1);
-assert(envato.includes('src="/images/portfolio/envato/_og.jpg"') && !envato.includes("<iframe"));
+assert(envato.includes('src="/fit/portfolio/envato/_og-1200.webp"') && !envato.includes("<iframe"));
 for (const path of ["/", "/work"]) {
   const page = pages.get(path);
   const beamy = page.split('id="work-beamy"')[1]?.split("</a>")[0];
@@ -559,6 +574,17 @@ const cardsOn = (path) =>
     .filter((a) => a.class?.split(/\s+/).includes("dk-decision-card"))
     .map((a) => a.href);
 const decisions = cardsOn("/decisions");
+const filmCards = linksOn("/decisions").filter(a => a.class === "dk-decision-card" && a.href.startsWith("/decisions/"));
+assert.equal(filmCards.length, registry.essays.length);
+for (const card of filmCards) {
+  assert.equal(card["data-film-play"], card.href.split("/").pop(), "Film cards should open the player directly");
+  assert(!card["data-detail"], "Avoid an intermediate detail dialog");
+}
+const releaseNotes = linksOn("/craft").find(a => a.href === "https://getbeamy.app/changelog/bookmarks");
+assert.equal(releaseNotes?.target, "_blank");
+assert(releaseNotes.rel.includes("noopener"));
+assert(!pages.get("/craft").includes('aria-roledescription="carousel"'));
+assert(pages.get("/decisions").includes('aria-label="Filter by project"'));
 for (const [from, to] of [["/", "/craft"], ["/craft", "/decisions"], ["/decisions", "/craft"]]) {
   const main = pages.get(from).split("<main")[1].split("</main>")[0];
   assert(attrs(main, "a").some(a => a.href === to), "Missing link from " + from + " to " + to);
@@ -566,6 +592,8 @@ for (const [from, to] of [["/", "/craft"], ["/craft", "/decisions"], ["/decision
 assert.equal((pages.get("/craft").match(/<dd>100<\/dd>/g) || []).length, 4);
 const essays = paths.filter((p) => p.startsWith("/decisions/"));
 const projectPaths = paths.filter((p) => /^\/(?:products|work)\//.test(p));
+const indexLinks = linksOn("/work").filter(a => a.class === "dk-project-link");
+assert.deepEqual(indexLinks.map(a => a.href).sort(), [...projectPaths].sort(), "Each project and product should appear once in the Work index");
 const nextProjects = new Map();
 for (const path of projectPaths) {
   const html = pages.get(path);

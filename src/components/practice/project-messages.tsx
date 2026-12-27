@@ -19,11 +19,11 @@ function SlackMark() {
   );
 }
 
-export function Channel({ children }: { children: ReactNode }) {
+export function Channel({ name = "checkout", children }: { name?: string; children: ReactNode }) {
   return (
-    <div className="dk-channel" role="region" aria-label="Sample Slack channel, checkout">
+    <div className="dk-channel" role="region" aria-label={"Sample Slack channel, " + name}>
       <div className="dk-slack-bar"><SlackMark /> Slack <span>Sample conversation</span></div>
-      <div className="dk-channel-head"><Hash strokeWidth={2.5} aria-hidden="true" />checkout</div>
+      <div className="dk-channel-head"><Hash strokeWidth={2.5} aria-hidden="true" />{name}</div>
       {children}
     </div>
   );
@@ -91,6 +91,26 @@ function BoardCursor({ name }: { name: "Maya" | "Damir" }) {
   );
 }
 
+function PrototypeAttachment() {
+  return <div className="dk-pay-options" aria-hidden="true">
+    <div>
+      <small>A · One tap</small>
+      <strong>Your booking</strong>
+      <span>The Courtyard</span><span>22–24 May · 2 adults</span>
+      <span>Visa •••• 4444</span><strong>€225.50</strong>
+      <b>Pay now</b>
+    </div>
+    <div>
+      <small>B · Review first</small>
+      <strong>The Courtyard</strong>
+      <span>22 May → 24 May</span>
+      <span>2 nights × €112.75</span>
+      <span>Visa ending in 4444</span>
+      <b>Pay €225.50 now</b>
+    </div>
+  </div>;
+}
+
 function BuildAttachment() {
   return (
     <div className="dk-build-attachment" aria-hidden="true">
@@ -133,12 +153,12 @@ export function ProjectPreview({ prototype = false }: { prototype?: boolean }) {
             <span className="dk-attachment-action">{label} <ArrowUpRight size={16} aria-hidden="true" /></span>
           </Channel>
           <div className={"dk-message-preview dk-preview-" + slug}>
-            {slug === "build" ? <BuildAttachment /> : (
+            {slug === "build" ? <BuildAttachment /> : slug === "prototype" ? <PrototypeAttachment /> : (
               <Artwork
-                src={"/media/week/checkout-" + (slug === "audit" ? "audit" : "review") + ".webp"}
+                src="/media/week/checkout-audit.webp"
                 width={1152}
-                height={slug === "audit" ? 639 : 774}
-                alt={slug === "audit" ? "Three checkout screens annotated on the audit board" : "Booking details and the new review step"}
+                height={639}
+                alt="Three checkout screens annotated on the audit board"
               />
             )}
             {slug === "audit" && <><BoardCursor name="Maya" /><BoardCursor name="Damir" /></>}

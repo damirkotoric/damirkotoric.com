@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { WorkflowScene } from "./workflow-scene";
 import { ChevronDown, CircleHelp, Plus, X } from "lucide-react";
 import { AskInContext, EstimateContact } from "@/components/practice/assistant";
 import { useAssistantInputs } from "@/components/practice/assistant-session";
@@ -243,6 +244,7 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
                 <ChevronDown size={20} aria-hidden="true" />
               </label>
             )}
+            {!workflow && <WorkflowScene key={item.id} id={item.id} />}
             {field("volume")}
             {field("rate")}
             <details className="dk-calc-time">

@@ -1,7 +1,5 @@
 import { Heading } from "@/components/practice/heading";
-import { programme } from "@/data/films";
-import { videoBytes } from "@/data/film-size.json";
-import { FeaturedFilm } from "@/components/practice/featured-film";
+import { FilmPoster } from "@/components/practice/film-poster";
 import { DecisionExhibit } from "@/components/practice/decision-exhibits";
 import { Platforms } from "@/components/practice/platforms";
 import { Toolbelt } from "@/components/practice/toolbelt";
@@ -13,7 +11,6 @@ import { InkFilter } from "@/components/practice/artwork";
 import { Frame } from "@/components/practice/frame";
 import { LighthouseScores } from "@/components/practice/craft-link";
 import { WatchBookmark } from "@/components/practice/watch-bookmark";
-import { decisionList } from "@/data/decisions";
 import { FULL_NAME, SITE_URL } from "@/data/socials";
 import { getProjectBySlug } from "@/lib/portfolio-data";
 import { projectShareImage } from "@/lib/share-images";
@@ -68,7 +65,10 @@ export default function Craft() {
             <h1>
               Little <span className="dk-brush">big</span> details.
             </h1>
-            <p>What you can expect when I design, build and launch your product.</p>
+            <p>Try the details I check before launch, from a failed upload to a train ticket at twice the text size.</p>
+            <Link nearby className="dk-text-link" href="/decisions">
+              See the decisions behind my work <ArrowRight />
+            </Link>
           </div>
         </header>
 
@@ -193,7 +193,7 @@ export default function Craft() {
               I test touch controls on real devices, switching hands to see what’s hard to reach or
               easy to cover up. In Beamy, the bookmark switches sides so you can see it fill on either wrist.
             </p>
-            <a className="dk-text-link" href="https://getbeamy.app/#apple-watch">
+            <a className="dk-text-link" href="https://getbeamy.app/#apple-watch" target="_blank" rel="noopener noreferrer">
               Try Beamy’s Apple Watch preview <ArrowUpRight />
             </a>
           </div>
@@ -304,7 +304,7 @@ export default function Craft() {
               I make short, vertical videos for social media. This one shows how Beamy rewinds
               two seconds when you open a bookmark so you hear the start of the line.
             </p>
-            <a className="dk-text-link" href="https://getbeamy.app/changelog/bookmarks">
+            <a className="dk-text-link" href="https://getbeamy.app/changelog/bookmarks" target="_blank" rel="noopener noreferrer">
               Read the release notes <ArrowUpRight />
             </a>
           </div>
@@ -316,15 +316,12 @@ export default function Craft() {
             <span className="dk-kicker">Lazy Loading</span>
             <Heading as="h2">Load the essentials first.</Heading>
             <p>
-              I load large files only when people need them, so they can get started even on a slow
-              connection. These {programme.length} videos add up to {Math.round(videoBytes / 1_000_000)} MB.
-              Each one loads when you press play.
+              This short Beamy video is about 5 MB. On a slow connection it can take several seconds
+              to download. I load the cover first so you can read the page straight away.
+              The video downloads when you press play.
             </p>
-            <Link className="dk-text-link" href="/decisions" nearby>
-              Explore {decisionList.length} design decisions <ArrowRight />
-            </Link>
           </div>
-          <FeaturedFilm lazy />
+          <div className="dk-featured-film"><FilmPoster id="undo-audiobook-skips" lazy /></div>
         </section>
       </div>
     </Frame>

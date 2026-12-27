@@ -19,7 +19,7 @@ export const stories: Record<string, Story> = {
     chapters: [
       {
         title: "What’s left to check?",
-        copy: "By the time you reach payment, you’ve picked a place, checked the dates and chosen a room. You’ve also seen a booking overview. I wanted to know whether that felt like a final review to the person about to pay.",
+        copy: "These screens from 2024 show the steps leading up to payment. You’ve picked a place, checked the dates and chosen a room. Back when I worked on checkout, I wanted to know whether the booking overview felt like a final review to guests.",
         plates: [["booking-ui-1", "booking-ui-2", "booking-ui-4", "booking-ui-3"]],
       },
       {

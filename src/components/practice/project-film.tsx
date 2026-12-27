@@ -24,6 +24,8 @@ export function ProjectFilm({ youtubeId, title, poster, eager = true }: Props) {
     <a
       className="dk-project-film"
       href={url}
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label={"Play " + title + " on YouTube"}
       onClick={(event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

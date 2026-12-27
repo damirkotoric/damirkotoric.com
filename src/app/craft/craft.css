@@ -1,6 +1,7 @@
 .craft-intro {
   padding: clamp(36px, 3.4vw, 64px) 0 clamp(38px, 3.5vw, 60px);
 }
+.craft-intro .dk-text-link { margin-top: 16px; }
 .craft-intro h1 {
   text-indent: -0.072em;
   font-weight: 630;
@@ -567,7 +568,8 @@
   }
 }
 @media (max-width: 600px) {
-  .craft-intro h1 {
+  .craft-intro .dk-text-link { margin-top: 16px; }
+.craft-intro h1 {
     font-size: 10.3vw;
   }
   .craft-intro p {

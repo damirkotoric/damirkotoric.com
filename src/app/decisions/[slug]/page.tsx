@@ -1,4 +1,5 @@
 import { EraNote } from "@/components/practice/era-note";
+import { exhibitAction } from "@/data/films";
 import { Heading } from "@/components/practice/heading";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MarkedLead } from "@/components/practice/marked-lead";
@@ -159,10 +160,10 @@ export default async function DecisionPage({ params }: Props) {
           {d.era && <EraNote id={d.era} />}
           <div className="dk-decision-actions">
             <Watch slug={d.slug} variant="solid" anchor />
-            <Link href="#try" className="dk-text-link">
-              {d.slug === "ar-inside-a-tomb" ? "See the work" : "Try it"}{" "}
+            <a href="#try" className="dk-text-link">
+              {exhibitAction[d.slug]}{" "}
               <ArrowRight className="dk-point-down" size={17} />
-            </Link>
+            </a>
           </div>
         </header>
         <div className="dk-essay-stage" id="try" tabIndex={-1}>

@@ -34,7 +34,7 @@ export function ReviewEvidence({ showBrand = true }: { showBrand?: boolean }) {
   return (
     <div className="dk-inspector">
       {showBrand && <div className="dk-inspector-brand">
-        <Artwork src="/media/donotstay-mark.png" alt="" width={24} height={24} />
+        <Artwork src="/media/donotstay-mark.svg" alt="" width={24} height={24} />
         DoNotStay
       </div>}
       <Verdict score={score}>

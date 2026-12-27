@@ -1,10 +1,11 @@
 "use client";
 import { Heading } from "@/components/practice/heading";
+import { Artwork } from "./artwork";
 import { useState } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import Link from "@/components/route-link";
 import { ArrowUpRight } from "lucide-react";
-type Item = { slug: string; title: string; year: string; category: string; line: string };
+type Item = { preview: string; href: string; slug: string; title: string; year: string; category: string; line: string };
 const categories = ["All", "Product design", "Data", "AI", "Culture", "Practice"];
 export function Archive({ projects }: { projects: Item[] }) {
   const ready = useHydrated();
@@ -34,10 +35,11 @@ export function Archive({ projects }: { projects: Item[] }) {
       <ul>
         {filtered.map((p) => (
           <li key={p.slug}>
-            <Link className="dk-project-link" href={"/work/" + p.slug}>
+            <Link className="dk-project-link" href={p.href}>
               <span>{p.year}</span>
               <h3>{p.title}</h3>
               <span>{p.line}</span>
+              <span className="dk-index-peek"><Artwork src={p.preview} sizes="(max-width:600px) 90px, 180px" width={1200} height={630} alt="" /></span>
               <ArrowUpRight size={22} aria-hidden="true" />
             </Link>
           </li>

@@ -12,10 +12,10 @@ import { track } from "@/lib/analytics";
 
 const stamp = (time: number) => Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
 
-export function ProductTour({ product }: { product: ProductKey }) {
+export function ProductTour({ product, compact = false }: { product: ProductKey; compact?: boolean }) {
   const ready = useHydrated();
   const media = useRef<HTMLVideoElement>(null);
-  useDemoPlayback(media);
+  useDemoPlayback(media, media);
   const progress = useRef<HTMLDivElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
   const startAt = useRef<number | null>(null);
@@ -94,8 +94,7 @@ export function ProductTour({ product }: { product: ProductKey }) {
     play(t, false);
   };
 
-  return (
-    <section className="dk-wrap dk-tour" id="tour" aria-labelledby={key}>
+  const player = (
       <div className="dk-tour-page">
         <div className="dk-tour-media" data-product={product}>
           <video
@@ -156,18 +155,23 @@ export function ProductTour({ product }: { product: ProductKey }) {
             </button>
           )}
         </div>
-        <div className="dk-tour-progress" aria-hidden="true" ref={progress}>
+        {!compact && <div className="dk-tour-progress" aria-hidden="true" ref={progress}>
           <i />
-        </div>
-        <p className="dk-tour-desc" id={key + "-description"}>
+        </div>}
+        <p className={compact ? "sr-only" : "dk-tour-desc"} id={key + "-description"}>
           {tour.description}
         </p>
         {error && (
           <p role="status" className="dk-tour-desc">
-            The tour couldn’t play. <a href={source}>Open the MP4</a> or read the four steps.
+            The tour couldn’t play. <a href={source}>Open the MP4</a>.
           </p>
         )}
       </div>
+  );
+  if (compact) return player;
+  return (
+    <section className="dk-wrap dk-tour" id="tour" aria-labelledby={key}>
+      {player}
       <div className="dk-tour-menu">
         <p>
           {name} <span>·</span> {products[product].kind}

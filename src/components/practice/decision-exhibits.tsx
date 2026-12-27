@@ -401,19 +401,19 @@ function Reading() {
         label,
         lang: ["en", "el", "ar"][i],
         hint: [
-          "In English, the title starts on the left and the arrow points right.",
-          "Greek uses a different alphabet and still reads left to right.",
-          "Arabic starts at the right. The photograph keeps its original orientation.",
+          "Find the door on the left. Switch to Arabic and watch the arrow beside “Egypt”.",
+          "Greek reads left to right too. The arrow still points right.",
+          "In Arabic, the arrow points left. The doorway is still where your colleague saw it.",
         ][i],
         content: (
           <div className="dk-archive-example" dir={i === 2 ? "rtl" : "ltr"}>
             <Image
               loading="lazy"
-              width={1100}
-              height={375}
+              width={1320}
+              height={402}
               unoptimized
-              src="/images/studio/monastery-strip.jpg"
-              alt="Digital archive example from the Red Monastery project"
+              src="/fit/red-monastery-courtyard.webp"
+              alt="The Red Monastery courtyard with a dark doorway on the left"
             />
             <div lang={["en", "el", "ar"][i]}>
               <span>

@@ -236,3 +236,7 @@
 .dw-options button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .dw-hint { color: var(--sub); font-size: clamp(14px, 3.6cqw, 17px); }
 .dw-hint button { color: var(--ink); min-height: 44px; text-decoration: underline; text-underline-offset: .17em; }
+/* The illustrated fingertip extends roughly five watch units from its centre. */
+@media (any-hover: hover) and (any-pointer: fine) {
+  .dw-book::before { content:""; position:absolute; inset:-5.2em -4.5em; border-radius:5.2em; z-index:2; }
+}

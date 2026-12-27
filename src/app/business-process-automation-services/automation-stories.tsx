@@ -1,5 +1,6 @@
+import { Traffic } from "./traffic";
 import { Heading } from "@/components/practice/heading";
-import { ArrowRight, ArrowUpRight, FileText, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import Link from "@/components/route-link";
 import { Artwork } from "@/components/practice/artwork";
 import { ReviewEvidence } from "@/components/practice/evidence";
@@ -29,27 +30,10 @@ function WeeklyReport() {
       <div>
         <p className="dk-eyebrow">My weekly traffic report</p>
         <h2 id="report-title">Three sites.<br />Three dashboards.<br /><span className="dk-brush">One report.</span></h2>
-        <p>I built a tool that pulls traffic figures from Vercel, Google and Bing into one weekly report. Google’s data arrives a few days late, so the tool compares the latest seven complete days with the seven before.</p>
+        <p>I built a script that pulls figures from Vercel, Google and Bing into one weekly report. When Beamy went from 27 visitors to 49, I knew which site to investigate first.</p>
+        <p>Choose a site to compare two weeks from my December 2026 report.</p>
       </div>
-      <figure className="dk-report-demo dk-weekly">
-        <ul aria-label="Websites in the report">
-          <li><Artwork src="/icon.png" alt="" width={48} height={48} />My portfolio</li>
-          <li><Artwork src="/images/mvp-montage/beamy-icon.webp" alt="" width={48} height={48} />Beamy</li>
-          <li><Artwork src="/media/donotstay-mark.png" alt="" width={48} height={48} />DoNotStay</li>
-        </ul>
-        <svg viewBox="0 0 300 40" aria-hidden="true" fill="none" stroke="currentColor">
-          <path d="M50 0v7q0 10 10 10h80q10 0 10 10M250 0v7q0 10-10 10h-80q-10 0-10 10M150 0v38" />
-          <path d="M145 33l5 5 5-5" />
-        </svg>
-        <div>
-          <h3><FileText /> Weekly traffic report</h3>
-          <dl>
-            <div><dt>Vercel</dt><dd>Visitors and page views</dd></div>
-            <div><dt>Google</dt><dd>Search clicks and queries</dd></div>
-            <div><dt>Bing</dt><dd>Search clicks and crawl issues</dd></div>
-          </dl>
-        </div>
-      </figure>
+      <Traffic />
     </section>
   );
 }
@@ -60,7 +44,7 @@ function HotelStory() {
   return (
     <section className="dk-automation-story" id="hotel-reviews" aria-labelledby="hotel-title">
       <div>
-        <p className="dk-eyebrow">AI that scans hotel reviews for red flags</p>
+        <p className="dk-eyebrow">Hotel reviews</p>
         <Heading as="h2" id="hotel-title">Would you stay here?</Heading>
         <p>I built <Link nearby href="/products/donotstay">DoNotStay</Link> to read hotel reviews for me. One click gives me a verdict. If it flags a problem like late-night music, I can check what the guest actually said.</p>
         <div className="dk-review-time">

@@ -15,19 +15,41 @@ const data = snapshot.map(([name, year, percent]) => ({
 }));
 const options = [...data].sort((a, b) => a.name.localeCompare(b.name, "en"));
 const show = (n: number) => n.toFixed(1);
-export function Ranking() {
+export function Ranking({ people = false }: { people?: boolean }) {
   const ready = useHydrated();
   const id = useId();
   const [pair, setPair] = useState(["Indonesia", "New Zealand"]);
   const rows = pair.map((name) => data.find((d) => d.name === name)!);
   const gap = Math.abs(rows[0].value - rows[1].value);
   const higher = rows[0].value > rows[1].value ? rows[0] : rows[1];
+  const counts = rows.map(row => Math.round(row.value));
+  const extra = Math.abs(counts[0] - counts[1]);
   const choose = (i: number, name: string) => {
     setPair((p) => p.map((n, j) => (j === i ? name : n)));
     track("demo_used", { item: "rankdat_compare" });
   };
   return (
     <section className="dk-ranking" aria-label="Try a Rankdat comparison">
+      {people ? <>
+        <div className="dv-pair">
+          {rows.map((row,i) => <div key={i}>
+            <label>
+              <span>{row.name}</span><ChevronDown size={20} />
+              <select aria-label={i ? "Second country" : "First country"} value={row.name} disabled={!ready} onChange={e=>choose(i,e.target.value)}>
+                {options.map(o=><option disabled={o.name===pair[1-i]} key={o.name}>{o.name}</option>)}
+              </select>
+            </label>
+            <strong>{Number(show(row.value))}%</strong>
+            <div className="dv-people" aria-hidden="true">
+              {Array.from({length:100},(_,j)=><i key={j} data-state={j>=counts[i] ? "empty" : j>=counts[1-i] ? "extra" : "filled"} />)}
+            </div>
+          </div>)}
+        </div>
+        <p className="dv-gap" role="status" aria-atomic="true">
+          {extra ? <><strong>{extra} more {extra===1?"volunteer":"volunteers"}</strong> per 100 people in {higher.name}.</> : "Both round to the same number of volunteers per 100 people."}
+        </p>
+        <p>{extra > 0 && "Yellow marks the difference. "}The dots show 2019 rates for ages 15 and over, rounded to the nearest person.</p>
+      </> : <>
       <div className="dk-rank-header">
         <h3>Volunteering through organisations</h3>
         <span>2019</span>
@@ -70,9 +92,10 @@ export function Ranking() {
         </div>
       </div>
       <p className="dk-compare-result" role="status" aria-live="polite" aria-atomic="true">
-        <strong>{show(gap)}</strong> {gap === 1 ? "percentage point" : "percentage points"}{" "}
+        <strong>{show(gap)}</strong> {Number(show(gap)) === 1 ? "percentage point" : "percentage points"}{" "}
         {gap === 0 ? "difference." : "higher in " + higher.name + "."}
       </p>
+      </>}
       <div className="dk-rank-foot">
         <a
           href="https://rankdat-io.vercel.app/volunteering-through-organisations"

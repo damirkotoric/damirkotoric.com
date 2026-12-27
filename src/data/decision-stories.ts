@@ -191,7 +191,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     second: [
       "It depends on what you’re counting.",
-      "Compare those 20 extra volunteers with the 37 volunteers in New Zealand. Twenty is just over half of 37, or about 54%. You have to do that calculation backwards to get back to people.",
+      "Compare those 20 extra volunteers with the 37 volunteers in New Zealand. Twenty is just over half of 37, or about 54%. If you only saw “54% higher”, you’d still need to know how many people volunteered in New Zealand to work out the headcount.",
       "I put the two rates on the same scale and marked the distance between them in percentage points. Now you can read the gap as people per hundred, whichever two countries you choose.",
     ],
     third: [
@@ -249,7 +249,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
   "right-to-left-layouts": {
     searchTitle: "Right-to-left layouts in a digital archive",
     first: [
-      "Where would you look for the next photograph?",
+      "Which way takes you to the next record?",
       "Orpheus is a publishing platform for digital archives. A researcher looking through photographs of Egypt’s Red Monastery can open the same collection as a colleague who reads another language.",
       "In English and Greek, you read the collection title from left to right. The arrow at the end of the line points right. Switch to Arabic and the title starts on the right. The arrow now takes you left.",
     ],

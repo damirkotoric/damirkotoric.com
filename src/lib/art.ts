@@ -14,14 +14,15 @@ export function artWidths(src: string) {
   if (src === "/images/studio/beamy-mac-library.jpg") return [300, 480, 768, 1120, 1540];
   if (src === "/images/studio/gatsby-audio.jpg") return [180, 240, 300];
   if (!src.startsWith("/images/portfolio/")) return [];
+  if (/\/(gsq\/map-region-selector|nsw-cdp\/scale-download)\.avif$/.test(src)) return [480, 800, 1200, 1600];
+  if (src.endsWith("/_og.jpg")) return [112, 208, 360, 480, 768, 1200];
   if (/\/booking-ui-[123]\.avif$/.test(src)) return [160, 256, 384, 576, 800];
   if (/\/(creative-ai\/ideaverse-explore|general-assembly\/cover)\.avif$/.test(src)) return [112, 208, 288];
   if (/\/(brokerengine-ui|giza-hero)\.avif$/.test(src)) return [112, 208, 288, 480, 768, 1080, 1440];
   if (/\/(beyondwords-ui|nametag\/ds-components|orpheus\/cover|(rankdat|donotstay|stylespin)-poster)\.avif$/.test(src))
-    return [480, 768, 1080, 1440];
+    return [112, 208, 360, 480, 768, 1080, 1440];
   if (/\/deals-(before|after)\.avif$/.test(src)) return [640, 864, 1360, 1920, 2480];
-  if (/\/(booking|nsw-cdp)\/_og\.jpg$/.test(src)) return [112, 208, 288, 480, 768, 1200];
-  if (/\/(nametag\/_og|beamy\/beamy-poster)\.jpg$/.test(src)) return [480, 768, 1200];
+  if (src.endsWith("/beamy/beamy-poster.jpg")) return [112, 208, 360, 480, 768, 1200];
   if (src.endsWith("/sprint-ideas.avif")) return [112, 208, 288, 480, 768, 960];
   return [];
 }

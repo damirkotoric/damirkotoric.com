@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
-import { DetailLink } from "./detail-link";
+
 import Link from "@/components/route-link";
 import {
+  ArrowDown,
   ArrowUpRight,
   Captions,
   Check,
@@ -25,6 +26,7 @@ import {
 } from "lucide-react";
 import {
   chapters,
+  exhibitAction,
   filmAsset,
   filmPath,
   films,
@@ -226,9 +228,7 @@ function Screening({
   const call = showreel
     ? chapters[chapter].label
     : destination === "#try"
-      ? id === "ar-inside-a-tomb"
-        ? "See the work"
-        : "Try it"
+      ? exhibitAction[id]
       : "Read the decision";
 
   useEffect(() => {
@@ -553,12 +553,8 @@ function Screening({
           </button>
           {destination.startsWith("#") ? (
             <a className="dk-film-action" href={destination} onClick={close}>
-              {call} <ArrowUpRight size={16} />
+              {call} <ArrowDown size={16} />
             </a>
-          ) : id !== "reel" ? (
-            <DetailLink detail={id} className="dk-film-action" onClick={close}>
-              {call} <ArrowUpRight size={16} />
-            </DetailLink>
           ) : (
             <Link className="dk-film-action" href={destination} onClick={close}>
               {call} <ArrowUpRight size={16} />

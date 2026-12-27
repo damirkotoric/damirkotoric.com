@@ -1,12 +1,8 @@
 import { EraNote } from "@/components/practice/era-note";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "@/components/route-link";
 import { decisionFor, type EssayKey } from "@/data/decisions";
-import { filmAsset, films, filmSource, filmTime, hasFilm } from "@/data/films";
-import { useDemoPlayback } from "@/hooks/use-demo-playback";
-import { track } from "@/lib/analytics";
-import { watchPlayback } from "@/lib/playback";
+import { films, hasFilm } from "@/data/films";
 import { Artwork } from "./artwork";
 import type { Detail } from "./detail-link";
 import { FilterScreens } from "./filter-screens";
@@ -52,7 +48,7 @@ const explanations: Record<EssayKey, [string, string]> = {
   ],
   "percentage-points": [
     "Picture 100 people in each country. In Indonesia, 57 volunteered. In New Zealand, 37 did. I marked the gap on the chart so you can see those 20 extra volunteers at a glance.",
-    "percentage points",
+    "20 extra volunteers",
   ],
   "after-the-last-entry": [
     "A countdown hitting zero tells you entries have closed. The winner may still be unknown. I designed a separate state for the draw so a late visitor and an entrant both know what happens next.",
@@ -63,51 +59,14 @@ const explanations: Record<EssayKey, [string, string]> = {
     "labels on their own",
   ],
   "right-to-left-layouts": [
-    "In Arabic, the arrow for the next item points left. I mirrored the controls and left the photographs alone. Flipping the whole screen would reverse any writing in the image.",
-    "mirrored the controls",
+    "Imagine showing a colleague the doorway on the left of a monastery photo. You’re browsing the Orpheus archive in English. They’re reading in Arabic. The navigation follows each reader’s language, but you can both point to the same doorway.",
+    "navigation follows each reader’s language",
   ],
   "ar-inside-a-tomb": [
     "I wanted visitors to be able to compare the reconstruction with the stone in front of them. We tested the overlay inside the tomb at Giza, where they’d actually use it.",
     "inside the tomb",
   ],
 };
-
-function Film({ id }: { id: EssayKey }) {
-  const player = useRef<HTMLVideoElement>(null);
-  useDemoPlayback(player);
-  useEffect(() => {
-    const video = player.current;
-    if (!video) return;
-    video.scrollIntoView({
-      block: "nearest",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-    });
-    const stopWatching = watchPlayback(video);
-    return () => {
-      stopWatching();
-      if (!video.isConnected) {
-        video.removeAttribute("src");
-        video.load();
-      }
-    };
-  }, []);
-  return (
-    <video
-      ref={player}
-      controls
-      autoPlay
-      playsInline
-      data-demo-media=""
-      src={filmSource(id)}
-      poster={filmAsset(id, "poster.jpg")}
-      aria-label={films[id].title}
-      onPlay={() => track("film_played", { item: id })}
-      onEnded={() => track("film_finished", { item: id })}
-    >
-      <track label="English" kind="captions" srcLang="en" src={filmAsset(id, "en.vtt")} />
-    </video>
-  );
-}
 
 function Example({ id }: { id: EssayKey }) {
   if (id === "ar-inside-a-tomb") {
@@ -124,7 +83,6 @@ function Example({ id }: { id: EssayKey }) {
 }
 
 export default function DecisionDetail({ detail }: { detail: Detail }) {
-  const [watching, setWatching] = useState(detail.playFilm ?? false);
   const d = decisionFor(detail.id);
   if (!d) return null;
   const id = hasFilm(d.slug) ? d.slug : undefined;
@@ -143,16 +101,6 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
         <p className="dk-detail-lead"><MarkedLead text={text} phrase={phrase} /></p>
         {d.era && <EraNote id={d.era} />}
         <div className="dk-actions">
-          {id && !(watching && id === "ar-inside-a-tomb") && (
-            <button type="button" className="dk-watch dk-watch-solid" onClick={() => setWatching(!watching)}>
-              {watching ? "Try the example" : (
-                <>
-                  <Play size={13} fill="currentColor" aria-hidden="true" /> Watch video
-                  <span className="dk-time">{filmTime(films[id].duration)}</span>
-                </>
-              )}
-            </button>
-          )}
           <Link replace href={detail.href} className="dk-text-link">
             {id ? "Full story" : "View project"} <ArrowRight aria-hidden="true" />
           </Link>
@@ -160,7 +108,7 @@ export default function DecisionDetail({ detail }: { detail: Detail }) {
       </div>
       <div className="dk-detail-visual">
         {id ? (
-          watching ? <Film id={id} /> : <Example id={id} />
+          <Example id={id} />
         ) : demo ?? (
           <Artwork
             src={"/images/decisions/" + d.slug + ".jpg"}

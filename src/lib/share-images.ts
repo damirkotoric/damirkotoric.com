@@ -45,8 +45,8 @@ const captions = new Map<string, string>([
   ["week-one", "A checkout redesign in Slack. Damir shares a product audit with three annotated screens."],
   ["product-redesign", "Start where people get stuck. A hotel booking on two phone screens at Booking.com."],
   ["mvp-development", "From an idea to the first release. The Beamy player on a phone."],
-  ["ai-integration-services", "What if the model gets it wrong? A hotel terrace and a DoNotStay warning about live music."],
-  ["data-visualization-services", "What does this chart tell you? A comparison of volunteering in Indonesia and New Zealand."],
+  ["ai-integration-services", "What are your users pasting into ChatGPT? A hotel terrace and a DoNotStay warning about live music."],
+  ["data-visualization-services", "See the difference. A comparison of volunteering in Indonesia and New Zealand."],
   ["business-process-automation-services", "One order. Three systems. In this example a freight order takes 18 minutes by hand and 3 with automation."],
   ["beamy", "Beamy. Your audiobooks, beautifully kept. Alice’s Adventures in Wonderland in the audiobook player."],
   ["donotstay", "DoNotStay. Would you book this room? A hotel terrace and an evening music warning based on 126 reviews."],
@@ -62,10 +62,10 @@ const captions = new Map<string, string>([
   ["decision-filters-in-a-busy-workflow", "BrokerEngine. Which filters are still on? The expanded Lender list with CommBank checked."],
   ["decision-one-sign-in-flow", "Nametag. Do I already have an account? A single screen offers ways to continue."],
   ["decision-semantic-colours", "BeyondWords. Which purple is this? A named primary action colour in the design system."],
-  ["decision-percentage-points", "Rankdat. Twenty points or fifty-four per cent? Indonesia at 57% and New Zealand at 37%."],
+  ["decision-percentage-points", "Rankdat. How many more volunteers? Indonesia at 57% and New Zealand at 37%."],
   ["decision-after-the-last-entry", "Resell Calendar. The raffle is over. Now what? A ticket and a countdown clock."],
   ["decision-tree-test-or-first-click", "NSW Climate Data Portal. Was it the label or the layout? A view of the test results."],
-  ["decision-right-to-left-layouts", "Orpheus. Which side does a collection start on? The same archive in two reading directions."],
+  ["decision-right-to-left-layouts", "Orpheus. One photo. Two readers. The same archive in two reading directions."],
   ["decision-ar-inside-a-tomb", "The Giza Project. What colour were the carvings? A tablet against a carved wall."],
 ]);
 

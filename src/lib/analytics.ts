@@ -15,7 +15,6 @@ type AnalyticsEvent =
   | "film_played"
   | "film_finished"
   | "film_link_copied"
-  | "overview_requested"
   | "retainer_viewed";
 type SafeFields = { item?: string; source?: string; service?: string; budget?: string };
 

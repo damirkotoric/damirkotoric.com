@@ -9,10 +9,10 @@ import { poster, products, type ProductKey } from "@/data/products";
 import { cases } from "@/data/projects";
 import { getProjectBySlug } from "@/lib/portfolio-data";
 
-export function BookingArt() {
+export function BookingArt({ compact = false }: { compact?: boolean } = {}) {
   return (
     <div className="dk-booking-art" aria-hidden="true">
-      {[1, 2, 3].map((index) => (
+      {(compact ? [2, 3] : [1, 2, 3]).map((index) => (
         <div key={index} className={"dk-shot dk-shot-" + index}>
           <Artwork
             src={"/images/portfolio/booking/booking-ui-" + index + ".avif"}
@@ -40,12 +40,13 @@ export function BookingFeature() {
         />
         <h3>{cases["booking-com"].heading}</h3>
         <p>
-          I led design across three teams at Booking.com. Together, our experiments had an estimated{" "}
-          <strong className="dk-brush">€35M in annual impact</strong>.
+          Some guests expected a review screen. I led design across three teams, and Booking.com estimated the impact of our A/B tests at{" "}
+          <strong className="dk-brush">€35M a year</strong>.
         </p>
         <span className="dk-text-link">
           Read case study <ArrowRight />
         </span>
+        <small>Product designer, 2017–2018 · App screens from 2024</small>
       </div>
       <BookingArt />
     </Link>
@@ -80,9 +81,16 @@ function Still({ src }: { src: string }) {
     sizes="(max-width:755px) 91vw, (max-width:2100px) 43vw, 890px" />;
 }
 
-export function Cover({ slug }: { slug: string }) {
+export function Cover({ slug, related = false }: { slug: string; related?: boolean }) {
   const project = getProjectBySlug(slug);
   if (!project) return null;
+  if (related) {
+    return (
+      <Tile slug={slug} href={"/work/" + slug} title={project.title} line={cases[slug]?.subject ?? project.description}>
+        {slug === "booking-com" ? <BookingArt compact /> : slug === "beyondwords" ? <BeyondWordsArt /> : <Still src={project.ogImage.src} />}
+      </Tile>
+    );
+  }
   const giza = slug === "harvard";
   const source = slug === "brokerengine"
     ? "/images/portfolio/brokerengine/brokerengine-ui.avif"
@@ -100,7 +108,7 @@ export function Cover({ slug }: { slug: string }) {
 const taglines = {
   beamy: <><strong>Your</strong> audiobooks, beautifully kept.</>,
   donotstay: "Spot your dealbreakers before you book.",
-  stylespin: "No studio. No models. Just AI.",
+  stylespin: "Turn a phone photo into a styled product shot.",
   rankdat: "Open data, ranked.",
 };
 

@@ -103,12 +103,12 @@
     color: var(--paper);
     border-color: var(--ink);
   }
-  .dk-watch-badge:hover::before, .dk-watch-badge:focus-visible::before {
+  .dk-decision-card:is(:hover,:focus-visible) .dk-watch-badge::before {
     transform: scale(1.06);
     background: #ffcf17;
     border-color: transparent;
   }
-  .dk-watch-badge:hover, .dk-watch-badge:focus-visible {color:#101113}
+  .dk-decision-card:is(:hover,:focus-visible) .dk-watch-badge {color:#101113}
   .dk-watch-solid:hover {background:color-mix(in srgb, var(--ink) 82%, var(--paper))}
   .dk-watch-hero:hover {background:#ffdf53}
 }

@@ -51,7 +51,7 @@ export default function Privacy() {
             over the past hour. The counter uses a hash of the address and stores submission times.
           </p>
           <p>
-            I use <a href="https://resend.com/legal/privacy-policy">Resend</a> to deliver chat logs and enquiries.
+            I use <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> to deliver chat logs and enquiries.
             I use your email address to send you a copy of your enquiry and reply to you. My copy includes
             how you found the site, when known.
           </p>
@@ -63,7 +63,7 @@ export default function Privacy() {
           </p>
           <Heading as="h2">Site visits and analytics</Heading>
           <p>
-            <a href="https://vercel.com/legal/privacy-notice">Vercel</a> hosts this site and processes
+            <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Vercel</a> hosts this site and processes
             technical information such as your IP address and browser details to serve and protect it.
             I use Vercel Web Analytics to see which pages people visit, which videos they play and
             whether forms work.
@@ -80,7 +80,7 @@ export default function Privacy() {
           <p>
             Both videos in the Envato case study load YouTube’s privacy-enhanced player only when you press play.
             YouTube then receives information about your browser and connection.{" "}
-            <a href="https://policies.google.com/privacy">Google’s privacy policy</a> explains how it uses that information.
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a> explains how it uses that information.
           </p>
           <Heading as="h2">Questions and requests</Heading>
           <p>

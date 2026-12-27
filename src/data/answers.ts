@@ -118,7 +118,7 @@ export const topics: Topic[] = [
   {
     id: "first",
     examples: ["what happens in week one", "first week deliverables", "weekly progress updates", "what do I get", "process onboarding steps", "how does it work", "get started"],
-    text: "Pick one expensive problem. Agree on a number worth moving. By the end of the week, you’ve got something you can put in someone’s hands. Expect a working build and a short Slack update each week.",
+    text: "You and Damir choose one task your customers need to complete. In the first week he builds a working prototype you can try with them. Each week you get a new build and a short Slack update on what changed and what needs your input.",
     choices: ["How much does it cost?", "Can we work remotely?"],
   },
   {

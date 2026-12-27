@@ -4,7 +4,7 @@ import { createContext, useContext, type ComponentPropsWithoutRef } from "react"
 import type { DecisionKey } from "@/data/decisions";
 import { canPrepare } from "@/components/route-link";
 
-export type Detail = { id: "trial" | DecisionKey; href: string; project?: string; playFilm?: boolean };
+export type Detail = { id: "trial" | DecisionKey; href: string; project?: string };
 export const DetailContext = createContext<{
   show: (detail: Detail, opener: HTMLAnchorElement) => void;
   prepare: () => void;
@@ -21,6 +21,7 @@ type Props = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
 export function DetailLink({ detail, project, href, playFilm, onClick, ...props }: Props) {
   const host = useContext(DetailContext);
   const url = href ?? (detail === "trial" ? "/services#pricing" : "/decisions/" + detail);
+  if (playFilm) return <a {...props} href={url} aria-haspopup="dialog" data-film-play={detail} onClick={onClick} />;
   const prepare = () => {
     if (detail !== "trial" && canPrepare()) host?.prepare();
   };
@@ -37,7 +38,7 @@ export function DetailLink({ detail, project, href, playFilm, onClick, ...props 
         onClick?.(e);
         if (!host || !window.HTMLDialogElement?.prototype.showModal || e.defaultPrevented) return;
         e.preventDefault();
-        host.show({ id: detail, href: url, project, playFilm }, e.currentTarget);
+        host.show({ id: detail, href: url, project }, e.currentTarget);
       }}
     />
   );
