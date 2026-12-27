@@ -249,19 +249,19 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
   "right-to-left-layouts": {
     searchTitle: "Right-to-left layouts in a digital archive",
     first: [
-      "The first character might be missing.",
-      "A collection can pass a review in English and fail the moment an archivist types a title in another script. A missing glyph is a particularly bad way to introduce a project about preservation.",
-      "Orpheus was built for collections that included Latin, Greek, Arabic and minority scripts. I chose the Noto family for its language coverage and worked with the web developers on a shared library in Storybook.",
+      "Where would you look for the next photograph?",
+      "Orpheus is a publishing platform for digital archives. A researcher looking through photographs of Egypt’s Red Monastery can open the same collection as a colleague who reads another language.",
+      "In English and Greek, you read the collection title from left to right. The arrow at the end of the line points right. Switch to Arabic and the title starts on the right. The arrow now takes you left.",
     ],
     second: [
-      "A typeface can only solve part of it.",
-      "Reading direction changes where you look for the beginning of a line, where you expect the next item and which way an arrow should point. The original photographs and documents have their own orientation. Mirroring the whole screen would change the very material people came to study.",
-      "I wanted the design system to show a collection in more than one language, so the team could discuss those decisions on the same screen.",
+      "The doorway is still on the left.",
+      "That matters when two people talk about what they see. If you point out the doorway on the left of the courtyard, your colleague needs to see it there too.",
+      "I designed the navigation to follow the language of the interface. The archive images keep their original orientation, including any inscriptions someone might want to study.",
     ],
     third: [
-      "My smallest useful check.",
-      "I’d take one real record, give it a long title, keep the catalogue number and date visible, and read it with someone who uses the language. Where does the eye go first? Can they distinguish the number from the title?",
-      "These details belong in the component examples. Otherwise every new collection has to discover the same problems again.",
+      "How I checked the layouts.",
+      "I chose Noto for its coverage of Latin, Greek, Arabic and minority scripts. I worked with the developers on a shared component library in Storybook so we could compare layouts in different languages.",
+      "A useful test is a long Arabic title alongside a catalogue number. The title reads right to left, but the digits in the number still run left to right.",
     ],
     gallery: ["internationalisation", "storybook"],
     caption: "The collection layouts in multiple languages and the UI library in Storybook.",

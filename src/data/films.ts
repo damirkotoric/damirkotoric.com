@@ -67,7 +67,7 @@ export const films = {
   },
   "right-to-left-layouts": {
     "project": "Orpheus",
-    "title": "Mirror the controls. Leave the photos alone.",
+    "title": "Browsing the same archive in English and Arabic.",
     "duration": 24.2
   },
   "reel": {

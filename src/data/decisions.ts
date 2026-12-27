@@ -163,10 +163,10 @@ export const decisions = {
   "right-to-left-layouts": {
     project: "orpheus",
     topic: "scale",
-    title: "Mirror the controls. Leave the photos alone.",
+    title: "Browsing the same archive in English and Arabic.",
     summary:
-      "For Arabic readers, I reversed the reading order and the navigation arrows. I left the archive’s photographs and manuscripts untouched so people see the originals as they were made.",
-    highlight: "photographs and manuscripts",
+      "Imagine showing a colleague the doorway on the left of a monastery photo. You’re browsing the Orpheus archive in English. They’re reading in Arabic. The navigation follows each reader’s language, but you can both point to the same doorway.",
+    highlight: "navigation follows each reader’s language",
   },
   "the-cost-of-a-good-photo": {
     project: "stylespin",
