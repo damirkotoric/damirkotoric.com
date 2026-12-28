@@ -110,7 +110,7 @@ function AutomationPricing() {
         <article>
           <h3>The build</h3>
           <p><strong>{BUILD_PRICE}</strong> USD / month</p>
-          <p>We’ll pick the first workflow together. I’ll estimate how long it’ll take before we start. You pay for each month of development.</p>
+          <p>The calculator assumes one billed month. We’ll agree which workflow to build, how many months to budget for and how notice affects the final bill before you commit.</p>
           <ul>
             <li><Check />A working prototype in week one</li>
             <li><Check />A test with your team to measure time saved</li>

@@ -252,6 +252,11 @@
   position: absolute;
   inset: 100% 0 -12px;
 }
+.dk-maintenance-help [data-below] {
+  top: calc(100% + 8px);
+  bottom: auto;
+}
+.dk-maintenance-help [role="tooltip"][data-below]::after { inset: -12px 0 100%; }
 .dk-calc-plan input {
   cursor: pointer;
   appearance: none;

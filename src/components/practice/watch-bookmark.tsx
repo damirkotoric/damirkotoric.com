@@ -133,7 +133,7 @@ export function WatchBookmark() {
             >
               <Image unoptimized src="/images/studio/gatsby.jpg" alt="" width={469} height={688} draggable={false} />
             </button>
-            <span className="dw-mark" aria-hidden="true" style={{ "--hold": hold + "ms" } as React.CSSProperties} />
+              <span key={wrist} className="dw-mark" aria-hidden="true" style={{ "--hold": hold + "ms" } as React.CSSProperties} />
             <div className="dw-caption" role="status">
               {saved ? "Bookmark added" : (
                 <><strong>Chapter 3</strong><span>{phase === "hint" ? "Hold to bookmark" : "22 min left"}</span></>
@@ -156,7 +156,7 @@ export function WatchBookmark() {
       <div className="dw-options" role="group" aria-label="Watch position">
         {(["left", "right"] as const).map((side) => (
           <button type="button" key={side} aria-pressed={side === wrist}
-            onClick={() => { reset(); setWrist(side); }}>
+            onClick={() => { setWrist(side); begin(null); }}>
             {side === "left" ? "Left wrist" : "Right wrist"}
           </button>
         ))}

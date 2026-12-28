@@ -82,7 +82,7 @@ export const services = {
     example: "donotstay",
     exampleName: "DoNotStay",
     artifact:
-      "Open “Evening music” to read the guest’s review. The same music that made one person’s night could ruin someone else’s sleep.",
+      "Open “Evening music” and read the second sentence. The guest’s room was quiet. That’s a test I’d keep for the AI. It should flag the late music without claiming that every room was noisy.",
     steps: [
       [
         "Choose a useful task",
@@ -136,7 +136,7 @@ export const services = {
     answer:
       "Yes. In NSW and Queensland I used government design systems and CKAN to make large datasets easier to navigate. I’ll start with the conventions your users already know.",
     cases: ["nsw-climate-data-portal", "gsq-open-data-portal"],
-    quote: "John Corlett",
+    quote: "Patrick O'Flaherty",
   },
   automation: {
     name: "Process automation",

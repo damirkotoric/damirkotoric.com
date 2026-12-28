@@ -334,6 +334,13 @@ for (const [path, html] of pages) {
 }
 const redesign = pages.get("/product-redesign");
 assert(redesign.includes("dk-checkout-study") && !redesign.includes("dk-comparison-stage"));
+const clients = pages.get("/work").split('id="selected"')[1]?.split('id="index"')[0];
+for (const slug of ["booking-com", "brokerengine", "nametag"]) {
+  assert(clients?.includes('href="/work/' + slug + '"'), "Missing redesign film project " + slug);
+}
+assert(pages.get("/ai-integration-services").includes('id="brief"'));
+assert(linksOn("/craft").some(a => a.href === "/ai-integration-services#brief"));
+assert(pages.get("/data-visualization-services").includes("/fit/beyondwords-analytics.webp"));
 const pdfs = new Set();
 async function overviewLinks(bytes) {
   const pdf = await PDFDocument.load(bytes);
@@ -361,7 +368,7 @@ for (const [path, suffix, film, sheetFilm = film] of sheets) {
     );
     assert(pages.get(path).includes("Watch video"), "Missing video label on " + path);
     assert(
-      links.some((a) => a.href === (film === "redesign" ? "/work" : "/decisions/" + film)),
+      links.some((a) => a.href === (film === "redesign" ? "/work#selected" : "/decisions/" + film)),
       "Missing article on " + path,
     );
   }

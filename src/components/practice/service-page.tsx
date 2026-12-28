@@ -11,6 +11,7 @@ import { Retainer, CommonQuestions } from "./engagement";
 import { Example } from "./examples";
 import { ProductTour } from "./product-tour";
 import { MvpSteps } from "./mvp-steps";
+import { BriefCheck } from "./brief-check";
 import { Checkout } from "@/app/services/week-one/try";
 import "@/app/services/week-one/week.css";
 import "@/app/products/tour.css";
@@ -51,7 +52,7 @@ function DecisionFilm({ film, lazy }: { film: EssayKey; lazy: boolean }) {
         <Link nearby href={"/decisions/" + film} className="dk-featured-caption">
           <strong>{films[film].project}</strong>
           <span className="sr-only">{films[film].title}</span>
-          <span aria-hidden="true"> · </span>{film === "evidence-in-ai-reviews" ? "How AI reads hotel reviews" : "Read the decision"}
+          <span aria-hidden="true"> · </span>{film === "evidence-in-ai-reviews" ? "How AI spots problems in hotel reviews" : "Read the decision"}
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </figcaption>
@@ -126,9 +127,12 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
         {key === "mvp" ? (
           <figure className="dk-featured-film" id="example">
             <ProductTour product="beamy" compact />
-            <figcaption className="dk-mvp-example">
+            <figcaption className="dk-release-example">
+              <p>
+                <strong>What shipped first?</strong> I launched Beamy on 21 November 2026. Listeners could start an audiobook on their iPhone and pick up on their Mac. Eight days later, I added controls to download books before a flight.
+              </p>
               <Link nearby href="/products/beamy" className="dk-featured-caption">
-                <strong>How I built Beamy</strong> <ArrowRight size={16} aria-hidden="true" />
+                <strong>Explore Beamy</strong> <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <a className="dk-featured-caption" href="https://apps.apple.com/app/id6825644259" target="_blank" rel="noopener noreferrer">
                 View on the App Store <ArrowUpRight size={16} aria-hidden="true" />
@@ -138,19 +142,21 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
         ) : key === "product" ? (
           <figure className="dk-featured-film">
             <FilmPoster id="redesign" />
-            <figcaption>
-              <Link nearby href="/work" className="dk-featured-caption">
-                <strong>Booking.com, BrokerEngine and Nametag</strong> · See the work <ArrowRight size={16} aria-hidden="true" />
+            <figcaption className="dk-release-example">
+              <p>Follow a checkout test at Booking.com, a deal board at BrokerEngine and a product launch at Nametag. Booking.com estimated the combined impact of our tests across three teams at €35M a year.</p>
+              <Link nearby href="/work#selected" className="dk-featured-caption">
+                <strong>See the three projects</strong> <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </figcaption>
           </figure>
         ) : <DecisionFilm film={examples[key]} lazy={false} />}
       </header>}
+      {key === "ai" && <BriefCheck />}
       {s.example === "checkout" ? (
         <section id="example" className="dk-wrap dk-checkout-study">
           <div>
             <Heading as="h2">When does the card get charged?</Heading>
-            <p>I made a sample hotel checkout so you can try both versions. In the first, one tap pays for the stay. In the redesign, guests can check their dates and see the exact charge before they pay.</p>
+            <p>You’re booking two nights in Split. Before you tap the button, picture the next screen. Will you get one last look at your dates, or will the booking be paid? Try both versions with the test card.</p>
             <Link nearby className="dk-text-link" href="/services/week-one#research">
               See how I’d test it <ArrowRight />
             </Link>
@@ -160,8 +166,11 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
       ) : s.example === "donotstay" && (
         <div id={key === "ai" ? "hard-part" : "example"}>
           <div className="dk-wrap dk-ai-story">
-            <h2>Will I get any sleep?</h2>
-            <p>A hotel can score 9.2 and still keep you awake. I used to spend 10–20 minutes searching reviews for clues about noise. I built DoNotStay, a Chrome extension that flags recurring complaints while I’m still on the listing.</p>
+            <div>
+              <span className="dk-kicker">What I built · DoNotStay</span>
+              <h2>Will I get any sleep?</h2>
+            </div>
+            <p>When I book a hotel, I want to know if I’ll hear the bar from my room. I built DoNotStay to scan reviews and link each warning to the guest’s own words. A guest at this sample hotel mentions late music. Did it keep them awake?</p>
           </div>
           <Example name={s.example} />
           <div className="dk-wrap dk-example-note">
@@ -172,7 +181,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
           </div>
         </div>
       )}
-      <section className="dk-wrap dk-section dk-steps">
+      <section id="process" className="dk-wrap dk-section dk-steps">
         <Heading as="h2">{key === "data" ? "From your data to a working tool." : "How we’ll work."}</Heading>
         {key === "mvp" ? <MvpSteps /> : (
           <ol>
@@ -189,7 +198,7 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
       <div className="dk-mist">
         <Endorsement name={s.quote} />
       </div>
-      {key !== "data" && <section className="dk-wrap dk-section dk-related">
+      {key !== "data" && <section id="related" className="dk-wrap dk-section dk-related">
         <SectionHead title="Related work" href="/work" more="All projects" />
         <div className="dk-duo">
           {s.cases.map((slug) => (

@@ -105,16 +105,17 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        heading: "Data Dashboard",
+        heading: "Are more people listening?",
         description:
-          "Dashboard views that surfaced key metrics for publishers — listening time, engagement rates, and audience growth — without overwhelming users with data. Built on shadcn's chart primitives, saving weeks of development time.",
+          "A rise in plays can come from the same listeners coming back. I put the number of unique users alongside plays so a publisher can tell whether their audience grew. They can open a chart to see the daily figures.",
         imageBlocks: [
           {
             layout: "full",
             images: [
               {
                 src: "/images/portfolio/beyondwords/dashboard.avif",
-                alt: "Data dashboard analytics overview",
+                alt: "The BeyondWords player dashboard, a daily chart and the view before any plays are recorded",
+                caption: "Dashboard designs with sample data",
                 zoomable: true,
               },
             ],
@@ -826,7 +827,7 @@ export const portfolioProjects: PortfolioProject[] = [
               {
                 src: "/images/portfolio/gsq/map-region-selector.avif",
                 alt: "Map-based region selector — allowing users to visually explore datasets by geographic area",
-                caption: "Map-based region selector — visual exploration of datasets by geographic area",
+                caption: "Map search prototype with sample coordinates",
                 zoomable: true,
               },
               {
@@ -1818,7 +1819,7 @@ export const portfolioProjects: PortfolioProject[] = [
               {
                 src: "/images/portfolio/nsw-cdp/scale-download.avif",
                 alt: "Designing for scale — making massive datasets manageable",
-                caption: "Designing for scale — making massive datasets manageable",
+                caption: "Download prototype with sample data and placeholder text",
                 zoomable: true,
               },
             ],

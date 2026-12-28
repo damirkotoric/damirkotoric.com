@@ -22,21 +22,50 @@ function NavigationState() {
   return pending ? <span hidden data-route-pending="" /> : null;
 }
 
+// A link inside a dialog replaces that dialog’s history entry. Save the
+// page underneath it before opening, while the card is still in view.
+export function rememberPosition() {
+  // A browser-created entry can briefly lack router state. Replacing that
+  // with just a scroll offset forces a full reload on the next Back.
+  if (!history.state) return;
+  history.replaceState({ ...history.state, dkScrollY: window.scrollY }, "");
+  history.scrollRestoration = "manual";
+}
+
 // Restore an internal visit before paint. Native restoration can stop at the
 // old page's height or jump to a fragment the visitor has scrolled past.
 export function RestorePosition() {
   const path = usePathname();
   useLayoutEffect(() => {
-    if (history.scrollRestoration !== "manual") return;
-    const top = history.state?.dkScrollY;
-    if (typeof top === "number") {
-      window.scrollTo({ top, behavior: "instant" });
-      // Keep native fragment scrolling off until this traversal finishes.
-      const frame = requestAnimationFrame(() => { history.scrollRestoration = "auto"; });
-      return () => cancelAnimationFrame(frame);
-    }
-    // A new history entry inherits the previous entry's restoration mode.
-    history.scrollRestoration = "auto";
+    let frame: number;
+    // Following a native fragment link can create a history entry without
+    // any route state. Register that URL so Back can restore the right page.
+    const registerFragment = () => {
+      if (location.pathname === path && !history.state) history.replaceState(null, "", location.href);
+    };
+    const restore = () => {
+      if (location.pathname !== path || history.scrollRestoration !== "manual") return;
+      const top = history.state?.dkScrollY;
+      if (typeof top === "number") {
+        window.scrollTo({ top, behavior: "instant" });
+        // Keep native fragment scrolling off until this traversal finishes.
+        frame = requestAnimationFrame(() => { history.scrollRestoration = "auto"; });
+      } else {
+        // A new entry inherits the previous entry's restoration mode.
+        history.scrollRestoration = "auto";
+      }
+    };
+    restore();
+    // The article stays mounted when the player links to its own example.
+    window.addEventListener("popstate", restore);
+    window.addEventListener("popstate", registerFragment);
+    window.addEventListener("hashchange", registerFragment);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", restore);
+      window.removeEventListener("popstate", registerFragment);
+      window.removeEventListener("hashchange", registerFragment);
+    };
   }, [path]);
   return null;
 }
@@ -78,10 +107,7 @@ export default function Link({
       prefetch={visible ? null : false}
       onNavigate={(event) => {
         onNavigate?.(event);
-        if (eligible && !props.replace) {
-          history.replaceState({ ...history.state, dkScrollY: window.scrollY }, "");
-          history.scrollRestoration = "manual";
-        }
+        if (eligible && !props.replace) rememberPosition();
       }}
       onPointerEnter={(e) => {
         onPointerEnter?.(e);

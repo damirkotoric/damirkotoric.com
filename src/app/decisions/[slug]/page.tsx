@@ -192,7 +192,7 @@ export default async function DecisionPage({ params }: Props) {
         {d.slug === "testing-the-pay-button" && (
           <div className="dk-essay-copy dk-payment-plan">
             <Link nearby className="dk-text-link" href="/services/week-one#prototype">
-              Try both checkouts and get the study plan <ArrowRight />
+              Compare two sample checkouts based on this study <ArrowRight />
             </Link>
           </div>
         )}

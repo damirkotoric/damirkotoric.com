@@ -39,7 +39,7 @@ const portals = [
     slug: "gsq-open-data-portal",
     name: "Queensland Open Data Portal",
     title: "Search by drawing a box.",
-    story: "A surveyor knows the site, even if they don’t know the report number. I designed a map search that starts with a patch of land.",
+    story: "A surveyor might know the site but have no idea what the report is called. In my prototype, they can draw a box around the land to find the reports.",
     image: "gsq/map-region-selector",
     height: 2000,
   },
@@ -47,7 +47,7 @@ const portals = [
     slug: "nsw-climate-data-portal",
     name: "NSW Climate Data Portal",
     title: "Download one stretch of coast.",
-    story: "I put the region selector first so a researcher studying sea temperatures can choose their area before downloading any files.",
+    story: "A marine scientist studying local sea temperatures could end up with files for the whole state. My prototype lets them choose a smaller area before downloading.",
     image: "nsw-cdp/scale-download",
     height: 2400,
   },
@@ -55,8 +55,19 @@ const portals = [
 
 export function DataProjects() {
   return (
-    <section className="dk-wrap dk-section dv-places">
-      <SectionHead title="Zoom in on Australia." href="/work" more="All projects" />
+    <section id="projects" className="dk-wrap dk-section dv-places">
+      <SectionHead title="Client projects" href="/work" more="All projects" />
+      <Link href="/work/beyondwords" nearby className="dv-dashboard">
+        <div>
+          <span>BeyondWords <ArrowUpRight size={19} aria-hidden="true" /></span>
+          <h3>More plays. More listeners?</h3>
+          <p>One person can play an article twice. I put plays and unique users side by side so publishers can see whether their audience grew.</p>
+          <small>Dashboard design with sample data</small>
+        </div>
+        <div className="dv-analytics">
+          <Artwork src="/fit/beyondwords-analytics.webp" alt="" width={1760} height={960} />
+        </div>
+      </Link>
       <div className="dk-duo">
         {portals.map(({slug, name, title, story, image, height}) => (
           <Link key={slug} href={"/work/" + slug} nearby>

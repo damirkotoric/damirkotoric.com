@@ -3,7 +3,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, X } from "lucide-react";
-import Link from "@/components/route-link";
+import Link, { rememberPosition } from "@/components/route-link";
 import { HIRE_LABEL, RETAINER_TERMS, PRICE_USD, REFUND, REFUND_PERCENT } from "@/data/offer";
 import { track } from "@/lib/analytics";
 import { attribution } from "./track";
@@ -61,7 +61,9 @@ export function DetailProvider({ children }: { children: ReactNode }) {
 
   function show(detail: Detail, link: HTMLAnchorElement) {
     opener.current = { link, url: location.href, top: window.scrollY };
+    rememberPosition();
     history.pushState({ dkDetail: detail }, "");
+    history.scrollRestoration = "auto";
     setActive(detail);
     const source = attribution();
     if (detail.id === "trial") track("retainer_viewed", { source });
@@ -90,6 +92,7 @@ export function DetailProvider({ children }: { children: ReactNode }) {
       dialog.close();
       const previous = opener.current;
       if (!previous?.link.isConnected || location.href !== previous.url) return;
+      history.scrollRestoration = "auto";
       previous.link.focus({ preventScroll: true });
       // On Back, the router may still refocus a fragment like #library even
       // though the visitor opened a card many screens farther down the page.

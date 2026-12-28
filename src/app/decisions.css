@@ -1479,6 +1479,11 @@
 .dk-featured-play:hover .dk-watch-hero {
   background: #ffde55;
 }
+/* Leave the sample disclosure in the lower left of the hotel poster clear. */
+.dk-featured-play[data-film-play="evidence-in-ai-reviews"] .dk-watch-hero {
+  left: auto;
+  right: 5.65%;
+}
 .dk-featured-control,
 .dk-featured-control > div,
 .dk-featured-caption {

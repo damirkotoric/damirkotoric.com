@@ -65,8 +65,8 @@ export function AuditMessage() {
 export function PrototypeMessage() {
   return (
     <Message at="2:16 PM">
-      <p>I built two versions with AI. A takes payment straight away. B adds a review screen with the dates and a button that says <b>Pay €225.50 now</b>.</p>
-      <p><span className="dk-mention">@Maya</span>, can you try both on your phone?</p>
+      <p>In A, one tap charges the card. In B, <b>Review booking</b> takes you to a separate screen where you can check the dates before you pay.</p>
+      <p><span className="dk-mention">@Maya</span>, can you try both on your phone? Is that extra check worth a second tap?</p>
     </Message>
   );
 }
@@ -105,8 +105,8 @@ function PrototypeAttachment() {
       <strong>The Courtyard</strong>
       <span>22 May → 24 May</span>
       <span>2 nights × €112.75</span>
-      <span>Visa ending in 4444</span>
-      <b>Pay €225.50 now</b>
+      <span>€225.50 due today</span>
+      <b>Review booking →</b>
     </Link>
   </div>;
 }

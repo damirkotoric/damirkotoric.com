@@ -9,19 +9,19 @@ const outcomes = [
     slug: "booking-com",
     name: "Booking.com",
     figure: "€35M",
-    detail: "Estimated annual impact of our conversion tests across three teams.",
+    detail: "Booking.com’s estimate of the annual impact of our tests across payments, accessibility and performance.",
   },
   {
     slug: "brokerengine",
     name: "BrokerEngine",
     figure: "70%",
-    detail: "Stake acquired by Australian Finance Group during the redesign.",
+    detail: "A co-founder used my designs to pitch Australian Finance Group, which bought 70% of BrokerEngine.",
   },
   {
     slug: "nametag",
     name: "Nametag",
     figure: "$2M",
-    detail: "Seed funding raised by a startup that went on to reach 60,000 users.",
+    detail: "Nametag raised $2M in seed funding. I led design from alpha to launch. The product went on to reach 60,000 users.",
   },
 ];
 

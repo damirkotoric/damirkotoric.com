@@ -94,11 +94,12 @@ export default async function SampleProject() {
             <section id="prototype" className="dk-update">
               <Day>{stages[1].date}</Day>
               <Message client at="11:25 AM">
-                <p>Can we let guests check the dates and price without changing the booking form?</p>
+                <p>Guests can see the dates and total on the form. Could we give them one last chance to check before we take payment?</p>
               </Message>
               <PrototypeMessage />
               <div className="dk-attachment">
-                <h2>Interactive prototype</h2>
+                <h2>Two sample checkouts</h2>
+                <p className="dk-origin">I made these examples for this walkthrough. The original Booking.com study inspired the question. Both versions use a test card.</p>
                 <Checkout />
               </div>
               <Message client at="3:21 PM">

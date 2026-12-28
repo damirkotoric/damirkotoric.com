@@ -20,6 +20,8 @@ const data = snapshot.map(([name, year, percent]) => ({
 const options = [...data].sort((a, b) => a.name.localeCompare(b.name, "en"));
 const show = (tenths: number) => (tenths / 10).toFixed(1);
 const original = ["Indonesia", "New Zealand"];
+const countryInSentence = (name: string) =>
+  ["United Kingdom", "United States", "Netherlands"].includes(name) ? "the " + name : name;
 function selectedCountries(query: URLSearchParams) {
   const names = query.get("countries")?.split(",");
   return names?.length === 2 && names[0] !== names[1] &&
@@ -53,8 +55,9 @@ export function Ranking({ people = false }: { people?: boolean }) {
   const gap = Math.abs(rows[0].tenths - rows[1].tenths);
   const higher = rows[0].tenths > rows[1].tenths ? rows[0] : rows[1];
   const whole = rows.every(row => row.tenths % 10 === 0);
-  const gapLabel = <><strong>{gap / 10} percentage {gap === 10 ? "point" : "points"}</strong> higher in {higher.name}.</>;
+  const gapLabel = <><strong>{gap / 10} percentage {gap === 10 ? "point" : "points"}</strong> higher in {countryInSentence(higher.name)}.</>;
   const choose = (i: number, name: string) => {
+    if (pair.includes(name)) return;
     const next = pair.map((n, j) => (j === i ? name : n));
     const url = new URL(location.href);
     if (next.every((country, index) => country === original[index])) url.searchParams.delete("countries");
@@ -83,7 +86,7 @@ export function Ranking({ people = false }: { people?: boolean }) {
         </div>
         <p className="dv-gap" role="status" aria-atomic="true">
           {!gap ? "Both countries have the same rate." : whole
-            ? <><strong>{gap / 10} more {gap === 10 ? "volunteer" : "volunteers"}</strong> per 100 people in {higher.name}.</>
+            ? <><strong>{gap / 10} more {gap === 10 ? "volunteer" : "volunteers"}</strong> per 100 people in {countryInSentence(higher.name)}.</>
             : gapLabel}
         </p>
         <p>{gap > 0 && "Yellow marks the difference. "}2019 figures for ages 15 and over.
@@ -133,7 +136,7 @@ export function Ranking({ people = false }: { people?: boolean }) {
       </div>
       <p className="dk-compare-result" role="status" aria-live="polite" aria-atomic="true">
         {!gap ? "Both countries have the same rate." : (
-          <><strong>{gap / 10}</strong> {gap === 10 ? "percentage point" : "percentage points"} higher in {higher.name}.</>
+          <><strong>{gap / 10}</strong> {gap === 10 ? "percentage point" : "percentage points"} higher in {countryInSentence(higher.name)}.</>
         )}
       </p>
       {!whole && <p className="dk-rate-note">The gap uses the rates shown, rounded to one decimal place.</p>}

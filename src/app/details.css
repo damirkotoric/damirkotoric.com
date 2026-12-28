@@ -246,8 +246,12 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
   .dk-sheet-tools {
-    top: 12px;
-    margin-right: 12px;
+    top: 0;
+    box-sizing: border-box;
+    height: 58px;
+    margin: 0;
+    padding: 10px 12px 6px;
+    background: var(--paper);
   }
   .dk-sheet #detail-title {
     font-size: clamp(32px, 8.95vw, 42px);
@@ -273,7 +277,7 @@
     padding-inline: 18px;
     gap: 10px;
   }
-  .dk-detail-story { padding-top: 34px; }
+  .dk-sheet .dk-detail-story, .dk-sheet .dk-trial { padding-top: 4px; }
   .dk-detail-visual {
     --round: 16px;
     margin-top: 24px;
@@ -394,6 +398,5 @@
 .dk-note-hint { margin-top: 10px; text-align: center; color: var(--sub); font-size: 14px; line-height: 1.4; }
 .dk-detail-story[data-layout="note"] .dk-note-image .dk-note-crop[data-large=true] img { max-height: none; }
 @media (max-width: 600px) {
-  .dk-detail-story[data-layout="note"]:has(.dk-note-image) { padding-top: 62px; }
   .dk-note-tools button { font-size: 14px; padding-inline: 10px; }
 }

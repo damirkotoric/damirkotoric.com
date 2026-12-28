@@ -4128,10 +4128,12 @@ a.dk-byline:hover strong {
 #why + .dk-faq {
   border-top: 1px solid var(--edge);
 }
-.dk-related .dk-cover-visual {
+.dk-related .dk-cover-visual,
+.dk-work #selected :is(.cover-nametag, .cover-brokerengine) .dk-cover-visual {
   aspect-ratio: 1200 / 630;
 }
-.dk-related .dk-cover-screen {
+.dk-related .dk-cover-screen,
+.dk-work #selected .cover-nametag .dk-cover-screen {
   object-fit: contain;
   transform: none;
 }

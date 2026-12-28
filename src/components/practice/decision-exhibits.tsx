@@ -119,7 +119,7 @@ function Payment() {
         </p>
         {expectation && (
           <Link href="/services/week-one#prototype" className="dk-text-link">
-            Compare the two checkouts <MoveRight aria-hidden="true" />
+            Compare two sample checkouts <MoveRight aria-hidden="true" />
           </Link>
         )}
       </div>

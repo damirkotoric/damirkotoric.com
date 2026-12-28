@@ -1,4 +1,5 @@
 import { Download, ArrowUpRight, Play } from "lucide-react";
+import Link from "@/components/route-link";
 import { chapters, filmAsset, filmTime, type FilmId } from "@/data/films";
 import text from "@/data/film-text.json";
 
@@ -26,10 +27,12 @@ export function Chapters({
   current,
   play,
   close,
+  replace,
 }: {
   current: number;
   play: (time: number) => void;
   close: () => void;
+  replace: boolean;
 }) {
   return (
     <ol className="dk-reel-chapters">
@@ -39,9 +42,9 @@ export function Chapters({
             <Play size={14} fill="currentColor" />
             {filmTime(time)}
           </button>
-          <a href={href} onClick={close}>
+          <Link href={href} replace={replace} onNavigate={close}>
             {label} <ArrowUpRight size={20} />
-          </a>
+          </Link>
         </li>
       ))}
     </ol>

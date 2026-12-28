@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
 
-import Link from "@/components/route-link";
+import Link, { rememberPosition } from "@/components/route-link";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -101,13 +101,26 @@ function filmsInView(opener: HTMLElement | null, id: FilmId) {
 export function Cinema() {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const launchPoint = useRef<{ url: string; top: number } | null>(null);
   const prefs = useRef<LocalPreferences>({ mute: false, captions: false });
   const [session, setSession] = useState<Session | null>(null);
 
   const open = useCallback((id: FilmId, button?: HTMLElement, play = true) => {
     const modal = dialog.current;
     if (!modal?.showModal || (!modal.open && document.querySelector("dialog[open]"))) return false;
-    if (button) opener.current = button;
+    if (button) {
+      opener.current = button;
+      launchPoint.current = { url: location.href, top: window.scrollY };
+    }
+    // Preserve the current filter, fragment and scroll position. Back closes
+    // the whole player, even after moving through several films in a row.
+    if (!modal.open && play && button) {
+      rememberPosition();
+      history.pushState({ dkFilm: id }, "");
+      history.scrollRestoration = "auto";
+    } else if (modal.open && history.state?.dkFilm) {
+      history.replaceState({ ...history.state, dkFilm: id }, "");
+    }
     releaseMovie(modal.querySelector("video"));
     const portrait = matchMedia("(orientation: portrait) and (max-width: 1024px)").matches;
     const programme = filmsInView(opener.current, id);
@@ -140,21 +153,24 @@ export function Cinema() {
       if (link && hasFilm(id) && open(id, link)) event.preventDefault();
     };
     const deepLink = () => {
-      const id = fromLocation();
+      const stored = history.state?.dkFilm;
+      const id = hasFilm(stored) ? stored : fromLocation();
       if (id && !modal?.open) {
         const link = document.querySelector<HTMLElement>('[data-film-play="' + id + '"]');
-        if (link) open(id, link, false);
+        if (link || stored) open(id, link ?? undefined, false);
       } else if (!id && modal?.open) modal.close();
     };
     const quiet = () => {
       if (document.hidden) dialog.current?.querySelector("video")?.pause();
     };
     const frame = requestAnimationFrame(deepLink);
+    window.addEventListener("popstate", deepLink);
     window.addEventListener("hashchange", deepLink);
     document.addEventListener("click", launch);
     document.addEventListener("visibilitychange", quiet);
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", deepLink);
       window.removeEventListener("hashchange", deepLink);
       document.removeEventListener("click", launch);
       document.removeEventListener("visibilitychange", quiet);
@@ -163,6 +179,15 @@ export function Cinema() {
   }, [open]);
 
   const close = () => {
+    releaseMovie(dialog.current?.querySelector("video"));
+    if (history.state?.dkFilm) history.back();
+    else dialog.current?.close();
+  };
+  const follow = () => {
+    // The destination replaces the temporary player entry. Let the new
+    // page or in-page example take focus rather than refocusing the poster.
+    opener.current = null;
+    launchPoint.current = null;
     releaseMovie(dialog.current?.querySelector("video"));
     dialog.current?.close();
   };
@@ -173,15 +198,30 @@ export function Cinema() {
       data-tall={session?.portrait || undefined}
       data-ratio={session?.id === "evidence-in-ai-reviews" && !session.portrait ? "8:5" : undefined}
       aria-label={session ? films[session.id].title : "Video player"}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
       onClose={() => {
+        if (dialog.current?.open) return;
         releaseMovie(dialog.current?.querySelector("video"));
         setSession(null);
-        if (fromLocation()) history.replaceState(history.state, "", location.pathname + location.search);
-        opener.current?.focus({ preventScroll: true });
+        const point = launchPoint.current;
+        const link = opener.current;
         opener.current = null;
+        launchPoint.current = null;
+        if (!point || location.href !== point.url) return;
+        history.scrollRestoration = "auto";
+        if (fromLocation()) history.replaceState(history.state, "", location.pathname + location.search);
+        link?.focus({ preventScroll: true });
+        if (location.hash) requestAnimationFrame(() => {
+          if (location.href !== point.url || dialog.current?.open || !link?.isConnected) return;
+          window.scrollTo({ top: point.top, behavior: "instant" });
+          link.focus({ preventScroll: true });
+        });
       }}
     >
       {session && (
@@ -193,6 +233,8 @@ export function Cinema() {
           }}
           change={open}
           close={close}
+          follow={follow}
+          replace={!!history.state?.dkFilm}
         />
       )}
     </dialog>
@@ -204,6 +246,8 @@ type PlayerProps = {
   remember: (key: keyof LocalPreferences, value: boolean) => void;
   change: (key: FilmId) => void;
   close: () => void;
+  follow: () => void;
+  replace: boolean;
 };
 
 function Screening({
@@ -211,6 +255,8 @@ function Screening({
   remember,
   change,
   close,
+  follow,
+  replace,
 }: PlayerProps) {
   const player = useRef<HTMLVideoElement>(null);
   const showreel = id === "reel";
@@ -502,7 +548,7 @@ function Screening({
               {buffering && !paused ? (
                 <span className="dk-loading" />
               ) : (
-                paused && (
+                paused && (done || elapsed === 0) && (
                   <span className="dk-screen-main-play">
                     <Icon size={29} fill={done ? "none" : "currentColor"} strokeWidth={done ? 2 : 1.7} />
                   </span>
@@ -575,15 +621,15 @@ function Screening({
               <ListVideo size={20} /> Chapters
             </button>
           ) : !decision ? (
-            <Link className="dk-film-action" href="/work" onClick={close}>
+            <Link className="dk-film-action" href="/work#selected" replace={replace} onNavigate={follow}>
               See the work <ArrowUpRight size={16} />
             </Link>
           ) : onArticle ? (
-            <a className="dk-film-action" href="#try" onClick={close}>
+            <Link className="dk-film-action" href="#try" replace={replace} onNavigate={follow}>
               {exhibitAction[id]} <ArrowDown size={16} />
-            </a>
+            </Link>
           ) : (
-            <Link className="dk-film-action" href={"/decisions/" + id} onClick={close}>
+            <Link className="dk-film-action" href={"/decisions/" + id} replace={replace} onNavigate={follow}>
               Read the decision <ArrowUpRight size={16} />
             </Link>
           )}
@@ -624,7 +670,8 @@ function Screening({
             ) : (
               <ChapterList
                 current={chapter}
-                close={close}
+                close={follow}
+                replace={replace}
                 play={(time) => {
                   hidePanel();
                   seek(time);

@@ -65,7 +65,7 @@ export default function Craft() {
             <h1>
               Little <span className="dk-brush">big</span> details.
             </h1>
-            <p>Try the details I check before launch, from a failed upload to a train ticket at twice the text size.</p>
+            <p>Try a few of the things I check before launch. <a href="#upload">Retry a failed upload</a>, <a href="#accessibility">double the text size</a> on a train ticket or <a href="#watch-bookmark">switch wrists</a> on an Apple Watch.</p>
             <Link nearby className="dk-text-link" href="/decisions">
               See the decisions behind my work <ArrowRight />
             </Link>
@@ -139,7 +139,7 @@ export default function Craft() {
             <Heading as="h2">Room for larger text.</Heading>
             <p>
               I double the text size and check that people can still read every label and reach
-              every button. Enlarge the ticket below. The platform change should still be readable without scrolling sideways.
+              every button. Enlarge the ticket. Can you still see the new platform without scrolling sideways?
             </p>
           </div>
           <Ticket />
@@ -217,13 +217,16 @@ export default function Craft() {
 
         <section className="craft-story craft-reverse" id="ai">
           <div className="craft-copy">
-            <span className="dk-kicker">AI Research</span>
-            <Heading as="h2">What’s worth trying?</Heading>
+            <span className="dk-kicker">AI releases</span>
+            <Heading as="h2">Would I switch?</Heading>
             <p>
-              I follow AI researchers and developers on X to see what they’re building with the
-              latest models from Anthropic and OpenAI. That’s where I look for new ways to
-              prototype your ideas faster.
+              I follow these teams on X for news about their AI tools. Before switching, I’d give
+              the new version a task where a small mistake matters. Can it tell the difference
+              between a target date and a promise?
             </p>
+            <Link href="/ai-integration-services#brief" className="dk-text-link">
+              Check a draft against the call <ArrowRight />
+            </Link>
           </div>
           <ul className="craft-sources" aria-label="AI updates on X">
             {[

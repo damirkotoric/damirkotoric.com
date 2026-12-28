@@ -5,7 +5,7 @@ import { useState } from "react";
 import { usePageQuery } from "@/hooks/use-page-query";
 import Link from "@/components/route-link";
 import { ArrowUpRight } from "lucide-react";
-type Item = { preview: string; href: string; slug: string; title: string; year: string; category: string; line: string };
+type Item = { preview: string; href: string; slug: string; title: string; year: string; category: string; product: boolean; line: string };
 const categories = ["All", "Product design", "Data", "AI", "Culture", "Practice"];
 export function Archive({ projects }: { projects: Item[] }) {
   const params = usePageQuery();
@@ -20,7 +20,9 @@ export function Archive({ projects }: { projects: Item[] }) {
     history.replaceState(history.state, "", url);
     setChoice(value);
   }
-  const filtered = projects.filter((p) => category === "All" || p.category === category);
+  const filtered = projects.filter((p) =>
+    category === "All" || p.category === category || (category === "Product design" && p.product)
+  );
   return (
     <section id="index" className="dk-wrap dk-section dk-archive">
       <div className="dk-section-head">
@@ -36,6 +38,7 @@ export function Archive({ projects }: { projects: Item[] }) {
           </button>
         ))}
       </div>
+      {category === "Practice" && <p>How I taught design and helped teams run their own workshops.</p>}
       <ul>
         {filtered.map((p) => (
           <li key={p.slug}>

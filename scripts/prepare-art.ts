@@ -48,6 +48,13 @@ async function compile() {
   if (!brush.includes('fill="url(#ink)"')) throw new Error("Brush format changed. Check the ink layer.");
   await mkdir(join(root, "fit"), { recursive: true });
   await writeFile(join(root, "fit", "paint.svg"), brush);
+  // The original board includes four dashboard states. Only the first
+  // one appears on the service page. Keep the full board in the case study.
+  await sharp(asset("/images/portfolio/beyondwords/dashboard.avif"))
+    .extract({ left: 619, top: 164, width: 2420, height: 1320 })
+    .resize(1760)
+    .webp({ quality: 90 })
+    .toFile(asset("/fit/beyondwords-analytics.webp"));
   // Use the same courtyard and doorway as in the Orpheus film. Serving the
   // relevant part here avoids decoding the entire 3200 × 11320 archive page.
   await sharp(asset("/images/portfolio/orpheus/red-monastery.avif"))

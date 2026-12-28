@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "@/components/route-link";
 import { WorkflowScene } from "./workflow-scene";
 import { ArrowDown, ChevronDown, CircleHelp, Plus, X } from "lucide-react";
@@ -77,6 +77,24 @@ function MaintenanceHelp() {
   const id = useId();
   const help = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<"preview" | "pinned" | null>(null);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const tip = help.current?.querySelector<HTMLElement>('[role="tooltip"]');
+    const row = help.current?.parentElement;
+    if (!tip || !row) return;
+    const place = () => {
+      const { top, bottom } = row.getBoundingClientRect();
+      tip.toggleAttribute("data-below", top < tip.offsetHeight + 16 && innerHeight - bottom > top);
+    };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;

@@ -2,6 +2,13 @@
   padding: clamp(36px, 3.4vw, 64px) 0 clamp(38px, 3.5vw, 60px);
 }
 .craft-intro .dk-text-link { margin-top: 16px; }
+.craft-intro p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  text-decoration-thickness: 1px;
+}
+.craft-intro p a:hover { text-decoration-thickness: 2px; }
 .craft-intro h1 {
   text-indent: -0.072em;
   font-weight: 630;

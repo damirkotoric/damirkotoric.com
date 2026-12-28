@@ -42,6 +42,7 @@ export default function Work() {
       title: p.title,
       year: p.year,
       category: cases[p.slug]?.category ?? archiveCategories[p.slug] ?? "Product design",
+      product: p.slug === "beyondwords",
       line: cases[p.slug]?.subject ?? lines[p.slug] ?? p.role,
     }))
     .sort((a, b) => b.year.slice(-4).localeCompare(a.year.slice(-4)));
@@ -54,6 +55,7 @@ export default function Work() {
       line: products[slug].line,
       year: products[slug].year,
       category: { ai: "AI", data: "Data", mvp: "Product design" }[products[slug].service],
+      product: true,
     })),
     ...projects,
   ];
@@ -103,7 +105,7 @@ export default function Work() {
           <div className="dk-section-head"><Heading as="h2">Client work</Heading></div>
           <BookingFeature />
           <div className="dk-duo">
-            {featuredSlugs.filter(slug => slug !== "booking-com" && slug !== "nametag").map((slug) => (
+            {["brokerengine", "nametag", ...featuredSlugs.filter(slug => slug !== "booking-com" && slug !== "nametag")].map((slug) => (
               <Cover slug={slug} key={slug} />
             ))}
           </div>
