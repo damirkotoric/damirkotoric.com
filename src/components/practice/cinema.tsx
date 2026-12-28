@@ -625,7 +625,23 @@ function Screening({
               See the work <ArrowUpRight size={16} />
             </Link>
           ) : onArticle ? (
-            <Link className="dk-film-action" href="#try" replace={replace} onNavigate={follow}>
+            <Link
+              className="dk-film-action"
+              href="#try"
+              replace={replace}
+              onNavigate={(event) => {
+                const example = document.getElementById("try");
+                follow();
+                if (!example) return;
+                // The example is already on this page. Move straight to it
+                // without waiting for another request for the article.
+                event.preventDefault();
+                if (replace) history.replaceState(null, "", "#try");
+                else history.pushState(null, "", "#try");
+                example.focus({ preventScroll: true });
+                example.scrollIntoView({ block: "start", behavior: "instant" });
+              }}
+            >
               {exhibitAction[id]} <ArrowDown size={16} />
             </Link>
           ) : (
