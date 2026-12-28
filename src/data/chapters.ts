@@ -24,7 +24,7 @@ export const stories: Record<string, Story> = {
       },
       {
         title: "One button, two intentions.",
-        copy: "In a remote test I watched people enter a separate payment flow and return to the booking. People were comfortable with that handoff. The surprise came at the last tap. They expected to review the details once more before any money moved.",
+        copy: "In a remote test, most travellers could use the payment form. But one had forgotten how many nights they’d booked. Others wanted a final look at the details before tapping Pay. I shared those moments with the team so we could see what was missing.",
         plates: [["prototype"], ["user-testing-report"]],
       },
       {
@@ -105,19 +105,19 @@ export const stories: Record<string, Story> = {
     resultTitle: "A visit from home.",
   },
   beyondwords: {
-    cover: "ui-library",
+    cover: "beyondwords-ui",
     chapters: [
       {
-        title: "The first five minutes.",
-        more: ["Explore account setup and publishing", "SaaS Design"],
-        copy: "An editor has to get into the product before they can choose a voice. I worked on the invitation, account setup, two-factor authentication and plan screens alongside article management and publishing.",
-        plates: [["onboarding-1", "security"]],
+        title: "From draft to audio.",
+        more: ["See the account setup screens", "SaaS Design"],
+        copy: "Imagine you’re editing the morning news. You need to hear how a voice reads the lead, make a change and listen again. I put the voice settings beside the article so you could do all three in one place. Once you publish, you can find the story in your team’s article list.",
+        plates: [["articles"]],
       },
       {
         title: "A shared set of parts.",
         more: ["See how I organised colour", "Semantic Colours"],
         copy: "We started with shadcn and Tailwind CSS. I documented each component, its variants and the rules for using it. Semantic colour names let the team agree on what a state meant before deciding how it looked.",
-        plates: [["ui-library-component-details"], ["ui-library-usage"]],
+        plates: [["ui-library"], ["ui-library-component-details"], ["ui-library-usage"]],
       },
       {
         title: "Did anybody listen?",
@@ -162,7 +162,7 @@ export const stories: Record<string, Story> = {
       {
         title: "Just the data for one region.",
         more: ["Explore the research and reports", "The Challenge", "Design Direction"],
-        copy: "The most helpful download is the smallest one that still answers the question. I designed a search and selection flow so someone interested in a particular part of New South Wales could get the files for that area.",
+        copy: "A researcher might want rainfall projections for one region of New South Wales. I designed a way to select that region and download just those files. For residents looking for a summary, I also designed a report they could read without opening a dataset.",
         plates: [["faceted-search"], ["scale-download"]],
       },
       {

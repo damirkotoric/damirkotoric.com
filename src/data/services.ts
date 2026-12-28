@@ -8,7 +8,7 @@ export const services = {
     line: "Fix the parts of a mature product that cost people time, trust or money.",
     seo: "Product redesign for SaaS and mobile teams",
     description:
-      "Product redesign for complex SaaS and consumer apps. I design and build improvements to your existing product, drawing on my work at Booking.com and BeyondWords.",
+      "Product redesign for complex SaaS and consumer apps. I design and build improvements to your existing product, drawing on my work at Booking.com and BrokerEngine.",
     headline: "Start where people get stuck.",
     pitch:
       "In a checkout test at Booking.com, some guests tapped Pay expecting one more review screen. I’ll look for surprises like that in your product and test the redesign against the original.",
@@ -31,7 +31,7 @@ export const services = {
     question: "How do you decide what to keep?",
     answer:
       "I ask regular customers to show me their shortcuts and routines. If they can finish a task in seconds today, I want to see them do it just as quickly in the new design.",
-    cases: ["booking-com", "beyondwords"],
+    cases: ["brokerengine", "booking-com"],
     quote: "Veniamin Kleshchenkov",
   },
   mvp: {
@@ -90,11 +90,11 @@ export const services = {
       ],
       [
         "Try it on real examples",
-        "With your approval, I’ll use examples from your product to build a prototype. We’ll watch people check sources, correct mistakes and use the result.",
+        "In week one, I’ll build a prototype using examples you approve. We’ll check what the AI missed, what it added without evidence and how long corrections took.",
       ],
       [
         "Connect it to your product",
-        "I’ll connect the feature to your data and permissions. We’ll keep a set of test cases to catch changes in accuracy, speed and cost over time.",
+        "If the prototype saves time after those checks, I’ll connect it to your data and permissions. We’ll keep the tricky cases to test future changes.",
       ],
     ],
     question: "What will it cost to run the AI feature?",
@@ -148,7 +148,7 @@ export const services = {
       `I automate workflows for ${BUILD_PRICE} a month. Optional maintenance is ${MAINTENANCE_PRICE} a month after launch. Estimate your savings and see 12 examples.`,
     headline: "One order. Three systems.",
     pitch:
-      "A freight order arrives by email. Someone types it into a spreadsheet, then into dispatch software. I cut out the spreadsheet. Routine orders go straight through.",
+      "Take a freight order. Your team copies it from an email into a spreadsheet, then into dispatch software. In this example, I send the details straight to dispatch and flag exceptions for review.",
     steps: [
       [
         "Audit the work",

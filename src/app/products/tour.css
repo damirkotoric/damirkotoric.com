@@ -159,10 +159,45 @@
   line-height: 1.45;
   text-wrap: pretty;
 }
-.dk-tour + #demo .dk-listening-grid {
-  max-width: none;
+.dk-product-example .dk-chapter-copy p + p {
+  margin-top: 0.85em;
 }
-.dk-tour + #demo .dk-chapter-copy {
+.dk-product-example .dk-devices {
+  margin-top: 0;
+  margin-bottom: var(--pad);
+}
+.dk-product-example #demo {
+  scroll-margin-top: 4vh;
+}
+.dk-product-example .dk-listening-grid {
+  padding-block: clamp(42px, 7vh, 88px);
+}
+@media (max-width: 859px) {
+  .dk-product-example .dk-listening .dk-listening-grid { padding-block: clamp(22px, 3.3vh, 32px); }
+  .dk-product-example .dk-listening-note h2 {
+    font-size:clamp(32px, 9vw, 46px);
+    max-width:none;
+    margin-block:14px 10px;
+  }
+  .dk-product-example .dk-listening-note .dk-demo-hint {margin-block:12px 0}
+  .dk-product-example .dk-listening .dk-listen-device {margin-top:14px}
+  .dk-product-example .dk-inspector#demo {scroll-margin-top:clamp(36px, 11vh, 94px)}
+  .dk-product-example .dk-listening .dk-book { max-width: min(34vw, 17vh); }
+}
+@media (max-width: 859px) and (max-height: 745px) {
+  .dk-product-example .dk-beamy-logo { display: none; }
+  .dk-product-example .dk-listening h2 { margin-top: 0; }
+  .dk-product-example .dk-listening .dk-book { max-width: min(26vw, 13svh); }
+  .dk-product-example #demo { scroll-margin-top: 0; }
+}
+@media (max-width: 859px) and (max-height: 610px) {
+  .dk-product-example .dk-listening .dk-listening-grid { gap: 4px; padding-block: 14px; }
+  .dk-product-example .dk-listening .dk-listen-device { margin-top: 8px; }
+  .dk-product-example .dk-listening .dk-listen-panel { margin-top: 12px; }
+  .dk-product-example .dk-listening .dk-listen-chapter { margin: 5px 0 0; }
+  .dk-product-example .dk-inspector#demo { scroll-margin-top: 18px; }
+}
+.dk-product-example .dk-chapter-copy {
   margin-bottom: clamp(42px, 4vw, 68px);
 }
 @media (hover: hover) {
@@ -281,4 +316,17 @@
 .dk-illustrated-note:target h3 {
   text-decoration: underline var(--gold) 0.09em;
   text-underline-offset: 0.12em;
+}
+
+.dk-actions.dk-product-install {
+  margin-block: clamp(32px, 5vw, 68px);
+}
+
+.dk-product-head .dk-product-terms {
+  margin-top: 18px;
+  color: var(--sub);
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.48;
+  max-width: 36em;
+  text-wrap: pretty;
 }

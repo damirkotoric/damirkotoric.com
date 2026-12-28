@@ -22,7 +22,7 @@ export const extras: Record<string, Record<string, string>> = {
     "Semantic Colours":
       "The colour system gave names to interactive states, text hierarchy and backgrounds. A team member could look up a role and see which palette value it used.",
     "SaaS Design":
-      "I applied the library to the voice editor, article management and publishing. Account setup, password resets and two-factor authentication needed just as much care. They could be the first thing an editor saw.",
+      "Before a new editor could publish, they had to accept an invitation and set up their account. I designed these steps alongside security and plan management.",
     "Homepage Concept":
       "I explored how far the product’s visual language could extend onto a marketing homepage, where the reader has yet to try the editor.",
   },
@@ -34,7 +34,7 @@ export const extras: Record<string, Record<string, string>> = {
     "The Challenge":
       "A researcher, a resident and an emergency service can all be interested in the same place. They bring very different levels of confidence with climate projections.",
     "Design Direction":
-      "I worked with New South Wales’ existing component library and the CKAN data platform. The reports gave people another way to approach the information alongside the datasets.",
+      "I worked with New South Wales’ existing component library and the CKAN data platform. The report mockup shows where a summary would go. It uses placeholder text.",
     "User Testing":
       "I looked at the words people followed, their first click on the homepage and where they hesitated in moderated sessions. The report brought those observations together for the team.",
   },

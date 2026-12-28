@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ZoomImage } from "./practice/zoom";
 import { captionParts } from "@/lib/caption-links";
 import { cn } from "@/lib/utils";
 
@@ -78,40 +79,37 @@ export function Shot({
     "w-full overflow-hidden rounded-xl",
     !bare && "shadow-media",
   );
+  function enlarge(url: string) {
+    return (
+      <ZoomImage
+        src={url}
+        alt={alt}
+        width={w}
+        height={h}
+        preview={
+          <Image
+            src={url}
+            alt={alt}
+            width={w}
+            height={h}
+            sizes="(max-width:1100px) 88vw, 1024px"
+            className={frame}
+          />
+        }
+      />
+    );
+  }
   return (
-    // Never shown larger than it was captured, or it goes soft.
     <figure
-      className={cn("my-10", column ? "w-full" : BLEED)}
+      className={cn("dk-article-shot my-10", column ? "w-full" : BLEED)}
       style={{ maxWidth: w }}
     >
       {light && dark ? (
         <>
-          <Image
-            src={light}
-            alt={alt}
-            width={w}
-            height={h}
-            sizes="(max-width:1100px) 88vw, 1024px"
-            className={cn(frame, "dark:hidden")}
-          />
-          <Image
-            src={dark}
-            alt={alt}
-            width={w}
-            height={h}
-            sizes="(max-width:1100px) 88vw, 1024px"
-            className={cn(frame, "hidden dark:block")}
-          />
+          <div className="dark:hidden">{enlarge(light)}</div>
+          <div className="hidden dark:block">{enlarge(dark)}</div>
         </>
-      ) : (
-        <Image
-          src={src ?? ""}
-          alt={alt}
-          width={w}
-          height={h}
-          sizes="(max-width:1100px) 88vw,1024px" className={frame}
-        />
-      )}
+      ) : src ? enlarge(src) : null}
       <Caption>{caption}</Caption>
     </figure>
   );

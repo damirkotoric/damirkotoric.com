@@ -18,12 +18,12 @@ export const tours: Record<ProductKey, ProductTour> = {
   beamy: {
     title: "One chapter, four screens.",
     duration: 21.583,
-    description: "I used two sentences from The Great Gatsby to show how playback stays in sync.",
+    description: "Listen to two sentences from The Great Gatsby as the chapter moves from iPhone to Mac, iPad and Apple TV.",
     narration: { captions: "/images/portfolio/beamy/beamy.en.vtt" },
     chapters: [
       { at: 0, name: "iPhone", text: "Start listening to chapter four of The Great Gatsby on your iPhone." },
       { at: 7, name: "Mac", text: "The Mac picks up at 1:53:13, right where the iPhone left off." },
-      { at: 11, name: "iPad", text: "Your bookmarks sit beside the player as the chapter continues." },
+      { at: 11, name: "iPad", text: "A preview of bookmarks beside the player as the chapter continues." },
       { at: 17, name: "Apple TV", text: "The same chapter plays on the living room TV." },
     ],
   },

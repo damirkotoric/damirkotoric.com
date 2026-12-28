@@ -153,16 +153,16 @@ export const chapters = [
 
 // Name the action that visitors will find under the film on each article.
 export const exhibitAction: Record<EssayKey, string> = {
-  "evidence-in-ai-reviews": "Read the review",
+  "evidence-in-ai-reviews": "See the hotel example",
   "testing-the-pay-button": "Answer the question",
   "undo-audiobook-skips": "Try Undo",
   "ar-inside-a-tomb": "See the reconstruction",
   "three-platforms-two-variants": "Compare platforms",
   "percentage-points": "Compare countries",
-  "filters-in-a-busy-workflow": "Inspect the filters",
+  "filters-in-a-busy-workflow": "Find the missing task",
   "camera-permission": "Open the museum guide",
   "one-sign-in-flow": "Compare sign-in paths",
-  "semantic-colours": "Test the button states",
+  "semantic-colours": "Change the button colour",
   "after-the-last-entry": "Follow the draw",
   "tree-test-or-first-click": "Compare the two tests",
   "right-to-left-layouts": "Switch languages",
@@ -181,7 +181,7 @@ export function filmTime(t: number) {
 }
 export function filmPath(slug: FilmId) {
   if (slug === "reel") return "/#reel";
-  if (slug === "redesign") return "/product-redesign";
+  if (slug === "redesign") return "/product-redesign#film";
   return "/decisions/" + slug + "#film";
 }
 export function filmAsset(slug: FilmId, file: string) {

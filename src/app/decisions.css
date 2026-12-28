@@ -444,6 +444,7 @@
   text-wrap: pretty;
 }
 .dk-essay-stage {
+  margin-top: clamp(32px, 4vw, 64px);
   margin-bottom: clamp(62px, 7.3vw, 124px);
 }
 .dk-essay-stage .dk-listening h2 {
@@ -811,31 +812,64 @@
   margin-top: 23px;
   text-wrap: pretty;
 }
-.exhibit-filters .dk-exhibit-object {
-  background: linear-gradient(141deg, #def5ff, #aec1eb);
-  padding: 4% 6%;
+.dk-task-scene {
+  background: linear-gradient(140deg, #e3f6ff, #aec5f5);
+  padding: clamp(14px, 3vw, 42px) 5%;
 }
-.dk-filter-samples {
-  display: grid;
-  width: min(100%, 468px);
-  aspect-ratio: 609 / 710;
-  align-content: center;
-  gap: 3%;
+.dk-task-card {
+  max-width: 585px;
+  margin: auto;
+  padding: 17px 5% 24px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 14px 30px #18345120, 0 1px 4px #18345112;
+  color: #162336;
+  color-scheme: light;
+  font: 500 clamp(15px, 1.6vw, 18px)/1.3 var(--display);
+  letter-spacing: -.018em;
+  font-variant-numeric: tabular-nums;
 }
-.dk-filter-samples > div {
-  position: relative;
+.dk-task-card header, .dk-task-caption { display: flex; align-items: center; gap: 12px; }
+.dk-task-card header strong, .dk-task-card caption { font-size: 1.15em; font-weight: 620; }
+.dk-task-card header span { color: #1651b3; background: #e7f1ff; border-radius: 8px; padding: 5px 9px; font-size: .88em; }
+.dk-task-card button, .dk-task-caption button { min-height: 44px; font-weight: 600; margin-left: auto; }
+.dk-task-card button { color: #1359c7; padding-inline: 7px; }
+.dk-task-card button:disabled, .dk-task-caption button:disabled { color: #717a87; cursor: default; }
+.dk-task-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; margin-top: 8px; }
+.dk-task-rules label { min-width: 0; }
+.dk-task-rules span { display: flex; align-items: center; gap: .45em; }
+.dk-task-rules span[data-active=true]::after { content: ""; width: .48em; height: .48em; border-radius: 50%; background: #216cff; }
+.dk-task-rules select {
+  margin-top: 6px;
   width: 100%;
-  overflow: hidden;
-  border-radius: 15px;
-  box-shadow: 0 12px 32px #11234522;
+  height: 44px;
+  padding: 0 7px;
+  border: 1px solid #b5c2d2;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 16px;
 }
-.dk-filter-samples img {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: calc(100% * 2880 / 609);
-  max-width: none;
-  height: auto;
+.dk-task-card table { width: 100%; text-align: left; margin-top: 22px; border-collapse: collapse; }
+.dk-task-card caption { text-align: left; padding-bottom: 10px; }
+.dk-task-card :is(th,td) { padding: .6em .36em; border-bottom: 1px solid #dee6ef; }
+.dk-task-card th { color: #184f8d; font-weight: 600; }
+.dk-task-card thead th { color: #576376; font-size: .92em; font-weight: 500; }
+.dk-task-card tr > :last-child:not(:only-child) { text-align: right; white-space: nowrap; }
+.dk-task-card tr[data-target=true] { background: #e7f1ff; }
+.dk-task-caption { padding: 18px 5%; justify-content: space-between; line-height: 1.45; text-wrap: pretty; }
+.dk-task-caption p { max-width: 34em; }
+.dk-task-caption button { flex: none; font-size: 15px; }
+.dk-task-caption button:enabled { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) {
+  .dk-task-scene { padding: 10px; }
+  .dk-task-card { padding: 10px 12px 15px; border-radius: 12px; }
+  .dk-task-rules { gap: 8px; }
+  .dk-task-rules select { padding-inline: 3px; letter-spacing: -.04em; }
+  .dk-task-card table { font-size: clamp(13px, 3.7vw, 16px); }
+  .dk-task-card :is(th,td) { padding-inline: .2em; }
+  .dk-task-caption { flex-direction: column; align-items: start; gap: 3px; padding-block: 14px 6px; }
+  .dk-task-caption button { margin: 0; }
 }
 .exhibit-authentication .dk-exhibit-object {
   background: linear-gradient(145deg, #260a4c, #6f24be);
@@ -903,30 +937,42 @@
 }
 .dk-token-example {
   margin-top: clamp(22px, 2.45vw, 36px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font: 570 clamp(14px, 1.55vw, 23px)/1.24 var(--text);
+  text-align: center;
+}
+.dk-token-example > div {
+  display: grid;
+  justify-items: center;
+}
+.dk-token-example > div + div {
+  border-left: 1px solid #e1ddec;
+}
+.dk-token-example span {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
+  height: 2.7em;
+  margin-bottom: 1.4em;
+  transition: background-color 0.22s, color 0.22s;
 }
-.dk-token-example code {
-  font: 500 clamp(16px, 1.6vw, 23px)/1.3 monospace;
-  letter-spacing: -0.03em;
-}
-.dk-token-example > span {
-  font: 570 clamp(17px, 1.55vw, 23px)/1.24 var(--text);
-  padding: 0.76em 1.8em;
-  position: relative;
+.dk-token-example > div:first-child span {
+  padding: 0 1.4em;
+  color: #fff;
   border-radius: 0.58em;
-  transition: background-color 0.2s;
 }
-.dk-token-example svg {
-  position: absolute;
-  fill: black;
-  right: 6px;
-  bottom: 3px;
-  stroke: white;
-  width: 21px;
+.dk-token-example > div:last-child span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.dk-token-example small {
+  font-size: max(13px, 0.78em);
+  color: #635c73;
+}
+.dk-token-example b {
+  margin-top: 0.15em;
+  font-size: 1em;
+  font-weight: 610;
 }
 .exhibit-draw .dk-exhibit-object {
   background: linear-gradient(133deg, #fee6df, #fa9986);
@@ -1031,7 +1077,7 @@
 .dk-archive-example > div {
   padding: 5.5%;
 }
-.dk-archive-example :is(span, p) {
+.dk-archive-example :is(span, button) {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -1049,10 +1095,19 @@
 .dk-archive-example [lang="ar"] * {
   letter-spacing: 0;
 }
-.dk-archive-example span svg {
-  width: 18px;
+.dk-archive-example button {
+  min-height: 44px;
+  font-weight: 550;
+  cursor: pointer;
 }
-.dk-archive-example [lang="ar"] p svg {
+.dk-archive-example button:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.dk-archive-example bdi {
+  font-variant-numeric: tabular-nums;
+}
+.dk-archive-example [lang="ar"] button svg {
   transform: scaleX(-1);
 }
 @media (max-width: 932px) {
@@ -1222,14 +1277,6 @@
   .dk-route-diagram strong {
     font-size: 21px;
   }
-  .dk-token-example {
-    flex-direction: column;
-    gap: 20px;
-    justify-content: center;
-  }
-  .dk-token-example code {
-    font-size: 14px;
-  }
   .dk-swatch {
     padding: 24px 6%;
   }
@@ -1247,15 +1294,6 @@
   }
   .dk-ticket p {
     font-size: 15px;
-  }
-  .dk-filter-samples > div {
-    border-radius: 11px;
-  }
-  .exhibit-filters .dk-exhibit-buttons button {
-    padding-inline: 12px;
-  }
-  .exhibit-filters .dk-exhibit-object {
-    padding-block: 22px;
   }
   .dk-test-figure > div:first-child {
     width: 48%;
@@ -1282,7 +1320,7 @@
     font-size: clamp(23px, 4.5vw, 32px);
     margin: 12px 0 18px;
   }
-  .dk-archive-example :is(span, p) {
+  .dk-archive-example :is(span, button) {
     font-size: 15px;
   }
   .dk-archive-example > div {
@@ -1337,10 +1375,12 @@
     padding-inline: 9px;
   }
   .exhibit-colour .dk-exhibit-buttons {
-    max-width: 224px;
+    gap: 0;
+    justify-content: center;
   }
   .exhibit-colour .dk-exhibit-buttons button {
-    width: 48%;
+    padding-inline: 6px;
+    font-size: 13px;
   }
   .exhibit-permission .dk-exhibit-buttons button {
     padding-inline: 7px;
@@ -1359,7 +1399,7 @@
   .dk-decision-art img,
   .dk-decision-card svg,
   .dk-connection :is(b, span),
-  .dk-token-example > span,
+  .dk-token-example span,
   .dk-decision-topics :is(button,.dk-by-project) {
     transition: none;
   }
@@ -1820,4 +1860,48 @@
     padding-inline: 14px;
     gap: 6px;
   }
+}
+
+/* Show the distinction at thumbnail size, without treating the labels as real controls. */
+.dk-claim-messages {
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: radial-gradient(90% 95% at 84% 6%, #ae80ff, transparent), linear-gradient(138deg,#552694,#240e52);
+  color: white;
+}
+.dk-claim-messages > span {
+  margin: 1.6cqw 7cqw;
+  padding: 4cqw 4.4cqw;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 3cqw;
+  align-items: center;
+  font-size: 3.6cqw;
+  line-height: 1.35;
+  background: linear-gradient(124deg,#282438,#11101a);
+  box-shadow: 0 2cqw 5cqw #1d003346;
+  border: 1px solid #ffffff38;
+  border-radius: 3.5cqw;
+}
+.dk-claim-messages svg {
+  grid-row: span 2;
+  width: 8cqw;
+  height: 8cqw;
+  color: #deff55;
+}
+.dk-claim-messages > span + span svg { color: #ffa587; }
+.dk-claim-messages strong { font-size: 4.4cqw; }
+.dk-claim-messages > span > span { color: #ebe8fa; }
+.dk-claim-messages small {
+  font-size: 3.3cqw;
+  font-weight: 520;
+  align-self: center;
+  margin-top: 1cqw;
 }

@@ -827,3 +827,21 @@
 .craft-update .dk-watch-hero > span:nth-child(2) {
   display: inline;
 }
+
+.craft-update-links {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: .5rem;
+  margin-top: .8rem;
+  font-size: 15px;
+  align-items: start;
+}
+.craft-update-links summary {
+  width: fit-content;
+  cursor: pointer;
+  padding-block: .75rem;
+  font-weight: 550;
+}
+.craft-update-links details[open] { grid-column: 1 / -1; }
+.craft-update-links p { line-height: 1.5; margin-bottom: .8em; }
+.craft-update-links .dk-text-link { font-size: inherit; min-height: 44px; }

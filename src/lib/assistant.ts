@@ -230,6 +230,8 @@ function calculate(text: string, previous: Conversation) {
 function identify(text: string) {
   const t = text.toLowerCase();
   if (/who are you|are you (real|damir|human|an? (ai|robot|person|bot))|your name|have a name|introduce yourself|chat private|who am i talking|how does this chat work/.test(t)) return "secretary";
+  if (/\bbeamy\b/.test(t)) return "beamy";
+  if (/\bstyle ?spin\b/.test(t)) return "stylespin";
   if (/\brankdat\b/.test(t)) return "rankdat";
   if (/\b(?:weekly traffic report|(?:his|damir.s|the) (?:weekly |automated )?seo report)\b/.test(t)) return "weeklyReport";
   if (/\b(donotstay|do not stay)\b/.test(t)) return "donotstay";

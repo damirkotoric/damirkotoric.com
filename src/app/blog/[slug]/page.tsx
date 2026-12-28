@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     ...data,
     ...(post.draft ? { robots: { index: false, follow: false } } : {}),
-    openGraph: { ...data.openGraph, type: "article", ...(post.draft ? {} : { publishedTime: post.date }) },
+    openGraph: { ...data.openGraph, type: "article", ...(post.draft ? {} : { publishedTime: post.date, modifiedTime: post.updated }) },
   };
 }
 const related: Record<string, [string, string]> = {
@@ -55,6 +55,7 @@ export default async function Article({ params }: Props) {
                 headline: post.title,
                 description: post.description,
                 datePublished: post.date,
+                dateModified: post.updated,
                 url,
                 mainEntityOfPage: url,
                 author: { "@id": PERSON_ID },
@@ -77,9 +78,22 @@ export default async function Article({ params }: Props) {
                   {FULL_NAME}
                 </Link>
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                {post.updated && <time dateTime={post.updated}>Updated {formatPostDate(post.updated)}</time>}
               </>
             )}
           </div>
+          {post.sections.length > 3 && (
+            <details className="dk-contents">
+              <summary>In this article</summary>
+              <nav aria-label="Article sections">
+                <ol>
+                  {post.sections.map(({ title, id }) => (
+                    <li key={id}><a href={"#" + id}>{title}</a></li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          )}
         </header>
         <div className="dk-prose dk-wrap">{post.content}</div>
       </article>

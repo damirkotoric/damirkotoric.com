@@ -139,7 +139,7 @@ export default function Craft() {
             <Heading as="h2">Room for larger text.</Heading>
             <p>
               I double the text size and check that people can still read every label and reach
-              every button. On a train ticket, that means a last-minute platform change stays in view.
+              every button. Enlarge the ticket below. The platform change should still be readable without scrolling sideways.
             </p>
           </div>
           <Ticket />
@@ -301,8 +301,7 @@ export default function Craft() {
             <span className="dk-kicker">Feature Update Videos</span>
             <Heading as="h2">Show people what’s new.</Heading>
             <p>
-              I make short, vertical videos for social media. This one shows how Beamy rewinds
-              two seconds when you open a bookmark so you hear the start of the line.
+              I make short, vertical videos for social media. Here’s one I made for Beamy, my audiobook player. Open a bookmark and Beamy starts two seconds earlier so you hear the beginning of the line.
             </p>
             <a className="dk-text-link" href="https://getbeamy.app/changelog/bookmarks" target="_blank" rel="noopener noreferrer">
               Read the release notes <ArrowUpRight />
@@ -316,8 +315,8 @@ export default function Craft() {
             <span className="dk-kicker">Lazy Loading</span>
             <Heading as="h2">Load the essentials first.</Heading>
             <p>
-              This short Beamy video is about 5 MB. On a slow connection it can take several seconds
-              to download. I load the cover first so you can read the page straight away.
+              The next clip shows what happens when you skip too far in Beamy. At nearly 7 MB, it can take several seconds
+              to download on a slow connection. I load the cover first so you can read the page straight away.
               The video downloads when you press play.
             </p>
           </div>

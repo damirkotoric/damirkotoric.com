@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { CopyLink } from "@/components/practice/copy-link";
 import { useDemoPlayback } from "@/hooks/use-demo-playback";
 import { useTheme } from "next-themes";
+import { usePageQuery } from "@/hooks/use-page-query";
 import { useHydrated } from "@/hooks/use-hydrated";
 import Link from "@/components/route-link";
 import { useState, useEffect, useRef } from "react";
@@ -22,25 +24,38 @@ import {
 const states = ["Empty", "Loading", "Many", "Progress", "Error", "Success"] as const;
 type Stage = (typeof states)[number];
 
+// Keep the selected example when someone shares the URL or returns from a case study.
+function remember(section: string, choices: Record<string, string>) {
+  const url = new URL(location.href);
+  url.hash = section;
+  for (const [key, value] of Object.entries(choices)) url.searchParams.set(key, value);
+  history.replaceState(history.state, "", url);
+}
+
 export function Upload() {
-  const [stage, setStage] = useState<Stage>("Error");
+  const [selection, setStage] = useState<Stage>();
+  const shared = usePageQuery().get("upload");
+  const stage = selection ?? states.find(name => name.toLowerCase() === shared) ?? "Error";
   const [retrying, retry] = useState(false);
   const status = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!retrying) return;
+    if (stage !== "Loading" && stage !== "Progress") return;
+    const next = stage === "Loading" ? "Many" : "Success";
     const timeout = setTimeout(() => {
       retry(false);
-      setStage("Success");
-    }, 1400);
+      setStage(next);
+      if (location.hash === "#upload") remember("upload", { upload: next.toLowerCase() });
+    }, stage === "Loading" ? 1400 : retrying ? 1600 : 9000);
     return () => clearTimeout(timeout);
-  }, [retrying]);
+  }, [stage, retrying]);
   const progress = stage === "Progress";
   const complete = stage === "Success";
   const failed = stage === "Error";
-  const count = retrying || failed ? 49 : progress ? 32 : 50;
+  const count = complete ? 50 : 49;
   function choose(next: Stage) {
     retry(false);
     setStage(next);
+    remember("upload", { upload: next.toLowerCase() });
   }
   return (
     <div className="craft-demo upload-demo">
@@ -85,7 +100,7 @@ export function Upload() {
               <progress max="50" value={count} aria-label="Files uploaded" />
               {failed ? (
                 <span>
-                  <TriangleAlert size={19} aria-hidden="true" /> Connection lost. One file left.
+                  <TriangleAlert size={19} aria-hidden="true" /> Connection lost. Lighthouse.jpg wasn’t saved.
                 </span>
               ) : (
                 <span>
@@ -94,7 +109,7 @@ export function Upload() {
                     ? "Lighthouse.jpg saved"
                     : retrying
                       ? "Retrying Lighthouse.jpg…"
-                      : "Uploading Beamy.jpg…"}
+                      : "Uploading Lighthouse.jpg…"}
                 </span>
               )}
             </>
@@ -107,8 +122,8 @@ export function Upload() {
             onClick={() => {
               status.current?.focus({ preventScroll: true });
               if (failed) {
+                choose("Progress");
                 retry(true);
-                setStage("Progress");
               } else
                 choose(stage === "Empty" ? "Progress" : progress ? "Error" : complete ? "Many" : "Empty");
             }}
@@ -150,8 +165,19 @@ function NearbyResult() {
 }
 
 export function Previews({ projects }: { projects: Project[] }) {
-  const [project, select] = useState(projects[0]);
-  const [search, showSearch] = useState(false);
+  const [choice, setChoice] = useState<Project>();
+  const [format, setFormat] = useState<boolean>();
+  const params = usePageQuery();
+  const project = choice ?? projects.find(p => p.slug === params.get("preview")) ?? projects[0];
+  const search = format ?? (params.get("format") === "search");
+  function showSearch(value: boolean) {
+    setFormat(value);
+    remember("sharing", { preview: project.slug, format: value ? "search" : "chat" });
+  }
+  function select(next: Project) {
+    setChoice(next);
+    remember("sharing", { preview: next.slug, format: search ? "search" : "chat" });
+  }
   return (
     <div className="craft-demo og-demo">
       <div className="craft-options" role="group" aria-label="Preview format">
@@ -249,6 +275,7 @@ function TrainTicket({ size, measure = false }: { size: number; measure?: boolea
       <strong>
         Amsterdam <ArrowRight aria-label="to" role="img" /> Rotterdam
       </strong>
+      <p>Platform <b>12</b> (was <s>4</s>)</p>
       <dl>
         <div>
           <dt>Departure</dt>
@@ -263,9 +290,6 @@ function TrainTicket({ size, measure = false }: { size: number; measure?: boolea
           <dd>24A</dd>
         </div>
       </dl>
-      <p>
-        Platform changed from <s>4</s> to <b>12</b>
-      </p>
     </div>
   );
 }
@@ -318,7 +342,7 @@ export function Appearance() {
 
 export function FeatureUpdate() {
   const media = useRef<HTMLVideoElement>(null);
-  useDemoPlayback(media);
+  useDemoPlayback(media, media);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
   const src = "/media/craft/bookmarks-vertical.mp4";
@@ -368,6 +392,14 @@ export function FeatureUpdate() {
         <track src="/media/craft/bookmarks-vertical.en.vtt" kind="captions" srcLang="en" label="English" />
       </video>
       {failed && <a className="dk-text-link" href={src}>Download the Bookmarks video</a>}
+      <div className="craft-update-links">
+        <details>
+          <summary>Text version</summary>
+          <p>A listener bookmarks a line from <em>Alice’s Adventures in Wonderland</em> at 13:32 and adds a note. Beamy keeps bookmarks from all their books in one list.</p>
+          <p>When they tap the bookmark, playback starts at 13:30. The two-second rewind lets them hear the whole line. “Curiouser and curiouser!” cried Alice.</p>
+        </details>
+        <CopyLink path="/craft#feature-updates" />
+      </div>
     </div>
   );
 }

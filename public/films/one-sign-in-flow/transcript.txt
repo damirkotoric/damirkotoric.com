@@ -4,15 +4,15 @@ Nametag  ·  Combine sign-in and sign-up.
 
 Text version
 
-People often remember their email address even if they can’t remember signing up for a product. I replaced the choice between signing in and signing up with one way to start.
+Have I already signed up for Nametag? If I get that wrong, I could end up trying to create an account I already have.
 
-At Nametag a person could choose email, a social account, a wallet or a QR code. The next step depended on whether we recognised the authenticated account.
+I combined Sign in and Sign up. Collectors could choose a familiar way to continue, like email. Once they confirmed their address, Nametag could check whether they had an account.
 
-A new person went into onboarding and could complete their profile later. A returning collector could go straight to their collection.
+For a first visit, collectors could get started and fill in a profile later. Returning collectors went straight back to their items.
 
 On screen
 
-A pointer hesitates between two raised keys labelled Sign in and Sign up. The keys join to form a single Continue key. An original design shows authentication options. The email option branches into onboarding or an existing collection.
+Two keys labelled Sign in and Sign up slide together to form one Continue key. The email option on the original Nametag screen leads to two possible destinations. A new collector can get started and a returning collector sees their items.
 
 Sound
 

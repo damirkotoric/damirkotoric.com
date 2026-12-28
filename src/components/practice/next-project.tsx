@@ -8,7 +8,7 @@ import "./next-project.css";
 
 const introductions: Record<string, string> = {
   "booking-com": "In checkout tests, people tapped Pay expecting one more chance to review their booking.",
-  harvard: "I spent a week in Giza testing an app that brought the original colours back to ancient carvings.",
+  harvard: "I tested an app in the tombs at Giza that shows how the painted carvings might once have looked.",
   envato: "Years before AI prototyping tools, we sketched a landing page and shipped it in five days.",
   beyondwords: "I designed a voice editor that lets publishers turn written articles into audio.",
   nametag: "I was the sole designer on a browser extension that grew from a prototype to 60,000 users.",

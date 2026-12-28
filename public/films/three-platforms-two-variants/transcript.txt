@@ -4,15 +4,15 @@ Nametag  ·  Give iOS its own controls.
 
 Text version
 
-I was the only designer at Nametag. Even a single claim button could be available, waiting, busy, claimed or expired. I needed to design those states for three platforms.
+On Nametag, people could claim digital rewards. When an offer expired, the button needed to show that it was too late to claim it.
 
-Web and Android shared a Material foundation in Figma. I kept a separate set of iOS components. I still designed the screens for each platform individually.
+I was designing the website and exploring Android and iOS apps. Web and Android could share one button in Figma. I kept the iOS version separate so it could follow Apple’s conventions.
 
-To change the expired state, I had two components to update. The web and Android screens inherited one change. The other was specific to iOS.
+That meant two edits. Changing the shared button updated my web and Android screens together. A second edit brought the iPhone design up to date.
 
 On screen
 
-Three screens fan out. Several states of a claim appear on an original design board. A diagram connects a Material component to web and Android. A separate branch connects an iOS component to the iPhone design. The button changes from Claim to Expired on the two branches.
+A desktop and two phones show a reward. A button changes from Claim to Expired against the original Nametag design board. Lines connect a shared button to the web and Android designs. One edit travels down both lines. A separate edit updates the iOS design. All three now show Expired.
 
 Sound
 

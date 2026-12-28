@@ -1465,15 +1465,15 @@ export const portfolioProjects: PortfolioProject[] = [
     sections: [
       {
         heading: "Giza AR",
-        description: <>In collaboration with the Giza Project at Harvard University, I designed an AR app for the tombs of the Giza Necropolis. The concept: point your phone at ancient hieroglyphs and see them digitally restored to their original vivid colours, as interpreted by Harvard Egyptology professors. We ran a week-long hackathon in Cairo and tested the app on-site in the actual tombs. The team also captured a 3D laser scan of the tomb of Meresankh III using Matterport, later <a href="https://www.theguardian.com/travel/2020/apr/15/egyptian-tomb-ancient-wonders-open-for-virtual-tour-in-lockdown" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">featured in The Guardian</a>.</>,
+        description: <>Hold the phone up to a carving and you see a reconstruction based on the work of Harvard Egyptologists. I designed the augmented reality experience. During a week in Cairo we tried it on the walls themselves, checking how well the colours lined up with the stone. The team also made a separate 3D scan of the tomb of Meresankh III with Matterport, later <a href="https://www.theguardian.com/travel/2020/apr/15/egyptian-tomb-ancient-wonders-open-for-virtual-tour-in-lockdown" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">featured in The Guardian</a>.</>,
         imageBlocks: [
           {
             layout: "full",
             images: [
               {
                 src: "/images/portfolio/harvard/giza-hero.avif",
-                alt: "AR view — hieroglyphs digitally restored to their original colours",
-                caption: "AR view — hieroglyphs digitally restored to their original colours.",
+                alt: "A phone displays a reconstruction of painted carvings against the bare stone wall",
+                caption: "Harvard Egyptologists’ interpretation of how the carvings might once have looked in colour.",
                 zoomable: true,
               },
             ],
@@ -1497,8 +1497,8 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/harvard/giza-360.avif",
-                alt: "360° WebGL experience inside the tomb of Meresankh III",
-                caption: "360° WebGL experience inside the tomb of Meresankh III",
+                alt: "A 3D model of the Pyramid of Khafre with a panel explaining its history",
+                caption: "The Pyramid of Khafre, stop 2 of 12 in the virtual tour. Screenshot.",
                 zoomable: true,
               },
             ],
@@ -1828,8 +1828,8 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/nsw-cdp/reports.avif",
-                alt: "Reports — raw data summarised in human-readable format",
-                caption: "Reports — raw data summarised in human-readable format",
+                alt: "Report layout with a headline, summary and placeholder body text",
+                caption: "A report layout for readers who want the main findings. The text is a placeholder.",
                 zoomable: true,
               },
             ],
@@ -1839,7 +1839,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "User Testing",
         description:
-          "I ran two remote tests with 20 target users: a tree test to validate the navigation structure and a click test to evaluate the homepage layout. The tree test returned a 71% success rate and the click test averaged 80% task completion — strong signals that the information architecture was working. I also ran moderated sessions via Zoom, observing participants completing tasks in real time and compiling the findings into a report of actionable recommendations for the next iteration.",
+          "I ran two remote tests with 20 target users: a tree test to validate the navigation structure and a click test to evaluate the homepage layout. Participants completed 71% of the tree-test tasks and 80% of the click-test tasks. The tasks were different, so I used the results to identify confusing labels and hard-to-find links. I also ran moderated sessions via Zoom, observing participants completing tasks in real time and compiling the findings into a report of actionable recommendations for the next iteration.",
         imageBlocks: [
           {
             layout: "grid-2",
@@ -2252,7 +2252,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Design System & Internationalisation",
         description:
-          "I built the Orpheus UI library using Storybook.js alongside web developers, based on a customised Material Design foundation. The platform needed to support the world's cultures — Latin, Greek, Arabic, and minority scripts — in both left-to-right and right-to-left layouts. I chose Google's Noto typeface for its support of over 500 languages. The design system served as the single source of truth across web, mobile, XR, and wearable platforms.",
+          "I worked with the developers to build a shared library of controls in Storybook. I chose Noto for its coverage of scripts including Latin, Greek and Arabic. Try changing the language on this sample record from the Red Monastery. Watch the arrow, then check the photograph and the number.",
         imageBlocks: [
           {
             layout: "full",
@@ -2262,17 +2262,6 @@ export const portfolioProjects: PortfolioProject[] = [
                 alt: "Orpheus UI library built with Storybook.js",
                 caption: "Orpheus UI library built with Storybook.js",
                 zoomable: true,
-              },
-            ],
-          },
-          {
-            layout: "full",
-            images: [
-              {
-                src: "/images/portfolio/orpheus/internationalisation.avif",
-                alt: "Multilingual publishing — Latin, Greek, and Arabic with RTL support",
-                caption: "Multilingual publishing — Latin, Greek, and Arabic with RTL support",
-                zoomable: true, 
               },
             ],
           },
@@ -2346,7 +2335,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Outcome",
         description:
-          "Orpheus serves multiple institutions including Harvard and MIT, hosting digital collections ranging from ancient manuscripts to personal archives. The design system supports content across web, mobile, XR, and wearable platforms in over 500 languages.",
+          "Institutions including Harvard and MIT used Orpheus for collections ranging from ancient manuscripts to personal archives. The same library of controls gave the team a starting point for the website, mobile layouts and exhibition prototypes.",
         imageBlocks: [],
       },
     ],

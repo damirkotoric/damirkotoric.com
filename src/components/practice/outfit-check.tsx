@@ -78,7 +78,7 @@ export function OutfitCheck() {
   const selected = views[current];
   const [failed, setFailed] = useState(false);
   const film = useRef<HTMLVideoElement>(null);
-  useDemoPlayback(film);
+  useDemoPlayback(film, film);
   function change(to: number, focus = false) {
     const player = film.current;
     if (player && views[to].video) {

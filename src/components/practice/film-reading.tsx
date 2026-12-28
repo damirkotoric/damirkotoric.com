@@ -35,15 +35,12 @@ export function Chapters({
     <ol className="dk-reel-chapters">
       {chapters.map(({ time, label, href }, i) => (
         <li key={time} aria-current={current === i ? "step" : undefined}>
-          <button type="button" onClick={() => play(time)}>
-            <span>
-              <Play size={14} fill="currentColor" />
-              {filmTime(time)}
-            </span>{" "}
-            {label}
+          <button type="button" onClick={() => play(time)} aria-label={"Play " + label + " at " + filmTime(time)}>
+            <Play size={14} fill="currentColor" />
+            {filmTime(time)}
           </button>
-          <a href={href} onClick={close} aria-label={"Visit " + label}>
-            <ArrowUpRight size={20} />
+          <a href={href} onClick={close}>
+            {label} <ArrowUpRight size={20} />
           </a>
         </li>
       ))}

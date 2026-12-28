@@ -4,15 +4,15 @@ Resell Calendar  ·  Give the draw its own screen.
 
 Text version
 
-The clock reaches zero. Entries are closed. Is the result ready? I expected the raffle to be processed instantly, but I had designed another screen just in case.
+You’ve entered a raffle on Resell Calendar. The countdown tells you how long people have left to enter. You want to know whether you won.
 
-In the original handoff I wrote, “But in case you need it, there it is.”
+I expected the draw to be instant, but what if the system was still picking a winner? Telling people to check their inbox at that point could send them looking for a message that hadn’t been sent.
 
-While the draw is underway, participants learn to expect an email. Once the draw is complete, they can check their inbox. The deadline and the result are two different events.
+I added a screen for the wait. You can leave the page while the draw runs. Once the results have gone out, the message changes to tell you to check your inbox.
 
 On screen
 
-A paper ticket counts down to zero. The original Figma handoff appears, with its last line singled out. Two drawings show what to tell someone waiting for the draw and what to tell them once the email has gone out.
+A raffle ticket counts down to zero. An original design board shows three screens. One says the draw is underway. The other confirms that results have been emailed. An envelope appears as the film explains why you can close the tab.
 
 Sound
 

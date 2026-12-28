@@ -1,5 +1,7 @@
 "use client";
 
+import { CopyLink } from "./copy-link";
+
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
@@ -9,10 +11,8 @@ import {
   ArrowDown,
   ArrowUpRight,
   Captions,
-  Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
   FileText,
   ListVideo,
   Maximize,
@@ -34,7 +34,6 @@ import {
   filmTime,
   hasFilm,
   isDecisionFilm,
-  programme,
   type FilmId,
 } from "@/data/films";
 import { watchPlayback } from "@/lib/playback";
@@ -42,7 +41,7 @@ import { track } from "@/lib/analytics";
 
 const Reading = dynamic(() => import("./film-reading").then((m) => m.FilmReading));
 const ChapterList = dynamic(() => import("./film-reading").then((m) => m.Chapters));
-type Session = { id: FilmId; portrait: boolean } & LocalPreferences;
+type Session = { id: FilmId; portrait: boolean; programme: FilmId[] } & LocalPreferences;
 type LocalPreferences = { mute: boolean; captions: boolean };
 type Panel = "chapters" | "text";
 const bound = (n: number, max: number) => Math.max(0, Math.min(max, n));
@@ -75,10 +74,25 @@ const start = (video?: HTMLVideoElement | null) => {
 function fromLocation() {
   const { hash, pathname } = location;
   if (hash === "#reel" && pathname === "/") return "reel";
+  if (hash === "#film" && pathname === "/product-redesign") return "redesign";
   if (hash === "#film" && pathname.startsWith("/decisions/")) {
     const key = pathname.split("/")[2];
     if (hasFilm(key) && isDecisionFilm(key)) return key;
   }
+}
+
+// Follow the order the visitor actually saw, including any topic filter.
+// A single embedded film or direct link has no implicit playlist.
+function filmsInView(opener: HTMLElement | null, id: FilmId) {
+  if (!isDecisionFilm(id)) return [id];
+  const group = opener?.closest(".dk-decision-tiles, .dk-project-decisions");
+  if (!group) return [id];
+  const films = new Set<FilmId>();
+  for (const link of group.querySelectorAll<HTMLElement>("[data-film-play]")) {
+    const key = link.dataset.filmPlay;
+    if (hasFilm(key) && isDecisionFilm(key) && link.getClientRects().length) films.add(key);
+  }
+  return films.has(id) ? Array.from(films) : [id];
 }
 
 /** One native dialog for a whole page of links. Creating the video and
@@ -96,7 +110,8 @@ export function Cinema() {
     if (button) opener.current = button;
     releaseMovie(modal.querySelector("video"));
     const portrait = matchMedia("(orientation: portrait) and (max-width: 1024px)").matches;
-    flushSync(() => setSession({ id, portrait, ...prefs.current }));
+    const programme = filmsInView(opener.current, id);
+    flushSync(() => setSession({ id, portrait, programme, ...prefs.current }));
     if (!modal.open) modal.showModal();
     modal.querySelector<HTMLElement>(".dk-screen")?.focus({ preventScroll: true });
     const node = modal.querySelector("video");
@@ -192,16 +207,17 @@ type PlayerProps = {
 };
 
 function Screening({
-  session: { id, portrait, mute: initialMute, captions: initialCaptions },
+  session: { id, portrait, programme, mute: initialMute, captions: initialCaptions },
   remember,
   change,
   close,
 }: PlayerProps) {
   const player = useRef<HTMLVideoElement>(null);
   const showreel = id === "reel";
+  const decision = isDecisionFilm(id);
   const movie = films[id];
   const max = movie.duration;
-  const index = isDecisionFilm(id) ? programme.indexOf(id) : -1;
+  const index = showreel ? -1 : programme.indexOf(id);
   const next = (step = 1) => programme[(index + programme.length + step) % programme.length];
   const stage = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -221,21 +237,7 @@ function Screening({
   const [panel, setPanel] = useState<Panel | null>(null);
   const tall = portrait && !portraitFailed;
   const chapter = Math.max(0, chapters.filter((c) => c.time <= elapsed).length - 1);
-  const decision = isDecisionFilm(id);
-  const destination = showreel
-    ? chapters[chapter].href
-    : !decision
-      ? "/work"
-      : location.pathname === "/decisions/" + id
-        ? "#try"
-        : "/decisions/" + id;
-  const call = showreel
-    ? chapters[chapter].label
-    : !decision
-      ? "See the work"
-      : destination === "#try"
-        ? exhibitAction[id]
-        : "Read the decision";
+  const onArticle = location.pathname === "/decisions/" + id;
 
   useEffect(() => {
     const update = () => setFull(!!document.fullscreenElement);
@@ -293,6 +295,9 @@ function Screening({
     setMuted(node.muted);
   }
   function captions(nextValue: boolean) {
+    // The silent reel already displays the full text on the video.
+    // Keep caption preferences for the next film with sound.
+    if (showreel) return;
     const node = player.current;
     if (!node?.textTracks[0]) return;
     node.textTracks[0].mode = nextValue ? "showing" : "disabled";
@@ -365,25 +370,14 @@ function Screening({
       }}
     >
       <div className="dk-screen-bar" inert={!!panel}>
-        {showreel ? (
-          <button
-            type="button"
-            className="dk-chip-text"
-            onClick={(e) => showPanel("chapters", e.currentTarget)}
-            aria-expanded={panel === "chapters"}
-          >
-            <ListVideo size={20} /> Chapters
-          </button>
-        ) : !decision ? (
-          <div className="dk-programme">
-            <span className="dk-screen-edition">{movie.title}</span>
-          </div>
-        ) : (
-          <div className="dk-programme">
+        {!decision ? (
+          <span className="dk-single-project">{showreel ? "Showreel" : movie.title}</span>
+        ) : programme.length > 1 ? (
+          <div className="dk-programme" role="group" aria-label="Videos in this selection">
             <button
               type="button"
               aria-label="Previous video"
-              title={films[next(-1)].title}
+              title={films[next(-1)].project + " · " + films[next(-1)].title}
               onClick={() => change(next(-1))}
             >
               <ChevronLeft size={21} />
@@ -394,16 +388,24 @@ function Screening({
             <button
               type="button"
               aria-label="Next video"
-              title={films[next()].title}
+              title={films[next()].project + " · " + films[next()].title}
               onClick={() => change(next())}
             >
               <ChevronRight size={21} />
             </button>
-            <span className="dk-screen-edition">Design decisions</span>
+            <span className="dk-screen-edition">Videos</span>
           </div>
+        ) : (
+          <span className="dk-single-project">Design decision</span>
         )}
         <div className="dk-screen-tools">
-          <ShareFilm id={id} />
+          <CopyLink
+            key={id}
+            path={filmPath(id)}
+            label="Video link"
+            className="dk-chip-text"
+            onCopy={() => track("film_link_copied", { item: id })}
+          />
           <button
             type="button"
             className="dk-screen-close"
@@ -477,7 +479,7 @@ function Screening({
               }
             }}
           >
-            <track label="English" kind="captions" srcLang="en" src={filmAsset(id, "en.vtt")} />
+            {!showreel && <track label="English" kind="captions" srcLang="en" src={filmAsset(id, "en.vtt")} />}
             {showreel && (
               <track label="Chapters" kind="chapters" srcLang="en" src={filmAsset(id, "chapters.vtt")} />
             )}
@@ -527,15 +529,17 @@ function Screening({
                 {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
               </button>
             )}
-            <button
-              type="button"
-              aria-label="English captions"
-              aria-pressed={cc}
-              onClick={() => captions(!cc)}
-              title="English captions (C)"
-            >
-              <Captions size={22} />
-            </button>
+            {!showreel && (
+              <button
+                type="button"
+                aria-label="English captions"
+                aria-pressed={cc}
+                onClick={() => captions(!cc)}
+                title="English captions (C)"
+              >
+                <Captions size={22} />
+              </button>
+            )}
             <button
               type="button"
               aria-label={full ? "Exit full screen" : "Full screen"}
@@ -561,13 +565,26 @@ function Screening({
           >
             <FileText size={17} /> Text version
           </button>
-          {destination.startsWith("#") ? (
-            <a className="dk-film-action" href={destination} onClick={close}>
-              {call} <ArrowDown size={16} />
+          {showreel ? (
+            <button
+              type="button"
+              className="dk-film-action"
+              onClick={(e) => showPanel("chapters", e.currentTarget)}
+              aria-expanded={panel === "chapters"}
+            >
+              <ListVideo size={20} /> Chapters
+            </button>
+          ) : !decision ? (
+            <Link className="dk-film-action" href="/work" onClick={close}>
+              See the work <ArrowUpRight size={16} />
+            </Link>
+          ) : onArticle ? (
+            <a className="dk-film-action" href="#try" onClick={close}>
+              {exhibitAction[id]} <ArrowDown size={16} />
             </a>
           ) : (
-            <Link className="dk-film-action" href={destination} onClick={close}>
-              {call} <ArrowUpRight size={16} />
+            <Link className="dk-film-action" href={"/decisions/" + id} onClick={close}>
+              Read the decision <ArrowUpRight size={16} />
             </Link>
           )}
         </div>
@@ -619,37 +636,6 @@ function Screening({
         </div>
       )}
     </div>
-  );
-}
-
-function ShareFilm({ id }: { id: FilmId }) {
-  const [result, setResult] = useState<"done" | "manual" | "">("");
-  const url = new URL(filmPath(id), location.origin).href;
-  useEffect(() => {
-    if (!result) return;
-    const timer = setTimeout(() => setResult(""), result === "done" ? 2500 : 21000);
-    return () => clearTimeout(timer);
-  }, [result]);
-  return result === "manual" ? (
-    <input aria-label="Video link" value={url} readOnly onFocus={(e) => e.currentTarget.select()} />
-  ) : (
-    <button
-      className="dk-chip-text"
-      type="button"
-      aria-live="polite"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(url);
-          setResult("done");
-          track("film_link_copied", { item: id });
-        } catch {
-          setResult("manual");
-        }
-      }}
-    >
-      {result === "done" ? <Check size={17} /> : <Copy size={16} />}
-      {result === "done" ? "Copied" : "Copy link"}
-    </button>
   );
 }
 

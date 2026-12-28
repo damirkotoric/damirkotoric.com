@@ -166,6 +166,7 @@ export default async function DecisionPage({ params }: Props) {
             </a>
           </div>
         </header>
+        <Part part={story.first} />
         <div className="dk-essay-stage" id="try" tabIndex={-1}>
           {d.slug === "ar-inside-a-tomb" ? (
             <Gallery
@@ -185,7 +186,6 @@ export default async function DecisionPage({ params }: Props) {
             <p className="dk-exhibit-note">{story.caption}</p>
           )}
         </div>
-        <Part part={story.first} />
         <Part part={story.second} />
         <OriginalWork slug={d.slug} />
         <Part part={story.third} />
@@ -208,7 +208,7 @@ export default async function DecisionPage({ params }: Props) {
             </Link>
           </p>
           <Link nearby className="dk-button" href={path}>
-            {isWeb ? "Explore " + project : "View the " + project + " project"} <ArrowRight />
+            Explore {project} <ArrowRight />
           </Link>
         </div>
       </article>

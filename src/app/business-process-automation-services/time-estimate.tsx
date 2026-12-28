@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Link from "@/components/route-link";
 import { WorkflowScene } from "./workflow-scene";
-import { ChevronDown, CircleHelp, Plus, X } from "lucide-react";
+import { ArrowDown, ChevronDown, CircleHelp, Plus, X } from "lucide-react";
 import { AskInContext, EstimateContact } from "@/components/practice/assistant";
-import { useAssistantInputs } from "@/components/practice/assistant-session";
+import { useAssistantInputs, type EstimateInputs as Inputs } from "@/components/practice/assistant-session";
 import { reviewFigures } from "@/lib/assistant-visit";
 import { BUILD_PRICE, MAINTENANCE_PRICE } from "@/data/offer";
 import { automationReturn, MONTHS_IN_USE } from "@/lib/automation";
@@ -42,7 +43,6 @@ const fields = {
 } as const;
 
 type Field = keyof typeof fields;
-type Inputs = Record<Field, string>;
 
 function defaults(item: Workflow): Inputs {
   return {
@@ -131,12 +131,12 @@ function MaintenanceHelp() {
 
 function Calculator({ workflow }: { workflow?: Workflow }) {
   const ready = useHydrated();
-  const { remember } = useAssistantInputs();
+  const { remember, estimates, setEstimates } = useAssistantInputs();
   const errorId = useId();
   const planId = useId();
-  const [item, setItem] = useState(workflow ?? freight);
-  const [values, setValues] = useState(() => defaults(item));
-  const [maintenance, setMaintenance] = useState(false);
+  const [item, setItem] = useState(() => workflow ?? workflows.find(w => w.id === estimates.current) ?? freight);
+  const [values, setValues] = useState(() => estimates.drafts[item.id]?.values ?? defaults(item));
+  const [maintenance, setMaintenance] = useState(() => estimates.drafts[item.id]?.maintenance ?? false);
   const used = useRef(false);
   const volume = Number(values.volume);
   const rate = Number(values.rate);
@@ -165,14 +165,33 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
   const context = sample
     ? "I’m looking at the " + item.task.toLowerCase() + " example. It assumes " + number.format(volume) + " " + item.unit + " a month."
     : "I’m looking into " + item.task.toLowerCase() + ". We handle this " + frequency + " a month.";
+  const unit = item.review ? "delivery" : item.unit.replace(/s$/, "");
+  const assumptions = "At $" + number.format(rate) + " an hour, going from " + number.format(before) + " to " +
+    number.format(after) + " minutes per " + unit + " would ";
   const question = "Hi Damir, " + context + " " +
     (hours <= 0
       ? "It looks like automation wouldn’t save us any time. Is there a better place to start?"
-      : (sample ? "The example saves " : "We could save ") + time.replace("<", "under ") + " a month (" + cost.replace("<", "under ") +
+      : assumptions + "save " + time.replace("<", "under ") + " a month (" + cost.replace("<", "under ") +
         " in staff time). Could you check whether " + plan + " makes sense for us?");
 
+  function save(input: Inputs, plan: boolean, example = item) {
+    const calculated = invalidField(input) ? undefined : figures(input, plan, example);
+    remember(calculated);
+    const summary = calculated && calculated.volume > 0 && calculated.rate > 0
+      ? (calculated.sample ? "Example for " : "Estimate for ") + example.task.toLowerCase() + "\n" +
+        number.format(calculated.volume) + " " + example.unit + " per month at $" + number.format(calculated.rate) +
+        " USD/hour. From " + number.format(Number(input.before)) + " to " + number.format(averageMinutes(input)) +
+        " minutes each on average, " + (plan ? "with" : "without") + " ongoing maintenance."
+      : undefined;
+    setEstimates(old => ({
+      current: workflow ? old.current : example.id,
+      drafts: { ...old.drafts, [example.id]: { values: input, maintenance: plan } },
+      summary,
+    }));
+  }
+
   function recordUse(input: Inputs, plan: boolean) {
-    remember(invalidField(input) ? undefined : figures(input, plan));
+    save(input, plan);
     if (used.current) return;
     track("demo_used", { item: "workflow_" + item.id });
     used.current = true;
@@ -208,7 +227,6 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
   }
 
   const staffing = item.review && dailyStaffing(volume, before, after, item.review.hoursPerPerson);
-  const unit = item.review ? "delivery" : item.unit.replace(/s$/, "");
   const duration = result.months > 120 ? "Over 10 years" :
     result.roundedMonths === 1 ? "1 month" : number.format(result.roundedMonths) + " months";
   const savings = money(result.monthlySavings);
@@ -233,11 +251,11 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
                 Example workflow
                 <select value={item.id} onChange={event => {
                   const next = workflows.find(w => w.id === event.target.value)!;
-                  const inputs = defaults(next);
+                  const inputs = estimates.drafts[next.id]?.values ?? defaults(next);
                   setItem(next);
                   setValues(inputs);
                   used.current = false;
-                  remember(figures(inputs, maintenance, next));
+                  save(inputs, maintenance, next);
                 }}>
                   {workflows.map(w => <option key={w.id} value={w.id}>{w.task}</option>)}
                 </select>
@@ -327,7 +345,7 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
             ? "This assumes the entire manual step goes away."
             : "After automation, you’d spend " + formatHours(volume * after / 60) + " a month on it, including any checks."}</p>
           {item.review && <p>At {number.format(Number(values.reviewPercent))}%, your team checks {number.format(volume / workdays * Number(values.reviewPercent) / 100)} deliveries per day at {values.after} minutes each. Staffing assumes {item.review.hoursPerPerson} hours per person per day and {workdays} working days per month, rounded up to whole people. The estimate counts only hours worked.</p>}
-          <p>This estimate assumes one month of development and {MONTHS_IN_USE} months of use. Each additional month of development costs {BUILD_PRICE} and delays payback. Payback counts full months from launch. {result.summary}</p>
+          <p>This estimate assumes one month of development and {MONTHS_IN_USE} months of use. Payback counts full months from launch. {result.summary}</p>
           <dl>
             <div><dt>{hours < 0 ? "Extra work" : "Time saved"} over {MONTHS_IN_USE} months</dt><dd>{money(result.yearValue)}</dd></div>
             <div><dt>Build for 1 month</dt><dd>−{BUILD_PRICE}</dd></div>
@@ -335,6 +353,19 @@ function Calculator({ workflow }: { workflow?: Workflow }) {
             <div><dt>Year one after fees</dt><dd>{money(result.balance)}</dd></div>
           </dl>
           <p>To cover my fees in cash, you’d need {money(result.cashTarget)} a month in extra profit or avoided costs for {MONTHS_IN_USE} months. That could mean taking on more orders or paying less overtime.</p>
+          <h3>What if the build takes longer?</h3>
+          <p>Each extra month costs {BUILD_PRICE}. Here’s the remaining value of staff time after fees in year one.{maintenance && " Maintenance starts at launch."}</p>
+          <dl className="dk-year-comparison" aria-label="First year after fees by time to build">
+            {([2, 3] as const).map(months => {
+              const scenario = automationReturn(value, maintenance, months);
+              return (
+                <div key={months}>
+                  <dt>{months} months to build, {12 - months} months of use</dt>
+                  <dd>{money(scenario.balance)}</dd>
+                </div>
+              );
+            })}
+          </dl>
         </details>
       )}
       <p className="dk-calc-footer">Savings reflect the value of staff time in USD, before software costs. Hours saved don’t always reduce payroll.</p>
@@ -348,6 +379,10 @@ export function TimeEstimate() {
     <section id="estimate" className="dk-wrap dk-section dk-estimate" aria-labelledby="estimate-title">
       <h2 id="estimate-title">How much could you save?</h2>
       <Calculator />
+      <nav className="dk-calc-next" aria-label="After your estimate">
+        <Link href="#process" className="dk-text-link">How I test a freight order <ArrowDown /></Link>
+        <Link href="#pricing" className="dk-text-link">Rates and trial terms <ArrowDown /></Link>
+      </nav>
     </section>
   );
 }

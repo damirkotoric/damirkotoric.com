@@ -4,17 +4,15 @@ Zhejiang University Museum  ·  Show the magic before asking for the camera.
 
 Text version
 
-Would you tap Allow? Imagine the first thing a museum guide asks for is your camera.
+You open a museum guide. Why does it need your camera?
 
-I showed the visitor what it was for. Point the phone at a painting. A numbered marker opens a note about a detail.
+I put a preview first. A phone recognises the painting, then numbered dots appear over details in the scene. Tap one to read about the door knockers.
 
-In the guide, the demonstration came before the request for camera access. The camera helps recognise the artwork.
-
-Now you know what you’re saying yes to.
+You can watch that preview with your own camera off. Only then does the guide ask for access. You can decide whether exploring the painting that way is worth it.
 
 On screen
 
-A visitor holds a phone up to a painted wall. An illustrated permission prompt gives way to the recorded prototype. Numbered points appear over the painting. A note identifies the door knockers in the scene. The last two screens are the original onboarding designs.
+A visitor holds up a phone at Zhejiang University Museum. A camera prompt gives way to the recorded prototype. A series of dots appears over a painting. The original onboarding screens show an example and then the camera access request. We return to the visitor looking at the painting.
 
 Sound
 

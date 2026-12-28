@@ -1,7 +1,25 @@
 "use client";
 import { type ReactNode, useState, useEffect } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowDown, ChevronDown } from "lucide-react";
 import { useHydrated } from "@/hooks/use-hydrated";
+
+export function BrowseDecisions() {
+  return (
+    <a
+      href="#library"
+      className="dk-text-link"
+      onClick={event => {
+        if (!location.hash.match(/^#(project|topic)-/) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const bar = document.getElementById("library");
+        bar?.focus({ preventScroll: true });
+        bar?.scrollIntoView();
+      }}
+    >
+      Browse by topic or project <ArrowDown />
+    </a>
+  );
+}
 
 type Props = { items: { id: string; topic: string; project: string; projectName: string; card: ReactNode }[]; categories: Record<string, string> };
 export function DecisionFilter({ items, categories }: Props) {
@@ -11,15 +29,21 @@ export function DecisionFilter({ items, categories }: Props) {
   const project = choice.startsWith("project-") ? choice.slice(8) : "";
   const visible = items.filter(i => choice === "all" || i.topic === choice || i.project === project);
   useEffect(() => {
+    let frame: number;
     const sync = () => {
       const topic = location.hash.replace(/^#(topic-)?/, "");
       const valid = Object.hasOwn(categories, topic) || items.some(i => topic === "project-" + i.project);
       change(valid ? topic : "all");
+      cancelAnimationFrame(frame);
+      if (valid && window.scrollY < 2) {
+        frame = requestAnimationFrame(() => document.getElementById("library")?.scrollIntoView({ behavior: "instant" }));
+      }
     };
     sync();
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", sync);
       window.removeEventListener("popstate", sync);
     };
@@ -33,7 +57,7 @@ export function DecisionFilter({ items, categories }: Props) {
   }
   return (
     <>
-      <div id="library" className="dk-decision-bar">
+      <div id="library" tabIndex={-1} className="dk-decision-bar">
         <div className="dk-decision-topics" role="group" aria-label="Filter design decisions">
           {Object.entries({ all: "All", ...categories }).map(([key, title]) => (
             <button

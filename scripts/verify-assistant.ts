@@ -72,6 +72,10 @@ const rankingExample = chat("Show me a real automation example");
 assert.match(rankingExample.text, /26 rankings.*1,846 country entries/);
 const reportingExample = answer("Show me the weekly traffic report", rankingExample.state, match);
 assert.match(reportingExample.text, /Vercel, Google and Bing/);
+assert.match(reportingExample.text, /Beamy +27 → 49/);
+assert.match(chat("What is DoNotStay?").text, /Chrome extension/);
+assert.match(chat("Does Beamy need an account?").text, /no Beamy account/);
+assert.match(chat("Is StyleSpin still active?").text, /stopped/);
 for (const example of [rankingExample, reportingExample]) {
   assert.match(answer("How much time did that save?", example.state, match).text, /hasn’t published/);
   assert.match(answer("What does a build cost?", example.state, match).text, /\$10,000 USD a month/);

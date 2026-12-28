@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Download, Maximize2, RotateCcw, X } from "lucide-react";
+import { useCheckoutAction } from "./use-checkout-action";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { Artwork } from "@/components/practice/artwork";
 
@@ -213,9 +214,11 @@ export function TestBuild() {
       }, 1100);
     }
   }
+  const checkoutAction = useCheckoutAction(action);
   const heading = complete ? "Booking confirmed" : choosing ? "Your booking" : reason ? "Card declined" : "Review & pay";
   return (
     <div className="dk-build-wrap">
+      <p className="dk-week-trial-safety">Test cards only. No booking or real charge.</p>
       <RatePicker rate={rate} disabled={!choosing || !ready} onChange={setRate} scope="Test build" />
       <label className="dk-decline">
         <input type="checkbox" checked={decline} onChange={e => setDecline(e.target.checked)} disabled={!choosing || !ready} />
@@ -243,14 +246,13 @@ export function TestBuild() {
           {state==="change" && <p>Card changed. Check the details before you pay.</p>}
           {pending && <span className="sr-only">Waiting for the bank. Payment in progress.</span>}
         </div>
-        <button type="button" className="dk-pay-action" data-state={complete || choosing ? "ready" : payment} onClick={action} disabled={!ready || pending}>
+        <button type="button" className="dk-pay-action" data-state={complete || choosing ? "ready" : payment} {...checkoutAction} disabled={!ready || pending}>
           {complete ? <><RotateCcw size={17} /> Start over</> : choosing ? "Review booking" : <PaymentLabel state={payment} rate={rate} />}
         </button>
         {!complete && !pending && !choosing && (
           <button type="button" className="dk-build-edit" onClick={() => {setState("booking"); setCard("4444");}}>Edit booking</button>
         )}
       </div>
-      <p className="dk-week-trial-safety">Test cards only. No booking or real charge.</p>
       <noscript>Turn on JavaScript to test this checkout. The handover includes every expected outcome.</noscript>
     </div>
   );

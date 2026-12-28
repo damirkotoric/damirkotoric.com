@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { Check, Copy, RotateCcw, ArrowLeft, ArrowRight, TicketCheck } from "lucide-react";
+import { useCheckoutAction } from "./use-checkout-action";
+import { usePageQuery } from "@/hooks/use-page-query";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { track } from "@/lib/analytics";
 
@@ -10,7 +12,9 @@ type Version = "A" | "B";
 type Screen = "booking" | "confirm" | "done";
 
 export function Checkout({ comparison = false }: { comparison?: boolean } = {}) {
-  const [version, setVersion] = useState<Version>("A");
+  const requested = usePageQuery().get("version");
+  const [choice, setVersion] = useState<Version>();
+  const version = choice ?? (!comparison && requested === "B" ? "B" : "A");
   const [screen, setScreen] = useState<Screen>("booking");
   const [seen, setSeen] = useState<Partial<Record<Version, boolean>>>({});
   const [announced, announce] = useState("");
@@ -23,6 +27,12 @@ export function Checkout({ comparison = false }: { comparison?: boolean } = {}) 
   const buttonText = review ? "Pay €225.50 now" : version === "A" ? "Pay now" : "Review booking";
 
   function begin(v: Version, focus = false) {
+    if (!comparison && v !== version) {
+      const url = new URL(location.href);
+      url.searchParams.set("version", v);
+      url.hash = "prototype";
+      history.replaceState(history.state, "", url);
+    }
     setVersion(v);
     setScreen("booking");
     announce((comparison ? (v === "A" ? "Before" : "After") : "Version " + v) + ". A two-night stay for two adults. Total €225.50.");
@@ -41,8 +51,10 @@ export function Checkout({ comparison = false }: { comparison?: boolean } = {}) 
       announce("Booking confirmed in the prototype. This would charge €225.50 now. No money has moved.");
     }
   }
+  const checkoutAction = useCheckoutAction(step);
   return (
     <section className="dk-week-checkout" aria-label="Try two checkout prototypes">
+      <p className="dk-week-trial-safety">Prototype only. No booking or charge.</p>
       <div
         className="dk-week-switch"
         role="group"
@@ -137,7 +149,7 @@ export function Checkout({ comparison = false }: { comparison?: boolean } = {}) 
               {both ? "You’ve tried both endings." : "Was that what you expected?"}
             </div>
           )}
-          <button type="button" ref={go} onClick={step} disabled={!ready}>
+          <button type="button" ref={go} {...checkoutAction} disabled={!ready}>
             {done ? (
               both ? (
                 <>
@@ -156,7 +168,6 @@ export function Checkout({ comparison = false }: { comparison?: boolean } = {}) 
           </button>
         </div>
       </div>
-      <p className="dk-week-trial-safety">Prototype only. No booking or charge.</p>
       <span role="status" className="sr-only">
         {announced}
       </span>
@@ -190,10 +201,15 @@ const studies = [
 function lines(index: number) {
   const spec = studies[index];
   return [
+    ["Set up the test", index === 0
+      ? "Use a test card. Alternate which checkout people see first, A or B. Let them book without coaching."
+      : "In the test build, choose Deposit and use a test card. Let each traveller book without coaching."],
     ["Give them a task", spec.task],
-    ["Ask after the first attempt", spec.question],
+    ["Pause before the final tap", "“What do you expect to happen next?”"],
+    ["Then ask", spec.question],
     ["Listen for", spec.signal],
     ["If we test at scale", spec.watch],
+    ["When to pause", "If the rate of questions about charges rises, pause the rollout and investigate, even if more people book."],
   ];
 }
 
@@ -204,10 +220,9 @@ export function Study() {
   const fallback = useRef<HTMLTextAreaElement>(null);
   const experiment = [
     "Checkout study · " + studies[index].label,
-    "Use a prototype with a test card. Give each traveller one version first, alternating the order. Avoid mentioning payment until they’ve tried it.",
     ...lines(index).map(([key, body]) => key + "\n" + body),
-    "If the rate of questions about charges rises, pause the rollout and investigate, even if more people book.",
-    "Adapted from Damir Kotorić’s project update · damirkotoric.com/services/week-one",
+    "Test checkout · https://damirkotoric.com/services/week-one#" + (index === 0 ? "prototype" : "build"),
+    "Damir Kotorić’s sample study · https://damirkotoric.com/services/week-one#research",
   ].join("\n\n");
   async function copy() {
     try {
@@ -252,6 +267,9 @@ export function Study() {
           </div>
         ))}
       </dl>
+      <a href={index === 0 ? "#prototype" : "#build"} className="dk-text-link">
+        {index === 0 ? "Compare checkouts A and B" : "Open the test build and choose Deposit"} <ArrowRight />
+      </a>
       {ready && (
         <button type="button" onClick={copy} className="dk-text-link" aria-live="polite">
           {status === "copied" ? <Check /> : <Copy />}

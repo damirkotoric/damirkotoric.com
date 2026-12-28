@@ -53,8 +53,8 @@ export const screenDetails: Record<string, ScreenDetail> = {
     overview: true,
     bounds: [1452, 1157, 747, 293],
     title: "Is 67.5% good?",
-    copy: "An editor can see how much of an article people listened to. I put last month’s figure underneath so they could tell whether listeners were getting further.",
-    note: "Last month for scale",
+    copy: "Last month, listeners finished 64.6% of an article on average. This month they reached 67.5%. That’s a gain of 2.9 percentage points. The original mockup labels it 2.9%. I’d correct that label today.",
+    note: "Up 2.9 points",
     ring: [98, 113, 81, 18],
   },
   "nsw-cdp/scale-download": {

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { services } from "@/data/services";
 import { HIRE_LABEL, PRICE } from "@/data/offer";
 import Link from "@/components/route-link";
@@ -6,7 +6,6 @@ import { Ranking } from "./ranking";
 import { Breadcrumb, SectionHead } from "./frame";
 import { Artwork } from "./artwork";
 import { ParticleField } from "./particle-field";
-import { Watch } from "./watch";
 import "./data-story.css";
 
 export function DataStory() {
@@ -29,10 +28,6 @@ export function DataStory() {
         <h2>One dot. One person.</h2>
         <p>I built Rankdat to help people compare countries. Pick two and see how many people in each group of 100 volunteered through an organisation.</p>
         <Ranking people />
-        <div className="dk-actions">
-          <Watch slug="percentage-points" variant="solid" />
-          <Link nearby className="dk-text-link" href="/decisions/percentage-points">Why I used percentage points <ArrowRight /></Link>
-        </div>
       </div>
     </section>
   </>;

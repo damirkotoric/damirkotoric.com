@@ -1,4 +1,6 @@
 "use client";
+
+import Link from "@/components/route-link";
 import { Heading } from "@/components/practice/heading";
 import { useHydrated } from "@/hooks/use-hydrated";
 
@@ -6,8 +8,6 @@ import { useState, useId, type ReactNode } from "react";
 import {
   ArrowRight,
   Check,
-  ChevronDown,
-  MousePointer2,
   MoveRight,
   CircleHelp,
   Mail,
@@ -114,9 +114,14 @@ function Payment() {
           {!expectation
             ? "Try either answer. This example can’t take payment."
             : expectation === "A final review"
-              ? "Some travellers expected that too. Tapping Pay meant they were ready to review the details."
-              : "That’s a reasonable reading of the button. Some travellers in the study still expected one more screen."}
+              ? "Some travellers expected that too. Instead the prototype marked the booking as paid. They’d missed their last chance to check the dates."
+              : "That’s what the prototype showed. The booking was marked as paid. Some travellers still expected a review screen."}
         </p>
+        {expectation && (
+          <Link href="/services/week-one#prototype" className="dk-text-link">
+            Compare the two checkouts <MoveRight aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   );
@@ -188,8 +193,8 @@ function Authentication() {
       options={["First visit", "Returning"].map((label, i) => ({
         label,
         hint: i
-          ? "A recognised account goes straight back into Nametag."
-          : "A new account continues into onboarding. The profile can wait.",
+          ? "Once you verify your email, Nametag finds your account and opens your collection."
+          : "Once you verify a new email address, Nametag helps you set up your collection.",
         content: (
           <div className="dk-route-diagram">
             <div>
@@ -201,7 +206,7 @@ function Authentication() {
             <div key={label}>
               {i ? <CheckCircle2 /> : <CircleHelp />}
               <small>{i ? "Account found" : "New account"}</small>
-              <strong>{i ? "Open collection" : "Start onboarding"}</strong>
+              <strong>{i ? "Open collection" : "Set up collection"}</strong>
             </div>
           </div>
         ),
@@ -210,113 +215,129 @@ function Authentication() {
   );
 }
 
+// Same five example tasks, dates and lenders as the film.
+const exampleTasks = [
+  ["CommBank", "Check payslips", 0],
+  ["CommBank", "Send payslips", 3],
+  ["ANZ", "Check ID", 0],
+  ["Westpac", "Send contract", 4],
+  ["CommBank", "Follow up", 10],
+] as const;
+
 function Filters() {
-  // Pixel bounds of the open sections in the original 2880 × 1600 designs.
-  const sections = [
-    {
-      label: "Due",
-      screen: "tasks",
-      y: 438,
-      height: 431,
-      alt: "Due is expanded. In Next 7 Days is checked.",
-      hint: "The tick shows the date range. The blue dot marks Due as active.",
-    },
-    {
-      label: "Lender",
-      screen: "tasks",
-      y: 892,
-      height: 493,
-      alt: "Lender is expanded with CommBank checked and five other banks unchecked.",
-      hint: "CommBank narrows the list again. The count at the top includes both filters.",
-    },
-    {
-      label: "Saved filters",
-      screen: "deals",
-      y: 114,
-      height: 573,
-      alt: "Four saved filters on the deal board, including Big loans & urgent.",
-      hint: "On the deal board, brokers can reopen a saved search by name.",
-    },
-  ];
+  const ready = useHydrated();
+  const [due, setDue] = useState("7");
+  const [lender, setLender] = useState("CommBank");
+  const count = Number(!!due) + Number(!!lender);
+  const visible = exampleTasks.filter(([bank, , days]) =>
+    (!due || days <= Number(due)) && (!lender || lender === bank));
+  const found = visible.some(([bank]) => bank === "ANZ");
+  const initial = lender === "CommBank" && due === "7";
+  function log() {
+    track("demo_used", { item: "decision_filters" });
+  }
   return (
-    <Choose
-      name="Inspect the original BrokerEngine filters"
-      kind="filters"
-      options={sections.map(({ label, screen, y, height, alt, hint }) => ({
-        label,
-        hint,
-        content: (
-          <div className="dk-filter-samples">
-            {[
-              { top: 0, size: 112, description: screen === "tasks" ? "Filter, 2 active, Clear" : "Deal board filter" },
-              { top: y, size: height, description: alt },
-            ].map(({ top, size, description }) => (
-              <div key={top} style={{ aspectRatio: "609 / " + size }}>
-                <Image
-                  loading="eager"
-                  unoptimized
-                  src={"/images/portfolio/brokerengine/" + screen + "-filters-open.avif"}
-                  alt={description}
-                  width={2880}
-                  height={1600}
-                  style={{ transform: "translateY(" + (-100 * top) / 1600 + "%)" }}
-                />
-              </div>
-            ))}
+    <section className="dk-choice-demo exhibit-filters" aria-label="Filter five sample mortgage tasks">
+      <div className="dk-task-scene">
+        <div className="dk-task-card">
+          <header>
+            <strong>Filters</strong>
+            <span>{count} active</span>
+            <button type="button" disabled={!ready || !count} onClick={() => {
+              setDue(""); setLender(""); log();
+            }}>Clear</button>
+          </header>
+          <div className="dk-task-rules">
+            <label>
+              <span data-active={!!due}>Due</span>
+              <select value={due} disabled={!ready} onChange={event => { setDue(event.target.value); log(); }}>
+                <option value="">Any time</option>
+                <option value="0">Today</option>
+                <option value="7">Next 7 days</option>
+              </select>
+            </label>
+            <label>
+              <span data-active={!!lender}>Lender</span>
+              <select value={lender} disabled={!ready} onChange={event => { setLender(event.target.value); log(); }}>
+                <option value="">All lenders</option>
+                <option>CommBank</option>
+                <option>ANZ</option>
+                <option>Westpac</option>
+              </select>
+            </label>
           </div>
-        ),
-      }))}
-    />
+          <table>
+            <caption>{visible.length} of {exampleTasks.length} tasks</caption>
+            <thead><tr><th scope="col">Bank</th><th scope="col">Task</th><th scope="col">Due in</th></tr></thead>
+            <tbody>
+              {visible.map(([bank, task, days]) => (
+                <tr key={task} data-target={bank === "ANZ"}>
+                  <th scope="row">{bank}</th><td>{task}</td><td>{days ? days + " days" : "Today"}</td>
+                </tr>
+              ))}
+              {!visible.length && (
+                <tr><td colSpan={3}>No tasks match both filters.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div className="dk-task-caption">
+        <p aria-live="polite" aria-atomic="true">
+          <span className="sr-only">{visible.length} tasks shown. </span>
+          {initial ? "The CommBank call is over. Can you find the ANZ task that’s due today?"
+            : found ? "The ANZ identity check is due today. " + (count ? "Clear the filters to see all five tasks." : "All five tasks are back.")
+            : "The Lender filter is hiding ANZ. Change it or clear the filters."}
+        </p>
+        <button type="button" disabled={initial || !ready} onClick={() => {
+          setDue("7"); setLender("CommBank"); log();
+        }}>Reset example</button>
+      </div>
+    </section>
   );
 }
 
 function Colour() {
+  const palette = ["#f4edff", "#e8d6ff", "#dac0ff", "#c398ff", "#a970fa", "#8a46f0", "#7030d9", "#5d21bf", "#431488", "#32115e"];
   return (
     <Choose
-      name="Explore a semantic colour example"
+      name="Compare two ways to darken the Publish button"
       kind="colour"
-      options={["Default", "Hover", "Active", "Disabled"].map((label, i) => ({
-        label,
-        hint: [
-          "The interface asks for an interactive colour.",
-          "A hover state can reference a darker step in the palette.",
-          "The pressed state has an explicit role of its own.",
-          "A disabled action gets a neutral colour.",
-        ][i],
-        content: (
-          <div className="dk-swatch">
-            <div className="dk-tints" aria-hidden="true">
-              {[
-                "#f4edff",
-                "#e8d6ff",
-                "#dac0ff",
-                "#c398ff",
-                "#a970fa",
-                "#8a46f0",
-                "#7030d9",
-                "#5d21bf",
-                "#431488",
-                "#32115e",
-              ].map((shade, n) => (
-                <div key={n} style={{ background: shade }}>
-                  {n === 6 + i && i !== 3 && <Check />}
+      options={["Original", "Darken both", "Button only"].map((label, i) => {
+        const button = i === 0 ? 6 : 9;
+        const link = i === 1 ? 9 : 6;
+        return {
+          label,
+          hint: [
+            "Publish and Read article both use Purple 600. How would you darken just the button?",
+            "Changing the shared colour makes the link darker too.",
+            "With separate names, I can change Button fill and keep Link text at Purple 600.",
+          ][i],
+          content: (
+            <div className="dk-swatch">
+              <div className="dk-tints" aria-hidden="true">
+                {palette.map((shade, n) => (
+                  <div key={shade} style={{ background: shade }}>
+                    {(n === button || n === link) && <Check />}
+                  </div>
+                ))}
+              </div>
+              <div className="dk-token-example">
+                <div>
+                  <span style={{ background: palette[button] }}>Publish</span>
+                  <small>Button fill</small>
+                  <b>Purple {button}00</b>
                 </div>
-              ))}
+                <div>
+                  <span style={{ color: palette[link] }}>Read article</span>
+                  <small>Link text</small>
+                  <b>Purple {link}00</b>
+                </div>
+              </div>
             </div>
-            <div className="dk-token-example">
-              <code>{["interactive", "interactive-hover", "interactive-active", "disabled"][i]}</code>
-              <span
-                style={{
-                  background: ["#7030d9", "#5d21bf", "#431488", "#e1e2e8"][i],
-                  color: i === 3 ? "#464856" : "#fff",
-                }}
-              >
-                Publish{i === 1 && <MousePointer2 />}
-              </span>
-            </div>
-          </div>
-        ),
-      }))}
+          ),
+        };
+      })}
     />
   );
 }
@@ -366,8 +387,8 @@ function Tests() {
       options={["Tree test", "First click"].map((label, i) => ({
         label,
         hint: i
-          ? "With layout visible, where would someone start?"
-          : "With only the hierarchy of labels, could someone find the right destination?",
+          ? "On the homepage, where did people click first? This measured a different task, so the two scores can’t tell us whether the design improved."
+          : "Could people find the data in a list of labels alone? This score counts paths that reached the right place.",
         content: (
           <div className="dk-test-figure">
             <div key={label}>
@@ -392,7 +413,15 @@ function Tests() {
     />
   );
 }
+const monastery = [
+  ["courtyard", "The Red Monastery courtyard with a dark doorway on the left"],
+  ["dome", "A painted dome with a band of gold around its base"],
+  ["wall", "Red and blue painted arches on the monastery wall"],
+] as const;
+
 function Reading() {
+  const [photo, setPhoto] = useState(0);
+  const [file, description] = monastery[photo];
   return (
     <Choose
       name="Switch the reading direction"
@@ -400,11 +429,13 @@ function Reading() {
       options={["English", "Ελληνικά", "العربية"].map((label, i) => ({
         label,
         lang: ["en", "el", "ar"][i],
-        hint: [
-          "Find the door on the left. Switch to Arabic and watch the arrow beside “Egypt”.",
-          "Greek reads left to right too. The arrow still points right.",
-          "In Arabic, the arrow points left. The doorway is still where your colleague saw it.",
-        ][i],
+        hint: photo === 0
+          ? [
+              "Find the doorway on the left, then switch to Arabic and watch the arrow.",
+              "Greek reads left to right too. The arrow still points right.",
+              "The arrow points left. The doorway is still on the left of the photo.",
+            ][i]
+          : "Switch languages. The number and the photograph stay the same.",
         content: (
           <div className="dk-archive-example" dir={i === 2 ? "rtl" : "ltr"}>
             <Image
@@ -412,17 +443,19 @@ function Reading() {
               width={1320}
               height={402}
               unoptimized
-              src="/fit/red-monastery-courtyard.webp"
-              alt="The Red Monastery courtyard with a dark doorway on the left"
+              src={`/fit/red-monastery-${file}.webp`}
+              alt={description}
+              lang="en"
             />
             <div lang={["en", "el", "ar"][i]}>
-              <span>
-                {["Collection", "Συλλογή", "المجموعة"][i]} <ChevronDown />
+              <span aria-live="polite" aria-atomic="true">
+                {["Photo", "Φωτογραφία", "الصورة"][i]}
+                <bdi dir="ltr">{String(photo + 1).padStart(2, "0")} / 03</bdi>
               </span>
               <b>{["The Red Monastery", "Το Κόκκινο Μοναστήρι", "الدير الأحمر"][i]}</b>
-              <p>
-                {["Egypt", "Αίγυπτος", "مصر"][i]} <ArrowRight />
-              </p>
+              <button type="button" onClick={() => setPhoto((photo + 1) % monastery.length)}>
+                {["Next photo", "Επόμενη φωτογραφία", "الصورة التالية"][i]} <ArrowRight aria-hidden="true" />
+              </button>
             </div>
           </div>
         ),

@@ -11,7 +11,7 @@ const milestones = [
     title: "My own apps",
     slug: null,
     artLink: { href: "/products/beamy", label: "Beamy" },
-    story: <>I built <Link href="/products/beamy">Beamy</Link> to listen to my own audiobooks and <Link href="/products/rankdat">Rankdat</Link> to compare countries using public data. I’ve also built <Link href="/products/donotstay">DoNotStay</Link> to spot recurring complaints in hotel reviews and <Link href="/products/stylespin">StyleSpin</Link> to turn clothing photos into product shots.</>,
+    story: <>I work on three apps. I built <Link href="/products/beamy">Beamy</Link> to play audiobooks I own, <Link href="/products/rankdat">Rankdat</Link> to compare countries and <Link href="/products/donotstay">DoNotStay</Link> to spot recurring complaints in hotel reviews. In 2026, I stopped working on <Link href="/products/stylespin">StyleSpin</Link>, my photo tool for clothing sellers.</>,
     art: "beamy",
   },
   {

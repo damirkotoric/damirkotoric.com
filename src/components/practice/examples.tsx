@@ -10,10 +10,10 @@ export function Example({
   name: Exclude<ProductKey, "stylespin">;
   detail?: boolean;
 }) {
-  if (name === "beamy") return <Listening detail={detail} />;
+  if (name === "beamy") return <Listening detail={detail} product={detail} />;
   return (
     <div className={"dk-wrap dk-example-stage example-" + name}>
-      {name === "rankdat" ? <Ranking /> : <Evidence />}
+      {name === "rankdat" ? <Ranking /> : <Evidence anchor={detail ? "demo" : undefined} />}
     </div>
   );
 }

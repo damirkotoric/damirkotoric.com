@@ -12,6 +12,7 @@ type Frontmatter = {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   draft?: boolean;
   /**
    * A permanent name for the post, set once and never changed. The newsletter
@@ -36,6 +37,7 @@ type Frontmatter = {
 export type Post = Frontmatter & {
   slug: string;
   content: ReactNode;
+  sections: { id: string; title: string }[];
 };
 // Drafts are visible locally and on Vercel preview deployments, so a post can
 // be reviewed on a real URL, and hidden on the production site.
@@ -58,15 +60,43 @@ function assertShareImage(slug: string, ogImage: string | undefined) {
   }
 }
 
+// Extract titles and assign their links in the same pass through the compiled article.
+type ArticleNode = {
+  tagName?: string;
+  properties?: Record<string, unknown>;
+  value?: unknown;
+  children?: ArticleNode[];
+};
+
+function sectionTitles(sections: Post["sections"]) {
+  function titleOf(node: ArticleNode): string {
+    return typeof node.value === "string" ? node.value : (node.children ?? []).map(titleOf).join("");
+  }
+  return () => (root: ArticleNode) => {
+    for (const node of root.children ?? []) {
+      if (node.tagName !== "h2") continue;
+      const title = titleOf(node).trim();
+      const slug = title.toLowerCase().replace(/[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+      if (!slug) continue;
+      let id = slug;
+      let suffix = 1;
+      while (sections.some(item => item.id === id)) id = slug + "-" + ++suffix;
+      node.properties = { ...node.properties, id };
+      sections.push({ title, id });
+    }
+  };
+}
+
 async function readPost(slug: string): Promise<Post | null> {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
   const file = path.join(BLOG_DIR, `${slug}.mdx`);
   if (!fs.existsSync(file)) return null;
 
+  const sections: Post["sections"] = [];
   const { content, frontmatter } = await compileMDX<Frontmatter>({
     source: fs.readFileSync(file, "utf8"),
     components: mdxComponents,
-    options: { parseFrontmatter: true },
+    options: { parseFrontmatter: true, mdxOptions: { rehypePlugins: [sectionTitles(sections)] } },
   });
 
   if (!frontmatter.title || !frontmatter.description || !frontmatter.date) {
@@ -75,7 +105,7 @@ async function readPost(slug: string): Promise<Post | null> {
   if (frontmatter.draft && !showDrafts) return null;
   if (!frontmatter.draft) assertShareImage(slug, frontmatter.ogImage);
 
-  return { ...frontmatter, slug, content };
+  return { ...frontmatter, slug, content, sections };
 }
 
 export async function getPost(slug: string): Promise<Post | null> {

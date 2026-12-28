@@ -66,8 +66,8 @@ export const changes: Workflow = {
 };
 
 export const dailyReports: Workflow = {
-  id: "software", industry: "Software", task: "Daily reports",
-  title: "Retire the daily report.",
+  id: "software", industry: "Software", task: "Daily bug reports",
+  title: "Track bugs without the daily write-up.",
   action: "Four support leads each spend half an hour every morning copying bug updates into a report. Give managers a live view of the same tickets and scrap all four reports.",
   unit: "reports", volume: 4 * workdays, before: 30, after: 0, rate: 45,
 };
