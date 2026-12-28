@@ -10,6 +10,7 @@ import { products, productKeys, poster } from "@/data/products";
 import { StructuredData } from "@/lib/practice-schema";
 import { ArrowDown } from "lucide-react";
 import { DecisionStrip, DecisionTitle } from "@/components/practice/decisions";
+import type { DecisionKey } from "@/data/decisions";
 
 export const metadata = pageMetadata({
   title: "Product design portfolio and case studies — " + FULL_NAME,
@@ -26,13 +27,21 @@ export const metadata = pageMetadata({
 const lines: Record<string, string> = {
   cosmitto: "A training marketplace for remote teams",
   oracy: "A player for public domain audiobooks",
-  orpheus: "Preserving monuments in a digital archive",
+  orpheus: "A heritage archive in English, Greek and Arabic",
   storyverse: "Location-based storytelling",
   krakatoa: "A marketplace for digital collections",
   "boston-north-end": "The stories of a neighbourhood, told in AR",
   "zhejiang-museum-ar": "An augmented reality tour for a university museum",
   "teaching-at-general-assembly": "Teaching a three-month UX course in Melbourne",
 };
+function stories(intro: string, ids: DecisionKey[]) {
+  return (
+    <>
+      <p className="dk-decision-intro">{intro}</p>
+      <DecisionStrip ids={ids} />
+    </>
+  );
+}
 export default function Work() {
   const projects = portfolioProjects
     .map((p) => ({
@@ -111,12 +120,36 @@ export default function Work() {
           </div>
         </div>
       </section>
-      <Archive projects={items} />
-      <section className="dk-wrap dk-section dk-feature-decisions" id="decisions" aria-label="Design decisions">
-        <DecisionTitle simple />
-        <p className="dk-decision-intro">A collection of short videos about the choices behind my work, from what a button promises to where an audiobook resumes.</p>
-        <DecisionStrip ids={["testing-the-pay-button", "undo-audiobook-skips", "evidence-in-ai-reviews"]} />
-      </section>
+      <Archive
+        projects={items}
+        decisionTitle={<DecisionTitle simple />}
+        stories={{
+          All: stories(
+            "A collection of short videos about the choices behind my work, from what a button promises to where an audiobook resumes.",
+            ["testing-the-pay-button", "undo-audiobook-skips", "evidence-in-ai-reviews"],
+          ),
+          "Product design": stories(
+            "Three short videos about what people expect when they pay for a room, undo a skip or filter a list of loans.",
+            ["testing-the-pay-button", "undo-audiobook-skips", "filters-in-a-busy-workflow"],
+          ),
+          Data: stories(
+            "How I helped people compare two countries, find local climate projections and download large datasets.",
+            ["percentage-points", "tree-test-or-first-click", "a-queue-for-large-downloads"],
+          ),
+          AI: stories(
+            "What would you want to check before trusting an AI summary, buying a jumper or changing a design?",
+            ["evidence-in-ai-reviews", "the-cost-of-a-good-photo", "tune-an-idea"],
+          ),
+          Culture: stories(
+            "Three short videos about exploring a collection in another language, visiting an Egyptian tomb and using a museum guide.",
+            ["right-to-left-layouts", "ar-inside-a-tomb", "camera-permission"],
+          ),
+          Practice: stories(
+            "Two field notes on bringing colleagues into a research session and handing a workshop over to students.",
+            ["a-seat-in-the-test", "teach-the-handoff"],
+          ),
+        }}
+      />
     </Frame>
   );
 }

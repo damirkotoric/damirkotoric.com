@@ -341,6 +341,20 @@ for (const slug of ["booking-com", "brokerengine", "nametag"]) {
 assert(pages.get("/ai-integration-services").includes('id="brief"'));
 assert(linksOn("/craft").some(a => a.href === "/ai-integration-services#brief"));
 assert(pages.get("/data-visualization-services").includes("/fit/beyondwords-analytics.webp"));
+// The film compares groups of 100. Both interactive charts must use that
+// same denominator and put the ends of the bracket on the two rates.
+for (const path of ["/products/rankdat", "/decisions/percentage-points"]) {
+  const chart = pages.get(path).split('class="dk-bars"')[1]?.split("</section>")[0];
+  assert(chart, "Missing volunteering comparison on " + path);
+  const bars = attrs(chart, "div").filter((el) => el.style?.startsWith("width:"));
+  assert.deepEqual(bars.map((el) => el.style), ["width:57%", "width:37%"], path);
+  const gap = attrs(chart, "span").find((el) => el.class === "dk-rank-gap");
+  assert.match(gap?.style ?? "", /left:37%;width:20%/, path);
+  assert(chart.includes("100%") && chart.includes("per 100 people"), path);
+}
+assert(linksOn("/decisions/right-to-left-layouts").some((a) =>
+  a.href === "/images/portfolio/orpheus/internationalisation.avif"
+), "Missing original multilingual study");
 const pdfs = new Set();
 async function overviewLinks(bytes) {
   const pdf = await PDFDocument.load(bytes);

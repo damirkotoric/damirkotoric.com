@@ -54,6 +54,7 @@ export function Ranking({ people = false }: { people?: boolean }) {
   const rows = pair.map((name) => data.find((d) => d.name === name)!);
   const gap = Math.abs(rows[0].tenths - rows[1].tenths);
   const higher = rows[0].tenths > rows[1].tenths ? rows[0] : rows[1];
+  const lower = rows[0].tenths > rows[1].tenths ? rows[1] : rows[0];
   const whole = rows.every(row => row.tenths % 10 === 0);
   const gapLabel = <><strong>{gap / 10} percentage {gap === 10 ? "point" : "points"}</strong> higher in {countryInSentence(higher.name)}.</>;
   const choose = (i: number, name: string) => {
@@ -119,24 +120,33 @@ export function Ranking({ people = false }: { people?: boolean }) {
                   ))}
                 </select>
               </span>
-              <strong>{show(row.tenths)}%</strong>
+              <strong>{row.tenths / 10}%</strong>
             </label>
             <div aria-hidden="true">
-              <div style={{ width: (row.tenths / 600) * 100 + "%" }} />
+              <div style={{ width: row.tenths / 10 + "%" }} />
             </div>
+            {i === 0 && (
+              <span className="dk-rank-gap" aria-hidden="true" style={{
+                left: lower.tenths / 10 + "%",
+                width: gap / 10 + "%",
+                opacity: gap ? 1 : 0,
+              }} />
+            )}
           </div>
         ))}
         <div className="dk-scale" aria-hidden="true">
           <span>0</span>
-          <span>15</span>
-          <span>30</span>
-          <span>45</span>
-          <span>60%</span>
+          <span>25</span>
+          <span>50</span>
+          <span>75</span>
+          <span>100%</span>
         </div>
       </div>
       <p className="dk-compare-result" role="status" aria-live="polite" aria-atomic="true">
         {!gap ? "Both countries have the same rate." : (
-          <><strong>{gap / 10}</strong> {gap === 10 ? "percentage point" : "percentage points"} higher in {countryInSentence(higher.name)}.</>
+          <><strong>{gap / 10}</strong> <span>{gap === 10 ? "percentage point" : "percentage points"} higher in {countryInSentence(higher.name)}.
+            {whole && <small>That’s {gap / 10} more {gap === 10 ? "volunteer" : "volunteers"} per 100 people.</small>}
+          </span></>
         )}
       </p>
       {!whole && <p className="dk-rate-note">The gap uses the rates shown, rounded to one decimal place.</p>}

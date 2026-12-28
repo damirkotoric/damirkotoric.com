@@ -83,6 +83,16 @@ function OriginalWork({ slug }: { slug: EssayKey }) {
       </figure>
     );
   if (slug === "filters-in-a-busy-workflow") return <FilterScreens />;
+  if (slug === "right-to-left-layouts")
+    return (
+      <figure className="dk-essay-proof">
+        <Gallery enlarge images={[{
+          src: "/images/portfolio/orpheus/internationalisation.avif",
+          alt: "St Catherine’s Monastery in English, Greek and Arabic. The page controls change sides while the photographs keep their orientation. The early Arabic text is reversed.",
+        }]} />
+        <figcaption>{story.caption}</figcaption>
+      </figure>
+    );
   if (!story.gallery.length) return null;
   const project = getProjectBySlug(d.project);
   const images = project?.sections.flatMap((s) => s.imageBlocks.flatMap((b) => b.images));
@@ -104,7 +114,6 @@ const illustrated = new Set<EssayKey>([
   "one-sign-in-flow",
   "semantic-colours",
   "after-the-last-entry",
-  "right-to-left-layouts",
 ]);
 export default async function DecisionPage({ params }: Props) {
   const d = essayFor((await params).slug);
@@ -181,6 +190,9 @@ export default async function DecisionPage({ params }: Props) {
           ) : <Exhibit slug={d.slug} />}
           {illustrated.has(d.slug) && (
             <p className="dk-exhibit-note">Illustration of the decision. Original designs below.</p>
+          )}
+          {d.slug === "right-to-left-layouts" && (
+            <p className="dk-exhibit-note">A working reconstruction of the Red Monastery record. Switch languages to compare the same photograph.</p>
           )}
           {["evidence-in-ai-reviews", "percentage-points"].includes(d.slug) && (
             <p className="dk-exhibit-note">{story.caption}</p>

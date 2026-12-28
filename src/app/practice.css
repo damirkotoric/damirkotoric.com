@@ -3865,8 +3865,11 @@ a.dk-byline:hover strong {
 .dk-bars {
   margin-block: 36px;
 }
+.dk-bar-row {
+  position: relative;
+}
 .dk-bar-row + .dk-bar-row {
-  margin-top: 23px;
+  margin-top: 30px;
 }
 .dk-bar-row label {
   display: flex;
@@ -3919,15 +3922,38 @@ a.dk-byline:hover strong {
   transition: width 0.55s var(--ease);
 }
 .dk-bar-row:nth-child(2) > div > div {
-  background: #182d59;
+  background: #098070;
 }
+.dk-rank-gap {
+  position: absolute;
+  top: calc(100% + 13px);
+  height: 3px;
+  background: #f5ba0e;
+  transition: left .55s var(--ease), width .55s var(--ease), opacity .18s;
+}
+.dk-rank-gap::before,
+.dk-rank-gap::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  height: 13px;
+  width: 2px;
+  background: #996500;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+.dk-rank-gap::before { left: 0; }
+.dk-rank-gap::after { left: 100%; }
 .dk-scale {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 2fr 1fr;
+  text-align: center;
   font-size: 13px;
   color: #60646b;
   padding-top: 10px;
 }
+.dk-scale span:first-child { text-align: left; }
+.dk-scale span:last-child { text-align: right; }
 .dk-ranking > .dk-compare-result {
   display: flex;
   align-items: center;
@@ -3944,6 +3970,12 @@ a.dk-byline:hover strong {
   font: 600 42px/1.1 var(--display);
   letter-spacing: -0.04em;
   color: #2758e8;
+}
+.dk-compare-result small {
+  display: block;
+  margin-top: 4px;
+  font-size: .93em;
+  color: #515860;
 }
 .dk-rank-foot {
   position: relative;

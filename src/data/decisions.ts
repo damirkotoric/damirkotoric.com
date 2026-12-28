@@ -141,8 +141,8 @@ export const decisions = {
     topic: "data",
     title: "Show the gap in percentage points.",
     summary:
-      "A gap of 20 percentage points means 20 more volunteers in every hundred people. I marked that distance between the two bars so readers could see it directly.",
-    highlight: "20 percentage points",
+      "Indonesia has a much larger population than New Zealand. To compare volunteering across countries, Rankdat shows how many people volunteered out of every 100.",
+    highlight: "out of every 100",
   },
   "after-the-last-entry": {
     project: "resell-calendar",
