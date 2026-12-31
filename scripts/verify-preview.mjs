@@ -356,7 +356,12 @@ const archiveStudy = pages.get("/decisions/right-to-left-layouts");
 for (const path of ["/work/orpheus", "/craft"]) {
   assert(linksOn(path).some((a) => a.href === "/decisions/right-to-left-layouts#archive-layouts"), path);
 }
-assert(archiveStudy.includes('id="archive-layouts"') && archiveStudy.includes("content management system (CMS)"));
+assert(archiveStudy.includes('id="archive-layouts"'));
+assert(archiveStudy.includes("In Orpheus, changing languages reloaded the page."));
+for (const path of ["/decisions/right-to-left-layouts", "/work/orpheus", "/craft", "/decisions"]) {
+  assert.doesNotMatch(pages.get(path), /without losing your place|photo (?:you picked )?stays open/i, path);
+}
+assert(archiveStudy.includes("<figcaption>Layout studies for Archimedes Digital.</figcaption>"));
 assert(archiveStudy.includes('lang="ar" dir="rtl"') && archiveStudy.includes("كنوز دير سانت كاترين"));
 assert(archiveStudy.includes("/fit/sinai-gallery.webp") && archiveStudy.includes("/fit/sinai-gallery-rtl.webp"));
 for (const page of [archiveStudy, pages.get("/work/orpheus")]) {

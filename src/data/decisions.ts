@@ -165,8 +165,8 @@ export const decisions = {
     topic: "scale",
     title: "Browsing the same archive in English and Arabic.",
     summary:
-      "I designed the photo gallery for Orpheus, a platform for digital archives. You can switch languages without losing your place.",
-    highlight: "without losing your place",
+      "Orpheus helps archivists publish collections online. I placed the first photo on the left in English and Greek, and on the right in Arabic.",
+    highlight: "on the right in Arabic",
   },
   "the-cost-of-a-good-photo": {
     project: "stylespin",

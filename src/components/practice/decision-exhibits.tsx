@@ -427,14 +427,14 @@ const archiveLanguages = [
     title: "The Red Monastery Archive",
     introduction: "Photographs of a Coptic church in Sohag, Egypt.",
     photo: "Photo", of: "of", next: "Next photo",
-    hint: "Pick a photo, then switch to Arabic.",
+    hint: "In English, the gallery starts on the left.",
   },
   {
     label: "Ελληνικά", lang: "el", dir: "ltr",
     title: "Το αρχείο της Κόκκινης Μονής",
     introduction: "Φωτογραφίες ενός κοπτικού ναού στο Σοχάγκ της Αιγύπτου.",
     photo: "Φωτογραφία", of: "από", next: "Επόμενη φωτογραφία",
-    hint: "English and Greek both start on the left.",
+    hint: "In Greek, the gallery starts on the left.",
   },
   {
     label: "العربية", lang: "ar", dir: "rtl",
@@ -445,75 +445,81 @@ const archiveLanguages = [
   },
 ] as const;
 
-function Reading() {
+function GalleryLayout({ language }: { language: number }) {
+  const copy = archiveLanguages[language];
   const [photo, setPhoto] = useState(0);
   const selected = monasteryPhotos[photo];
   const number = (n: number, lang: string) => n.toLocaleString(lang === "ar" ? "ar-EG-u-nu-arab" : lang);
   return (
+    <div className="dk-archive-example" dir={copy.dir} lang={copy.lang}>
+      <Image
+        className="dk-archive-panorama"
+        unoptimized
+        width={2100}
+        height={371}
+        src={`/fit/red-monastery-${selected.file}.webp`}
+        alt={selected.alt[language]}
+      />
+      <div className="dk-archive-intro">
+        <Image
+          unoptimized
+          width={220}
+          height={192}
+          src="/fit/red-monastery-arce.webp"
+          alt="American Research Center in Egypt"
+          lang="en"
+        />
+        {/* Overlap the translations so the tallest one reserves space.
+            The language buttons then stay under the reader’s thumb. */}
+        {archiveLanguages.map((translation) => (
+          <div key={translation.lang} lang={translation.lang} dir={translation.dir} aria-hidden={translation !== copy}>
+            <b>{translation.title}</b>
+            <p>{translation.introduction}</p>
+          </div>
+        ))}
+      </div>
+      <div className="dk-archive-controls">
+        <button type="button" onClick={() => setPhoto((photo + 1) % monasteryPhotos.length)}>
+          {copy.next} <ArrowRight aria-hidden="true" />
+        </button>
+        <span aria-live="polite" aria-atomic="true">
+          <span>{copy.photo} </span>
+          <bdi dir={copy.dir}>{number(photo + 1, copy.lang)} {copy.of} {number(monasteryPhotos.length, copy.lang)}</bdi>
+        </span>
+      </div>
+      <div className="dk-archive-photos">
+        {monasteryPhotos.map(({ file, alt }, index) => (
+          <button
+            key={file}
+            type="button"
+            aria-pressed={index === photo}
+            onClick={() => setPhoto(index)}
+          >
+            <Image
+              unoptimized
+              width={180}
+              height={108}
+              src={`/fit/red-monastery-${file}.webp`}
+              alt={alt[language]}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Reading() {
+  return (
     <Choose
-      name="Switch the reading direction"
+      name="Compare gallery layouts"
       kind="direction"
       options={archiveLanguages.map((copy, i) => ({
         label: copy.label,
         lang: copy.lang,
         hint: copy.hint,
-        content: (
-          <div className="dk-archive-example" dir={copy.dir} lang={copy.lang}>
-            <Image
-              className="dk-archive-panorama"
-              unoptimized
-              width={2100}
-              height={371}
-              src={`/fit/red-monastery-${selected.file}.webp`}
-              alt={selected.alt[i]}
-            />
-            <div className="dk-archive-intro">
-              <Image
-                unoptimized
-                width={220}
-                height={192}
-                src="/fit/red-monastery-arce.webp"
-                alt="American Research Center in Egypt"
-                lang="en"
-              />
-              {/* Overlap the translations so the tallest one reserves space.
-                  The language buttons then stay under the reader’s thumb. */}
-              {archiveLanguages.map((translation) => (
-                <div key={translation.lang} lang={translation.lang} dir={translation.dir} aria-hidden={translation !== copy}>
-                  <b>{translation.title}</b>
-                  <p>{translation.introduction}</p>
-                </div>
-              ))}
-            </div>
-            <div className="dk-archive-controls">
-              <button type="button" onClick={() => setPhoto((photo + 1) % monasteryPhotos.length)}>
-                {copy.next} <ArrowRight aria-hidden="true" />
-              </button>
-              <span aria-live="polite" aria-atomic="true">
-                <span>{copy.photo} </span>
-                <bdi dir={copy.dir}>{number(photo + 1, copy.lang)} {copy.of} {number(monasteryPhotos.length, copy.lang)}</bdi>
-              </span>
-            </div>
-            <div className="dk-archive-photos">
-              {monasteryPhotos.map(({ file, alt }, index) => (
-                <button
-                  key={file}
-                  type="button"
-                  aria-pressed={index === photo}
-                  onClick={() => setPhoto(index)}
-                >
-                  <Image
-                    unoptimized
-                    width={180}
-                    height={108}
-                    src={`/fit/red-monastery-${file}.webp`}
-                    alt={alt[i]}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-        ),
+        // Each layout is a separate preview. Orpheus reloaded on a language change.
+        content: <GalleryLayout key={copy.lang} language={i} />,
       }))}
     />
   );

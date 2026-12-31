@@ -86,13 +86,10 @@ function OriginalWork({ slug }: { slug: EssayKey }) {
   if (slug === "filters-in-a-busy-workflow") return <FilterScreens />;
   if (slug === "right-to-left-layouts")
     return (
-      <div className="dk-essay-proof">
-        <figure>
-          <ArchiveStudy />
-          <figcaption className="dk-exhibit-note">{story.caption}</figcaption>
-        </figure>
-        <EraNote id="orpheusTranslation" />
-      </div>
+      <figure className="dk-essay-proof">
+        <ArchiveStudy />
+        <figcaption>{story.caption}</figcaption>
+      </figure>
     );
   if (!story.gallery.length) return null;
   const project = getProjectBySlug(d.project);
@@ -193,7 +190,7 @@ export default async function DecisionPage({ params }: Props) {
             <p className="dk-exhibit-note">Illustration of the decision. Original designs below.</p>
           )}
           {d.slug === "right-to-left-layouts" && (
-            <p className="dk-exhibit-note">Interactive reconstruction using photos from the Red Monastery Archive in Sohag, Egypt.</p>
+            <p className="dk-exhibit-note">This demo compares layouts using photos from the Red Monastery Archive. In Orpheus, changing languages reloaded the page.</p>
           )}
           {["evidence-in-ai-reviews", "percentage-points"].includes(d.slug) && (
             <p className="dk-exhibit-note">{story.caption}</p>

@@ -253,7 +253,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
       "The first of these 450 items is a gold icon. In Arabic, it moves from the top left to the top right.",
     ],
     gallery: [],
-    caption: "Layout studies for Archimedes Digital, recreated with corrected Arabic lettering.",
+    caption: "Layout studies for Archimedes Digital.",
     related: ["three-platforms-two-variants", "semantic-colours", "ar-inside-a-tomb"],
   },
   "ar-inside-a-tomb": {

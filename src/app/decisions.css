@@ -1061,11 +1061,6 @@
 #archive-layouts {
   scroll-margin-top: 32px;
 }
-.dk-essay-proof > .dk-era {
-  background: var(--mist);
-  border-radius: 18px;
-  padding: clamp(16px, 2vw, 28px);
-}
 .dk-sinai {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

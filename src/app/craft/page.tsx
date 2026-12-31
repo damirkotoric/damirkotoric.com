@@ -123,8 +123,8 @@ export default function Craft() {
             <span className="dk-kicker">Internationalisation</span>
             <Heading as="h2">Browsing photos right to left.</Heading>
             <p>
-              I designed the Orpheus archive for readers of English, Greek and Arabic.
-              Switch to Arabic and the thumbnails start on the right. Your photo stays open.
+              I designed the Orpheus gallery for readers of English, Greek and Arabic.
+              Compare the thumbnails and the “Next photo” arrow in each layout.
             </p>
             <Link href="/decisions/right-to-left-layouts#archive-layouts" className="dk-text-link">
               Compare three archive layouts <ArrowRight />

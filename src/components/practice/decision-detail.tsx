@@ -61,8 +61,8 @@ const explanations: Record<EssayKey, [string, string]> = {
     "labels on their own",
   ],
   "right-to-left-layouts": [
-    "Switch the Orpheus archive to Arabic and the gallery runs from right to left. The photo you picked stays open.",
-    "runs from right to left",
+    "In the Arabic layout of the Orpheus archive, the first photo sits on the right and the arrow to the next photo points left.",
+    "the first photo sits on the right",
   ],
   "ar-inside-a-tomb": [
     "I wanted visitors to be able to compare the reconstruction with the stone in front of them. We tested the overlay inside the tomb at Giza, where they’d actually use it.",

@@ -165,7 +165,7 @@ export const exhibitAction: Record<EssayKey, string> = {
   "semantic-colours": "Change the button colour",
   "after-the-last-entry": "Follow the draw",
   "tree-test-or-first-click": "Compare the two tests",
-  "right-to-left-layouts": "Switch languages",
+  "right-to-left-layouts": "Compare layouts",
 };
 
 export function isDecisionFilm(id: FilmId): id is EssayKey {
