@@ -639,6 +639,15 @@ for (const [from, to] of [["/", "/craft"], ["/craft", "/decisions"], ["/decision
 }
 assert.equal((pages.get("/craft").match(/<dd>100<\/dd>/g) || []).length, 4);
 const essays = paths.filter((p) => p.startsWith("/decisions/"));
+for (const path of essays) {
+  const slug = path.split("/").pop();
+  const file = "/films/" + slug + "/transcript.txt";
+  const link = linksOn(path).find(a => a.href === file);
+  assert.equal(link?.download, slug + ".txt", path);
+  const response = await get(file);
+  assert.equal(response.headers.get("Content-Disposition"), `inline; filename="${slug}.txt"`, file);
+  assert.equal(await response.text(), await readFile("public" + file, "utf8"), file);
+}
 const projectPaths = paths.filter((p) => /^\/(?:products|work)\//.test(p));
 const indexLinks = linksOn("/work").filter(a => a.class === "dk-project-link");
 assert.deepEqual(indexLinks.map(a => a.href).sort(), [...projectPaths].sort(), "Each project and product should appear once in the Work index");

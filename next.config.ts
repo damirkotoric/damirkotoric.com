@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
         source: "/:file*.pkpass",
         headers: [{ key: "Content-Type", value: "application/vnd.apple.pkpass" }],
       },
+      {
+        // Vercel's filename takes precedence over the download attribute.
+        // Keep direct links readable in the browser and give each film its own filename.
+        source: "/films/:slug([a-z0-9-]+)/transcript.txt",
+        headers: [{ key: "Content-Disposition", value: 'inline; filename=":slug.txt"' }],
+      },
     ];
   },
   async redirects() {
