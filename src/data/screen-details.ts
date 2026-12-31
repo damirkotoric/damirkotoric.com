@@ -106,6 +106,13 @@ export const screenDetails: Record<string, ScreenDetail> = {
     note: "Check your inbox",
     ring: [295, 183, 57, 18],
   },
+  "orpheus/red-monastery": {
+    bounds: [439, 1590, 2320, 1000],
+    title: "Inside the Red Monastery.",
+    copy: "I put a 360° tour above the gallery so visitors could see where the murals sit in the church before studying them up close.",
+    note: "A tour from a laser scan",
+    ring: [200, 87, 48, 15],
+  },
   "zhejiang/onboarding-permission": {
     overview: true,
     bounds: [1707, 1440, 727, 413],

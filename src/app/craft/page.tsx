@@ -120,14 +120,14 @@ export default function Craft() {
 
         <section className="craft-story craft-reverse" id="internationalisation">
           <div className="craft-copy">
-            <span className="dk-kicker">Internationalisation &amp; RTL Support</span>
-            <Heading as="h2">Which way is next?</Heading>
+            <span className="dk-kicker">Internationalisation</span>
+            <Heading as="h2">Browsing photos right to left.</Heading>
             <p>
-              I check that fonts include the characters each language needs and that longer
-              translations fit. For languages like Arabic, I also design right-to-left navigation.
+              I designed the Orpheus archive for readers of English, Greek and Arabic.
+              Switch to Arabic and the thumbnails start on the right. Your photo stays open.
             </p>
-            <Link href="/decisions/right-to-left-layouts" className="dk-text-link">
-              See how I designed the archive <ArrowRight />
+            <Link href="/decisions/right-to-left-layouts#archive-layouts" className="dk-text-link">
+              Compare three archive layouts <ArrowRight />
             </Link>
           </div>
           <DecisionExhibit type="direction" />

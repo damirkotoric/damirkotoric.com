@@ -46,11 +46,10 @@ function Choose({
   const [index, select] = useState(initial);
   const current = options[index];
   const id = useId();
+  const example = <div className="dk-exhibit-object" id={id}>{current.content}</div>;
   return (
     <section className={"dk-choice-demo exhibit-" + kind} aria-label={name}>
-      <div className="dk-exhibit-object" id={id}>
-        {current.content}
-      </div>
+      {kind !== "direction" && example}
       <div className="dk-exhibit-bar">
         <div role="group" aria-label={name} className="dk-exhibit-buttons">
           {options.map((o, i) => (
@@ -74,6 +73,7 @@ function Choose({
           {current.hint}
         </p>
       </div>
+      {kind === "direction" && example}
     </section>
   );
 }
@@ -413,49 +413,104 @@ function Tests() {
     />
   );
 }
-const monastery = [
-  ["courtyard", "The Red Monastery courtyard with a dark doorway on the left"],
-  ["dome", "A painted dome with a band of gold around its base"],
-  ["wall", "Red and blue painted arches on the monastery wall"],
+const monasteryPhotos = [
+  { file: "courtyard", alt: ["Courtyard with a dark doorway on the left", "Αυλή με μια σκοτεινή πόρτα στα αριστερά", "فناء بمدخل مظلم على اليسار"] },
+  { file: "dome", alt: ["Gold paintings inside the dome", "Χρυσές τοιχογραφίες στον τρούλο", "رسوم ذهبية داخل القبة"] },
+  { file: "wall", alt: ["Painted arches on the church wall", "Ζωγραφισμένες αψίδες στον τοίχο του ναού", "أقواس مرسومة على جدار الكنيسة"] },
+  { file: "capital", alt: ["Leaves carved into a column", "Σκαλιστά φύλλα σε κίονα", "أوراق منحوتة على عمود"] },
+  { file: "painting", alt: ["A face in a wall painting", "Πρόσωπο σε τοιχογραφία", "وجه في لوحة جدارية"] },
+] as const;
+
+const archiveLanguages = [
+  {
+    label: "English", lang: "en", dir: "ltr",
+    title: "The Red Monastery Archive",
+    introduction: "Photographs of a Coptic church in Sohag, Egypt.",
+    photo: "Photo", of: "of", next: "Next photo",
+    hint: "Pick a photo, then switch to Arabic.",
+  },
+  {
+    label: "Ελληνικά", lang: "el", dir: "ltr",
+    title: "Το αρχείο της Κόκκινης Μονής",
+    introduction: "Φωτογραφίες ενός κοπτικού ναού στο Σοχάγκ της Αιγύπτου.",
+    photo: "Φωτογραφία", of: "από", next: "Επόμενη φωτογραφία",
+    hint: "English and Greek both start on the left.",
+  },
+  {
+    label: "العربية", lang: "ar", dir: "rtl",
+    title: "أرشيف الدير الأحمر",
+    introduction: "صور لكنيسة قبطية في سوهاج بمصر.",
+    photo: "الصورة", of: "من", next: "الصورة التالية",
+    hint: "In Arabic, the gallery starts on the right.",
+  },
 ] as const;
 
 function Reading() {
   const [photo, setPhoto] = useState(0);
-  const [file, description] = monastery[photo];
+  const selected = monasteryPhotos[photo];
+  const number = (n: number, lang: string) => n.toLocaleString(lang === "ar" ? "ar-EG-u-nu-arab" : lang);
   return (
     <Choose
       name="Switch the reading direction"
       kind="direction"
-      options={["English", "Ελληνικά", "العربية"].map((label, i) => ({
-        label,
-        lang: ["en", "el", "ar"][i],
-        hint: photo === 0
-          ? [
-              "Find the doorway on the left, then switch to Arabic and watch the arrow.",
-              "Greek reads left to right too. The arrow still points right.",
-              "The arrow points left. The doorway is still on the left of the photo.",
-            ][i]
-          : "Switch languages. The number and the photograph stay the same.",
+      options={archiveLanguages.map((copy, i) => ({
+        label: copy.label,
+        lang: copy.lang,
+        hint: copy.hint,
         content: (
-          <div className="dk-archive-example" dir={i === 2 ? "rtl" : "ltr"}>
+          <div className="dk-archive-example" dir={copy.dir} lang={copy.lang}>
             <Image
-              loading="lazy"
-              width={1320}
-              height={402}
+              className="dk-archive-panorama"
               unoptimized
-              src={`/fit/red-monastery-${file}.webp`}
-              alt={description}
-              lang="en"
+              width={2100}
+              height={371}
+              src={`/fit/red-monastery-${selected.file}.webp`}
+              alt={selected.alt[i]}
             />
-            <div lang={["en", "el", "ar"][i]}>
-              <span aria-live="polite" aria-atomic="true">
-                {["Photo", "Φωτογραφία", "الصورة"][i]}
-                <bdi dir="ltr">{String(photo + 1).padStart(2, "0")} / 03</bdi>
-              </span>
-              <b>{["The Red Monastery", "Το Κόκκινο Μοναστήρι", "الدير الأحمر"][i]}</b>
-              <button type="button" onClick={() => setPhoto((photo + 1) % monastery.length)}>
-                {["Next photo", "Επόμενη φωτογραφία", "الصورة التالية"][i]} <ArrowRight aria-hidden="true" />
+            <div className="dk-archive-intro">
+              <Image
+                unoptimized
+                width={220}
+                height={192}
+                src="/fit/red-monastery-arce.webp"
+                alt="American Research Center in Egypt"
+                lang="en"
+              />
+              {/* Overlap the translations so the tallest one reserves space.
+                  The language buttons then stay under the reader’s thumb. */}
+              {archiveLanguages.map((translation) => (
+                <div key={translation.lang} lang={translation.lang} dir={translation.dir} aria-hidden={translation !== copy}>
+                  <b>{translation.title}</b>
+                  <p>{translation.introduction}</p>
+                </div>
+              ))}
+            </div>
+            <div className="dk-archive-controls">
+              <button type="button" onClick={() => setPhoto((photo + 1) % monasteryPhotos.length)}>
+                {copy.next} <ArrowRight aria-hidden="true" />
               </button>
+              <span aria-live="polite" aria-atomic="true">
+                <span>{copy.photo} </span>
+                <bdi dir={copy.dir}>{number(photo + 1, copy.lang)} {copy.of} {number(monasteryPhotos.length, copy.lang)}</bdi>
+              </span>
+            </div>
+            <div className="dk-archive-photos">
+              {monasteryPhotos.map(({ file, alt }, index) => (
+                <button
+                  key={file}
+                  type="button"
+                  aria-pressed={index === photo}
+                  onClick={() => setPhoto(index)}
+                >
+                  <Image
+                    unoptimized
+                    width={180}
+                    height={108}
+                    src={`/fit/red-monastery-${file}.webp`}
+                    alt={alt[i]}
+                  />
+                </button>
+              ))}
             </div>
           </div>
         ),
@@ -463,6 +518,7 @@ function Reading() {
     />
   );
 }
+
 function Permission() {
   return (
     <Choose

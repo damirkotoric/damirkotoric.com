@@ -352,9 +352,16 @@ for (const path of ["/products/rankdat", "/decisions/percentage-points"]) {
   assert.match(gap?.style ?? "", /left:37%;width:20%/, path);
   assert(chart.includes("100%") && chart.includes("per 100 people"), path);
 }
-assert(linksOn("/decisions/right-to-left-layouts").some((a) =>
-  a.href === "/images/portfolio/orpheus/internationalisation.avif"
-), "Missing original multilingual study");
+const archiveStudy = pages.get("/decisions/right-to-left-layouts");
+for (const path of ["/work/orpheus", "/craft"]) {
+  assert(linksOn(path).some((a) => a.href === "/decisions/right-to-left-layouts#archive-layouts"), path);
+}
+assert(archiveStudy.includes('id="archive-layouts"') && archiveStudy.includes("content management system (CMS)"));
+assert(archiveStudy.includes('lang="ar" dir="rtl"') && archiveStudy.includes("كنوز دير سانت كاترين"));
+assert(archiveStudy.includes("/fit/sinai-gallery.webp") && archiveStudy.includes("/fit/sinai-gallery-rtl.webp"));
+for (const page of [archiveStudy, pages.get("/work/orpheus")]) {
+  assert(!page.includes("/images/portfolio/orpheus/internationalisation.avif"), "Uncorrected Arabic in study");
+}
 const pdfs = new Set();
 async function overviewLinks(bytes) {
   const pdf = await PDFDocument.load(bytes);
@@ -528,8 +535,10 @@ for (const path of paths.filter(path => path === "/work" || path.startsWith("/wo
   const study = pages.get(path).split('aria-label="Next project"')[0];
   assert(!study.includes("Next project ·"));
   assert(!study.match(/<a class="dk-enlarge"[^>]*><img[^>]+class="dk-full-image"/));
-  // The original broker filters now live in the linked decision.
-  const proof = (study + (path === "/work/brokerengine" ? pages.get("/decisions/filters-in-a-busy-workflow") : ""))
+  // These two project pages link to their evidence in the relevant decision.
+  const decision = path === "/work/brokerengine" ? pages.get("/decisions/filters-in-a-busy-workflow")
+    : path === "/work/orpheus" ? archiveStudy : "";
+  const proof = (study + decision)
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replaceAll("%2F", "/");
   const media = new Set();
   for (const tag of ["img", "video", "source", "iframe", "a"]) {
@@ -544,7 +553,19 @@ for (const path of paths.filter(path => path === "/work" || path.startsWith("/wo
       }
     }
   }
-  for (const file of media) assert(proof.includes(file), "Missing archived media on " + path + " " + file);
+  for (const file of media) {
+    // The original type was backwards. The rebuilt comparison uses both
+    // photographic grids from that board and typesets its captions in HTML.
+    if (file === "/images/portfolio/orpheus/internationalisation.avif") {
+      for (const asset of ["header", "gallery", "gallery-rtl", "icons", "books", "murals"]) {
+        const src = "/fit/sinai-" + asset + ".webp";
+        assert(proof.includes(src), "Missing Orpheus study detail " + src);
+        assert((await get(src)).headers.get("content-type")?.startsWith("image/"));
+      }
+    } else {
+      assert(proof.includes(file), "Missing archived media on " + path + " " + file);
+    }
+  }
   archiveCount += media.size;
 }
 console.log("Checked " + archiveCount + " archived media references and the Work redirects.");

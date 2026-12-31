@@ -12,6 +12,24 @@ const asset = (p: string) => join(root, p);
 const digest = (source: Buffer) => createHash("sha256").update(source).digest("hex");
 const log: Record<string, string> = {};
 
+// Only the photographs and the original wordmark are fixed artwork. Keep
+// translated type in the browser, where shaping and text direction are native.
+async function archiveImages(
+  board: string,
+  prefix: string,
+  regions: [string, number, number, number, number, number?][],
+) {
+  const { data, info } = await sharp(asset(`/images/portfolio/orpheus/${board}.avif`))
+    .raw().toBuffer({ resolveWithObject: true });
+  for (const [name, left, top, width, height, size = width] of regions) {
+    await sharp(data, { raw: info })
+      .extract({ left, top, width, height })
+      .resize(size)
+      .webp({ quality: 86 })
+      .toFile(asset(`/fit/${prefix}-${name}.webp`));
+  }
+}
+
 async function compile() {
   // Measure the desktop cuts here. A dynamic filesystem lookup in the Craft
   // route makes Next.js package the entire public directory with its function.
@@ -55,23 +73,23 @@ async function compile() {
     .resize(1760)
     .webp({ quality: 90 })
     .toFile(asset("/fit/beyondwords-analytics.webp"));
-  // Use the same courtyard and doorway as in the Orpheus film. Serving the
-  // relevant part here avoids decoding the entire 3200 × 11320 archive page.
-  await sharp(asset("/images/portfolio/orpheus/red-monastery.avif"))
-    .extract({ left: 178, top: 330, width: 1452, height: 442 })
-    .resize(1320)
-    .webp({ quality: 86 })
-    .toFile(asset("/fit/red-monastery-courtyard.webp"));
-  for (const [name, left, top, width, height] of [
-    ["dome", 185, 2910, 884, 268],
-    ["wall", 1039, 3367, 656, 200],
-  ] as const) {
-    await sharp(asset("/images/portfolio/orpheus/red-monastery.avif"))
-      .extract({ left, top, width, height })
-      .resize(1320, 402)
-      .webp({ quality: 89 })
-      .toFile(asset(`/fit/red-monastery-${name}.webp`));
-  }
+  await archiveImages("red-monastery", "red-monastery", [
+    ["courtyard", 165, 267, 2870, 507, 2100],
+    ["arce", 428, 832, 294, 256, 220],
+    ["dome", 184, 2886, 888, 390],
+    ["wall", 1034, 3306, 664, 386],
+    ["capital", 1104, 2886, 590, 390],
+    ["painting", 185, 3726, 590, 388],
+  ]);
+  // The Arabic gallery reverses the order of the tiles, never their contents.
+  await archiveImages("internationalisation", "sinai", [
+    ["header", 241, 290, 1372, 245],
+    ["gallery", 241, 1823, 1372, 595],
+    ["gallery-rtl", 3187, 1852, 1372, 596],
+    ["icons", 393, 2598, 282, 40],
+    ["books", 706, 2598, 278, 40],
+    ["murals", 1018, 2598, 278, 40],
+  ]);
   let made = 0;
   sharp.concurrency(1);
   async function next() {

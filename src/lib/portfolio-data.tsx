@@ -11,6 +11,7 @@ export type PortfolioSection = {
   heading: string;
   description: ReactNode;
   era?: EraKey;
+  exhibit?: "direction";
   imageBlocks: ImageBlock[];
 };
 
@@ -2187,7 +2188,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Orpheus",
     seoTitle: "Orpheus: digital archiving platform design",
     description:
-      "Led product strategy and design for a digital archiving platform used by Harvard, MIT, and humanities institutions worldwide.",
+      "I led the design of Orpheus, a tool archivists at Harvard and MIT used to publish collections online.",
     role: "Lead Design Strategist",
     year: "2019–2020",
     client: "Archimedes Digital",
@@ -2202,48 +2203,46 @@ export const portfolioProjects: PortfolioProject[] = [
     testimonialName: "Daniel Rekshan",
     sections: [
       {
-        heading: "The Product",
+        heading: "A Roman villa in Sicily.",
         description:
-          "Orpheus is a digital collection tool built by Cambridge startup Archimedes Digital, aimed at Harvard, MIT, and humanities professors and archivists worldwide. The product initially suffered from scope creep and a fragmented user experience — my job was to clarify what we were building, reel in the feature list, and create a coherent design direction. The philosophy was simple: Orpheus should be like an art gallery — the UI recedes into the background, letting the content take the spotlight.",
+          "When I joined Archimedes Digital, the list of features kept growing. I wanted visitors to see the collection as soon as they arrived. In this prototype for the Villa Romana del Casale, one of the villa’s mosaics fills the top of the page.",
         imageBlocks: [
           {
             layout: "full",
             images: [
               {
                 src: "/images/portfolio/orpheus/villa-romana.mp4",
-                alt: "A digital collection of Villa Romana del Casale on an early Orpheus prototype",
-              },
-            ],
-          },
-          {
-            layout: "full",
-            images: [
-              {
-                src: "/images/portfolio/orpheus/design-system-overview.avif",
-                alt: "One universal design system for XR, web, mobile, and wearables",
-                caption: "One universal design system for XR, web, mobile, and wearables",
-                zoomable: true,
+                alt: "An early Orpheus prototype for the Villa Romana del Casale collection",
               },
             ],
           },
         ],
       },
       {
-        heading: "Strategy & Alignment",
-        description:
-          <>I facilitated remote design sprint workshops to realign the team’s strategy. A lean canvas clarified business goals and constraints. We narrowed the target audience to three personas: the <a href="https://www.youtube.com/watch?v=rOc2kWExEZs" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">tech-savvy archivist</a>, the <a href="https://www.youtube.com/watch?v=yKNbhMCB_3g" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">hardline traditionalist</a>, and the <a href="https://www.youtube.com/watch?v=ZI0dbx2qiHg" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">hobbyist collector</a>. The workshops ran with a distributed team of six across different locations and time zones.</>,
+        heading: "Who would publish a collection?",
+        description: (
+          <>
+            I led remote workshops with our team of six. We used three profiles to decide
+            which features to keep for the{" "}
+            <a href="https://www.youtube.com/watch?v=rOc2kWExEZs" target="_blank" rel="noopener noreferrer">tech-savvy archivist</a>,{" "}
+            the{" "}
+            <a href="https://www.youtube.com/watch?v=yKNbhMCB_3g" target="_blank" rel="noopener noreferrer">traditionalist</a>{" "}
+            and the{" "}
+            <a href="https://www.youtube.com/watch?v=ZI0dbx2qiHg" target="_blank" rel="noopener noreferrer">hobbyist collector</a>.
+          </>
+        ),
         imageBlocks: [
           {
             layout: "grid-2",
             images: [
               {
                 src: "/images/portfolio/orpheus/sprint-workshops.mp4",
-                alt: "Design sprint workshop results — strategy, personas, and product direction",
+                alt: "The workshop board where we mapped out the product and its audience",
               },
               {
                 src: "/images/portfolio/orpheus/inspiration-board.avif",
-                alt: "Inspiration board — syncing the team on product direction",
-                caption: "Inspiration board — syncing the team on product direction",
+                alt: "Our shared board of galleries, exhibits and archive interfaces",
+                caption: "References we collected during the workshop.",
                 zoomable: true,
               },
             ],
@@ -2251,54 +2250,62 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        heading: "Design System & Internationalisation",
+        heading: "One gallery, three languages.",
+        exhibit: "direction",
         description:
-          "I worked with the developers to build a shared library of controls in Storybook. I chose Noto for its coverage of scripts including Latin, Greek and Arabic. Try changing the language on this sample record from the Red Monastery. Watch the arrow, then check the photograph and the number.",
-        imageBlocks: [
-          {
-            layout: "full",
-            images: [
-              {
-                src: "/images/portfolio/orpheus/storybook.avif",
-                alt: "Orpheus UI library built with Storybook.js",
-                caption: "Orpheus UI library built with Storybook.js",
-                zoomable: true,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        heading: "VR Experiments",
-        description: "Orpheus wasn't limited to 2D interfaces. I prototyped a VR exhibition experience using Figma mockups and Vrooms, testing the concept before committing to an expensive VR build. Users could explore 3D models of cultural sites, inspect metadata, and start guided tours — all in virtual reality.",
-        imageBlocks: [
-          {
-            layout: "full",
-            images: [
-              {
-                src: "/images/portfolio/orpheus/vr-vrooms.mp4",
-                alt: "VR prototype built with Vrooms — exploring a 3D model of the Colosseum",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        heading: "Digital Preservation",
-        description:
-          "Orpheus became the foundation for several digital preservation projects. I also designed a 360° virtual tour concept for Tripureshwor, Kathmandu's largest Hindu temple, damaged in the 2015 Nepal earthquake — balancing free exploration with structured storytelling, inspired by Google's Bagan experience. The concept included 3D laser scans, aerial 360° drone imagery, video, and audio to create a rich, multi-format exploration.",
+          "The Red Monastery Archive documents a Coptic church in Sohag, Egypt. I chose Noto for its Latin, Greek and Arabic typefaces and worked with the developers on a gallery that could run in either direction.",
         imageBlocks: [
           {
             layout: "full",
             images: [
               {
                 src: "/images/portfolio/orpheus/red-monastery.avif",
-                alt: "Red Monastery — laser scan and digital preservation",
-                caption: "Red Monastery — laser scan and digital preservation",
+                alt: "The original Red Monastery Archive page, with a 360° tour, photo gallery and map",
                 zoomable: true,
               },
             ],
           },
+        ],
+      },
+      {
+        heading: "From a phone to a headset.",
+        description:
+          "I worked with the developers to document our controls in Storybook. We could see how a collection would look on a phone or a laptop. To find out how it would feel to explore one in virtual reality, I made a prototype.",
+        imageBlocks: [
+          {
+            layout: "grid-2",
+            images: [
+              {
+                src: "/images/portfolio/orpheus/storybook.avif",
+                alt: "The colours in the Orpheus interface library",
+                caption: "Our shared component library in Storybook.",
+                zoomable: true,
+              },
+              {
+                src: "/images/portfolio/orpheus/design-system-overview.avif",
+                alt: "The pyramids at Giza shown on a headset, desktop, tablet, phone and watch",
+                caption: "The same exhibition on five devices.",
+                zoomable: true,
+              },
+            ],
+          },
+          {
+            layout: "full",
+            images: [
+              {
+                src: "/images/portfolio/orpheus/vr-vrooms.mp4",
+                alt: "A virtual reality prototype of the Colosseum in Rome",
+                caption: "I used Figma and Vrooms to test how visitors could inspect a 3D model of the Colosseum and start a guided tour.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "A temple in Kathmandu.",
+        description:
+          "The 2015 earthquake in Nepal damaged Tripureshwor Mahadev Temple. I designed a virtual tour that combined aerial photography with 3D scans. Visitors could follow a guided route or go straight to a spot that caught their eye.",
+        imageBlocks: [
           {
             layout: "full",
             images: [
@@ -2313,20 +2320,20 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/orpheus/tripureshwor-gallery.avif",
-                alt: "Gallery mode for exploration variety",
-                caption: "Gallery mode for exploration variety",
+                alt: "A statue in the temple grounds, with a description and gallery controls",
+                caption: "A closer look at the statues.",
                 zoomable: true,
               },
               {
                 src: "/images/portfolio/orpheus/tripureshwor-aerial.avif",
                 alt: "Aerial 360° drone view",
-                caption: "Aerial 360° drone view",
+                caption: "The temple grounds from above.",
                 zoomable: true,
               },
               {
                 src: "/images/portfolio/orpheus/tripureshwor-interior.avif",
                 alt: "Touring the temple interior",
-                caption: "Touring the temple interior",
+                caption: "Stops inside the temple.",
                 zoomable: true,
               },
             ],

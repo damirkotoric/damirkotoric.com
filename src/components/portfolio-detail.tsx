@@ -102,13 +102,11 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
                   {section.era && <EraNote id={section.era} />}
                 </div>
               </div>
-              {p.slug === "orpheus" && section.heading === "Design System & Internationalisation" && (
+              {section.exhibit === "direction" && (
                 <>
-                  <DecisionExhibit type="direction" />
+                  <DecisionExhibit type={section.exhibit} />
                   <p className="dk-archive-note">
-                    Look closely at the Arabic in the{" "}
-                    <a href="/images/portfolio/orpheus/internationalisation.avif" target="_blank" rel="noopener noreferrer">original layout study<span className="sr-only"> (image, opens in a new tab)</span></a>.
-                    The letters appear in reverse order. It’s a good reason to check the words with a reader of the language, even when the layout looks right.
+                    <Link nearby href="/decisions/right-to-left-layouts#archive-layouts">Compare the three layouts for St Catherine’s Monastery</Link>
                   </p>
                 </>
               )}

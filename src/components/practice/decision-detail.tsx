@@ -61,8 +61,8 @@ const explanations: Record<EssayKey, [string, string]> = {
     "labels on their own",
   ],
   "right-to-left-layouts": [
-    "Imagine showing a colleague the doorway on the left of a monastery photo. You’re browsing the Orpheus archive in English. They’re reading in Arabic. The navigation follows each reader’s language, but you can both point to the same doorway.",
-    "navigation follows each reader’s language",
+    "Switch the Orpheus archive to Arabic and the gallery runs from right to left. The photo you picked stays open.",
+    "runs from right to left",
   ],
   "ar-inside-a-tomb": [
     "I wanted visitors to be able to compare the reconstruction with the stone in front of them. We tested the overlay inside the tomb at Giza, where they’d actually use it.",

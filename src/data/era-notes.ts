@@ -20,6 +20,10 @@ export const eraNotes = {
     when: "In 2019–2020",
     text: "Our archive had to work in English, Greek and Arabic. I worked with developers in Storybook to check how the same components read when the whole page changed direction.",
   },
+  orpheusTranslation: {
+    when: "Back in 2019–2020",
+    text: "It was hard to translate the collection reliably from English into Arabic. One early layout also reversed the Arabic lettering. We fixed the text direction in our content management system (CMS).",
+  },
   storyverse: {
     when: "Back in 2016",
     text: "That was the year Pokémon GO brought location-based games to the streets. I was exploring what a walk could unlock for a reader, with stories you could only open where they happened.",

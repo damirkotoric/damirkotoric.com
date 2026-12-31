@@ -273,7 +273,8 @@ export function SiteNav({ contact }: { contact: string }) {
         <div className="dk-wrap dk-menu-meta">
           <CopyEmail />
           <span>
-            <Globe2 size={16} /> Remote since 2018
+            <Globe2 size={16} aria-hidden="true" />
+            Designing since 2009. Remote since 2018.
           </span>
         </div>
       </dialog>

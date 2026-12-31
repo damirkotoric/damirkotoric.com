@@ -165,8 +165,8 @@ export const decisions = {
     topic: "scale",
     title: "Browsing the same archive in English and Arabic.",
     summary:
-      "Imagine showing a colleague the doorway on the left of a monastery photo. You’re browsing the Orpheus archive in English. They’re reading in Arabic. The navigation follows each reader’s language, but you can both point to the same doorway.",
-    highlight: "navigation follows each reader’s language",
+      "I designed the photo gallery for Orpheus, a platform for digital archives. You can switch languages without losing your place.",
+    highlight: "without losing your place",
   },
   "the-cost-of-a-good-photo": {
     project: "stylespin",
@@ -246,17 +246,6 @@ export const decisions = {
     note: "On Cosmitto, training providers could list two courses on their existing plan. I showed the price of an upgrade when they wanted to add a third. By then they knew what it took to publish a course and could decide if the next listing was worth it.",
     original: "/images/portfolio/cosmitto/portal-upgrade.avif",
     artAlt: "Cosmitto’s Premium upgrade screen shows the price and lists unlimited courses as a benefit.",
-  },
-  "one-player-two-themes": {
-    era: "oracy",
-    project: "oracy",
-    topic: "scale",
-    title: "Keep Play in the same place after dark.",
-    summary:
-      "In Oracy, the player changed with the light. Its controls stayed where a listener’s fingers knew to find them.",
-    note: "Cipriano Freitas and I built Oracy to play public domain audiobooks. I wanted to listen in bed without lighting up the room. We darkened the player and kept the cover, timeline and Pause button exactly where they were.",
-    original: "/images/portfolio/oracy/app.avif",
-    artAlt: "The same audiobook in Oracy’s light and dark themes. Pause sits in the centre on both screens.",
   },
   "buying-and-receiving": {
     project: "krakatoa",

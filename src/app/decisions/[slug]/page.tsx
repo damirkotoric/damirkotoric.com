@@ -1,3 +1,4 @@
+import { ArchiveStudy } from "@/components/practice/archive-study";
 import { EraNote } from "@/components/practice/era-note";
 import { exhibitAction } from "@/data/films";
 import { Heading } from "@/components/practice/heading";
@@ -46,9 +47,9 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-function Part({ part: [title, ...body] }: { part: DecisionStory["first"] }) {
+function Part({ part: [title, ...body], id }: { part: DecisionStory["second"]; id?: string }) {
   return (
-    <section className="dk-essay-copy">
+    <section className="dk-essay-copy" id={id} tabIndex={id ? -1 : undefined}>
       <Heading as="h2">{title}</Heading>
       {body.map((p) => (
         <p key={p}>{p}</p>
@@ -85,13 +86,13 @@ function OriginalWork({ slug }: { slug: EssayKey }) {
   if (slug === "filters-in-a-busy-workflow") return <FilterScreens />;
   if (slug === "right-to-left-layouts")
     return (
-      <figure className="dk-essay-proof">
-        <Gallery enlarge images={[{
-          src: "/images/portfolio/orpheus/internationalisation.avif",
-          alt: "St Catherine’s Monastery in English, Greek and Arabic. The page controls change sides while the photographs keep their orientation. The early Arabic text is reversed.",
-        }]} />
-        <figcaption>{story.caption}</figcaption>
-      </figure>
+      <div className="dk-essay-proof">
+        <figure>
+          <ArchiveStudy />
+          <figcaption className="dk-exhibit-note">{story.caption}</figcaption>
+        </figure>
+        <EraNote id="orpheusTranslation" />
+      </div>
     );
   if (!story.gallery.length) return null;
   const project = getProjectBySlug(d.project);
@@ -175,7 +176,7 @@ export default async function DecisionPage({ params }: Props) {
             </a>
           </div>
         </header>
-        <Part part={story.first} />
+        {story.first && <Part part={story.first} />}
         <div className="dk-essay-stage" id="try" tabIndex={-1}>
           {d.slug === "ar-inside-a-tomb" ? (
             <Gallery
@@ -192,15 +193,15 @@ export default async function DecisionPage({ params }: Props) {
             <p className="dk-exhibit-note">Illustration of the decision. Original designs below.</p>
           )}
           {d.slug === "right-to-left-layouts" && (
-            <p className="dk-exhibit-note">A working reconstruction of the Red Monastery record. Switch languages to compare the same photograph.</p>
+            <p className="dk-exhibit-note">Interactive reconstruction using photos from the Red Monastery Archive in Sohag, Egypt.</p>
           )}
           {["evidence-in-ai-reviews", "percentage-points"].includes(d.slug) && (
             <p className="dk-exhibit-note">{story.caption}</p>
           )}
         </div>
-        <Part part={story.second} />
+        <Part part={story.second} id={d.slug === "right-to-left-layouts" ? "archive-layouts" : undefined} />
         <OriginalWork slug={d.slug} />
-        <Part part={story.third} />
+        {story.third && <Part part={story.third} />}
         {d.slug === "testing-the-pay-button" && (
           <div className="dk-essay-copy dk-payment-plan">
             <Link nearby className="dk-text-link" href="/services/week-one#prototype">

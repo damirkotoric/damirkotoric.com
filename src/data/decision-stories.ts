@@ -3,10 +3,10 @@ import type { DecisionKey, EssayKey } from "./decisions";
 type Part = [title: string, ...paragraphs: string[]];
 export type DecisionStory = {
   searchTitle: string;
-  // A written choice, a piece of evidence, then the trade-off.
-  first: Part;
+  // Some decisions are clearer with the working example first.
+  first?: Part;
   second: Part;
-  third: Part;
+  third?: Part;
   gallery: string[];
   caption: string;
   related: [DecisionKey, DecisionKey, DecisionKey];
@@ -138,7 +138,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     gallery: ["semantic-colours", "ui-library-usage"],
     caption: "The token hierarchy, state names and usage notes I handed to the team.",
-    related: ["three-platforms-two-variants", "right-to-left-layouts", "one-player-two-themes"],
+    related: ["three-platforms-two-variants", "right-to-left-layouts", "recognise-a-note"],
   },
   "undo-audiobook-skips": {
     searchTitle: "Designing Undo for audiobook skips in Beamy",
@@ -159,7 +159,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     gallery: [],
     caption: "Undo in the player, and the bookmarks and listening history in Places.",
-    related: ["after-the-last-entry", "one-player-two-themes", "listening-without-an-account"],
+    related: ["after-the-last-entry", "watch-bookmark", "listening-without-an-account"],
   },
   "evidence-in-ai-reviews": {
     searchTitle: "How to check an AI hotel review summary",
@@ -248,24 +248,12 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
   },
   "right-to-left-layouts": {
     searchTitle: "Right-to-left layouts in a digital archive",
-    first: [
-      "Which way is the next photo?",
-      "Orpheus is a publishing platform for digital archives. A researcher looking through photographs of Egypt’s Red Monastery can open the same collection as a colleague who reads another language.",
-      "In English and Greek, you read the collection title from left to right. The arrow beside “Next photo” points right. Switch to Arabic and the title starts on the right. The arrow now points left.",
-    ],
     second: [
-      "The doorway is still on the left.",
-      "That matters when two people talk about what they see. If you point out the doorway on the left of the courtyard, your colleague needs to see it there too.",
-      "I designed the navigation to follow the language of the interface. The archive images keep their original orientation, including any inscriptions someone might want to study.",
-      "Here’s an early study for a different collection, St Catherine’s Monastery. The Arabic page on the right shows a mistake. The text sits on the correct side, but the letters are in reverse order.",
-    ],
-    third: [
-      "What I’d check with a reader.",
-      "I’d ask an Arabic reader to find the Red Monastery by name, open the next photo and tell a colleague which one they’re looking at. That checks the words, the direction of the arrow and the photo number in a single task.",
-      "In the working example above, the Arabic title reads right to left while the digits in the photo number read left to right. Changing the language keeps both readers on the same photo.",
+      "St Catherine’s Monastery, Sinai.",
+      "The first of these 450 items is a gold icon. In Arabic, it moves from the top left to the top right.",
     ],
     gallery: [],
-    caption: "Early Orpheus layouts in English, Greek and Arabic. The Arabic lettering in this study is reversed.",
+    caption: "Layout studies for Archimedes Digital, recreated with corrected Arabic lettering.",
     related: ["three-platforms-two-variants", "semantic-colours", "ar-inside-a-tomb"],
   },
   "ar-inside-a-tomb": {
