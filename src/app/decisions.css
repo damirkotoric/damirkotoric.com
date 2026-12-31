@@ -1853,29 +1853,42 @@
   background: var(--tone);
 }
 .dk-reading-version {
-  border-top: 1px solid var(--edge);
-  border-bottom: 1px solid var(--edge);
-  padding-block: 14px;
+  border-block: 1px solid var(--edge);
 }
 .dk-reading-version summary {
-  font-size: clamp(16px, 1.34vw, 20px);
-  font-weight: 530;
-  letter-spacing: -0.023em;
-  min-height: 47px;
-  align-content: center;
+  gap: 12px;
+  padding-inline-end: 5px;
+}
+@media (max-width: 360px) {
+  .dk-reading-version summary {
+    font-size: 18px;
+  }
 }
 .dk-reading-version .dk-film-reading {
-  padding-bottom: 25px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  padding-block: 10px 19px;
+}
+.dk-reading-version .dk-film-reading h3 {
+  font: 600 1em/1.4 var(--text);
+  letter-spacing: -0.02em;
+  margin-top: 1.4em;
 }
 .dk-reading-version .dk-film-reading p {
+  font-size: inherit;
   color: var(--sub);
+}
+.dk-reading-version .dk-film-reading p:first-child {
+  margin-top: 0;
+}
+.dk-reading-version .dk-film-reading h3 + p {
+  margin-top: 0.28em;
 }
 .dk-reading-version .dk-film-reading a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   gap: 9px;
-  font-size: 17px;
+  font-size: 16px;
 }
 .dk-reading-version + .dk-essay-credit {
   margin-top: 0;

@@ -17,7 +17,7 @@ export function FilmReading({ slug }: { slug: FilmId }) {
       <h3>Credits</h3>
       <p>{copy.credit}</p>
       <a href={filmAsset(slug, "transcript.txt")} download={slug + ".txt"}>
-        <Download size={16} /> Save text version
+        <Download size={16} aria-hidden="true" /> Download transcript (.txt)
       </a>
     </div>
   );

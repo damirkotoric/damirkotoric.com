@@ -2,7 +2,7 @@ import { ArchiveStudy } from "@/components/practice/archive-study";
 import { EraNote } from "@/components/practice/era-note";
 import { exhibitAction } from "@/data/films";
 import { Heading } from "@/components/practice/heading";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { MarkedLead } from "@/components/practice/marked-lead";
 import Link from "@/components/route-link";
 import Image from "next/image";
@@ -207,7 +207,10 @@ export default async function DecisionPage({ params }: Props) {
           </div>
         )}
         <details className="dk-essay-copy dk-reading-version">
-          <summary>Video transcript and credits</summary>
+          <summary>
+            Video transcript and credits
+            <Plus size={22} aria-hidden="true" />
+          </summary>
           <FilmReading slug={d.slug} />
         </details>
         <div className="dk-essay-copy dk-essay-credit">

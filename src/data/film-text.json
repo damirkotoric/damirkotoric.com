@@ -127,13 +127,12 @@
   },
   "right-to-left-layouts": {
     "text": [
-      "Imagine you’re looking through the Red Monastery archive with a colleague. You ask them to look at the doorway on the left.",
-      "You’re browsing in English. They’re reading in Arabic, from right to left. In Orpheus, the title and the arrow to the next photograph follow the reader’s language.",
-      "The doorway stays on the left for both of you. You can point out the same detail in the photograph, whichever language you use."
+      "Designing a photo archive in English and Arabic",
+      "In English, you browse the gallery from left to right. In Arabic, the whole page reads from right to left. So the left arrow takes you forward."
     ],
-    "visual": "An English record for the Red Monastery changes to Arabic. The next arrow moves from the left side of the card to the right and points left. A ring marks the same doorway in both photographs.",
-    "credit": "Orpheus, with Archimedes Digital. A simplified record uses photography from the Red Monastery Archive design.",
-    "description": "How do you help two readers find the same doorway when one reads English and the other reads Arabic? An example from Orpheus, a digital archive."
+    "visual": "The title and controls of the Red Monastery Archive sit on the left in English and on the right in Arabic. As the galleries advance, a burgundy outline moves right along the English thumbnails and left along the Arabic ones.",
+    "credit": "Orpheus, with Archimedes Digital. Photographs from the Red Monastery Archive.",
+    "description": "The Red Monastery Archive in English and Arabic. See how the page layout, navigation and gallery follow the direction of each language."
   },
   "reel": {
     "text": [

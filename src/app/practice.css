@@ -2517,7 +2517,8 @@ a.dk-byline:hover strong {
 .dk-faq details:first-child {
   border-top: 1px solid var(--edge);
 }
-.dk-faq summary {
+.dk-faq summary,
+.dk-reading-version summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2527,13 +2528,16 @@ a.dk-byline:hover strong {
   padding: 26px 0;
   list-style: none;
 }
-.dk-faq summary::-webkit-details-marker {
+.dk-faq summary::-webkit-details-marker,
+.dk-reading-version summary::-webkit-details-marker {
   display: none;
 }
-.dk-faq summary svg {
+.dk-faq summary svg,
+.dk-reading-version summary svg {
   transition: transform 0.3s var(--ease);
 }
-.dk-faq details[open] summary svg {
+.dk-faq details[open] summary svg,
+.dk-reading-version[open] summary svg {
   transform: rotate(45deg);
 }
 .dk-faq p a {
@@ -2846,7 +2850,8 @@ a.dk-byline:hover strong {
     margin-top: 20px;
     padding-top: 20px;
   }
-  .dk-faq summary {
+  .dk-faq summary,
+  .dk-reading-version summary {
     padding-block: 22px;
   }
   .dk-contact {
