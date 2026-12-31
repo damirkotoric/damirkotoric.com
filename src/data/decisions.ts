@@ -165,8 +165,8 @@ export const decisions = {
     topic: "scale",
     title: "Browsing the same archive in English and Arabic.",
     summary:
-      "Orpheus helps archivists publish collections online. I placed the first photo on the left in English and Greek, and on the right in Arabic.",
-    highlight: "on the right in Arabic",
+      "Orpheus helps archivists publish collections online. The layout flows left to right in English and Greek, and right to left in Arabic.",
+    highlight: "right to left in Arabic",
   },
   "the-cost-of-a-good-photo": {
     project: "stylespin",

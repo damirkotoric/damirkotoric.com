@@ -250,7 +250,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     searchTitle: "Right-to-left layouts in a digital archive",
     second: [
       "St Catherine’s Monastery, Sinai.",
-      "The first of these 450 items is a gold icon. In Arabic, it moves from the top left to the top right.",
+      "Compare the three layouts for this collection of 450 items, from the title to the categories below the gallery.",
     ],
     gallery: [],
     caption: "Layout studies for Archimedes Digital.",

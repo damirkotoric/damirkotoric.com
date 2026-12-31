@@ -427,21 +427,21 @@ const archiveLanguages = [
     title: "The Red Monastery Archive",
     introduction: "Photographs of a Coptic church in Sohag, Egypt.",
     photo: "Photo", of: "of", next: "Next photo",
-    hint: "In English, the gallery starts on the left.",
+    hint: "In English, the title sits on the left and the arrow points right.",
   },
   {
     label: "Ελληνικά", lang: "el", dir: "ltr",
     title: "Το αρχείο της Κόκκινης Μονής",
     introduction: "Φωτογραφίες ενός κοπτικού ναού στο Σοχάγκ της Αιγύπτου.",
     photo: "Φωτογραφία", of: "από", next: "Επόμενη φωτογραφία",
-    hint: "In Greek, the gallery starts on the left.",
+    hint: "Greek uses the same left-to-right layout as English.",
   },
   {
     label: "العربية", lang: "ar", dir: "rtl",
     title: "أرشيف الدير الأحمر",
     introduction: "صور لكنيسة قبطية في سوهاج بمصر.",
     photo: "الصورة", of: "من", next: "الصورة التالية",
-    hint: "In Arabic, the gallery starts on the right.",
+    hint: "In Arabic, the title sits on the right and the arrow points left.",
   },
 ] as const;
 
