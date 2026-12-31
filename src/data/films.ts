@@ -1,7 +1,8 @@
 import type { EssayKey } from "./decisions";
 
 /** Films that stand on their own, outside the programme of decisions. */
-export type Standalone = "reel" | "redesign";
+export const archiveFilm = "right-to-left-layouts";
+export type Standalone = "reel" | "redesign" | typeof archiveFilm;
 export type FilmId = EssayKey | Standalone;
 type FilmMeta = { project: string; title: string; duration: number };
 
@@ -67,7 +68,7 @@ export const films = {
     "title": "Test the labels before the layout.",
     "duration": 26.7
   },
-  "right-to-left-layouts": {
+  [archiveFilm]: {
     "project": "Orpheus",
     "title": "Browsing the same archive in English and Arabic.",
     "duration": 24.2
@@ -165,11 +166,10 @@ export const exhibitAction: Record<EssayKey, string> = {
   "semantic-colours": "Change the button colour",
   "after-the-last-entry": "Follow the draw",
   "tree-test-or-first-click": "Compare the two tests",
-  "right-to-left-layouts": "Compare layouts",
 };
 
 export function isDecisionFilm(id: FilmId): id is EssayKey {
-  return id !== "reel" && id !== "redesign";
+  return Object.hasOwn(exhibitAction, id);
 }
 export const programme = (Object.keys(films) as FilmId[]).filter(isDecisionFilm);
 export function hasFilm(id: string | undefined): id is FilmId {
@@ -182,6 +182,7 @@ export function filmTime(t: number) {
 export function filmPath(slug: FilmId) {
   if (slug === "reel") return "/#reel";
   if (slug === "redesign") return "/product-redesign#film";
+  if (slug === archiveFilm) return "/craft#internationalisation-video";
   return "/decisions/" + slug + "#film";
 }
 export function filmAsset(slug: FilmId, file: string) {

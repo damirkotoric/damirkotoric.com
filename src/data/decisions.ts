@@ -160,14 +160,6 @@ export const decisions = {
       "I tested the navigation as a list of words first. Then I watched where people clicked on the homepage. That helped me tell which labels to rewrite and which links to make easier to spot.",
     highlight: "a list of words",
   },
-  "right-to-left-layouts": {
-    project: "orpheus",
-    topic: "scale",
-    title: "Browsing the same archive in English and Arabic.",
-    summary:
-      "Orpheus helps archivists publish collections online. The layout flows left to right in English and Greek, and right to left in Arabic.",
-    highlight: "right to left in Arabic",
-  },
   "the-cost-of-a-good-photo": {
     project: "stylespin",
     topic: "data",

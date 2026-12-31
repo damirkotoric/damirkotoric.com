@@ -53,7 +53,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     gallery: ["figma-setup", "ds-components"],
     caption:
       "The original map of the Figma files and a side-by-side view of component states in both systems.",
-    related: ["semantic-colours", "right-to-left-layouts", "the-last-collectible"],
+    related: ["semantic-colours", "watch-bookmark", "the-last-collectible"],
   },
   "testing-the-pay-button": {
     searchTitle: "Testing the Pay button at Booking.com",
@@ -138,7 +138,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     gallery: ["semantic-colours", "ui-library-usage"],
     caption: "The token hierarchy, state names and usage notes I handed to the team.",
-    related: ["three-platforms-two-variants", "right-to-left-layouts", "recognise-a-note"],
+    related: ["three-platforms-two-variants", "filters-in-a-busy-workflow", "recognise-a-note"],
   },
   "undo-audiobook-skips": {
     searchTitle: "Designing Undo for audiobook skips in Beamy",
@@ -245,16 +245,6 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     gallery: ["testing-1", "testing-2"],
     caption: "The remote tree-test report and the homepage used to investigate where people would begin.",
     related: ["testing-the-pay-button", "a-seat-in-the-test", "percentage-points"],
-  },
-  "right-to-left-layouts": {
-    searchTitle: "Right-to-left layouts in a digital archive",
-    second: [
-      "St Catherine’s Monastery, Sinai.",
-      "Compare the three layouts for this collection of 450 items, from the title to the categories below the gallery.",
-    ],
-    gallery: [],
-    caption: "Layout studies for Archimedes Digital.",
-    related: ["three-platforms-two-variants", "semantic-colours", "ar-inside-a-tomb"],
   },
   "ar-inside-a-tomb": {
     searchTitle: "Testing an AR guide inside a tomb at Giza",

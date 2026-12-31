@@ -1,5 +1,5 @@
 import { Play } from "lucide-react";
-import { films, filmTime, filmSource, type FilmId } from "@/data/films";
+import { films, filmPath, filmTime, filmSource, type FilmId } from "@/data/films";
 
 /** A normal link to a self-hosted movie is the fallback before hydration and
  * when scripting is unavailable. The shared player enhances unmodified clicks. */
@@ -24,7 +24,7 @@ export function Watch({
   }
   return (
     <a
-      id={anchor ? (reel ? "reel" : "film") : undefined}
+      id={anchor ? filmPath(slug).split("#")[1] : undefined}
       className={"dk-watch dk-watch-" + variant}
       href={filmSource(slug)}
       data-film-play={slug}

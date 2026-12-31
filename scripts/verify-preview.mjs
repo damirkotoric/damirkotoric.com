@@ -7,6 +7,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { PDFDocument, PDFName } from "pdf-lib";
 import { require as tsRequire } from "tsx/cjs/api";
 const registry = tsRequire("../src/data/decisions.ts", import.meta.url);
+const { archiveFilm, filmPath, programme } = tsRequire("../src/data/films.ts", import.meta.url);
 const port = Number(process.env.PREVIEW_PORT || 3000);
 assert(Number.isInteger(port) && port > 0 && port <= 65535, "Invalid PREVIEW_PORT");
 const host = "http://127.0.0.1:" + port;
@@ -50,7 +51,7 @@ for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   if (!clips.length) continue;
   const path = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
   assert.equal(clips.length, 1, path);
-  assert(path === "/" || path.startsWith("/decisions/") || path.startsWith("/products/"), path);
+  assert(path === "/" || path === "/craft" || path.startsWith("/decisions/") || path.startsWith("/products/"), path);
   const fields = Object.fromEntries(
     [...clips[0][1].matchAll(/<video:(\w+)>([^<]+)<\/video:\1>/g)].map(([, key, value]) => [
       key,
@@ -61,7 +62,7 @@ for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
 }
 assert.equal(
   movieIndex.size,
-  1 + paths.filter((path) => path.startsWith("/decisions/") || path.startsWith("/products/")).length,
+  2 + paths.filter((path) => path.startsWith("/decisions/") || path.startsWith("/products/")).length,
 );
 for (const route of [
   "/",
@@ -282,7 +283,8 @@ for (const path of paths) {
     assert.equal(record.thumbnail_loc, video.thumbnailUrl);
     assert.equal(record.publication_date, video.uploadDate);
     assert.equal(Number(record.duration), Math.round(Number(video.duration.slice(2, -1))));
-    const id = path === "/" ? "reel" : path.split("/").at(-1);
+    const id = path === "/" ? "reel" : path === "/craft" ? archiveFilm : path.split("/").at(-1);
+    if (path === "/craft") assert.equal(video.url, base + filmPath(archiveFilm));
     if (path.startsWith("/products/")) {
       const root = base + "/images/portfolio/" + id + "/" + id;
       assert.equal(record.content_loc, root + ".mp4");
@@ -352,21 +354,48 @@ for (const path of ["/products/rankdat", "/decisions/percentage-points"]) {
   assert.match(gap?.style ?? "", /left:37%;width:20%/, path);
   assert(chart.includes("100%") && chart.includes("per 100 people"), path);
 }
-const archiveStudy = pages.get("/decisions/right-to-left-layouts");
-for (const path of ["/work/orpheus", "/craft"]) {
-  assert(linksOn(path).some((a) => a.href === "/decisions/right-to-left-layouts#archive-layouts"), path);
+// Internationalisation belongs to Craft. The original portfolio project hosts
+// the full layouts, and existing links must still reach the relevant example.
+const { movedFragment } = tsRequire("../src/lib/moved-fragments.ts", import.meta.url);
+const oldArchive = "/decisions/" + archiveFilm;
+const moved = await get(oldArchive, 308);
+assert.equal(new URL(moved.headers.get("location"), host).href, host + "/craft?example=internationalisation");
+for (const [before, after] of [
+  ["/craft?example=internationalisation", "/craft#internationalisation"],
+  ["/craft?example=internationalisation#film", filmPath(archiveFilm)],
+  ["/craft?example=internationalisation#try", "/craft#archive-gallery"],
+  ["/craft?example=internationalisation#archive-layouts", "/work/orpheus#archive-layouts"],
+  ["/decisions#project-orpheus", "/craft#internationalisation"],
+  ["/work/orpheus#decisions", "/work/orpheus#archive-layouts"],
+  ["/work/orpheus#decision-" + archiveFilm, "/work/orpheus#archive-layouts"],
+]) {
+  assert.equal(movedFragment(host + before)?.href, host + after);
+  assert.equal(movedFragment(host + after), undefined);
 }
+assert(!paths.includes(oldArchive));
+assert(!registry.decisionFor(archiveFilm));
+assert(!programme.includes(archiveFilm));
+assert.deepEqual([...programme].sort(), registry.essays.map((d) => d.slug).sort());
+assert(!pages.get("/decisions").includes(archiveFilm));
+assert(!(await (await get("/llms.txt")).text()).includes(oldArchive));
+for (const path of paths) assert(!linksOn(path).some((a) => a.href?.startsWith(oldArchive)), path);
+const section = pages.get("/craft").split('id="internationalisation"')[1].split("</section>")[0];
+assert(section.includes('id="archive-gallery"') && section.includes('lang="ar"'));
+const watchArchive = attrs(section, "a").find((a) => a["data-film-play"] === archiveFilm);
+assert.equal("/craft#" + watchArchive?.id, filmPath(archiveFilm));
+assert(section.includes('href="/work/orpheus#archive-layouts"'));
+assert(linksOn("/work/orpheus").some((a) => a.href === "/craft#internationalisation"));
+const archiveStudy = pages.get("/work/orpheus");
 assert(archiveStudy.includes('id="archive-layouts"'));
-assert.doesNotMatch(archiveStudy, /\breload(?:ed|s|ing)?\b/i);
-for (const path of ["/decisions/right-to-left-layouts", "/work/orpheus", "/craft", "/decisions"]) {
+assert(!archiveStudy.includes('id="decisions"'));
+assert.doesNotMatch(archiveStudy + section, /\breload(?:ed|s|ing)?\b/i);
+for (const path of ["/work/orpheus", "/craft", "/decisions"]) {
   assert.doesNotMatch(pages.get(path), /without losing your place|photo (?:you picked )?stays open/i, path);
 }
 assert(archiveStudy.includes("<figcaption>Layout studies for Archimedes Digital.</figcaption>"));
 assert(archiveStudy.includes('lang="ar" dir="rtl"') && archiveStudy.includes("كنوز دير سانت كاترين"));
 assert(archiveStudy.includes("/fit/sinai-gallery.webp") && archiveStudy.includes("/fit/sinai-gallery-rtl.webp"));
-for (const page of [archiveStudy, pages.get("/work/orpheus")]) {
-  assert(!page.includes("/images/portfolio/orpheus/internationalisation.avif"), "Uncorrected Arabic in study");
-}
+assert(!(archiveStudy + section).includes("/images/portfolio/orpheus/internationalisation.avif"), "Uncorrected Arabic in study");
 const pdfs = new Set();
 async function overviewLinks(bytes) {
   const pdf = await PDFDocument.load(bytes);
@@ -540,9 +569,8 @@ for (const path of paths.filter(path => path === "/work" || path.startsWith("/wo
   const study = pages.get(path).split('aria-label="Next project"')[0];
   assert(!study.includes("Next project ·"));
   assert(!study.match(/<a class="dk-enlarge"[^>]*><img[^>]+class="dk-full-image"/));
-  // These two project pages link to their evidence in the relevant decision.
-  const decision = path === "/work/brokerengine" ? pages.get("/decisions/filters-in-a-busy-workflow")
-    : path === "/work/orpheus" ? archiveStudy : "";
+  // BrokerEngine links to its evidence in the relevant decision.
+  const decision = path === "/work/brokerengine" ? pages.get("/decisions/filters-in-a-busy-workflow") : "";
   const proof = (study + decision)
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replaceAll("%2F", "/");
   const media = new Set();
@@ -639,11 +667,15 @@ for (const [from, to] of [["/", "/craft"], ["/craft", "/decisions"], ["/decision
 }
 assert.equal((pages.get("/craft").match(/<dd>100<\/dd>/g) || []).length, 4);
 const essays = paths.filter((p) => p.startsWith("/decisions/"));
-for (const path of essays) {
-  const slug = path.split("/").pop();
+for (const path of [...essays, "/craft"]) {
+  const slug = path === "/craft" ? archiveFilm : path.split("/").pop();
   const file = "/films/" + slug + "/transcript.txt";
-  const link = linksOn(path).find(a => a.href === file);
-  assert.equal(link?.download, slug + ".txt", path);
+  if (path === "/craft") {
+    assert((await readFile("public" + file, "utf8")).trimEnd().endsWith("damirkotoric.com" + filmPath(slug)));
+  } else {
+    const link = linksOn(path).find(a => a.href === file);
+    assert.equal(link?.download, slug + ".txt", path);
+  }
   const response = await get(file);
   assert.equal(response.headers.get("Content-Disposition"), `inline; filename="${slug}.txt"`, file);
   assert.equal(await response.text(), await readFile("public" + file, "utf8"), file);

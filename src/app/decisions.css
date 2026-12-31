@@ -1224,10 +1224,6 @@
     clip-path: inset(50%);
   }
 }
-/* The linked controls and the selected photograph should appear together. */
-.dk-essay-stage:has(.exhibit-direction) {
-  max-width: clamp(800px, 130svh, 1210px);
-}
 .exhibit-direction .dk-exhibit-bar {
   padding-block: clamp(14px, 1.6vw, 23px);
   gap: 12px;

@@ -141,8 +141,8 @@ export default function Work() {
             ["evidence-in-ai-reviews", "the-cost-of-a-good-photo", "tune-an-idea"],
           ),
           Culture: stories(
-            "Three short videos about exploring a collection in another language, visiting an Egyptian tomb and using a museum guide.",
-            ["right-to-left-layouts", "ar-inside-a-tomb", "camera-permission"],
+            "How to show the colours of an ancient carving, explain why a museum guide needs the camera and unlock a story on a walk.",
+            ["ar-inside-a-tomb", "camera-permission", "the-location-is-the-key"],
           ),
           Practice: stories(
             "Two field notes on bringing colleagues into a research session and handing a workshop over to students.",

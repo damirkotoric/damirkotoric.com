@@ -26,7 +26,6 @@ type Exhibit =
   | "colour"
   | "draw"
   | "testing"
-  | "direction"
   | "permission";
 type ExhibitProps = { type: Exhibit };
 type Option = { label: string; lang?: string; hint: string; content: ReactNode };
@@ -39,7 +38,7 @@ function Choose({
 }: {
   name: string;
   options: Option[];
-  kind: Exhibit;
+  kind: Exhibit | "direction";
   initial?: number;
 }) {
   const ready = useHydrated();
@@ -62,7 +61,7 @@ function Choose({
               aria-pressed={index === i}
               onClick={() => {
                 select(i);
-                track("demo_used", { item: "decision_" + kind });
+                track("demo_used", { item: kind === "direction" ? "internationalisation" : "decision_" + kind });
               }}
             >
               {o.label}
@@ -509,7 +508,7 @@ function GalleryLayout({ language }: { language: number }) {
   );
 }
 
-function Reading() {
+export function ArchiveGallery() {
   return (
     <Choose
       name="Compare gallery layouts"
@@ -593,7 +592,5 @@ export function DecisionExhibit({ type }: ExhibitProps) {
       return <Raffle />;
     case "testing":
       return <Tests />;
-    case "direction":
-      return <Reading />;
   }
 }

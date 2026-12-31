@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { essays } from "@/data/decisions";
+import { archiveFilm } from "@/data/films";
 import { tourSchema } from "@/lib/tour-schema";
 import { filmSchema } from "@/lib/film-schema";
 import { SITE_URL } from "@/data/socials";
@@ -46,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(posts.length ? ["/blog"] : []),
   ];
   const media = new Map<string, ReturnType<typeof filmEntry>>([["", filmEntry(filmSchema("reel"))]]);
+  media.set("/craft", filmEntry(filmSchema(archiveFilm)));
   for (const d of essays) media.set("/decisions/" + d.slug, filmEntry(filmSchema(d.slug)));
   for (const key of productKeys) media.set("/products/" + key, filmEntry(tourSchema(key)));
   return [

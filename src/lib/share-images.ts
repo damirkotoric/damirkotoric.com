@@ -65,7 +65,6 @@ const captions = new Map<string, string>([
   ["decision-percentage-points", "Rankdat. How many more volunteers? Indonesia at 57% and New Zealand at 37%."],
   ["decision-after-the-last-entry", "Resell Calendar. The raffle is over. Now what? A ticket and a countdown clock."],
   ["decision-tree-test-or-first-click", "NSW Climate Data Portal. Was it the label or the layout? A view of the test results."],
-  ["decision-right-to-left-layouts", "Orpheus. The Red Monastery Archive gallery in English and Arabic."],
   ["decision-ar-inside-a-tomb", "The Giza Project. What colour were the carvings? A tablet against a carved wall."],
 ]);
 

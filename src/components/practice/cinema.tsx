@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  archiveFilm,
   chapters,
   exhibitAction,
   filmAsset,
@@ -75,6 +76,7 @@ function fromLocation() {
   const { hash, pathname } = location;
   if (hash === "#reel" && pathname === "/") return "reel";
   if (hash === "#film" && pathname === "/product-redesign") return "redesign";
+  if (pathname + hash === filmPath(archiveFilm)) return archiveFilm;
   if (hash === "#film" && pathname.startsWith("/decisions/")) {
     const key = pathname.split("/")[2];
     if (hasFilm(key) && isDecisionFilm(key)) return key;
@@ -215,7 +217,12 @@ export function Cinema() {
         launchPoint.current = null;
         if (!point || location.href !== point.url) return;
         history.scrollRestoration = "auto";
-        if (fromLocation()) history.replaceState(history.state, "", location.pathname + location.search);
+        const deepLink = fromLocation();
+        if (deepLink) {
+          const section = deepLink === archiveFilm ? "#internationalisation" : "";
+          history.replaceState(history.state, "", location.pathname + location.search + section);
+          if (section) document.getElementById(section.slice(1))?.scrollIntoView({ behavior: "instant" });
+        }
         link?.focus({ preventScroll: true });
         if (location.hash) requestAnimationFrame(() => {
           if (location.href !== point.url || dialog.current?.open || !link?.isConnected) return;
@@ -283,7 +290,11 @@ function Screening({
   const [panel, setPanel] = useState<Panel | null>(null);
   const tall = portrait && !portraitFailed;
   const chapter = Math.max(0, chapters.filter((c) => c.time <= elapsed).length - 1);
-  const onArticle = location.pathname === "/decisions/" + id;
+  const example = id === archiveFilm
+    ? { target: "archive-gallery", label: "Browse the gallery" }
+    : decision && location.pathname === "/decisions/" + id
+      ? { target: "try", label: exhibitAction[id] }
+      : null;
 
   useEffect(() => {
     const update = () => setFull(!!document.fullscreenElement);
@@ -417,7 +428,9 @@ function Screening({
     >
       <div className="dk-screen-bar" inert={!!panel}>
         {!decision ? (
-          <span className="dk-single-project">{showreel ? "Showreel" : movie.title}</span>
+          <span className="dk-single-project">
+            {showreel ? "Showreel" : id === archiveFilm ? "Internationalisation" : movie.title}
+          </span>
         ) : programme.length > 1 ? (
           <div className="dk-programme" role="group" aria-label="Videos in this selection">
             <button
@@ -620,29 +633,29 @@ function Screening({
             >
               <ListVideo size={20} /> Chapters
             </button>
-          ) : !decision ? (
+          ) : id === "redesign" ? (
             <Link className="dk-film-action" href="/work#selected" replace={replace} onNavigate={follow}>
               See the work <ArrowUpRight size={16} />
             </Link>
-          ) : onArticle ? (
+          ) : example ? (
             <Link
               className="dk-film-action"
-              href="#try"
+              href={"#" + example.target}
               replace={replace}
               onNavigate={(event) => {
-                const example = document.getElementById("try");
+                const target = document.getElementById(example.target);
                 follow();
-                if (!example) return;
-                // The example is already on this page. Move straight to it
-                // without waiting for another request for the article.
+                if (!target) return;
+                // Jump to the controls already on this page without refetching it.
                 event.preventDefault();
-                if (replace) history.replaceState(null, "", "#try");
-                else history.pushState(null, "", "#try");
-                example.focus({ preventScroll: true });
-                example.scrollIntoView({ block: "start", behavior: "instant" });
+                const hash = "#" + target.id;
+                if (replace) history.replaceState(null, "", hash);
+                else history.pushState(null, "", hash);
+                target.focus({ preventScroll: true });
+                target.scrollIntoView({ block: "start", behavior: "instant" });
               }}
             >
-              {exhibitAction[id]} <ArrowDown size={16} />
+              {example.label} <ArrowDown size={16} />
             </Link>
           ) : (
             <Link className="dk-film-action" href={"/decisions/" + id} replace={replace} onNavigate={follow}>

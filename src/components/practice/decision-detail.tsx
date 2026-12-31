@@ -60,10 +60,6 @@ const explanations: Record<EssayKey, [string, string]> = {
     "I tested the navigation labels on their own, then watched where people clicked on the homepage. That helped me tell an unfamiliar word from a useful link people simply couldn’t see.",
     "labels on their own",
   ],
-  "right-to-left-layouts": [
-    "For the Arabic version of Orpheus, I designed the headings, navigation and gallery to flow from right to left.",
-    "from right to left",
-  ],
   "ar-inside-a-tomb": [
     "I wanted visitors to be able to compare the reconstruction with the stone in front of them. We tested the overlay inside the tomb at Giza, where they’d actually use it.",
     "inside the tomb",

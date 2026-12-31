@@ -38,7 +38,5 @@ export function Exhibit({ slug }: { slug: Exclude<EssayKey, "ar-inside-a-tomb"> 
       return <DecisionExhibit type="draw" />;
     case "tree-test-or-first-click":
       return <DecisionExhibit type="testing" />;
-    case "right-to-left-layouts":
-      return <DecisionExhibit type="direction" />;
   }
 }

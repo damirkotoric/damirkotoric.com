@@ -1,6 +1,10 @@
 import { Heading } from "@/components/practice/heading";
 import { FilmPoster } from "@/components/practice/film-poster";
-import { DecisionExhibit } from "@/components/practice/decision-exhibits";
+import { ArchiveGallery } from "@/components/practice/decision-exhibits";
+import { Watch } from "@/components/practice/watch";
+import { archiveFilm } from "@/data/films";
+import { filmSchema } from "@/lib/film-schema";
+import { StructuredData } from "@/lib/practice-schema";
 import { Platforms } from "@/components/practice/platforms";
 import { Toolbelt } from "@/components/practice/toolbelt";
 import { ProjectPreview } from "@/components/practice/project-messages";
@@ -45,6 +49,7 @@ const previews = ["booking-com", "harvard", "beyondwords"].map((slug) => {
 export default function Craft() {
   return (
     <Frame>
+      <StructuredData data={{ "@context": "https://schema.org", ...filmSchema(archiveFilm) }} />
       <link
         rel="preload"
         as="image"
@@ -118,19 +123,24 @@ export default function Craft() {
           <Upload />
         </section>
 
-        <section className="craft-story craft-reverse" id="internationalisation">
+        <section className="craft-story craft-reverse" id="internationalisation" tabIndex={-1}>
           <div className="craft-copy">
             <span className="dk-kicker">Internationalisation</span>
-            <Heading as="h2">Browsing photos right to left.</Heading>
+            <Heading as="h2">Right‑to‑left layouts.</Heading>
             <p>
-              I designed the Orpheus gallery for readers of English, Greek and Arabic.
-              Compare the thumbnails and the “Next photo” arrow in each layout.
+              Orpheus helps archivists publish collections online. Switch from English or Greek
+              to Arabic to see the whole layout change direction.
             </p>
-            <Link href="/decisions/right-to-left-layouts#archive-layouts" className="dk-text-link">
-              Compare three archive layouts <ArrowRight />
-            </Link>
+            <div className="craft-archive-actions">
+              <Watch slug={archiveFilm} variant="solid" anchor />
+              <Link href="/work/orpheus#archive-layouts" className="dk-text-link">
+                Compare full layouts <ArrowRight />
+              </Link>
+            </div>
           </div>
-          <DecisionExhibit type="direction" />
+          <div id="archive-gallery" tabIndex={-1}>
+            <ArchiveGallery />
+          </div>
         </section>
 
         <section className="craft-story" id="accessibility">

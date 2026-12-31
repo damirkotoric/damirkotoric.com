@@ -11,7 +11,7 @@ export type PortfolioSection = {
   heading: string;
   description: ReactNode;
   era?: EraKey;
-  exhibit?: "direction";
+  exhibit?: "archive-layouts";
   imageBlocks: ImageBlock[];
 };
 
@@ -2250,10 +2250,14 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        heading: "One gallery, three languages.",
-        exhibit: "direction",
-        description:
-          "The Red Monastery Archive documents a Coptic church in Sohag, Egypt. I chose Noto for its Latin, Greek and Arabic typefaces and worked with the developers on a gallery that could run in either direction.",
+        heading: "The Red Monastery Archive.",
+        description: (
+          <>
+            This archive documents a Coptic church in Sohag, Egypt. I chose Noto for its Latin, Greek
+            and Arabic typefaces and worked with the developers to support right-to-left layouts.{" "}
+            <a href="/craft#internationalisation">Browse the gallery in three languages</a>.
+          </>
+        ),
         imageBlocks: [
           {
             layout: "full",
@@ -2266,6 +2270,13 @@ export const portfolioProjects: PortfolioProject[] = [
             ],
           },
         ],
+      },
+      {
+        heading: "St Catherine’s Monastery.",
+        exhibit: "archive-layouts",
+        description:
+          "Compare the English, Greek and Arabic layouts for this collection of icons, manuscripts and murals from Sinai.",
+        imageBlocks: [],
       },
       {
         heading: "From a phone to a headset.",

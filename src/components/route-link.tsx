@@ -1,5 +1,6 @@
 "use client";
 
+import { movedFragment } from "@/lib/moved-fragments";
 import NextLink, { useLinkStatus } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLayoutEffect, type ComponentProps } from "react";
@@ -41,7 +42,20 @@ export function RestorePosition() {
     // Following a native fragment link can create a history entry without
     // any route state. Register that URL so Back can restore the right page.
     const registerFragment = () => {
-      if (location.pathname === path && !history.state) history.replaceState(null, "", location.href);
+      if (location.pathname !== path) return;
+      const moved = movedFragment(location.href);
+      if (!moved) {
+        if (!history.state) history.replaceState(null, "", location.href);
+        return;
+      }
+      if (moved.pathname !== path) {
+        location.replace(moved);
+        return;
+      }
+      history.replaceState(history.state, "", moved);
+      const target = document.getElementById(moved.hash.slice(1));
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ behavior: "instant" });
     };
     const restore = () => {
       if (location.pathname !== path || history.scrollRestoration !== "manual") return;
@@ -55,6 +69,7 @@ export function RestorePosition() {
         history.scrollRestoration = "auto";
       }
     };
+    if (location.hash || location.search) registerFragment();
     restore();
     // The article stays mounted when the player links to its own example.
     window.addEventListener("popstate", restore);

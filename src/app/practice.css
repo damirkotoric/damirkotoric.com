@@ -3045,13 +3045,6 @@ a.dk-byline:hover strong {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.dk-archive-note {
-  margin: 1.35em 0 2.5em;
-  max-width: 64ch;
-  font: 430 clamp(16px, 1.4vw, 20px)/1.55 var(--text);
-  color: var(--sub);
-}
-.dk-archive-note a { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
 .dk-photo-grid {
   display: flex;
   gap: clamp(18px, 1.7vw, 30px);

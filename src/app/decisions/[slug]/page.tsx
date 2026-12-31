@@ -1,4 +1,3 @@
-import { ArchiveStudy } from "@/components/practice/archive-study";
 import { EraNote } from "@/components/practice/era-note";
 import { exhibitAction } from "@/data/films";
 import { Heading } from "@/components/practice/heading";
@@ -47,9 +46,9 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-function Part({ part: [title, ...body], id }: { part: DecisionStory["second"]; id?: string }) {
+function Part({ part: [title, ...body] }: { part: DecisionStory["second"] }) {
   return (
-    <section className="dk-essay-copy" id={id} tabIndex={id ? -1 : undefined}>
+    <section className="dk-essay-copy">
       <Heading as="h2">{title}</Heading>
       {body.map((p) => (
         <p key={p}>{p}</p>
@@ -84,13 +83,6 @@ function OriginalWork({ slug }: { slug: EssayKey }) {
       </figure>
     );
   if (slug === "filters-in-a-busy-workflow") return <FilterScreens />;
-  if (slug === "right-to-left-layouts")
-    return (
-      <figure className="dk-essay-proof">
-        <ArchiveStudy />
-        <figcaption>{story.caption}</figcaption>
-      </figure>
-    );
   if (!story.gallery.length) return null;
   const project = getProjectBySlug(d.project);
   const images = project?.sections.flatMap((s) => s.imageBlocks.flatMap((b) => b.images));
@@ -189,14 +181,11 @@ export default async function DecisionPage({ params }: Props) {
           {illustrated.has(d.slug) && (
             <p className="dk-exhibit-note">Illustration of the decision. Original designs below.</p>
           )}
-          {d.slug === "right-to-left-layouts" && (
-            <p className="dk-exhibit-note">This demo compares layouts using photos from the Red Monastery Archive.</p>
-          )}
           {["evidence-in-ai-reviews", "percentage-points"].includes(d.slug) && (
             <p className="dk-exhibit-note">{story.caption}</p>
           )}
         </div>
-        <Part part={story.second} id={d.slug === "right-to-left-layouts" ? "archive-layouts" : undefined} />
+        <Part part={story.second} />
         <OriginalWork slug={d.slug} />
         {story.third && <Part part={story.third} />}
         {d.slug === "testing-the-pay-button" && (

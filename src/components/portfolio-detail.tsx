@@ -7,7 +7,7 @@ import { isPreview } from "@/lib/preview";
 import Link from "@/components/route-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Breadcrumb, Frame } from "./practice/frame";
-import { DecisionExhibit } from "./practice/decision-exhibits";
+import { ArchiveStudy } from "./practice/archive-study";
 import { ProjectDecisions } from "./practice/decisions";
 import { decisionsForProject } from "@/data/decisions";
 import { Endorsement } from "./practice/quotes";
@@ -93,6 +93,8 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
           <Fragment key={section.heading}>
             {dedication && i === p.sections.length - 1 && <ProjectDecisions project={p.slug} />}
             <section
+              id={section.exhibit}
+              tabIndex={section.exhibit ? -1 : undefined}
               className={i === p.sections.length - 1 && !section.imageBlocks.length ? "dk-conclusion" : "dk-chapter"}
             >
               <div className="dk-chapter-copy">
@@ -102,13 +104,11 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
                   {section.era && <EraNote id={section.era} />}
                 </div>
               </div>
-              {section.exhibit === "direction" && (
-                <>
-                  <DecisionExhibit type={section.exhibit} />
-                  <p className="dk-archive-note">
-                    <Link nearby href="/decisions/right-to-left-layouts#archive-layouts">Compare the three layouts for St Catherine’s Monastery</Link>
-                  </p>
-                </>
+              {section.exhibit === "archive-layouts" && (
+                <figure className="dk-figure">
+                  <ArchiveStudy />
+                  <figcaption>Layout studies for Archimedes Digital.</figcaption>
+                </figure>
               )}
               {section.imageBlocks.map((block, index) => (
                 <StoryScreens images={block.images} key={index} full={block.layout === "full"} />

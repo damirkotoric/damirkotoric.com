@@ -69,6 +69,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Preserve the original fragment so Craft can resolve old shared film and gallery links.
+        source: "/decisions/right-to-left-layouts",
+        destination: "/craft?example=internationalisation",
+        permanent: true,
+      },
+      {
         source: "/ai-development-services",
         destination: "/ai-integration-services",
         permanent: true,
