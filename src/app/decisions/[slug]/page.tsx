@@ -190,7 +190,7 @@ export default async function DecisionPage({ params }: Props) {
             <p className="dk-exhibit-note">Illustration of the decision. Original designs below.</p>
           )}
           {d.slug === "right-to-left-layouts" && (
-            <p className="dk-exhibit-note">This demo compares layouts using photos from the Red Monastery Archive. In Orpheus, changing languages reloaded the page.</p>
+            <p className="dk-exhibit-note">This demo compares layouts using photos from the Red Monastery Archive.</p>
           )}
           {["evidence-in-ai-reviews", "percentage-points"].includes(d.slug) && (
             <p className="dk-exhibit-note">{story.caption}</p>

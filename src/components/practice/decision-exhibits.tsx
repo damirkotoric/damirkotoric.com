@@ -518,7 +518,7 @@ function Reading() {
         label: copy.label,
         lang: copy.lang,
         hint: copy.hint,
-        // Each layout is a separate preview. Orpheus reloaded on a language change.
+        // Key each preview by language so it starts on the first photo.
         content: <GalleryLayout key={copy.lang} language={i} />,
       }))}
     />

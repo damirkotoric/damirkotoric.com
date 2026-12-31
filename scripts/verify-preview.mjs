@@ -357,7 +357,7 @@ for (const path of ["/work/orpheus", "/craft"]) {
   assert(linksOn(path).some((a) => a.href === "/decisions/right-to-left-layouts#archive-layouts"), path);
 }
 assert(archiveStudy.includes('id="archive-layouts"'));
-assert(archiveStudy.includes("In Orpheus, changing languages reloaded the page."));
+assert.doesNotMatch(archiveStudy, /\breload(?:ed|s|ing)?\b/i);
 for (const path of ["/decisions/right-to-left-layouts", "/work/orpheus", "/craft", "/decisions"]) {
   assert.doesNotMatch(pages.get(path), /without losing your place|photo (?:you picked )?stays open/i, path);
 }
