@@ -3528,7 +3528,9 @@ a.dk-byline:hover strong {
   margin-top: clamp(42px, 4.5vw, 84px);
 }
 .dk-preview-card { position: relative; min-width: 0; }
-.dk-preview-card .dk-cover-visual { aspect-ratio: 4 / 3; }
+.dk-preview-card .dk-cover-visual,
+.dk-work #selected .cover-envato .dk-cover-visual { aspect-ratio: 4 / 3; }
+.cover-envato .dk-cover-screen { object-position: 38% center; }
 .cover-beamy .dk-cover-visual,
 .dk-preview-card .cover-donotstay .dk-cover-visual {aspect-ratio: 8 / 5;}
 .dk-beamy-pair {

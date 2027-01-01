@@ -674,6 +674,9 @@ for (const file of ["pipeline", "filter-before", "filter-after", "tasks-filters-
   assert(filterStory.includes("/brokerengine/" + file + ".avif"), "Missing filter design " + file);
 }
 const envato = pages.get("/work/envato");
+const sprintCard = pages.get("/work").split('id="work-envato"')[1]?.split("</a>")[0];
+assert(sprintCard?.includes("/envato/sprint-ideas-") && sprintCard.includes('href="/work/envato"'));
+assert(!sprintCard.includes("<video") && !pages.get("/work").includes("/media/selected/envato."));
 for (const path of ["/work/envato", "/work/nametag", "/decisions/three-platforms-two-variants"]) {
   assert(pages.get(path).includes('<aside class="dk-era"'), "Missing historical context on " + path);
 }

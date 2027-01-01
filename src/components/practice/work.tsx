@@ -92,15 +92,15 @@ export function Cover({ slug, related = false }: { slug: string; related?: boole
     );
   }
   const giza = slug === "harvard";
-  const source = slug === "brokerengine"
-    ? "/images/portfolio/brokerengine/brokerengine-ui.avif"
-    : giza
-      ? "/images/portfolio/harvard/giza-hero.avif"
-      : project.ogImage.src;
-  return <Tile slug={slug} href={"/work/" + slug} preview={giza ? "/media/selected/harvard.mp4" : slug === "envato" ? "/media/selected/envato.mp4" : undefined}
+  const source = {
+    brokerengine: "/images/portfolio/brokerengine/brokerengine-ui.avif",
+    envato: "/images/portfolio/envato/sprint-ideas.avif",
+    harvard: "/images/portfolio/harvard/giza-hero.avif",
+  }[slug] ?? project.ogImage.src;
+  return <Tile slug={slug} href={"/work/" + slug} preview={giza ? "/media/selected/harvard.mp4" : undefined}
     title={giza ? "Harvard’s Giza Project" : project.title}
     line={giza ? "Testing augmented reality inside a tomb in Giza." : cases[slug]?.subject ?? project.description}>
-    {slug === "beyondwords" ? <BeyondWordsArt /> : <Still src={slug === "envato" ? "/media/selected/envato.webp" : source} />}
+    {slug === "beyondwords" ? <BeyondWordsArt /> : <Still src={source} />}
   </Tile>;
 }
 

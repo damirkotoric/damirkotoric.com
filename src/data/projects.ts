@@ -90,11 +90,11 @@ export const cases: Record<string, ProjectEdit> = {
     service: "data",
   },
   envato: {
-    heading: "A week to put an idea to work.",
+    heading: "From paper sketches to a live landing page.",
     summary:
-      "Developers have built 30+ apps with the Envato Market API I redesigned. One sprint took me from paper sketches to a working prototype. In another, we shipped the Layers landing page.",
+      "We designed and shipped the Layers landing page with Obox in five days. At Envato I also redesigned the Envato Market API, which developers have used to build 30+ apps.",
     highlight: "30+ apps",
-    subject: "Design sprints and marketplace search",
+    subject: "A five-day sprint to launch the Layers landing page",
     outcome:
       "The same sprint format let us tackle a different kind of product next, a new way to explore stock photography.",
     category: "Practice",
