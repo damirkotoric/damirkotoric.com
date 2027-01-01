@@ -31,7 +31,7 @@ export const films = {
   },
   "three-platforms-two-variants": {
     "project": "Nametag",
-    "title": "Give iOS its own controls.",
+    "title": "Three platforms. Two sets of controls.",
     "duration": 25.9
   },
   "percentage-points": {
@@ -41,7 +41,7 @@ export const films = {
   },
   "camera-permission": {
     "project": "Zhejiang University Museum",
-    "title": "Show the magic before asking for the camera.",
+    "title": "Show the tour before asking for camera access.",
     "duration": 24.6
   },
   "one-sign-in-flow": {

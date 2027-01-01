@@ -1,6 +1,6 @@
 Damir Kotorić
 
-Nametag  ·  Give iOS its own controls.
+Nametag  ·  Three platforms. Two sets of controls.
 
 Text version
 

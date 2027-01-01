@@ -60,10 +60,10 @@ export const decisions = {
     era: "museum",
     project: "zhejiang-museum-ar",
     topic: "start",
-    title: "Show the magic before asking for the camera.",
+    title: "Show the tour before asking for camera access.",
     summary:
-      "I put a short demo before the camera prompt. Visitors see a painting come to life and know why the museum guide needs access to their camera.",
-    highlight: "before the camera prompt",
+      "The guide at Zhejiang University Museum uses your camera to recognise a painting. I showed visitors what they could learn about it while their camera was still off.",
+    highlight: "while their camera was still off",
   },
   "tune-an-idea": {
     era: "creative",
@@ -122,10 +122,10 @@ export const decisions = {
     era: "nametag",
     project: "nametag",
     topic: "scale",
-    title: "Give iOS its own controls.",
+    title: "Three platforms. Two sets of controls.",
     summary:
-      "I shared one set of controls across web and Android. Keeping iOS separate let me follow Apple’s conventions without drawing every button three times.",
-    highlight: "Keeping iOS separate",
+      "I was the only designer at Nametag. While we explored mobile apps, I shared one set of controls across web and Android and made a separate set for iOS.",
+    highlight: "one set of controls across web and Android",
   },
   "listening-without-an-account": {
     project: "beamy",
@@ -149,7 +149,7 @@ export const decisions = {
     topic: "find",
     title: "Unlock each story where it happened.",
     summary: "I put the pin on the map and saved the story for the moment the reader arrived.",
-    note: "Imagine reading a story about a house while you’re standing outside it. In my Storyverse concept, the map shows where to go and the story opens when you arrive. That leaves out people who can’t visit, so I’d use it only when the setting matters.",
+    note: "Imagine a witness says, “From my window I saw the car turn the corner.” You stand outside the house and notice a wall blocks the view. In my Storyverse concept, the map leads you there before you can read the story. That excludes anyone who can’t make the trip, so I’d save it for stories where seeing the place changes what you believe.",
   },
 } as const satisfies Record<string, Entry>;
 
