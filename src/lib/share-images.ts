@@ -59,11 +59,8 @@ const captions = new Map<string, string>([
   ["decision-three-platforms-two-variants", "Three platforms, two sets of components. A Figma library with Material, iOS and web controls."],
   ["decision-testing-the-pay-button", "Booking.com. The question behind a tap on Pay. A prototype shows a payment of €225.50."],
   ["decision-evidence-in-ai-reviews", "DoNotStay. How noisy is “noisy”? The hotel review behind a warning about live music."],
-  ["decision-filters-in-a-busy-workflow", "BrokerEngine. Which filters are still on? The expanded Lender list with CommBank checked."],
   ["decision-one-sign-in-flow", "Nametag. Do I already have an account? A single screen offers ways to continue."],
-  ["decision-semantic-colours", "BeyondWords. Which purple is this? A named primary action colour in the design system."],
   ["decision-percentage-points", "Rankdat. How many more volunteers? Indonesia at 57% and New Zealand at 37%."],
-  ["decision-after-the-last-entry", "Resell Calendar. The raffle is over. Now what? A ticket and a countdown clock."],
   ["decision-tree-test-or-first-click", "NSW Climate Data Portal. Was it the label or the layout? A view of the test results."],
   ["decision-ar-inside-a-tomb", "The Giza Project. What colour were the carvings? A tablet against a carved wall."],
 ]);

@@ -13,6 +13,8 @@ export const extras: Record<string, Record<string, string>> = {
       "I was the only designer. I used a Material foundation for web and Android and a separate iOS layer. The diagram shows which Figma files supplied the custom components and which files used them in finished screens.",
   },
   brokerengine: {
+    "Deal pipeline and filters":
+      "A mortgage can pass through 15 stages. On the task board, brokers could filter by lender and due date to see what needed attention this week. On the deal board, they could save a search such as “Big loans & urgent” to use again tomorrow.",
     "Design System":
       "I extended Ant Design with hundreds of components in nine Figma files. For each I specified the default, hover, active, disabled and error states.",
     "Messaging & Communication":

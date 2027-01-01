@@ -34,4 +34,4 @@ Credits
 
 Design study and prototype by Damir Kotorić at Booking.com. The payment shown is a simulation.
 
-damirkotoric.com/decisions/testing-the-pay-button#film
+damirkotoric.com/craft/testing-the-pay-button#film

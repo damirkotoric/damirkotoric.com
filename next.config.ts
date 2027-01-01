@@ -68,6 +68,27 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The two studies keep their original film and exercise fragments.
+      {
+        source: "/decisions/:study(testing-the-pay-button|tree-test-or-first-click)",
+        destination: "/craft/:study",
+        permanent: true,
+      },
+      {
+        source: "/decisions/filters-in-a-busy-workflow",
+        destination: "/work/brokerengine#task-board",
+        permanent: true,
+      },
+      {
+        source: "/decisions/semantic-colours",
+        destination: "/work/beyondwords#design-system",
+        permanent: true,
+      },
+      {
+        source: "/decisions/after-the-last-entry",
+        destination: "/work/resell-calendar#raffles",
+        permanent: true,
+      },
       {
         // Preserve the original fragment so Craft can resolve old shared film and gallery links.
         source: "/decisions/right-to-left-layouts",

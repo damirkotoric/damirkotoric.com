@@ -1,4 +1,5 @@
-import { decisionsForProject, type Decision } from "@/data/decisions";
+import { articlePath, studyList } from "@/data/studies";
+import { essays, type Decision } from "@/data/decisions";
 import { products, isProductKey } from "@/data/products";
 import { getProjectBySlug } from "@/lib/portfolio-data";
 import { SITE_URL } from "@/data/socials";
@@ -23,7 +24,7 @@ export function decisionPath(d: Decision) {
   return d.note ? projectPath(d.project) + "#decision-" + d.slug : "/decisions/" + d.slug;
 }
 export function decisionRefs(project: string) {
-  return decisionsForProject(project)
-    .filter((d) => !d.note)
-    .map((d) => ({ "@type": "Article", name: d.title, url: SITE_URL + decisionPath(d) }));
+  return [...essays, ...studyList]
+    .filter((d) => d.project === project)
+    .map((d) => ({ "@type": "Article", name: d.title, url: SITE_URL + articlePath(d.slug) }));
 }

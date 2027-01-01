@@ -134,16 +134,22 @@ export default async function Product({ params }: Props) {
           </div>
         </section>
       )}
-      <div className="dk-wrap dk-product-decisions" id={slug === "stylespin" ? "demo" : undefined}>
-        <ProjectDecisions
-          project={slug}
-          introduced={introduced}
-          exhibits={{
-            "the-cost-of-a-good-photo": <OutfitCheck />,
-            "watch-bookmark": <WatchBookmark />,
-          }}
-        />
-      </div>
+      {slug === "stylespin" ? (
+        <section id="demo" className="dk-wrap dk-section dk-style-retrospective">
+          <p className="dk-kicker">What I’d change today</p>
+          <Heading as="h2">How long are those sleeves?</Heading>
+          <p className="dk-body-lead">
+            In StyleSpin’s generated photo, the jumper bunches up at the wrist. A shopper can’t tell how
+            long the sleeves really are. I’d put the seller’s original photo beside the AI version so
+            shoppers could check the fit. Select the cuff to see why.
+          </p>
+          <OutfitCheck />
+        </section>
+      ) : (
+        <div className="dk-wrap dk-product-decisions">
+          <ProjectDecisions project={slug} introduced={introduced} exhibits={{ "watch-bookmark": <WatchBookmark /> }} />
+        </div>
+      )}
       <div className="dk-wrap dk-actions dk-product-install">
         {"store" in p && (
           <a className="dk-button" target="_blank" rel="noopener noreferrer" href={p.url}>

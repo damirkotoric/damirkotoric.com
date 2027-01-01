@@ -125,29 +125,26 @@ export default function Work() {
         decisionTitle={<DecisionTitle simple />}
         stories={{
           All: stories(
-            "A collection of short videos about the choices behind my work, from what a button promises to where an audiobook resumes.",
-            ["testing-the-pay-button", "undo-audiobook-skips", "evidence-in-ai-reviews"],
+            "A collection of design choices from my projects. Each one shows what someone was trying to do and why I designed it that way.",
+            ["undo-audiobook-skips", "a-queue-for-large-downloads", "pin-or-like-a-loan"],
           ),
           "Product design": stories(
-            "Three short videos about what people expect when they pay for a room, undo a skip or filter a list of loans.",
-            ["testing-the-pay-button", "undo-audiobook-skips", "filters-in-a-busy-workflow"],
+            "How I helped listeners pick up a sentence, brokers shortlist loans and collectors get started.",
+            ["undo-audiobook-skips", "pin-or-like-a-loan", "one-sign-in-flow"],
           ),
           Data: stories(
-            "How I helped people compare two countries, find local climate projections and download large datasets.",
-            ["percentage-points", "tree-test-or-first-click", "a-queue-for-large-downloads"],
+            "Two problems that come up when you work with public data. How do you compare countries at a glance? What if the file you need is too big to download?",
+            ["percentage-points", "a-queue-for-large-downloads"],
           ),
           AI: stories(
-            "What would you want to check before trusting an AI summary, buying a jumper or changing a design?",
-            ["evidence-in-ai-reviews", "the-cost-of-a-good-photo", "tune-an-idea"],
+            "How travellers can check an AI warning and designers can steer an AI experiment.",
+            ["evidence-in-ai-reviews", "tune-an-idea"],
           ),
           Culture: stories(
             "How to show the colours of an ancient carving, explain why a museum guide needs the camera and unlock a story on a walk.",
             ["ar-inside-a-tomb", "camera-permission", "the-location-is-the-key"],
           ),
-          Practice: stories(
-            "Two field notes on bringing colleagues into a research session and handing a workshop over to students.",
-            ["a-seat-in-the-test", "teach-the-handoff"],
-          ),
+          Practice: null,
         }}
       />
     </Frame>

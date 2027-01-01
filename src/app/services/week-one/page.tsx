@@ -60,7 +60,7 @@ export default async function SampleProject() {
               relatedLink: [
                 SITE_URL + "/services",
                 SITE_URL + "/work/booking-com",
-                SITE_URL + "/decisions/testing-the-pay-button",
+                SITE_URL + "/craft/testing-the-pay-button",
               ],
             },
           ],
@@ -117,7 +117,7 @@ export default async function SampleProject() {
                 <Study />
                 <div className="dk-research-links">
                   <Watch slug="testing-the-pay-button" variant="line" />
-                  <Link nearby href="/decisions/testing-the-pay-button" className="dk-text-link">The original research <ArrowRight /></Link>
+                  <Link nearby href="/craft/testing-the-pay-button" className="dk-text-link">The original research <ArrowRight /></Link>
                 </div>
               </div>
               <Message client at="11:18 AM">

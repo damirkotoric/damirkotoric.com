@@ -1,8 +1,12 @@
+import type { StudyKey } from "./studies";
+
 /** Image keys refer to the original project archive. Editors can lead with a
  * small selection and leave the remaining assets available for a closer look. */
 export type Chapter = {
   title: string;
   copy: string;
+  anchor?: string;
+  study?: [slug: StudyKey, label: string];
   feature?: "cards" | "deal" | "components";
   plates: string[][];
   more?: [label: string, ...sections: string[]];
@@ -24,6 +28,7 @@ export const stories: Record<string, Story> = {
       },
       {
         title: "One button, two intentions.",
+        study: ["testing-the-pay-button", "Take the payment test"],
         copy: "In a remote test, most travellers could use the payment form. But one had forgotten how many nights they’d booked. Others wanted a final look at the details before tapping Pay. I shared those moments with the team so we could see what was missing.",
         plates: [["prototype"], ["user-testing-report"]],
       },
@@ -58,7 +63,8 @@ export const stories: Record<string, Story> = {
       },
       {
         title: "The work between stages.",
-        more: ["Explore messages, comments and notes", "Messaging & Communication"],
+        anchor: "task-board",
+        more: ["Explore the filters, messages and notes", "Deal pipeline and filters", "Messaging & Communication"],
         copy: "A deal can stall while somebody waits for a document or a reply. I designed a task view across deals and a threaded conversation for each client. That gave the team a place for internal comments alongside the messages they sent out.",
         plates: [["tasks"]],
       },
@@ -115,6 +121,7 @@ export const stories: Record<string, Story> = {
       },
       {
         title: "A shared set of parts.",
+        anchor: "design-system",
         more: ["See how I organised colour", "Semantic Colours"],
         copy: "We started with shadcn and Tailwind CSS. I documented each component, its variants and the rules for using it. Semantic colour names let the team agree on what a state meant before deciding how it looked.",
         plates: [["ui-library"], ["ui-library-component-details"], ["ui-library-usage"]],
@@ -139,6 +146,7 @@ export const stories: Record<string, Story> = {
       },
       {
         title: "When the last item goes.",
+        anchor: "claim-states",
         more: ["Explore the collectibles", "Product Design", "Component Architecture"],
         copy: "A simple button to claim a digital collectible needed dozens of states. Is there a wallet connected? Has the drop expired? Did someone else just take the last one? I laid out those possibilities together so the team could review each path.",
         plates: [["claim-box"]],
@@ -167,6 +175,7 @@ export const stories: Record<string, Story> = {
       },
       {
         title: "Test the words first.",
+        study: ["tree-test-or-first-click", "Compare the two navigation tests"],
         copy: "Could somebody find the right branch of the navigation with only the labels to guide them? I used a tree test for the structure, then a click test to see where people started a task on the homepage.",
         plates: [["testing-1"], ["testing-2"]],
       },

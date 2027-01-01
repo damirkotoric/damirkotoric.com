@@ -1,3 +1,4 @@
+import { articlePath } from "@/data/studies";
 import { Fragment } from "react";
 import { EraNote } from "@/components/practice/era-note";
 import { Heading } from "@/components/practice/heading";
@@ -129,11 +130,16 @@ function ProjectStory({ project: p }: { project: PortfolioProject }) {
       )}
       {p.coverEra && <EraNote id={p.coverEra} />}
       {story.chapters.map((c) => (
-        <section className="dk-chapter" key={c.title}>
+        <section className="dk-chapter" id={c.anchor} key={c.title}>
           <div className="dk-chapter-copy">
             <Heading as="h2">{c.title}</Heading>
             <div>
               <p>{c.copy}</p>
+              {c.study && (
+                <Link nearby className="dk-text-link" href={articlePath(c.study[0])}>
+                  {c.study[1]} <ArrowRight />
+                </Link>
+              )}
             </div>
           </div>
           {c.feature === "cards" && <DealCards />}

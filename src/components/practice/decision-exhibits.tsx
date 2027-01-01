@@ -12,8 +12,6 @@ import {
   CircleHelp,
   Mail,
   CheckCircle2,
-  Timer,
-  Ticket,
 } from "lucide-react";
 import Image from "next/image";
 import { track } from "@/lib/analytics";
@@ -21,10 +19,7 @@ import { track } from "@/lib/analytics";
 type Exhibit =
   | "platforms"
   | "checkout"
-  | "filters"
   | "authentication"
-  | "colour"
-  | "draw"
   | "testing"
   | "permission";
 type ExhibitProps = { type: Exhibit };
@@ -215,169 +210,6 @@ function Authentication() {
 }
 
 // Same five example tasks, dates and lenders as the film.
-const exampleTasks = [
-  ["CommBank", "Check payslips", 0],
-  ["CommBank", "Send payslips", 3],
-  ["ANZ", "Check ID", 0],
-  ["Westpac", "Send contract", 4],
-  ["CommBank", "Follow up", 10],
-] as const;
-
-function Filters() {
-  const ready = useHydrated();
-  const [due, setDue] = useState("7");
-  const [lender, setLender] = useState("CommBank");
-  const count = Number(!!due) + Number(!!lender);
-  const visible = exampleTasks.filter(([bank, , days]) =>
-    (!due || days <= Number(due)) && (!lender || lender === bank));
-  const found = visible.some(([bank]) => bank === "ANZ");
-  const initial = lender === "CommBank" && due === "7";
-  function log() {
-    track("demo_used", { item: "decision_filters" });
-  }
-  return (
-    <section className="dk-choice-demo exhibit-filters" aria-label="Filter five sample mortgage tasks">
-      <div className="dk-task-scene">
-        <div className="dk-task-card">
-          <header>
-            <strong>Filters</strong>
-            <span>{count} active</span>
-            <button type="button" disabled={!ready || !count} onClick={() => {
-              setDue(""); setLender(""); log();
-            }}>Clear</button>
-          </header>
-          <div className="dk-task-rules">
-            <label>
-              <span data-active={!!due}>Due</span>
-              <select value={due} disabled={!ready} onChange={event => { setDue(event.target.value); log(); }}>
-                <option value="">Any time</option>
-                <option value="0">Today</option>
-                <option value="7">Next 7 days</option>
-              </select>
-            </label>
-            <label>
-              <span data-active={!!lender}>Lender</span>
-              <select value={lender} disabled={!ready} onChange={event => { setLender(event.target.value); log(); }}>
-                <option value="">All lenders</option>
-                <option>CommBank</option>
-                <option>ANZ</option>
-                <option>Westpac</option>
-              </select>
-            </label>
-          </div>
-          <table>
-            <caption>{visible.length} of {exampleTasks.length} tasks</caption>
-            <thead><tr><th scope="col">Bank</th><th scope="col">Task</th><th scope="col">Due in</th></tr></thead>
-            <tbody>
-              {visible.map(([bank, task, days]) => (
-                <tr key={task} data-target={bank === "ANZ"}>
-                  <th scope="row">{bank}</th><td>{task}</td><td>{days ? days + " days" : "Today"}</td>
-                </tr>
-              ))}
-              {!visible.length && (
-                <tr><td colSpan={3}>No tasks match both filters.</td></tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div className="dk-task-caption">
-        <p aria-live="polite" aria-atomic="true">
-          <span className="sr-only">{visible.length} tasks shown. </span>
-          {initial ? "The CommBank call is over. Can you find the ANZ task that’s due today?"
-            : found ? "The ANZ identity check is due today. " + (count ? "Clear the filters to see all five tasks." : "All five tasks are back.")
-            : "The Lender filter is hiding ANZ. Change it or clear the filters."}
-        </p>
-        <button type="button" disabled={initial || !ready} onClick={() => {
-          setDue("7"); setLender("CommBank"); log();
-        }}>Reset example</button>
-      </div>
-    </section>
-  );
-}
-
-function Colour() {
-  const palette = ["#f4edff", "#e8d6ff", "#dac0ff", "#c398ff", "#a970fa", "#8a46f0", "#7030d9", "#5d21bf", "#431488", "#32115e"];
-  return (
-    <Choose
-      name="Compare two ways to darken the Publish button"
-      kind="colour"
-      options={["Original", "Darken both", "Button only"].map((label, i) => {
-        const button = i === 0 ? 6 : 9;
-        const link = i === 1 ? 9 : 6;
-        return {
-          label,
-          hint: [
-            "Publish and Read article both use Purple 600. How would you darken just the button?",
-            "Changing the shared colour makes the link darker too.",
-            "With separate names, I can change Button fill and keep Link text at Purple 600.",
-          ][i],
-          content: (
-            <div className="dk-swatch">
-              <div className="dk-tints" aria-hidden="true">
-                {palette.map((shade, n) => (
-                  <div key={shade} style={{ background: shade }}>
-                    {(n === button || n === link) && <Check />}
-                  </div>
-                ))}
-              </div>
-              <div className="dk-token-example">
-                <div>
-                  <span style={{ background: palette[button] }}>Publish</span>
-                  <small>Button fill</small>
-                  <b>Purple {button}00</b>
-                </div>
-                <div>
-                  <span style={{ color: palette[link] }}>Read article</span>
-                  <small>Link text</small>
-                  <b>Purple {link}00</b>
-                </div>
-              </div>
-            </div>
-          ),
-        };
-      })}
-    />
-  );
-}
-
-function Raffle() {
-  return (
-    <Choose
-      name="Move through a raffle"
-      kind="draw"
-      options={["Open", "Drawing", "Finished"].map((label, i) => ({
-        label,
-        hint: [
-          "While entries are open, time remaining matters most.",
-          "Entries have closed. The result is still pending.",
-          "After the draw, give participants somewhere to look.",
-        ][i],
-        content: (
-          <div className="dk-ticket" key={label}>
-            <span>
-              <Ticket />
-              Raffle for Retail
-            </span>
-            <div>
-              {i === 0 ? <Timer /> : i === 1 ? <CircleHelp /> : <CheckCircle2 />}
-              <b>{["Time left to enter", "Draw in progress", "Draw complete"][i]}</b>
-              <p>
-                {
-                  [
-                    "12 days  ·  16 hours  ·  42 minutes",
-                    "We’ll email participants shortly.",
-                    "Check your email for the result.",
-                  ][i]
-                }
-              </p>
-            </div>
-          </div>
-        ),
-      }))}
-    />
-  );
-}
 function Tests() {
   return (
     <Choose
@@ -582,14 +414,8 @@ export function DecisionExhibit({ type }: ExhibitProps) {
       return <Permission />;
     case "checkout":
       return <Payment />;
-    case "filters":
-      return <Filters />;
     case "authentication":
       return <Authentication />;
-    case "colour":
-      return <Colour />;
-    case "draw":
-      return <Raffle />;
     case "testing":
       return <Tests />;
   }

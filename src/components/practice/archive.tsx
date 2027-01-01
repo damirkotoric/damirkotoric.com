@@ -52,7 +52,7 @@ export function Archive({ projects, decisionTitle, stories }: Props) {
             </button>
           ))}
         </div>
-        {category === "Practice" && <p>How I taught design and helped teams run their own workshops.</p>}
+        {category === "Practice" && <p>How I brought colleagues into research sessions and taught students to lead a workshop.</p>}
         <ul>
           {filtered.map((p) => (
             <li key={p.slug}>
@@ -69,10 +69,12 @@ export function Archive({ projects, decisionTitle, stories }: Props) {
           ))}
         </ul>
       </section>
-      <section className="dk-wrap dk-section dk-feature-decisions" id="decisions" aria-label="Design decisions">
-        {decisionTitle}
-        {stories[category]}
-      </section>
+      {stories[category] && (
+        <section className="dk-wrap dk-section dk-feature-decisions" id="decisions" aria-label="Design decisions">
+          {decisionTitle}
+          {stories[category]}
+        </section>
+      )}
     </>
   );
 }

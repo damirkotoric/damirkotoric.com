@@ -24,6 +24,7 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { articlePath, isStudy } from "@/data/studies";
 import {
   archiveFilm,
   chapters,
@@ -34,6 +35,7 @@ import {
   filmSource,
   filmTime,
   hasFilm,
+  isArticleFilm,
   isDecisionFilm,
   type FilmId,
 } from "@/data/films";
@@ -77,9 +79,9 @@ function fromLocation() {
   if (hash === "#reel" && pathname === "/") return "reel";
   if (hash === "#film" && pathname === "/product-redesign") return "redesign";
   if (pathname + hash === filmPath(archiveFilm)) return archiveFilm;
-  if (hash === "#film" && pathname.startsWith("/decisions/")) {
+  if (hash === "#film") {
     const key = pathname.split("/")[2];
-    if (hasFilm(key) && isDecisionFilm(key)) return key;
+    if (hasFilm(key) && isArticleFilm(key) && pathname === articlePath(key)) return key;
   }
 }
 
@@ -267,7 +269,7 @@ function Screening({
 }: PlayerProps) {
   const player = useRef<HTMLVideoElement>(null);
   const showreel = id === "reel";
-  const decision = isDecisionFilm(id);
+  const article = isArticleFilm(id);
   const movie = films[id];
   const max = movie.duration;
   const index = showreel ? -1 : programme.indexOf(id);
@@ -292,7 +294,7 @@ function Screening({
   const chapter = Math.max(0, chapters.filter((c) => c.time <= elapsed).length - 1);
   const example = id === archiveFilm
     ? { target: "archive-gallery", label: "Browse the gallery" }
-    : decision && location.pathname === "/decisions/" + id
+    : article && location.pathname === articlePath(id)
       ? { target: "try", label: exhibitAction[id] }
       : null;
 
@@ -427,7 +429,7 @@ function Screening({
       }}
     >
       <div className="dk-screen-bar" inert={!!panel}>
-        {!decision ? (
+        {!article ? (
           <span className="dk-single-project">
             {showreel ? "Showreel" : id === archiveFilm ? "Internationalisation" : movie.title}
           </span>
@@ -455,7 +457,7 @@ function Screening({
             <span className="dk-screen-edition">Videos</span>
           </div>
         ) : (
-          <span className="dk-single-project">Design decision</span>
+          <span className="dk-single-project">{isStudy(id) ? "Usability testing" : "Design decision"}</span>
         )}
         <div className="dk-screen-tools">
           <CopyLink
@@ -658,8 +660,8 @@ function Screening({
               {example.label} <ArrowDown size={16} />
             </Link>
           ) : (
-            <Link className="dk-film-action" href={"/decisions/" + id} replace={replace} onNavigate={follow}>
-              Read the decision <ArrowUpRight size={16} />
+            <Link className="dk-film-action" href={article ? articlePath(id) : "/craft#internationalisation"} replace={replace} onNavigate={follow}>
+              {isStudy(id) ? "Read the study" : "Read the decision"} <ArrowUpRight size={16} />
             </Link>
           )}
         </div>

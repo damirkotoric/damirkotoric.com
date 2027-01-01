@@ -1,5 +1,4 @@
 import { NotePreview } from "./note-preview";
-import { ClaimMessages } from "./claim-messages";
 import { Heading } from "@/components/practice/heading";
 import type { ReactNode } from "react";
 import { DetailLink } from "./detail-link";
@@ -37,9 +36,6 @@ function DecisionArt({
   eager?: boolean;
   format?: keyof typeof decisionSizes;
 }) {
-  if (d.slug === "the-last-collectible") {
-    return <span className="dk-decision-art"><ClaimMessages decorative={format !== "project"} /></span>;
-  }
   const preview = (
     <NotePreview decision={d} alt={format === "project" ? d.artAlt ?? "" : ""} eager={eager}>
       <Artwork
@@ -136,7 +132,7 @@ export function HomeDecisions() {
     <section className="dk-wrap dk-feature-decisions" id="decisions" aria-label="Design decisions">
       <DecisionTitle />
       <Listening feature />
-      <DecisionStrip ids={["camera-permission", "three-platforms-two-variants", "evidence-in-ai-reviews"]} />
+      <DecisionStrip ids={["a-queue-for-large-downloads", "pin-or-like-a-loan", "camera-permission"]} />
       <CraftLink />
     </section>
   );

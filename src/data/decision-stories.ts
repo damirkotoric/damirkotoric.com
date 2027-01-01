@@ -1,4 +1,5 @@
-import type { DecisionKey, EssayKey } from "./decisions";
+import type { DecisionKey } from "./decisions";
+import type { ArticleKey } from "./studies";
 
 type Part = [title: string, ...paragraphs: string[]];
 export type DecisionStory = {
@@ -9,9 +10,9 @@ export type DecisionStory = {
   third?: Part;
   gallery: string[];
   caption: string;
-  related: [DecisionKey, DecisionKey, DecisionKey];
+  related?: [DecisionKey, DecisionKey, DecisionKey];
 };
-export const decisionStories: Record<EssayKey, DecisionStory> = {
+export const decisionStories: Record<ArticleKey, DecisionStory> = {
   "camera-permission": {
     searchTitle: "When should an AR app ask for camera access?",
     first: [
@@ -31,7 +32,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     gallery: ["onboarding-permission", "ar-interaction"],
     caption:
       "In the original screens the demonstration comes first. The enabled camera then reveals points of interest on the artwork.",
-    related: ["one-sign-in-flow", "ar-inside-a-tomb", "testing-the-pay-button"],
+    related: ["one-sign-in-flow", "ar-inside-a-tomb", "listening-without-an-account"],
   },
   "three-platforms-two-variants": {
     searchTitle: "One Figma library for web, iOS and Android",
@@ -53,7 +54,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     gallery: ["figma-setup", "ds-components"],
     caption:
       "The original map of the Figma files and a side-by-side view of component states in both systems.",
-    related: ["semantic-colours", "watch-bookmark", "the-last-collectible"],
+    related: ["watch-bookmark", "one-sign-in-flow", "camera-permission"],
   },
   "testing-the-pay-button": {
     searchTitle: "Testing the Pay button at Booking.com",
@@ -75,28 +76,6 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     gallery: ["user-testing-report", "payment-modal"],
     caption:
       "The research summary and a payment design. The examples here are images. The original participant recordings remain private.",
-    related: ["tree-test-or-first-click", "camera-permission", "filters-in-a-busy-workflow"],
-  },
-  "filters-in-a-busy-workflow": {
-    searchTitle: "Showing active filters in BrokerEngine",
-    first: [
-      "The phone rings.",
-      "You’re a mortgage broker. CommBank calls to ask what’s due this week. You filter your five tasks by date and lender, and read out the two that match.",
-      "After the call you need to check an ID for ANZ. Where did that task go?",
-    ],
-    second: [
-      "Leave a clue beside each heading.",
-      "In BrokerEngine, lenders appeared in a long list of checkboxes. Once you closed the list, you couldn’t see the tick beside CommBank. That’s why the ANZ task seemed to disappear.",
-      "I put a blue dot beside each filter in use. When you need the ANZ task, the dot beside Lender tells you where to look. Choose “All lenders” and the ANZ task reappears alongside the others due this week.",
-    ],
-    third: [
-      "Make it easy to start over.",
-      "Clearing just CommBank would still hide everything due more than a week from now. I put “2 active” at the top of the panel, right beside Clear. One click gets you back to the full list.",
-      "On the deal board, I also put saved filters at the top. If you need the same combination every morning, you can give it a name and use it again.",
-    ],
-    gallery: [],
-    caption: "",
-    related: ["saved-filters-first", "keep-the-task-list-visible", "pin-or-like-a-loan"],
   },
   "one-sign-in-flow": {
     searchTitle: "Combining sign-up and sign-in at Nametag",
@@ -117,28 +96,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     gallery: ["auth-options", "profile-completion"],
     caption: "The original authentication options and the invitation to complete a profile later.",
-    related: ["camera-permission", "listening-without-an-account", "the-third-course"],
-  },
-  "semantic-colours": {
-    searchTitle: "Semantic colour tokens at BeyondWords",
-    first: [
-      "What else will change?",
-      "Imagine an editor asks for a darker Publish button. You change the purple it uses. Now the links in every article are darker too. They all use the same swatch.",
-      "At BeyondWords I was building the component library on shadcn and Tailwind. The team needed to be able to tell what a colour did when they saw its name in a design or in code.",
-    ],
-    second: [
-      "Give each use a name.",
-      "In the example above, Button fill and Link text both start at Purple 600. Assign Purple 900 to Button fill and only the button changes. In the actual library, I also gave hover and pressed states their own names.",
-      "That extra layer means two controls can look identical today without having to change together next month.",
-    ],
-    third: [
-      "A cost worth noticing.",
-      "Someone joining the team has to learn the vocabulary. Too many names turn a small design system into a dictionary nobody wants to use. I put the roles next to component examples so a developer could see what to choose in context.",
-      "My test for adding a role is whether I can describe a plausible change that should affect one use and leave the other alone.",
-    ],
-    gallery: ["semantic-colours", "ui-library-usage"],
-    caption: "The token hierarchy, state names and usage notes I handed to the team.",
-    related: ["three-platforms-two-variants", "filters-in-a-busy-workflow", "recognise-a-note"],
+    related: ["camera-permission", "listening-without-an-account", "three-platforms-two-variants"],
   },
   "undo-audiobook-skips": {
     searchTitle: "Designing Undo for audiobook skips in Beamy",
@@ -159,7 +117,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     gallery: [],
     caption: "Undo in the player, and the bookmarks and listening history in Places.",
-    related: ["after-the-last-entry", "watch-bookmark", "listening-without-an-account"],
+    related: ["watch-bookmark", "listening-without-an-account", "pin-or-like-a-loan"],
   },
   "evidence-in-ai-reviews": {
     searchTitle: "How to check an AI hotel review summary",
@@ -180,7 +138,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     gallery: [],
     caption: "An interactive example from the DoNotStay product tour. Open “Evening music” to read the guest’s words.",
-    related: ["percentage-points", "the-cost-of-a-good-photo", "testing-the-pay-button"],
+    related: ["percentage-points", "tune-an-idea", "keep-the-task-list-visible"],
   },
   "percentage-points": {
     searchTitle: "Percent or percentage points on a chart?",
@@ -201,29 +159,7 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     gallery: [],
     caption: "A fixed OECD snapshot from Rankdat, covering 45 countries. Try a pair with similar values.",
-    related: ["tree-test-or-first-click", "evidence-in-ai-reviews", "a-queue-for-large-downloads"],
-  },
-  "after-the-last-entry": {
-    searchTitle: "Designing a raffle countdown and draw",
-    first: [
-      "A shared link has a long life.",
-      "Imagine a friend sends you a raffle link in the morning. By the time you open it the draw has started. A sign-up button is useless now, and a missing page leaves you wondering whether the link was ever real.",
-      "The person who entered yesterday has another question entirely. They want to know whether there’s a result.",
-    ],
-    second: [
-      "I designed the transitions together.",
-      "In Resell Calendar I mapped the countdown, entry flow, sold-out state, drawing period and result. I expected the result to come back instantly. In my handoff notes I included an extra screen in case it took longer.",
-      "Look at the change in the last two screens. While the raffle is underway the visitor learns that participants will get an email. After it finishes there’s a specific place to check.",
-    ],
-    third: [
-      "When zero is a beginning.",
-      "The expiry time tells a developer when to close entries. It doesn’t say when the result will be available. Separating those events keeps the interface from claiming to have an answer too early.",
-      "When I see a countdown in a design review, I ask to see that same screen one second later and again the next day. It’s a useful way to catch the states that are easy to leave out.",
-    ],
-    gallery: ["raffle-counter", "raffle-modals"],
-    caption:
-      "The original countdown and drawing states, followed by the larger set of entry and result screens.",
-    related: ["the-last-collectible", "buying-and-receiving", "undo-audiobook-skips"],
+    related: ["a-queue-for-large-downloads", "evidence-in-ai-reviews", "pin-or-like-a-loan"],
   },
   "tree-test-or-first-click": {
     searchTitle: "Tree testing vs. first-click testing",
@@ -244,7 +180,6 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     ],
     gallery: ["testing-1", "testing-2"],
     caption: "The remote tree-test report and the homepage used to investigate where people would begin.",
-    related: ["testing-the-pay-button", "a-seat-in-the-test", "percentage-points"],
   },
   "ar-inside-a-tomb": {
     searchTitle: "Testing an AR guide inside a tomb at Giza",
@@ -266,6 +201,6 @@ export const decisionStories: Record<EssayKey, DecisionStory> = {
     gallery: ["giza-concepts", "giza-360"],
     caption:
       "The mobile concepts and the team’s virtual tour. The two formats start from different distances.",
-    related: ["camera-permission", "a-bronze-map", "the-location-is-the-key"],
+    related: ["camera-permission", "the-location-is-the-key", "watch-bookmark"],
   },
 };

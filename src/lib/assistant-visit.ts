@@ -1,5 +1,6 @@
 import type { Reply } from "@/data/answers";
 import { BUILD_PRICE, MAINTENANCE_PRICE, PRICE, RETAINER_TERMS } from "@/data/offer";
+import { studyFor } from "@/data/studies";
 import { decisionFor, decisionsForProject } from "@/data/decisions";
 import { cases } from "@/data/projects";
 import { products, isProductKey } from "@/data/products";
@@ -35,14 +36,14 @@ const sections = new Map([
 export function pageContext(path: string, choice?: ServiceKey): Page {
   const service = path === "/contact" ? choice : serviceKeys.find((k) => services[k].path === path);
   const [, area, slug] = path.split("/");
-  const decision = area === "decisions" && slug ? decisionFor(slug) : undefined;
-  const key = decision?.project ?? (area === "work" || area === "products" ? slug : "");
+  const article = area === "craft" && slug ? studyFor(slug) : area === "decisions" && slug ? decisionFor(slug) : undefined;
+  const key = article?.project ?? (area === "work" || area === "products" ? slug : "");
   const project = Object.hasOwn(cases, key) ? cases[key] : undefined;
   const product = isProductKey(key) ? products[key] : undefined;
-  const excerpt = decision?.summary ?? project?.summary ?? product?.summary ?? (key && decisionsForProject(key)[0]?.summary);
+  const excerpt = article?.summary ?? project?.summary ?? product?.summary ?? (key && decisionsForProject(key)[0]?.summary);
   return {
     path, service,
-    label: sections.get(path) ?? (service ? services[service].name : decision?.title ?? product?.name ?? project?.heading),
+    label: sections.get(path) ?? (service ? services[service].name : article?.title ?? product?.name ?? project?.heading),
     hint: project?.service ?? product?.service,
     example: excerpt ? "Here’s how Damir describes it.\n\n“" + excerpt + "”" : undefined,
   };

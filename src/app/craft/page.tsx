@@ -177,22 +177,22 @@ export default function Craft() {
             <span className="dk-kicker">Usability Testing</span>
             <Heading as="h2">What did you expect to happen?</Heading>
             <p>
-              I ask people to talk me through a task as they try a prototype. At Booking.com,
-              some guests tapped Pay expecting a final review screen. A click count would have missed that.
+              At Booking.com, some travellers tapped Pay expecting one more chance to check their booking.
+              I’d have missed that if I’d only counted who finished.
             </p>
-            <Link href="/decisions/testing-the-pay-button" className="dk-text-link">
-              Try the payment test <ArrowRight />
+          </div>
+          <div className="craft-studies">
+            <Link href="/craft/testing-the-pay-button" className="dk-text-link">
+              <Image unoptimized src="/images/decisions/testing-the-pay-button.jpg" width={840} height={560} alt="" />
+              <span><span className="dk-kicker">Booking.com</span>When will my card be charged?</span>
+              <ArrowRight aria-hidden />
+            </Link>
+            <Link href="/craft/tree-test-or-first-click" className="dk-text-link">
+              <Image unoptimized src="/images/decisions/tree-test-or-first-click.jpg" width={840} height={560} alt="" />
+              <span><span className="dk-kicker">NSW Climate Data Portal</span>Why did people miss the link?</span>
+              <ArrowRight aria-hidden />
             </Link>
           </div>
-          <Link href="/decisions/testing-the-pay-button" className="craft-photo">
-            <Image
-              unoptimized
-              src="/images/decisions/testing-the-pay-button.jpg"
-              width={840}
-              height={560}
-              alt="Booking.com payment prototype. Try the payment test."
-            />
-          </Link>
         </section>
 
         <section className="craft-story craft-reverse" id="watch-bookmark">

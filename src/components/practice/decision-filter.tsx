@@ -1,25 +1,7 @@
 "use client";
 import { type ReactNode, useState, useEffect } from "react";
-import { ArrowDown, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useHydrated } from "@/hooks/use-hydrated";
-
-export function BrowseDecisions() {
-  return (
-    <a
-      href="#library"
-      className="dk-text-link"
-      onClick={event => {
-        if (!location.hash.match(/^#(project|topic)-/) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const bar = document.getElementById("library");
-        bar?.focus({ preventScroll: true });
-        bar?.scrollIntoView();
-      }}
-    >
-      Browse by topic or project <ArrowDown />
-    </a>
-  );
-}
 
 type Props = { items: { id: string; topic: string; project: string; projectName: string; card: ReactNode }[]; categories: Record<string, string> };
 export function DecisionFilter({ items, categories }: Props) {

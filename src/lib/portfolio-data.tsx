@@ -1,3 +1,4 @@
+import Link from "@/components/route-link";
 import type { EraKey } from "@/data/era-notes";
 export type ImageBlock = {
   layout: "full" | "grid-2" | "grid-2-fluid" | "grid-3" | "grid-3-fluid";
@@ -11,7 +12,7 @@ export type PortfolioSection = {
   heading: string;
   description: ReactNode;
   era?: EraKey;
-  exhibit?: "archive-layouts";
+  exhibit?: "archive-layouts" | "research" | "teaching" | "raffles" | "provider-portal" | "walking-tour";
   imageBlocks: ImageBlock[];
 };
 
@@ -261,7 +262,7 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        heading: "Simplifying Complexity",
+        heading: "Deal pipeline and filters",
         description:
           "A single mortgage deal passes through 15 individual stages before a customer gets their keys. Brokers juggle dozens of these simultaneously, each with its own documents, contacts, and compliance requirements. My goal wasn't to dumb the product down — it was to elegantly simplify. Every design decision was filtered through one question: does this reduce cognitive load without hiding information the broker needs? Consistent filtering, clearer status indicators, and a unified layout language turned a stressful tool into one that felt manageable.",
         imageBlocks: [
@@ -886,6 +887,7 @@ export const portfolioProjects: PortfolioProject[] = [
     },
     sections: [
       {
+        exhibit: "walking-tour",
         heading: "The Concept",
         description:
           "In Boston’s North End, generations of immigrant families have stories tied to particular streets and buildings. I designed a walking tour that lets visitors find those stories on a map, hold up a phone to see what happened on the street in front of them and add a memory of their own for review.",
@@ -1021,8 +1023,9 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "Provider Portal",
+        exhibit: "provider-portal",
         description:
-          "The other half of the marketplace: a CMS where training providers manage their presence on Cosmitto. I designed the full admin experience — profile management, course listing creation and editing, and an upgrade flow for providers who wanted to list more than two courses. I also designed a direct booking flow for a future release, giving the product a clear path beyond MVP.",
+          "Training providers used the portal to update their profiles and list courses. The basic plan covered two courses. The upgrade screen showed what it would cost to list more. I also designed a way to take bookings directly for a future release.",
         imageBlocks: [
           {
             layout: "full",
@@ -1404,9 +1407,10 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "User Research & Advocacy",
+        exhibit: "research",
         era: "research",
         description:
-          "I used Mailchimp to recruit participants and Calendly to let them book a session. I also started Design Party, where anyone at Envato could practise solving a design problem, and put customer complaints on an Empathy Board by the office kitchen.",
+          "I invited the people building a feature to watch someone use it. They sent me questions privately, so I could follow up while the participant still had the screen open. The participant only had to talk to one interviewer.",
         imageBlocks: [
           {
             layout: "grid-2",
@@ -2255,7 +2259,7 @@ export const portfolioProjects: PortfolioProject[] = [
           <>
             This archive documents a Coptic church in Sohag, Egypt. I chose Noto for its Latin, Greek
             and Arabic typefaces and worked with the developers to support right-to-left layouts.{" "}
-            <a href="/craft#internationalisation">Browse the gallery in three languages</a>.
+            <Link href="/craft#internationalisation">Browse the gallery in three languages</Link>.
           </>
         ),
         imageBlocks: [
@@ -2400,8 +2404,9 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "Raffle System",
+        exhibit: "raffles",
         description:
-          "Raffles are time-limited opportunities for resellers to win high-value items at low prices. I designed every possible state — active, countdown, sold out, winner announced — along with the full modal flow for the raffle experience.",
+          "When a raffle closed, the winner could still be undecided. I designed the countdown, the wait for the draw and the result. During the wait, entrants could close the tab and get the result by email.",
         imageBlocks: [
           {
             layout: "full",
@@ -2654,8 +2659,9 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         heading: "Teaching Philosophy",
+        exhibit: "teaching",
         description:
-          "After each bit of theory, I gave the students a chance to practise. A few weeks later I could step back and watch them run their own design sprints and service blueprint sessions.",
+          "A few weeks after I showed the class how to run a design sprint, the 18 students led one themselves. Watching them guide a discussion told me more about how they’d handle a room than a sprint diagram ever could.",
         imageBlocks: [
           {
             layout: "grid-2",

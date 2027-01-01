@@ -1,10 +1,10 @@
-import type { EssayKey } from "@/data/decisions";
+import type { ArticleKey } from "@/data/studies";
 import { Listening } from "./listening";
 import { Evidence } from "./evidence";
 import { Ranking } from "./ranking";
 import { DecisionExhibit } from "./decision-exhibits";
 
-export function Exhibit({ slug }: { slug: Exclude<EssayKey, "ar-inside-a-tomb"> }) {
+export function Exhibit({ slug }: { slug: Exclude<ArticleKey, "ar-inside-a-tomb"> }) {
   switch (slug) {
     case "undo-audiobook-skips":
       return <Listening detail essay />;
@@ -28,14 +28,8 @@ export function Exhibit({ slug }: { slug: Exclude<EssayKey, "ar-inside-a-tomb"> 
       return <DecisionExhibit type="platforms" />;
     case "testing-the-pay-button":
       return <DecisionExhibit type="checkout" />;
-    case "filters-in-a-busy-workflow":
-      return <DecisionExhibit type="filters" />;
     case "one-sign-in-flow":
       return <DecisionExhibit type="authentication" />;
-    case "semantic-colours":
-      return <DecisionExhibit type="colour" />;
-    case "after-the-last-entry":
-      return <DecisionExhibit type="draw" />;
     case "tree-test-or-first-click":
       return <DecisionExhibit type="testing" />;
   }

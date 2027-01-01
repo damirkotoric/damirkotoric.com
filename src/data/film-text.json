@@ -65,16 +65,6 @@
     "credit": "OECD via Rankdat. Share of people aged 15 and older volunteering through organisations in 2019.",
     "description": "What does a 20 percentage point gap mean? Compare volunteering in Indonesia and New Zealand, one person at a time."
   },
-  "filters-in-a-busy-workflow": {
-    "text": [
-      "CommBank calls. You’re a mortgage broker with five tasks, but the bank only needs to know what’s due for them in the next seven days. Pick the date range, then choose CommBank. Two tasks are left.",
-      "After the call, where are your other tasks? I put a blue dot beside each active filter so you can spot the two that are still on, even when the sections are closed.",
-      "The count at the top sits beside Clear. One click brings all five tasks back. Now you can see the ANZ identity check that’s due today."
-    ],
-    "visual": "An example list shows five tasks for three lenders. Close-ups of the original filters show In Next 7 Days and CommBank checked. Blue dots sit beside Due and Lender. Clicking Clear next to “2 active” brings three hidden tasks back into the example list.",
-    "credit": "Original BrokerEngine filter designs, 2021. The task list and transitions illustrate how the filters work. Names and dates in the example are fictional.",
-    "description": "A broker filters five tasks down to two. After the call, how can they tell which work is hidden?"
-  },
   "camera-permission": {
     "text": [
       "You open a museum guide. Why does it need your camera?",
@@ -94,26 +84,6 @@
     "visual": "Two keys labelled Sign in and Sign up slide together to form one Continue key. The email option on the original Nametag screen leads to two possible destinations. A new collector can get started and a returning collector sees their items.",
     "credit": "Nametag authentication designs. The keys and the two paths are an illustration of the flow.",
     "description": "A collector remembers their email address but can’t remember signing up. See how one screen lets Nametag work out where to take them."
-  },
-  "semantic-colours": {
-    "text": [
-      "Suppose an editor wants a darker Publish button. The button and the article link use the same purple. If I edit that shared swatch, both will change.",
-      "At BeyondWords I named colours for the jobs they do. In this example, Button fill and Link text both start at Purple 600. I can now set Button fill to Purple 900. The link stays at Purple 600.",
-      "I put examples in the design library so that anyone building a new screen could find the right colour by looking at what it was for."
-    ],
-    "visual": "A fan of purple swatches opens. The Publish button and the Read article link are connected to one swatch. Darkening it darkens both. Two labels appear, Button fill and Link text. Now the darker shade moves to the button alone. The final frame shows the original BeyondWords colour documentation.",
-    "credit": "BeyondWords design library. The swatch names and controls illustrate how the system works. The final image is the original design documentation.",
-    "description": "How would you darken the Publish button without changing every purple link? I gave each use of a colour its own name in the BeyondWords design system."
-  },
-  "after-the-last-entry": {
-    "text": [
-      "You’ve entered a raffle on Resell Calendar. The countdown tells you how long people have left to enter. You want to know whether you won.",
-      "I expected the draw to be instant, but what if the system was still picking a winner? Telling people to check their inbox at that point could send them looking for a message that hadn’t been sent.",
-      "I added a screen for the wait. You can leave the page while the draw runs. Once the results have gone out, the message changes to tell you to check your inbox."
-    ],
-    "visual": "A raffle ticket counts down to zero. An original design board shows three screens. One says the draw is underway. The other confirms that results have been emailed. An envelope appears as the film explains why you can close the tab.",
-    "credit": "Resell Calendar design handoff. The waiting state was a precaution in case processing took longer than expected.",
-    "description": "Your raffle ticket is in. The countdown ends. Should you check your inbox yet? Two Resell Calendar screens show how to tell."
   },
   "tree-test-or-first-click": {
     "text": [

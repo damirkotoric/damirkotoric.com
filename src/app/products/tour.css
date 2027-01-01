@@ -305,11 +305,6 @@
     transform: none;
   }
 }
-
-/* The two photos move as a pair. No pointer precision is required. */
-.dk-product-decisions#demo {
-  margin-top: var(--pad);
-}
 .dk-illustrated-note {
   scroll-margin-block: 10vh;
 }
@@ -329,4 +324,14 @@
   line-height: 1.48;
   max-width: 36em;
   text-wrap: pretty;
+}
+
+.dk-style-retrospective h2 {
+  margin-block: 0.32em;
+  font-size: clamp(38px, 4.2vw, 68px);
+  line-height: 1.05;
+}
+.dk-style-retrospective .dk-body-lead {
+  max-width: 37em;
+  margin-bottom: clamp(30px, 4vw, 60px);
 }

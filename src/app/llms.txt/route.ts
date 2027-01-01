@@ -1,3 +1,4 @@
+import { articlePath, studyList } from "@/data/studies";
 import { essays } from "@/data/decisions";
 import { EMAIL, FULL_NAME, ROLE, SITE_DESCRIPTION, SITE_URL } from "@/data/socials";
 import { services, serviceKeys } from "@/data/services";
@@ -42,6 +43,7 @@ export async function GET() {
     productKeys.map((k) => entry(products[k].name, "/products/" + k, products[k].line)).join("\n"),
     "## Craft",
     entry("Little big details", "/craft", "Homepage Lighthouse scores, accessibility, SEO, link previews and interactive examples of interface states."),
+    studyList.map((d) => entry(d.title, articlePath(d.slug), d.summary)).join("\n"),
     entry(
       "Design decisions",
       "/decisions",

@@ -7,6 +7,8 @@ import { readdir, readFile } from "node:fs/promises";
 import { PDFDocument, PDFName } from "pdf-lib";
 import { require as tsRequire } from "tsx/cjs/api";
 const registry = tsRequire("../src/data/decisions.ts", import.meta.url);
+const { studyList, articlePath } = tsRequire("../src/data/studies.ts", import.meta.url);
+const researchPaths = studyList.map((d) => articlePath(d.slug));
 const { archiveFilm, filmPath, programme } = tsRequire("../src/data/films.ts", import.meta.url);
 const port = Number(process.env.PREVIEW_PORT || 3000);
 assert(Number.isInteger(port) && port > 0 && port <= 65535, "Invalid PREVIEW_PORT");
@@ -51,7 +53,7 @@ for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   if (!clips.length) continue;
   const path = new URL(entry.match(/<loc>([^<]+)<\/loc>/)[1]).pathname;
   assert.equal(clips.length, 1, path);
-  assert(path === "/" || path === "/craft" || path.startsWith("/decisions/") || path.startsWith("/products/"), path);
+  assert(path === "/" || path === "/craft" || path.startsWith("/decisions/") || researchPaths.includes(path) || path.startsWith("/products/"), path);
   const fields = Object.fromEntries(
     [...clips[0][1].matchAll(/<video:(\w+)>([^<]+)<\/video:\1>/g)].map(([, key, value]) => [
       key,
@@ -62,7 +64,7 @@ for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
 }
 assert.equal(
   movieIndex.size,
-  2 + paths.filter((path) => path.startsWith("/decisions/") || path.startsWith("/products/")).length,
+  2 + paths.filter((path) => path.startsWith("/decisions/") || researchPaths.includes(path) || path.startsWith("/products/")).length,
 );
 for (const route of [
   "/",
@@ -138,6 +140,7 @@ for (const path of paths) {
       const parents = attrs(trail, "a").map((link) => link.href);
       assert.equal(parents[0], active.href, "Breadcrumb disagrees with main navigation on " + path);
       if (path.startsWith("/decisions/")) assert.deepEqual(parents, ["/craft", "/decisions"]);
+      if (researchPaths.includes(path)) assert.deepEqual(parents, ["/craft", "/craft#measurement"]);
       if (path.startsWith("/products/")) assert.deepEqual(parents, ["/work"]);
     } else {
       assert(!trail, "Unexpected breadcrumb on " + path);
@@ -357,6 +360,44 @@ for (const path of ["/products/rankdat", "/decisions/percentage-points"]) {
 // Internationalisation belongs to Craft. The original portfolio project hosts
 // the full layouts, and existing links must still reach the relevant example.
 const { movedFragment } = tsRequire("../src/lib/moved-fragments.ts", import.meta.url);
+// The collection is curated. A study belongs to Craft even if it has a video and a live exercise.
+assert.equal(registry.decisionList.length, 15);
+assert.equal(programme.length, 7);
+assert.equal(studyList.length, 2);
+const publicText = await (await get("/llms.txt")).text();
+for (const { slug, project } of studyList) {
+  const path = articlePath(slug);
+  const from = "/decisions/" + slug;
+  const response = await get(from, 308);
+  assert.equal(new URL(response.headers.get("location"), host).pathname, path);
+  assert(!registry.decisionFor(slug) && !programme.includes(slug) && !paths.includes(from));
+  assert(!pages.get("/decisions").includes(slug));
+  assert(publicText.includes(path) && !publicText.includes(from));
+  assert(movieIndex.has(path));
+  assert.equal(filmPath(slug), path + "#film");
+  const html = pages.get(path);
+  assert(html.includes('id="film"') && html.includes('id="try"'), path);
+  assert(html.includes('aria-label="Breadcrumb"') && !html.includes('class="dk-decision-card"'), path);
+  for (const source of ["/craft", "/work/" + project]) {
+    assert(linksOn(source).some((a) => a.href === path), "Missing study on " + source);
+    assert(linksOn(path).some((a) => a.href === source), "Missing return link to " + source);
+  }
+  assert(linksOn(path).some((a) => a.href !== path && researchPaths.includes(a.href)));
+  for (const page of paths) assert(!linksOn(page).some((a) => a.href?.startsWith(from)), page);
+}
+for (const [slug, project, section] of [
+  ["filters-in-a-busy-workflow", "brokerengine", "task-board"],
+  ["semantic-colours", "beyondwords", "design-system"],
+  ["after-the-last-entry", "resell-calendar", "raffles"],
+]) {
+  const former = "/decisions/" + slug;
+  const response = await get(former, 308);
+  const dest = new URL(response.headers.get("location"), host);
+  assert.equal(dest.pathname + dest.hash, "/work/" + project + "#" + section);
+  assert(pages.get(dest.pathname).includes('id="' + section + '"'));
+  assert(!paths.includes(former) && !publicText.includes(former) && !programme.includes(slug));
+  for (const page of paths) assert(!linksOn(page).some((a) => a.href?.startsWith(former)), page);
+}
 const oldArchive = "/decisions/" + archiveFilm;
 const moved = await get(oldArchive, 308);
 assert.equal(new URL(moved.headers.get("location"), host).href, host + "/craft?example=internationalisation");
@@ -365,12 +406,30 @@ for (const [before, after] of [
   ["/craft?example=internationalisation#film", filmPath(archiveFilm)],
   ["/craft?example=internationalisation#try", "/craft#archive-gallery"],
   ["/craft?example=internationalisation#archive-layouts", "/work/orpheus#archive-layouts"],
+  ["/decisions#topic-learn", "/craft#measurement"],
+  ["/decisions#project-booking-com", "/craft/testing-the-pay-button"],
+  ["/work/nsw-climate-data-portal#decisions", "/craft/tree-test-or-first-click"],
+  ["/work/booking-com#decision-testing-the-pay-button", "/craft/testing-the-pay-button"],
+  ["/work/nsw-climate-data-portal#decision-tree-test-or-first-click", "/craft/tree-test-or-first-click"],
+  ["/work/brokerengine#decision-filters-in-a-busy-workflow", "/work/brokerengine#task-board"],
+  ["/work/beyondwords#decision-semantic-colours", "/work/beyondwords#design-system"],
+  ["/work/resell-calendar#decision-after-the-last-entry", "/work/resell-calendar#raffles"],
+  ["/products/stylespin#decision-the-cost-of-a-good-photo", "/products/stylespin#demo"],
+  ["/work/envato#decision-a-seat-in-the-test", "/work/envato#research"],
+  ["/work/teaching-at-general-assembly#decision-teach-the-handoff", "/work/teaching-at-general-assembly#teaching"],
+  ["/work/brokerengine#decision-saved-filters-first", "/work/brokerengine#task-board"],
+  ["/work/brokerengine#decision-recognise-a-note", "/work/brokerengine#task-board"],
+  ["/work/boston-north-end#decision-a-bronze-map", "/work/boston-north-end#walking-tour"],
+  ["/work/nametag#decision-the-last-collectible", "/work/nametag#claim-states"],
+  ["/work/cosmitto#decision-the-third-course", "/work/cosmitto#provider-portal"],
   ["/decisions#project-orpheus", "/craft#internationalisation"],
   ["/work/orpheus#decisions", "/work/orpheus#archive-layouts"],
   ["/work/orpheus#decision-" + archiveFilm, "/work/orpheus#archive-layouts"],
 ]) {
   assert.equal(movedFragment(host + before)?.href, host + after);
   assert.equal(movedFragment(host + after), undefined);
+  const [path, id] = after.split("#");
+  assert(pages.has(path) && (!id || pages.get(path).includes('id="' + id + '"')), "Missing destination " + after);
 }
 assert(!paths.includes(oldArchive));
 assert(!registry.decisionFor(archiveFilm));
@@ -442,7 +501,7 @@ for (const [path, suffix, film, sheetFilm = film] of sheets) {
     for (const href of new Set(urls)) {
       const link = new URL(href);
       // Already distributed service PDFs need to keep working after the Work move.
-      if (link.pathname.startsWith("/portfolio/")) {
+      if (link.pathname.startsWith("/portfolio/") || link.pathname === "/decisions/testing-the-pay-button") {
         const redirect = await get(link.pathname, 308);
         link.pathname = new URL(redirect.headers.get("location"), host).pathname;
       }
@@ -454,7 +513,7 @@ for (const [path, suffix, film, sheetFilm = film] of sheets) {
     assert.equal(movies.length, sheetFilm ? 2 : 1, name + " video links");
     const watch = sheetFilm ? "/decisions/" + sheetFilm : "/";
     assert(movies.every((href) => new URL(href).pathname === watch), name + " film destination");
-    assert(linksOn(watch).some((a) => a["data-film-play"] === (sheetFilm ?? "reel")), name + " film player");
+    assert(linksOn(sheetFilm ? articlePath(sheetFilm) : watch).some((a) => a["data-film-play"] === (sheetFilm ?? "reel")), name + " film player");
     pdfs.add(name);
   }
 }
@@ -569,9 +628,7 @@ for (const path of paths.filter(path => path === "/work" || path.startsWith("/wo
   const study = pages.get(path).split('aria-label="Next project"')[0];
   assert(!study.includes("Next project ·"));
   assert(!study.match(/<a class="dk-enlarge"[^>]*><img[^>]+class="dk-full-image"/));
-  // BrokerEngine links to its evidence in the relevant decision.
-  const decision = path === "/work/brokerengine" ? pages.get("/decisions/filters-in-a-busy-workflow") : "";
-  const proof = (study + decision)
+  const proof = study
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replaceAll("%2F", "/");
   const media = new Set();
   for (const tag of ["img", "video", "source", "iframe", "a"]) {
@@ -612,7 +669,7 @@ for (const [path, page] of pages) {
   const intro = page.split('class="dk-wrap dk-study"')[1]?.split('<section class="dk-chapter">')[0];
   assert(intro?.includes('<aside class="dk-era"'), "Missing context below the hero on " + path);
 }
-const filterStory = pages.get("/decisions/filters-in-a-busy-workflow");
+const filterStory = pages.get("/work/brokerengine");
 for (const file of ["pipeline", "filter-before", "filter-after", "tasks-filters-open", "deals-filters-open"]) {
   assert(filterStory.includes("/brokerengine/" + file + ".avif"), "Missing filter design " + file);
 }
@@ -667,7 +724,7 @@ for (const [from, to] of [["/", "/craft"], ["/craft", "/decisions"], ["/decision
 }
 assert.equal((pages.get("/craft").match(/<dd>100<\/dd>/g) || []).length, 4);
 const essays = paths.filter((p) => p.startsWith("/decisions/"));
-for (const path of [...essays, "/craft"]) {
+for (const path of [...essays, ...researchPaths, "/craft"]) {
   const slug = path === "/craft" ? archiveFilm : path.split("/").pop();
   const file = "/films/" + slug + "/transcript.txt";
   if (path === "/craft") {
@@ -765,7 +822,17 @@ const privacyIntro = beamyWords.indexOf("No Beamy account. No Beamy server.");
 assert(privacyIntro > 0 && privacyIntro < beamyWords.indexOf("I chose iCloud"), "Introduce the account and hosting decisions before explaining them");
 assert(beamyStory.indexOf('id="decision-listening-without-an-account"') < beamyStory.indexOf('id="demo"'));
 assert(linksOn("/products/beamy").some(a => a.href === "https://apps.apple.com/app/id6825644259" && a.target === "_blank"));
-assert(pages.get("/work/nametag").includes("Wallet disconnected") && pages.get("/work/nametag").includes("All copies claimed"), "Show both kinds of failed claim");
+assert(pages.get("/work/nametag").includes("/nametag/claim-box.avif"), "Keep the original claim states in the project");
+assert(!pages.get("/work/nametag").includes("dk-claim-messages"));
+assert(pages.get("/products/stylespin").includes("What I’d change today") && pages.get("/products/stylespin").includes('class="dk-outfit"'));
+assert.deepEqual(cardsOn("/work").slice(0, 3), decisions.slice(0, 3));
+assert(!pages.get("/decisions").includes('aria-roledescription="carousel"'));
+for (const [note, src] of [["tune-an-idea", "ideaverse-finetune"], ["buying-and-receiving", "dashboard-1"]]) {
+  const art = pages.get("/decisions").split('data-note="' + note + '"')[1]?.split("</a>")[0] || "";
+  const crops = attrs(art, "img");
+  assert.equal(crops.length, 2);
+  assert(crops.every((i) => i.width && i.height && i.src.includes(src)), "Missing preview or lazy-loading dimensions " + note);
+}
 for (const path of essays) {
   assert(unique.has(path), "Missing from decision index " + path);
   assert(

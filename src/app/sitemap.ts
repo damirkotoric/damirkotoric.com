@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articlePath, studyList } from "@/data/studies";
 import { essays } from "@/data/decisions";
 import { archiveFilm } from "@/data/films";
 import { tourSchema } from "@/lib/tour-schema";
@@ -29,13 +30,14 @@ function filmEntry(meta: ReturnType<typeof filmSchema> | ReturnType<typeof tourS
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = (await getAllPosts()).filter((p) => !p.draft);
   // A rebuild doesn't establish that text changed. Only supply dates we know.
+  const articles = [...essays, ...studyList];
   const paths = [
     "",
     "/work",
     "/about",
     "/craft",
     "/decisions",
-    ...essays.map((d) => "/decisions/" + d.slug),
+    ...articles.map((d) => articlePath(d.slug)),
     "/services",
     "/services/week-one",
     "/contact",
@@ -48,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const media = new Map<string, ReturnType<typeof filmEntry>>([["", filmEntry(filmSchema("reel"))]]);
   media.set("/craft", filmEntry(filmSchema(archiveFilm)));
-  for (const d of essays) media.set("/decisions/" + d.slug, filmEntry(filmSchema(d.slug)));
+  for (const d of articles) media.set(articlePath(d.slug), filmEntry(filmSchema(d.slug)));
   for (const key of productKeys) media.set("/products/" + key, filmEntry(tourSchema(key)));
   return [
     ...paths.map((path) => {

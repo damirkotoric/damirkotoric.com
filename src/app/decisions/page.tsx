@@ -1,8 +1,6 @@
 import { Heading } from "@/components/practice/heading";
-import { BrowseDecisions } from "@/components/practice/decision-filter";
 import { Breadcrumb, Frame } from "@/components/practice/frame";
 import { DecisionIndex } from "@/components/practice/decisions";
-import { FeaturedFilm } from "@/components/practice/featured-film";
 import { programme } from "@/data/films";
 import { decisionList } from "@/data/decisions";
 import { decisionPath } from "@/lib/decision-links";
@@ -11,9 +9,9 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { StructuredData } from "@/lib/practice-schema";
 
 const description =
-  `Explore ${decisionList.length} design decisions from Booking.com, Harvard’s Giza Project, Beamy and more. Watch ${programme.length} short videos and try the designs yourself.`;
+  `Explore ${decisionList.length} design decisions from Beamy, BrokerEngine, Harvard’s Giza Project and more. Watch ${programme.length} short videos and try the designs.`;
 export const metadata = pageMetadata({
-  title: "Design decisions in real products — " + FULL_NAME,
+  title: "Design decisions in products and prototypes — " + FULL_NAME,
   description,
   path: "/decisions",
   image: {
@@ -46,16 +44,13 @@ export default function Decisions() {
         }}
       />
       <div className="dk-wrap dk-choice-index">
-        <header className="dk-pagehead dk-movies-head">
-          <div>
-            <Breadcrumb section="Craft" />
-            <Heading as="h1">Design decisions.</Heading>
-            <p className="dk-body-lead">
-              What do guests expect when they tap Pay? How far back should Undo take you? These {programme.length} short videos and {decisionList.length - programme.length} notes show <strong className="dk-brush">how I found out</strong>.
-            </p>
-            <BrowseDecisions />
-          </div>
-          <FeaturedFilm />
+        <header className="dk-pagehead">
+          <Breadcrumb section="Craft" />
+          <Heading as="h1">Design decisions.</Heading>
+          <p className="dk-body-lead">
+            How far back should Undo take you? Why would a mortgage broker need both a heart and a pin?
+            These short videos and notes explain <strong className="dk-brush">the choices behind my work</strong>.
+          </p>
         </header>
         <DecisionIndex />
       </div>

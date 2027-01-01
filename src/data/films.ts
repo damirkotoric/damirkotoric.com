@@ -1,9 +1,10 @@
 import type { EssayKey } from "./decisions";
+import { articlePath, isStudy, type ArticleKey } from "./studies";
 
 /** Films that stand on their own, outside the programme of decisions. */
 export const archiveFilm = "right-to-left-layouts";
 export type Standalone = "reel" | "redesign" | typeof archiveFilm;
-export type FilmId = EssayKey | Standalone;
+export type FilmId = ArticleKey | Standalone;
 type FilmMeta = { project: string; title: string; duration: number };
 
 // Keep this intentionally small. Captions and transcripts load separately.
@@ -38,11 +39,6 @@ export const films = {
     "title": "Show the gap in percentage points.",
     "duration": 26.4
   },
-  "filters-in-a-busy-workflow": {
-    "project": "BrokerEngine",
-    "title": "Show which filters are active.",
-    "duration": 25.6
-  },
   "camera-permission": {
     "project": "Zhejiang University Museum",
     "title": "Show the magic before asking for the camera.",
@@ -52,16 +48,6 @@ export const films = {
     "project": "Nametag",
     "title": "Combine sign-in and sign-up.",
     "duration": 22.6
-  },
-  "semantic-colours": {
-    "project": "BeyondWords",
-    "title": "Name colours by what they do.",
-    "duration": 24.5
-  },
-  "after-the-last-entry": {
-    "project": "Resell Calendar",
-    "title": "Give the draw its own screen.",
-    "duration": 25.5
   },
   "tree-test-or-first-click": {
     "project": "NSW Climate Data Portal",
@@ -153,23 +139,23 @@ export const chapters = [
 ] as const;
 
 // Name the action that visitors will find under the film on each article.
-export const exhibitAction: Record<EssayKey, string> = {
+export const exhibitAction: Record<ArticleKey, string> = {
   "evidence-in-ai-reviews": "See the hotel example",
   "testing-the-pay-button": "Answer the question",
   "undo-audiobook-skips": "Try Undo",
   "ar-inside-a-tomb": "See the reconstruction",
   "three-platforms-two-variants": "Compare platforms",
   "percentage-points": "Compare countries",
-  "filters-in-a-busy-workflow": "Find the missing task",
   "camera-permission": "Open the museum guide",
   "one-sign-in-flow": "Compare sign-in paths",
-  "semantic-colours": "Change the button colour",
-  "after-the-last-entry": "Follow the draw",
   "tree-test-or-first-click": "Compare the two tests",
 };
 
-export function isDecisionFilm(id: FilmId): id is EssayKey {
+export function isArticleFilm(id: FilmId): id is ArticleKey {
   return Object.hasOwn(exhibitAction, id);
+}
+export function isDecisionFilm(id: FilmId): id is EssayKey {
+  return isArticleFilm(id) && !isStudy(id);
 }
 export const programme = (Object.keys(films) as FilmId[]).filter(isDecisionFilm);
 export function hasFilm(id: string | undefined): id is FilmId {
@@ -183,7 +169,7 @@ export function filmPath(slug: FilmId) {
   if (slug === "reel") return "/#reel";
   if (slug === "redesign") return "/product-redesign#film";
   if (slug === archiveFilm) return "/craft#internationalisation-video";
-  return "/decisions/" + slug + "#film";
+  return articlePath(slug) + "#film";
 }
 export function filmAsset(slug: FilmId, file: string) {
   return "/films/" + slug + "/" + file;
