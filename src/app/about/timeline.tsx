@@ -40,7 +40,7 @@ const milestones = [
     title: "Link Digital",
     slug: "nsw-climate-data-portal",
     story: <>I designed two open data portals. Researchers could search New South Wales climate data by region and explore <Link href="/work/gsq-open-data-portal">Queensland’s geological surveys</Link> on a map.</>,
-    art: "map",
+    art: "climate-chart",
   },
   {
     year: "2018–2020",
@@ -54,7 +54,7 @@ const milestones = [
     title: "Booking.com",
     slug: "booking-com",
     story: "I led design for the mobile payments, accessibility and performance teams. Booking.com estimated the combined impact of our A/B tests at €35M a year.",
-    art: "booking",
+    art: "booking-key",
   },
   {
     year: "2016–2017",

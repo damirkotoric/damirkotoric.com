@@ -66,7 +66,7 @@ export default function About() {
           <div>
             <Heading as="h2">Working across time zones.</Heading>
             <p className="dk-body-lead">
-              When my teammates are asleep, I leave a short update in Slack with a link to the latest build and a question for the morning.
+              I meet with my teammates every week. In between, I share short updates in Slack with a link to the latest build.
             </p>
             <p className="dk-body-lead">
               This sample conversation is based on checkout research I did at Booking.com.
