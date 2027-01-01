@@ -19,7 +19,7 @@ export function Exhibit({ slug }: { slug: Exclude<ArticleKey, "ar-inside-a-tomb"
       return (
         <section className="dk-example-stage example-rankdat">
           <h2 className="sr-only">Compare country data</h2>
-          <Ranking />
+          <Ranking story />
         </section>
       );
     case "camera-permission":
@@ -29,7 +29,7 @@ export function Exhibit({ slug }: { slug: Exclude<ArticleKey, "ar-inside-a-tomb"
     case "testing-the-pay-button":
       return <DecisionExhibit type="checkout" />;
     case "one-sign-in-flow":
-      return <DecisionExhibit type="authentication" />;
+      return <DecisionExhibit type="collector" />;
     case "tree-test-or-first-click":
       return <DecisionExhibit type="testing" />;
   }

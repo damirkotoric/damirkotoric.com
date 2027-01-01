@@ -1,20 +1,20 @@
 Damir Kotorić
 
-DoNotStay  ·  Show the review behind each warning.
+DoNotStay  ·  Let travellers read past the warning.
 
 Text version
 
-You have an early flight. Can you get a quiet room at this hotel?
+You have an early flight. Could you get a quiet room at this hotel?
 
-DoNotStay checks 126 reviews. Twelve mention evening music. The warning says the band plays until 11 pm.
+In this fictional example, DoNotStay checks 126 guest reviews. Twelve mention evening music. The extension flags live music until 11 pm.
 
-I made it possible to open the review behind each warning. One guest wrote, “The trio played until eleven. Our garden room was quiet.”
+I linked the warning to the guest’s words. “The trio played until eleven. Our garden room was quiet.”
 
-The second sentence changes what you do next. You can ask for a garden room and still book the hotel.
+That second sentence gives you a question to ask before you book. Is there a garden room available?
 
 On screen
 
-A hotel terrace appears beside a question about an early flight. A traveller clicks Check on the listing. The DoNotStay extension flags live music until 11 pm. Opening the warning reveals a guest’s review. The second sentence is highlighted beside a photo of a quiet room.
+A hotel terrace has a guest rating of 9.2. A traveller clicks Check on the listing. A grid shows twelve mentions of evening music among 126 reviews. DoNotStay flags live music until 11 pm. Clicking “Read the review” reveals the guest’s second sentence, highlighted in yellow. Their garden room was quiet.
 
 Sound
 
@@ -32,6 +32,6 @@ Sound
 
 Credits
 
-Product footage from DoNotStay, designed and built by Damir Kotorić. The hotel and reviews are fictional. The timing is condensed.
+DoNotStay, designed and built by Damir Kotorić. The hotel and guest reviews are fictional. The walkthrough is condensed and the warning is simplified.
 
 damirkotoric.com/decisions/evidence-in-ai-reviews#film

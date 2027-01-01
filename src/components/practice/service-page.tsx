@@ -52,7 +52,7 @@ function DecisionFilm({ film, lazy }: { film: EssayKey; lazy: boolean }) {
         <Link nearby href={"/decisions/" + film} className="dk-featured-caption">
           <strong>{films[film].project}</strong>
           <span className="sr-only">{films[film].title}</span>
-          <span aria-hidden="true"> · </span>{film === "evidence-in-ai-reviews" ? "How AI spots problems in hotel reviews" : "Read the decision"}
+          <span aria-hidden="true"> · </span>{film === "evidence-in-ai-reviews" ? "What the AI summary left out" : "Read the decision"}
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </figcaption>

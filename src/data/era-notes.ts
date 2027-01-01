@@ -42,7 +42,7 @@ export const eraNotes = {
   },
   envato: {
     when: "At Envato, 2013–2016",
-    text: "Today I can prototype an idea in a day with AI. Back then, getting everyone in one room let us sketch, critique and revise the design together. By Friday we had a working prototype.",
+    text: "We took over a room for the week. We pinned our sketches to the walls and voted with coloured dots on which ideas to take forward.",
   },
   research: {
     when: "At Envato, 2013–2016",

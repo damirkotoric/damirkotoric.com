@@ -346,17 +346,24 @@ for (const slug of ["booking-com", "brokerengine", "nametag"]) {
 assert(pages.get("/ai-integration-services").includes('id="brief"'));
 assert(linksOn("/craft").some(a => a.href === "/ai-integration-services#brief"));
 assert(pages.get("/data-visualization-services").includes("/fit/beyondwords-analytics.webp"));
-// The film compares groups of 100. Both interactive charts must use that
-// same denominator and put the ends of the bracket on the two rates.
+// The story opens on the first pair in the film. The product page starts
+// with the second pair. Both use the rates as endpoints for the bracket.
 for (const path of ["/products/rankdat", "/decisions/percentage-points"]) {
+  const story = path.startsWith("/decisions/");
   const chart = pages.get(path).split('class="dk-bars"')[1]?.split("</section>")[0];
   assert(chart, "Missing volunteering comparison on " + path);
-  const bars = attrs(chart, "div").filter((el) => el.style?.startsWith("width:"));
-  assert.deepEqual(bars.map((el) => el.style), ["width:57%", "width:37%"], path);
+  assert(chart.includes("--rate-first:" + (story ? 35 : 57) + "%;--rate-second:37%"), path);
   const gap = attrs(chart, "span").find((el) => el.class === "dk-rank-gap");
-  assert.match(gap?.style ?? "", /left:37%;width:20%/, path);
+  assert(gap && !("hidden" in gap), path);
+  assert.equal(chart.includes("dk-rank-swap"), story, path);
+  assert(chart.includes(story ? "<strong>2</strong>" : "<strong>20</strong>"), path);
   assert(chart.includes("100%") && chart.includes("per 100 people"), path);
 }
+const profile = pages.get("/decisions/one-sign-in-flow");
+assert(profile.includes("dk-profile-notice") && profile.includes("Checklist"));
+assert(!profile.includes("Compare sign-in paths"));
+const warning = pages.get("/decisions/evidence-in-ai-reviews");
+assert(warning.includes("Read the review") && warning.includes("Our garden room was quiet."));
 // Internationalisation belongs to Craft. The original portfolio project hosts
 // the full layouts, and existing links must still reach the relevant example.
 const { movedFragment } = tsRequire("../src/lib/moved-fragments.ts", import.meta.url);
@@ -481,10 +488,10 @@ for (const [path, suffix, film, sheetFilm = film] of sheets) {
       "Missing video for " + path,
     );
     assert(pages.get(path).includes("Watch video"), "Missing video label on " + path);
-    assert(
-      links.some((a) => a.href === (film === "redesign" ? "/work#selected" : "/decisions/" + film)),
-      "Missing article on " + path,
-    );
+    const article = film === "redesign" ? "/work#selected" : "/decisions/" + film;
+    // Rankdat carries the current selection through to the article's chart.
+    const params = film === "percentage-points" ? "?countries=Indonesia%2CNew+Zealand" : "";
+    assert(links.some((a) => a.href === article + params), "Missing article on " + path);
   }
   if (!pdfs.has(name)) {
     const response = await get(expected);
@@ -682,6 +689,10 @@ for (const path of ["/work/envato", "/work/nametag", "/decisions/three-platforms
 }
 const envatoIntro = envato.split('class="dk-wrap dk-study"')[1]?.split("</header>")[0];
 assert(envatoIntro?.includes("30+ apps") && envatoIntro.includes("Envato Market API"));
+assert(envatoIntro.includes("Layers") && !envato.includes("By Friday we had a working prototype"));
+const diagram = pages.get("/decisions/three-platforms-two-variants").split('class="dk-connection"')[1]?.split("</section>")[0];
+assert(diagram, "Missing the Nametag platform diagram");
+assert.deepEqual(attrs(diagram, "button").map(button => button["aria-pressed"]), ["true", "false", "false"]);
 const [cover, apiDemo] = attrs(envato, "a").filter((a) => a.class === "dk-project-film");
 assert.equal(apiDemo?.href, "https://www.youtube.com/watch?v=CembsWLRlIs");
 assert(envato.includes('src="/media/work/envato-api.jpg"'));

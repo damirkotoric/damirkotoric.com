@@ -487,7 +487,7 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/nametag/profile.avif",
-                alt: "Completed user profile showcasing digital collections",
+                alt: "A live profile with the temporary username SpaceAlien19, a 20% progress bar and an inventory of digital art",
                 zoomable: true,
               },
             ],
@@ -526,7 +526,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Onboarding & Auth",
         description:
-          "We deliberately made signup as frictionless as possible — social channels, email, web3 wallets like MetaMask, and QR codes. Instead of separating 'sign up' from 'log in', we unified the flow: pick your method, and we either recognise your account or start onboarding. This removed a common drop-off point. Post-onboarding, users could start using Nametag immediately, then finalise their profile through guided steps when ready.",
+          "Collectors could sign in with email, a social account, a wallet or a QR code. We gave new collectors a temporary username so they could claim a piece before choosing a name. They could edit their profile and pick which items to display later.",
         imageBlocks: [
           {
             layout: "full",
@@ -564,8 +564,8 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/nametag/profile-completion.avif",
-                alt: "Soft completion — finalise your profile when you're ready",
-                caption: "Soft completion — finalise your profile when you're ready",
+                alt: "Profile checklist with options to add a bio, choose items from the inventory and follow collectors",
+                caption: "Collectors could finish their profile later.",
                 zoomable: true,
               },
             ],
@@ -1329,7 +1329,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Design Sprints",
         description:
-          "On the Layers sprint, we sat down with Obox to sketch a landing page. Five days later it was live. We used the same format to prototype a new way to browse stock photos for Unstock.",
+          "On the Layers sprint, we worked with Obox to take a landing page from sketches to production. In a separate sprint for Unstock, we built a prototype to explore a new way to browse stock photos.",
         imageBlocks: [
           {
             layout: "full",
@@ -1365,7 +1365,7 @@ export const portfolioProjects: PortfolioProject[] = [
               {
                 src: "/images/portfolio/envato/layers-outcome.avif",
                 alt: "Layers — one week from concept to production",
-                caption: "Layers — one week from concept to production",
+                caption: "The Layers landing page we launched with Obox.",
                 zoomable: true,
               },
             ],
@@ -1376,7 +1376,7 @@ export const portfolioProjects: PortfolioProject[] = [
               {
                 src: "/images/portfolio/envato/unstock.avif",
                 alt: "Unstock — a new take on stock photography",
-                caption: "Unstock — a new take on stock photography",
+                caption: "The Unstock prototype from a separate sprint on browsing stock photos.",
                 zoomable: true,
               },
             ],
@@ -1386,7 +1386,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Envato Market API",
         description:
-          "In a week-long sprint, I sketched how a developer would register an app, find the documentation and start using the API. I revised the flow after feedback and built a working prototype. Developers have since built over 30 apps with the redesigned API, including dashboards and workflow tools for Envato Market authors.",
+          "Developers needed to register an app, find the right documentation and make their first request. I sketched the steps on paper, revised them after feedback and built a working prototype in a week.",
         imageBlocks: [
           {
             layout: "grid-2",
@@ -1443,9 +1443,9 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        heading: "Outcome",
+        heading: "What shipped",
         description:
-          "Two and a half years at Envato shaped how I think about design at scale. The sprint methodology I practiced here became foundational to how I run client engagements today.",
+          "The Layers landing page went live at the end of the sprint. The redesigned API launched at build.envato.com. Developers have used it to build more than 30 apps, including dashboards and workflow tools for people selling on Envato Market.",
         imageBlocks: [],
       },
     ],

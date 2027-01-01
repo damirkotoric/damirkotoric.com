@@ -139,10 +139,10 @@ export const stories: Record<string, Story> = {
     cover: "space",
     chapters: [
       {
-        title: "Sign in or sign up?",
-        more: ["Walk through onboarding", "Onboarding & Auth"],
-        copy: "We removed that choice. Pick an email address, social account, wallet or QR code. The product looks for a matching account and either lets you in or starts onboarding. Completing a profile can wait.",
-        plates: [["auth-options"], ["profile-completion"]],
+        title: "Pick a name later.",
+        more: ["See how collectors joined", "Onboarding & Auth"],
+        copy: "Nametag released digital collectibles in limited runs. New collectors could sign in, claim a piece and choose a username later. I designed a notice to tell them their profile was already live under a temporary name.",
+        plates: [["profile"], ["profile-completion"]],
       },
       {
         title: "When the last item goes.",

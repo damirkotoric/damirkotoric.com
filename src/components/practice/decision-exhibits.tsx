@@ -9,9 +9,6 @@ import {
   ArrowRight,
   Check,
   MoveRight,
-  CircleHelp,
-  Mail,
-  CheckCircle2,
 } from "lucide-react";
 import Image from "next/image";
 import { track } from "@/lib/analytics";
@@ -19,7 +16,7 @@ import { track } from "@/lib/analytics";
 type Exhibit =
   | "platforms"
   | "checkout"
-  | "authentication"
+  | "collector"
   | "testing"
   | "permission";
 type ExhibitProps = { type: Exhibit };
@@ -43,7 +40,7 @@ function Choose({
   const example = <div className="dk-exhibit-object" id={id}>{current.content}</div>;
   return (
     <section className={"dk-choice-demo exhibit-" + kind} aria-label={name}>
-      {kind !== "direction" && example}
+      {kind !== "direction" && kind !== "collector" && example}
       <div className="dk-exhibit-bar">
         <div role="group" aria-label={name} className="dk-exhibit-buttons">
           {options.map((o, i) => (
@@ -67,7 +64,7 @@ function Choose({
           {current.hint}
         </p>
       </div>
-      {kind === "direction" && example}
+      {(kind === "direction" || kind === "collector") && example}
     </section>
   );
 }
@@ -121,90 +118,109 @@ function Payment() {
   );
 }
 
+const platforms = [
+  { name: "Web", kit: "Material", hint: "The website shared its controls with the Android design." },
+  { name: "Android", kit: "Material", hint: "Android used the same Material controls as the web, with its own layouts." },
+  { name: "iOS", kit: "iOS", hint: "I kept a separate set of native controls for iOS." },
+] as const;
+
 function Platforms() {
-  const opts = ["Web", "Android", "iOS"].map((label, i) => ({
-    label,
-    hint: [
-      "Web used the Material foundation, shared with Android.",
-      "Android used the same base, with its own screen layouts.",
-      "iOS kept a separate set of native controls.",
-    ][i],
-    content: (
-      <div
-        className="dk-connection"
-        role="img"
-        aria-label={
-          "The " +
-          label +
-          " mockups use the custom library with the " +
-          (i === 2 ? "iOS" : "Material") +
-          " kit."
-        }
-      >
-        <div>
-          <span className={i !== 2 ? "is-lit" : ""}>Material</span>
-          <span className={i === 2 ? "is-lit" : ""}>iOS</span>
-        </div>
-        <svg viewBox="0 0 600 62" fill="none" aria-hidden="true">
-          <path d="M145 0v20q0 11 11 11h288q11 0 11-11V0M300 31v31" />
-          <path
-            className="ink"
-            d={i === 2 ? "M455 0v20q0 11-11 11H311q-11 0-11 11v20" : "M145 0v20q0 11 11 11h133q11 0 11 11v20"}
-          />
-        </svg>
-        <b>Nametag components</b>
-        <svg viewBox="0 0 600 62" fill="none" aria-hidden="true">
-          <path d="M94 62V42q0-11 11-11h390q11 0 11 11v20M300 0v62" />
-          <path
-            className="ink"
-            d={
-              [
+  const ready = useHydrated();
+  const [index, select] = useState(0);
+  const hint = useId();
+  const current = platforms[index];
+  return (
+    <section className="dk-choice-demo exhibit-platforms" aria-label="Nametag’s component library">
+      <div className="dk-exhibit-object">
+        <div className="dk-connection">
+          <div aria-hidden="true">
+            {["Material", "iOS"].map((kit) => (
+              <span key={kit} className={current.kit === kit ? "is-lit" : ""}>{kit}</span>
+            ))}
+          </div>
+          <svg viewBox="0 0 600 62" fill="none" aria-hidden="true">
+            <path d="M145 0v20q0 11 11 11h288q11 0 11-11V0M300 31v31" />
+            <path
+              className="ink"
+              d={current.kit === "iOS" ? "M455 0v20q0 11-11 11H311q-11 0-11 11v20" : "M145 0v20q0 11 11 11h133q11 0 11 11v20"}
+            />
+          </svg>
+          <b>Nametag components</b>
+          <svg viewBox="0 0 600 62" fill="none" aria-hidden="true">
+            <path d="M94 62V42q0-11 11-11h390q11 0 11 11v20M300 0v62" />
+            <path
+              className="ink"
+              d={[
                 "M300 0v20q0 11-11 11H105q-11 0-11 11v20",
                 "M300 0v62",
                 "M300 0v20q0 11 11 11h184q11 0 11 11v20",
-              ][i]
-            }
-          />
-        </svg>
-        <div>
-          {["Web", "Android", "iOS"].map((p, k) => (
-            <span key={p} className={k === i ? "is-lit" : ""}>
-              {p}
-            </span>
-          ))}
+              ][index]}
+            />
+          </svg>
+          <div role="group" aria-label="Choose a platform to trace its controls">
+            {platforms.map(({ name }, i) => (
+              <button
+                type="button"
+                key={name}
+                disabled={!ready}
+                aria-pressed={i === index}
+                aria-controls={hint}
+                onClick={() => {
+                  select(i);
+                  track("demo_used", { item: "decision_platforms" });
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-    ),
-  }));
-  return <Choose name="Trace a platform through the library" kind="platforms" options={opts} />;
+      <p id={hint} className="dk-platform-hint" role="status" aria-atomic="true">
+        <span className="sr-only">{current.name} uses the {current.kit} kit. </span>
+        {current.hint}
+      </p>
+    </section>
+  );
 }
 
-function Authentication() {
+function CollectorProfile() {
   return (
     <Choose
-      name="Follow a visit through the same entry point"
-      kind="authentication"
-      options={["First visit", "Returning"].map((label, i) => ({
-        label,
-        hint: i
-          ? "Once you verify your email, Nametag finds your account and opens your collection."
-          : "Once you verify a new email address, Nametag helps you set up your collection.",
-        content: (
-          <div className="dk-route-diagram">
-            <div>
-              <Mail />
-              <small>Same first step</small>
-              <strong>Continue with email</strong>
+      name="Details from the original Nametag designs"
+      kind="collector"
+      options={[
+        {
+          label: "Live profile",
+          hint: "New collectors could edit and share their profile as soon as they joined.",
+          content: (
+            <div className="dk-profile-notice">
+              <Image
+                src="/images/portfolio/nametag/profile.avif"
+                width={3200}
+                height={2400}
+                unoptimized
+                alt="Original Nametag notice. Your profile is live with a temporary username and is 20% complete."
+              />
             </div>
-            <MoveRight aria-hidden="true" />
-            <div key={label}>
-              {i ? <CheckCircle2 /> : <CircleHelp />}
-              <small>{i ? "Account found" : "New account"}</small>
-              <strong>{i ? "Open collection" : "Set up collection"}</strong>
+          ),
+        },
+        {
+          label: "Checklist",
+          hint: "Writing a bio and choosing which items to display could wait.",
+          content: (
+            <div className="dk-profile-checklist">
+              <Image
+                src="/images/portfolio/nametag/profile-completion.avif"
+                width={3476}
+                height={2226}
+                unoptimized
+                alt="Original checklist with options to install the extension, add a bio, check your inventory and follow collectors."
+              />
             </div>
-          </div>
-        ),
-      }))}
+          ),
+        },
+      ]}
     />
   );
 }
@@ -414,8 +430,8 @@ export function DecisionExhibit({ type }: ExhibitProps) {
       return <Permission />;
     case "checkout":
       return <Payment />;
-    case "authentication":
-      return <Authentication />;
+    case "collector":
+      return <CollectorProfile />;
     case "testing":
       return <Tests />;
   }

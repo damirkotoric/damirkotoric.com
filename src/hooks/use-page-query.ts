@@ -7,7 +7,18 @@ import { useSyncExternalStore } from "react";
 // A string snapshot stays stable even when several controls read the URL.
 function watchHistory(update: () => void) {
   window.addEventListener("popstate", update);
-  return () => window.removeEventListener("popstate", update);
+  window.addEventListener("pagequerychange", update);
+  return () => {
+    window.removeEventListener("popstate", update);
+    window.removeEventListener("pagequerychange", update);
+  };
+}
+
+// replaceState doesn't fire popstate. Keep the URL as the only copy of a
+// shareable selection, including when someone returns with the Back button.
+export function replacePageQuery(url: URL) {
+  history.replaceState(history.state, "", url);
+  window.dispatchEvent(new Event("pagequerychange"));
 }
 
 export function usePageQuery() {

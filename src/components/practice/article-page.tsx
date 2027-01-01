@@ -72,7 +72,7 @@ function OriginalWork({ article: { slug, project: name } }: { article: Article }
             alt="Bookmarks and recent listening positions for The Great Gatsby"
           />
         </div>
-        <figcaption>{story.caption}</figcaption>
+        {story.caption && <figcaption>{story.caption}</figcaption>}
       </figure>
     );
   if (!story.gallery.length) return null;
@@ -86,7 +86,7 @@ function OriginalWork({ article: { slug, project: name } }: { article: Article }
   return (
     <figure className="dk-essay-proof">
       <Gallery images={matches} />
-      <figcaption>{story.caption}</figcaption>
+      {story.caption && <figcaption>{story.caption}</figcaption>}
     </figure>
   );
 }
@@ -167,10 +167,10 @@ export function ArticlePage({ article: d }: { article: Article }) {
               eager
             />
           ) : <Exhibit slug={d.slug} />}
-          {["three-platforms-two-variants", "one-sign-in-flow"].includes(d.slug) && (
+          {d.slug === "three-platforms-two-variants" && (
             <p className="dk-exhibit-note">Illustration of the decision. Original designs below.</p>
           )}
-          {["evidence-in-ai-reviews", "percentage-points"].includes(d.slug) && (
+          {d.slug === "percentage-points" && (
             <p className="dk-exhibit-note">{story.caption}</p>
           )}
         </div>

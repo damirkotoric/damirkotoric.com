@@ -58,9 +58,9 @@ const captions = new Map<string, string>([
   ["decision-camera-permission", "Zhejiang University Museum. Show what the camera can do. A visitor holds a phone up to a mural."],
   ["decision-three-platforms-two-variants", "Three platforms, two sets of components. A Figma library with Material, iOS and web controls."],
   ["decision-testing-the-pay-button", "Usability testing at Booking.com. The question behind a tap on Pay. A prototype shows a payment of €225.50."],
-  ["decision-evidence-in-ai-reviews", "DoNotStay. How noisy is “noisy”? The hotel review behind a warning about live music."],
-  ["decision-one-sign-in-flow", "Nametag. Do I already have an account? A single screen offers ways to continue."],
-  ["decision-percentage-points", "Rankdat. How many more volunteers? Indonesia at 57% and New Zealand at 37%."],
+  ["decision-evidence-in-ai-reviews", "DoNotStay. Read past the warning. A hotel rated 9.2 has 12 reviews mentioning live music until 11 pm."],
+  ["decision-one-sign-in-flow", "Nametag. A temporary username for a new collector. SpaceAlien19’s profile is live at 20% complete."],
+  ["decision-percentage-points", "Rankdat. How far apart are the rates? A bracket marks the 20 percentage point gap between Indonesia and New Zealand."],
   ["decision-tree-test-or-first-click", "Usability testing for the NSW Climate Data Portal. Was it the label or the layout? A view of the test results."],
   ["decision-ar-inside-a-tomb", "The Giza Project. What colour were the carvings? A tablet against a carved wall."],
 ]);

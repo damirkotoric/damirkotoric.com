@@ -51,10 +51,11 @@ export const decisions = {
   "evidence-in-ai-reviews": {
     project: "donotstay",
     topic: "data",
-    title: "Show the review behind each warning.",
+    title: "Let travellers read past the warning.",
     summary:
-      "The AI recommends a garden room. How does it know? I put the guest’s exact words one tap away so travellers can judge the advice for themselves.",
-    highlight: "one tap away",
+      "You have an early flight. DoNotStay scans the reviews of a hotel you like and flags live music until 11 pm. Would you book somewhere else?",
+    highlight: "live music until 11 pm",
+    artAlt: "A 9.2 guest rating beside a warning about live music until 11 pm. Twelve of 126 reviews mention the music.",
   },
   "camera-permission": {
     era: "museum",
@@ -87,10 +88,11 @@ export const decisions = {
   "percentage-points": {
     project: "rankdat",
     topic: "data",
-    title: "Show the gap in percentage points.",
+    title: "Label the gap between countries.",
     summary:
-      "Indonesia has a much larger population than New Zealand. To compare volunteering across countries, Rankdat shows how many people volunteered out of every 100.",
-    highlight: "out of every 100",
+      "Rankdat lets you compare volunteering rates across 45 countries. I marked the gap between the bars so you can see how far apart the rates are without doing the maths.",
+    highlight: "how far apart",
+    artAlt: "A yellow bracket marks the 20 percentage point gap between Indonesia at 57% and New Zealand at 37%.",
   },
   "watch-bookmark": {
     project: "beamy",
@@ -103,10 +105,11 @@ export const decisions = {
   "one-sign-in-flow": {
     project: "nametag",
     topic: "start",
-    title: "Combine sign-in and sign-up.",
+    title: "Give collectors a temporary username.",
     summary:
-      "People remember their email address more readily than whether they’ve signed up. I used a single entry screen and let Nametag check for an existing account.",
-    highlight: "check for an existing account",
+      "Nametag released digital art in limited runs. You could claim a piece before choosing the name other collectors would see.",
+    highlight: "claim a piece",
+    artAlt: "SpaceAlien19 has a temporary name and a live Nametag profile that’s 20% complete.",
   },
   "buying-and-receiving": {
     project: "krakatoa",

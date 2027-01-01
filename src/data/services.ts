@@ -82,7 +82,7 @@ export const services = {
     example: "donotstay",
     exampleName: "DoNotStay",
     artifact:
-      "Open “Evening music” and read the second sentence. The guest’s room was quiet. That’s a test I’d keep for the AI. It should flag the late music without claiming that every room was noisy.",
+      "Open “Evening music” and read the guest’s second sentence. I’d use this review to test whether the AI can flag the music without implying every room is noisy.",
     steps: [
       [
         "Choose a useful task",

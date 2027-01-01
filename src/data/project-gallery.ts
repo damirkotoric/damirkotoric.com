@@ -6,7 +6,7 @@ export const extras: Record<string, Record<string, string>> = {
     "Component Architecture":
       "Each Noken page had to describe a claim in progress, completed or expired. In Figma I put the page mockups beside the component states, so the engineers could follow a change all the way to the screen.",
     "Onboarding & Auth":
-      "These are the steps after someone chooses a way in. We supported social accounts, email, wallets such as MetaMask and QR codes. A person could start using Nametag and finish their profile later.",
+      "Collectors could sign in with a social account, email, a wallet such as MetaMask or a QR code. We gave new collectors a temporary username so they could claim a piece before choosing a name for their public profile.",
     "iOS & Android Concepts":
       "The original app concepts adapted navigation, iconography and even the corner radius of a button to the conventions of each platform. We eventually focused on the web.",
     "Design System":

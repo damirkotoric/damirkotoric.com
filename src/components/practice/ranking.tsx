@@ -1,11 +1,11 @@
 "use client";
-import { usePageQuery } from "@/hooks/use-page-query";
+import { replacePageQuery, usePageQuery } from "@/hooks/use-page-query";
 import { useHydrated } from "@/hooks/use-hydrated";
 
-import { useId, useState } from "react";
+import { useId, type CSSProperties } from "react";
 import Link from "@/components/route-link";
 import { Watch } from "./watch";
-import { ArrowRight, ArrowUpRight, ChevronDown, Plus } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, ArrowUpRight, ChevronDown, Plus } from "lucide-react";
 import snapshot from "@/data/volunteering.json";
 import { track } from "@/lib/analytics";
 
@@ -20,12 +20,14 @@ const data = snapshot.map(([name, year, percent]) => ({
 const options = [...data].sort((a, b) => a.name.localeCompare(b.name, "en"));
 const show = (tenths: number) => (tenths / 10).toFixed(1);
 const original = ["Indonesia", "New Zealand"];
+const filmStart = ["Australia", "New Zealand"];
+const samePair = (pair: string[], other: string[]) => pair.every((name, i) => name === other[i]);
 const countryInSentence = (name: string) =>
   ["United Kingdom", "United States", "Netherlands"].includes(name) ? "the " + name : name;
-function selectedCountries(query: URLSearchParams) {
+function selectedCountries(query: URLSearchParams, initial: string[]) {
   const names = query.get("countries")?.split(",");
   return names?.length === 2 && names[0] !== names[1] &&
-    names.every(name => data.some(d => d.name === name)) ? names : original;
+    names.every(name => data.some(d => d.name === name)) ? names : initial;
 }
 
 // Each dot holds ten tenths of a percentage point. A boundary dot
@@ -44,28 +46,27 @@ function dot(index: number, rate: number, other: number) {
   );
 }
 
-export function Ranking({ people = false }: { people?: boolean }) {
+export function Ranking({ people = false, story = false }: { people?: boolean; story?: boolean }) {
   const ready = useHydrated();
   const id = useId();
-  const [selection, setPair] = useState<string[]>();
-  const query = usePageQuery();
-  const pair = selection ?? selectedCountries(query);
-  const params = pair.every((n, i) => n === original[i]) ? "" : "?" + new URLSearchParams({ countries: pair.join(",") });
+  const initial = story ? filmStart : original;
+  const pair = selectedCountries(usePageQuery(), initial);
+  const alternate = samePair(pair, filmStart) ? original : filmStart;
+  const params = samePair(pair, filmStart) ? "" : "?" + new URLSearchParams({ countries: pair.join(",") });
   const rows = pair.map((name) => data.find((d) => d.name === name)!);
   const gap = Math.abs(rows[0].tenths - rows[1].tenths);
   const higher = rows[0].tenths > rows[1].tenths ? rows[0] : rows[1];
-  const lower = rows[0].tenths > rows[1].tenths ? rows[1] : rows[0];
   const whole = rows.every(row => row.tenths % 10 === 0);
   const gapLabel = <><strong>{gap / 10} percentage {gap === 10 ? "point" : "points"}</strong> higher in {countryInSentence(higher.name)}.</>;
-  const choose = (i: number, name: string) => {
-    if (pair.includes(name)) return;
-    const next = pair.map((n, j) => (j === i ? name : n));
+  const compare = (next: string[]) => {
     const url = new URL(location.href);
-    if (next.every((country, index) => country === original[index])) url.searchParams.delete("countries");
+    if (samePair(next, initial)) url.searchParams.delete("countries");
     else url.searchParams.set("countries", next.join(","));
-    history.replaceState(history.state, "", url);
-    setPair(next);
+    replacePageQuery(url);
     track("demo_used", { item: "rankdat_compare" });
+  };
+  const choose = (i: number, name: string) => {
+    if (!pair.includes(name)) compare(pair.map((n, j) => (j === i ? name : n)));
   };
   return (
     <>
@@ -99,7 +100,10 @@ export function Ranking({ people = false }: { people?: boolean }) {
         <span>2019</span>
       </div>
       <p>Share of people aged 15 or older. Choose two countries to compare.</p>
-      <div className="dk-bars">
+      <div className="dk-bars" style={{
+        "--rate-first": rows[0].tenths / 10 + "%",
+        "--rate-second": rows[1].tenths / 10 + "%",
+      } as CSSProperties}>
         {rows.map((row, i) => (
           <div className="dk-bar-row" key={i}>
             <label htmlFor={id + "-country" + i}>
@@ -123,14 +127,10 @@ export function Ranking({ people = false }: { people?: boolean }) {
               <strong>{row.tenths / 10}%</strong>
             </label>
             <div aria-hidden="true">
-              <div style={{ width: row.tenths / 10 + "%" }} />
+              <div />
             </div>
             {i === 0 && (
-              <span className="dk-rank-gap" aria-hidden="true" style={{
-                left: lower.tenths / 10 + "%",
-                width: gap / 10 + "%",
-                opacity: gap ? 1 : 0,
-              }} />
+              <span className="dk-rank-gap" aria-hidden="true" hidden={!gap} />
             )}
           </div>
         ))}
@@ -150,6 +150,12 @@ export function Ranking({ people = false }: { people?: boolean }) {
         )}
       </p>
       {!whole && <p className="dk-rate-note">The gap uses the rates shown, rounded to one decimal place.</p>}
+      {story && (
+        <button type="button" className="dk-rank-swap" disabled={!ready} onClick={() => compare(alternate)}>
+          <ArrowLeftRight size={17} aria-hidden="true" />
+          {pair[1] === alternate[1] ? "Replace " + countryInSentence(pair[0]) + " with " + alternate[0] : "Compare Australia and New Zealand"}
+        </button>
+      )}
       </>}
       <div className="dk-rank-foot">
         <a
@@ -189,7 +195,7 @@ export function Ranking({ people = false }: { people?: boolean }) {
       <div className="dk-actions">
         <Watch slug="percentage-points" variant="solid" />
         <Link nearby className="dk-text-link" href={"/decisions/percentage-points" + params}>
-          Why I used percentage points <ArrowRight />
+          How the chart shows the gap <ArrowRight />
         </Link>
       </div>
     )}

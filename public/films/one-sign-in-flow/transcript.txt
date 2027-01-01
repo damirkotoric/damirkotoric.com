@@ -1,18 +1,18 @@
 Damir Kotorić
 
-Nametag  ·  Combine sign-in and sign-up.
+Nametag  ·  Give collectors a temporary username.
 
 Text version
 
-Have I already signed up for Nametag? If I get that wrong, I could end up trying to create an account I already have.
+Nametag released digital collectibles in limited runs. To claim one you had to sign in. What if you hadn’t picked a username yet?
 
-I combined Sign in and Sign up. Collectors could choose a familiar way to continue, like email. Once they confirmed their address, Nametag could check whether they had an account.
+We gave new collectors a temporary username. In this design it’s SpaceAlien19. The profile is already live, even though it’s only 20% complete.
 
-For a first visit, collectors could get started and fill in a profile later. Returning collectors went straight back to their items.
+You could claim the collectible first and choose a name later.
 
 On screen
 
-Two keys labelled Sign in and Sign up slide together to form one Continue key. The email option on the original Nametag screen leads to two possible destinations. A new collector can get started and a returning collector sees their items.
+The limited release “Explore the Chain” has 838 items left. Its claim button leads to Nametag’s sign-in options. A new profile has a temporary name, SpaceAlien19, and a progress bar at 20%. The profile is live. Three items appear in the inventory below the Edit Profile button. The “Explore the Chain” artwork reappears beside the profile.
 
 Sound
 
@@ -28,6 +28,6 @@ Sound
 
 Credits
 
-Nametag authentication designs. The keys and the two paths are an illustration of the flow.
+Based on my Nametag designs for the Explore the Chain release, sign-in and a new collector’s profile. This walkthrough uses details from the original screens in a simplified layout.
 
 damirkotoric.com/decisions/one-sign-in-flow#film

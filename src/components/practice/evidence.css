@@ -163,6 +163,7 @@
 .dk-inspector mark { color:inherit; background:#fff0b9; }
 .dk-inspector small { font-size:13px; margin-top:18px; }
 .dk-inspector small a { display:inline-block; color:#164e87; font-weight:550; text-decoration:underline; text-underline-offset:3px; }
+.dk-inspector small a svg { display:inline; vertical-align:-.15em; }
 @container (max-width:738px) {
   .dk-review-demo { display:block; max-width:530px; }
   .dk-stay-example, .dk-inspector { padding:clamp(17px,5cqw,30px); }

@@ -1,14 +1,14 @@
 {
   "evidence-in-ai-reviews": {
     "text": [
-      "You have an early flight. Can you get a quiet room at this hotel?",
-      "DoNotStay checks 126 reviews. Twelve mention evening music. The warning says the band plays until 11 pm.",
-      "I made it possible to open the review behind each warning. One guest wrote, “The trio played until eleven. Our garden room was quiet.”",
-      "The second sentence changes what you do next. You can ask for a garden room and still book the hotel."
+      "You have an early flight. Could you get a quiet room at this hotel?",
+      "In this fictional example, DoNotStay checks 126 guest reviews. Twelve mention evening music. The extension flags live music until 11 pm.",
+      "I linked the warning to the guest’s words. “The trio played until eleven. Our garden room was quiet.”",
+      "That second sentence gives you a question to ask before you book. Is there a garden room available?"
     ],
-    "visual": "A hotel terrace appears beside a question about an early flight. A traveller clicks Check on the listing. The DoNotStay extension flags live music until 11 pm. Opening the warning reveals a guest’s review. The second sentence is highlighted beside a photo of a quiet room.",
-    "credit": "Product footage from DoNotStay, designed and built by Damir Kotorić. The hotel and reviews are fictional. The timing is condensed.",
-    "description": "An early flight makes a quiet room essential. A guest’s full review turns a warning about late music into a reason to ask for a garden room."
+    "visual": "A hotel terrace has a guest rating of 9.2. A traveller clicks Check on the listing. A grid shows twelve mentions of evening music among 126 reviews. DoNotStay flags live music until 11 pm. Clicking “Read the review” reveals the guest’s second sentence, highlighted in yellow. Their garden room was quiet.",
+    "credit": "DoNotStay, designed and built by Damir Kotorić. The hotel and guest reviews are fictional. The walkthrough is condensed and the warning is simplified.",
+    "description": "You need a quiet room before an early flight. A hotel review explains why the noise warning only tells part of the story."
   },
   "testing-the-pay-button": {
     "text": [
@@ -56,14 +56,15 @@
   },
   "percentage-points": {
     "text": [
-      "In 2019, 57% of people aged 15 or older in Indonesia volunteered through organisations. In New Zealand, 37% did.",
-      "Picture 100 people in each country. That’s 57 volunteers in Indonesia and 37 in New Zealand. The difference is 20 people.",
-      "You could count the yellow dots or subtract 37 from 57. If you’re comparing several countries, that gets tedious.",
-      "I label the gap directly on the chart. Twenty percentage points means 20 more volunteers in Indonesia for every 100 people."
+      "Where was volunteering more common in 2019, Australia or New Zealand?",
+      "In 2019, 35% of Australians and 37% of New Zealanders aged 15 or older volunteered through an organisation.",
+      "That’s a difference of 2 percentage points. New Zealand had the higher rate.",
+      "Now replace Australia with Indonesia, where 57% volunteered. The gap grows to 20 percentage points and Indonesia has the higher rate.",
+      "I labelled the gap on the chart so you can compare several pairs without doing the maths each time."
     ],
-    "visual": "Each country has a grid of 100 dots. Indonesia has 57 volunteers and New Zealand has 37. Twenty dots turn yellow in Indonesia’s grid. The grids become two bars with the gap marked between them.",
-    "credit": "OECD via Rankdat. Share of people aged 15 and older volunteering through organisations in 2019.",
-    "description": "What does a 20 percentage point gap mean? Compare volunteering in Indonesia and New Zealand, one person at a time."
+    "visual": "Two grids of 100 dots turn into bars for Australia and New Zealand. A yellow bracket spans the distance between the ends of the bars. The label reads “2 percentage points higher in New Zealand”. Indonesia replaces Australia. The bracket widens and the label changes to “20 percentage points higher in Indonesia”.",
+    "credit": "Rankdat, designed and built by Damir Kotorić. The figures come from the OECD’s 2019 data on volunteering through organisations among people aged 15 and over.",
+    "description": "Australia and New Zealand were two percentage points apart. Watch what happens to the gap when you replace Australia with Indonesia on Rankdat."
   },
   "camera-permission": {
     "text": [
@@ -77,13 +78,13 @@
   },
   "one-sign-in-flow": {
     "text": [
-      "Have I already signed up for Nametag? If I get that wrong, I could end up trying to create an account I already have.",
-      "I combined Sign in and Sign up. Collectors could choose a familiar way to continue, like email. Once they confirmed their address, Nametag could check whether they had an account.",
-      "For a first visit, collectors could get started and fill in a profile later. Returning collectors went straight back to their items."
+      "Nametag released digital collectibles in limited runs. To claim one you had to sign in. What if you hadn’t picked a username yet?",
+      "We gave new collectors a temporary username. In this design it’s SpaceAlien19. The profile is already live, even though it’s only 20% complete.",
+      "You could claim the collectible first and choose a name later."
     ],
-    "visual": "Two keys labelled Sign in and Sign up slide together to form one Continue key. The email option on the original Nametag screen leads to two possible destinations. A new collector can get started and a returning collector sees their items.",
-    "credit": "Nametag authentication designs. The keys and the two paths are an illustration of the flow.",
-    "description": "A collector remembers their email address but can’t remember signing up. See how one screen lets Nametag work out where to take them."
+    "visual": "The limited release “Explore the Chain” has 838 items left. Its claim button leads to Nametag’s sign-in options. A new profile has a temporary name, SpaceAlien19, and a progress bar at 20%. The profile is live. Three items appear in the inventory below the Edit Profile button. The “Explore the Chain” artwork reappears beside the profile.",
+    "credit": "Based on my Nametag designs for the Explore the Chain release, sign-in and a new collector’s profile. This walkthrough uses details from the original screens in a simplified layout.",
+    "description": "A Nametag collector could start with a temporary username. Their profile is live at 20% complete."
   },
   "tree-test-or-first-click": {
     "text": [

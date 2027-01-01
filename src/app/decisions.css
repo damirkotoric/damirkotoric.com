@@ -673,7 +673,7 @@
   justify-content: space-between;
   gap: 3.25%;
 }
-.dk-connection :is(b, span) {
+.dk-connection :is(b, span, button) {
   padding: clamp(16px, 1.8vw, 28px) 5px;
   flex: 1;
   background: #fff9;
@@ -694,10 +694,34 @@
   stroke: #6b31d8;
   stroke-width: 5;
 }
-.dk-connection .is-lit {
+.dk-connection button {
+  min-height: 44px;
+  background: white;
+  color: #311a62;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.dk-connection button:not([aria-pressed="true"]):hover {
+  box-shadow: inset 0 0 0 2px #6932da;
+}
+.dk-connection button:focus-visible {
+  outline: 3px solid #6932da;
+  outline-offset: 3px;
+}
+.dk-connection .is-lit,
+.dk-connection button[aria-pressed="true"] {
   color: white;
   background: #21163a;
   box-shadow: 0 7px 18px #21163a25;
+}
+.dk-platform-hint {
+  padding: clamp(20px, 2.5vw, 34px) 5%;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(16px, 1.28vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -.021em;
+  color: var(--sub);
 }
 .dk-connection b {
   display: block;
@@ -813,47 +837,38 @@
   margin-top: 23px;
   text-wrap: pretty;
 }
-.exhibit-authentication .dk-exhibit-object {
-  background: linear-gradient(145deg, #260a4c, #6f24be);
-  min-height: clamp(350px, 31vw, 488px);
+.exhibit-collector .dk-exhibit-object {
+  background: radial-gradient(ellipse farthest-side at 80% 0%, #aa5388, #56207b 64%, #270f47);
+  padding: clamp(21px, 4vw, 54px) 5%;
+  min-height: 0;
 }
-.dk-route-diagram {
-  display: flex;
-  gap: 4.1%;
-  justify-content: center;
-  width: min(900px, 100%);
-  align-items: center;
+.exhibit-collector .dk-exhibit-object > div {
+  width: min(100%, 518px);
+  position: relative;
+  overflow: hidden;
+  background: #202c3a;
+  border-radius: clamp(12px, 1.5vw, 24px);
+  box-shadow: 0 21px 54px #19042f66;
 }
-.dk-route-diagram div {
-  flex: 1;
-  border-radius: 22px;
-  padding: clamp(28px, 3.25vw, 53px) 12px;
-  text-align: center;
-  background: white;
-  box-shadow: 0 22px 39px #2c095835;
+.exhibit-collector .dk-exhibit-object img {
+  position: absolute;
+  max-width: none;
+  height: auto;
 }
-.dk-route-diagram div > svg {
-  color: #6823ba;
-  margin: 0 auto 24px;
-  width: 43px;
-  height: 43px;
-  stroke-width: 1.7;
+/* Enlarge the notice and optional steps in the original artwork. */
+.dk-profile-notice,
+.dk-profile-checklist {
+  aspect-ratio: 732 / 664;
 }
-.dk-route-diagram > svg {
-  color: white;
-  width: 42px;
-  height: 42px;
+.dk-profile-notice img {
+  width: calc(100% * 3200 / 732);
+  left: calc(-100% * 2347 / 732);
+  top: calc(-100% * 583 / 664);
 }
-.dk-route-diagram strong {
-  display: block;
-  font: 600 clamp(22px, 2.02vw, 33px)/1.16 var(--display);
-  letter-spacing: -0.027em;
-}
-.dk-route-diagram small {
-  font-size: 16px;
-  color: #605967;
-  display: block;
-  margin-bottom: 6px;
+.dk-profile-checklist img {
+  width: calc(100% * 3476 / 598);
+  left: calc(-100% * 2117 / 598);
+  top: calc(-100% * 818 / 542);
 }
 .exhibit-testing .dk-exhibit-object {
   position: relative;
@@ -1350,7 +1365,7 @@
     width: 100%;
     font-size: clamp(14px, 3.74vw, 21px);
   }
-  .dk-connection :is(b, span) {
+  .dk-connection :is(b, span, button) {
     padding: 14px 2px;
     border-radius: 10px;
   }
@@ -1359,31 +1374,6 @@
   }
   .dk-connection > svg .ink {
     stroke-width: 7;
-  }
-  .dk-route-diagram {
-    flex-direction: column;
-    gap: 11px;
-  }
-  .dk-route-diagram div {
-    width: 100%;
-    padding: 22px 9px;
-    border-radius: 16px;
-  }
-  .dk-route-diagram > svg {
-    width: 27px;
-    height: 27px;
-    transform: rotate(90deg);
-  }
-  .dk-route-diagram div > svg {
-    width: 27px;
-    height: 27px;
-    margin-bottom: 10px;
-  }
-  .dk-route-diagram small {
-    font-size: 14px;
-  }
-  .dk-route-diagram strong {
-    font-size: 21px;
   }
   .dk-test-figure > div:first-child {
     width: 48%;
@@ -1466,7 +1456,7 @@
 @media (prefers-reduced-motion: reduce) {
   .dk-decision-art img,
   .dk-decision-card svg,
-  .dk-connection :is(b, span),
+  .dk-connection :is(b, span, button),
   .dk-decision-topics :is(button,.dk-by-project) {
     transition: none;
   }

@@ -11,7 +11,7 @@ type FilmMeta = { project: string; title: string; duration: number };
 export const films = {
   "evidence-in-ai-reviews": {
     "project": "DoNotStay",
-    "title": "Show the review behind each warning.",
+    "title": "Let travellers read past the warning.",
     "duration": 22
   },
   "testing-the-pay-button": {
@@ -36,7 +36,7 @@ export const films = {
   },
   "percentage-points": {
     "project": "Rankdat",
-    "title": "Show the gap in percentage points.",
+    "title": "Label the gap between countries.",
     "duration": 26.4
   },
   "camera-permission": {
@@ -46,7 +46,7 @@ export const films = {
   },
   "one-sign-in-flow": {
     "project": "Nametag",
-    "title": "Combine sign-in and sign-up.",
+    "title": "Give collectors a temporary username.",
     "duration": 22.6
   },
   "tree-test-or-first-click": {
@@ -140,14 +140,14 @@ export const chapters = [
 
 // Name the action that visitors will find under the film on each article.
 export const exhibitAction: Record<ArticleKey, string> = {
-  "evidence-in-ai-reviews": "See the hotel example",
+  "evidence-in-ai-reviews": "See the warning",
   "testing-the-pay-button": "Answer the question",
   "undo-audiobook-skips": "Try Undo",
   "ar-inside-a-tomb": "See the reconstruction",
   "three-platforms-two-variants": "Compare platforms",
   "percentage-points": "Compare countries",
   "camera-permission": "Open the museum guide",
-  "one-sign-in-flow": "Compare sign-in paths",
+  "one-sign-in-flow": "Explore the profile",
   "tree-test-or-first-click": "Compare the two tests",
 };
 

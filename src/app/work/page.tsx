@@ -129,7 +129,7 @@ export default function Work() {
             ["undo-audiobook-skips", "a-queue-for-large-downloads", "pin-or-like-a-loan"],
           ),
           "Product design": stories(
-            "How I helped listeners pick up a sentence, brokers shortlist loans and collectors get started.",
+            "How I helped listeners find their place, brokers shortlist loans and collectors claim art before choosing a username.",
             ["undo-audiobook-skips", "pin-or-like-a-loan", "one-sign-in-flow"],
           ),
           Data: stories(

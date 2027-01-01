@@ -3860,8 +3860,20 @@ a.dk-byline:hover strong {
   letter-spacing: -0.018em;
   max-width: 27em;
 }
+/* The bracket shares the bars’ moving endpoints, even when the lead changes. */
+@property --rate-first {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --rate-second {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
 .dk-bars {
   margin-block: 36px;
+  transition: --rate-first .55s var(--ease), --rate-second .55s var(--ease);
 }
 .dk-bar-row {
   position: relative;
@@ -3914,20 +3926,23 @@ a.dk-byline:hover strong {
   overflow: hidden;
 }
 .dk-bar-row > div > div {
+  width: var(--rate-first);
   height: 100%;
   background: #2758e8;
   border-radius: 5px;
-  transition: width 0.55s var(--ease);
 }
 .dk-bar-row:nth-child(2) > div > div {
+  width: var(--rate-second);
   background: #098070;
 }
 .dk-rank-gap {
+  --lower: min(var(--rate-first), var(--rate-second));
   position: absolute;
+  left: var(--lower);
+  width: calc(max(var(--rate-first), var(--rate-second)) - var(--lower));
   top: calc(100% + 13px);
   height: 3px;
   background: #f5ba0e;
-  transition: left .55s var(--ease), width .55s var(--ease), opacity .18s;
 }
 .dk-rank-gap::before,
 .dk-rank-gap::after {
@@ -3974,6 +3989,23 @@ a.dk-byline:hover strong {
   margin-top: 4px;
   font-size: .93em;
   color: #515860;
+}
+.dk-rank-swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: left;
+  color: #1949c4;
+}
+.dk-rank-swap svg { flex: none; }
+.dk-rank-swap:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .dk-rank-foot {
   position: relative;

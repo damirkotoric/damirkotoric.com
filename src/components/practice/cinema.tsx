@@ -549,7 +549,7 @@ function Screening({
             <div className="dk-screen-error" role="status">
               <p>The movie couldn’t load.</p>
               <a href={filmSource(id)}>Open MP4</a>
-              <a href={filmAsset(id, "transcript.txt")}>Read text version</a>
+              <a href={filmAsset(id, "transcript.txt")}>Read transcript</a>
             </div>
           ) : (
             <button
@@ -624,7 +624,7 @@ function Screening({
             onClick={(e) => showPanel("text", e.currentTarget)}
             aria-expanded={panel === "text"}
           >
-            <FileText size={17} /> Text version
+            <FileText size={17} /> Transcript
           </button>
           {showreel ? (
             <button
@@ -660,8 +660,8 @@ function Screening({
               {example.label} <ArrowDown size={16} />
             </Link>
           ) : (
-            <Link className="dk-film-action" href={article ? articlePath(id) : "/craft#internationalisation"} replace={replace} onNavigate={follow}>
-              {isStudy(id) ? "Read the study" : "Read the decision"} <ArrowUpRight size={16} />
+            <Link className="dk-film-action" href={article ? articlePath(id) + "#try" : "/craft#internationalisation"} replace={replace} onNavigate={follow}>
+              {article ? exhibitAction[id] : "Compare layouts"} <ArrowUpRight size={16} />
             </Link>
           )}
         </div>
@@ -671,7 +671,7 @@ function Screening({
           className="dk-screen-panel"
           role="dialog"
           aria-modal="true"
-          aria-label={panel === "text" ? "Text version" : "Showreel chapters"}
+          aria-label={panel === "text" ? "Video transcript" : "Showreel chapters"}
           onKeyDown={(e) => {
             if (e.key !== "Tab") return;
             const nodes = e.currentTarget.querySelectorAll<HTMLElement>("a,button");

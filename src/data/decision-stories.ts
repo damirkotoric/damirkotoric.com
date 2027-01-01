@@ -9,7 +9,7 @@ export type DecisionStory = {
   second: Part;
   third?: Part;
   gallery: string[];
-  caption: string;
+  caption?: string;
   related?: [DecisionKey, DecisionKey, DecisionKey];
 };
 export const decisionStories: Record<ArticleKey, DecisionStory> = {
@@ -78,24 +78,14 @@ export const decisionStories: Record<ArticleKey, DecisionStory> = {
       "The research summary and a payment design. The examples here are images. The original participant recordings remain private.",
   },
   "one-sign-in-flow": {
-    searchTitle: "Combining sign-up and sign-in at Nametag",
-    first: [
-      "A question the software can answer.",
-      "A person arrives from a link. They remember seeing Nametag before. They might even remember connecting a wallet. Have they actually created an account?",
-      "With separate Sign in and Sign up buttons, the first decision belongs to the person who has the least reliable information. We could check for a matching account once they chose a way in.",
-    ],
+    searchTitle: "Why Nametag gave new collectors a temporary username",
     second: [
-      "Ask how they want to continue.",
-      "I designed one entry point around email, social accounts, wallets and a QR code. If Nametag recognised the account, the person could get on with what they came to do. Someone new continued into onboarding.",
-      "We also let people finish their profile later. Being able to enter a product and having a complete public identity are different milestones.",
+      "A live profile at 20% complete.",
+      "The artwork could sell out while you were trying to find a username nobody else had taken. We gave you a temporary one so you could get back to the release.",
+      "That meant we’d picked a public name for you. I put a notice at the top of the profile explaining that it was already live and the name was temporary. You could change it under “Edit Profile”.",
     ],
-    third: [
-      "The work moves behind the screen.",
-      "There’s still a real distinction between a new and a returning person. I had to specify both paths, what a connected wallet looked like and where someone would land after each choice.",
-      "The test I’d run is to hand the same link to someone new and someone returning. Both should be able to begin without having to remember the history of their account.",
-    ],
-    gallery: ["auth-options", "profile-completion"],
-    caption: "The original authentication options and the invitation to complete a profile later.",
+    gallery: ["profile", "profile-completion"],
+    caption: "The temporary username SpaceAlien19 on a collector’s profile, and the checklist for completing it.",
     related: ["camera-permission", "listening-without-an-account", "three-platforms-two-variants"],
   },
   "undo-audiobook-skips": {
@@ -120,45 +110,24 @@ export const decisionStories: Record<ArticleKey, DecisionStory> = {
     related: ["watch-bookmark", "listening-without-an-account", "pin-or-like-a-loan"],
   },
   "evidence-in-ai-reviews": {
-    searchTitle: "How to check an AI hotel review summary",
-    first: [
-      "One guest’s encore is another guest’s alarm clock.",
-      "I’d happily stay up for the last set. You might need to be at the airport by four. A hotel can have a wonderful jazz trio, a 9.2 rating and a terrace directly below your window.",
-      "I built DoNotStay to find details like this in long lists of reviews. I wanted the person booking to decide how much they mattered.",
-    ],
+    searchTitle: "Why DoNotStay links an AI warning to the full hotel review",
     second: [
-      "Keep the evidence beside the warning.",
-      "The example has 126 reviews. Twelve mention evening music. That tells us how often guests brought it up. It says very little about the chances of hearing it from a particular room.",
-      "So I put the count beside the warning and made the original review available in one tap. Open “Evening music” above. The first sentence backs up the warning. The next one offers a way around it.",
-    ],
-    third: [
-      "“Our garden room was quiet.”",
-      "Those five words give you another option. Keep the hotel and ask for a room away from the terrace.",
-      "When I review an AI feature, I pick a confident sentence and try to follow it back to its source. I’m especially interested in what the summary left out.",
+      "The next sentence changes the question.",
+      "The guest who mentioned the music also wrote, “Our garden room was quiet.” Before you rule out the hotel, you might ask if a garden room is available.",
+      "I wanted people to be able to skim the warnings. Quoting just the line about the band would have left out the most useful detail, so I put the full review one tap away.",
     ],
     gallery: [],
-    caption: "An interactive example from the DoNotStay product tour. Open “Evening music” to read the guest’s words.",
     related: ["percentage-points", "tune-an-idea", "keep-the-task-list-visible"],
   },
   "percentage-points": {
-    searchTitle: "Percent or percentage points on a chart?",
-    first: [
-      "How many more people volunteered?",
-      "Picture 100 people aged 15 or older in each country. At the rates the OECD reported for 2019, 57 in Indonesia and 37 in New Zealand volunteered through an organisation.",
-      "That’s 20 more volunteers per 100 people in Indonesia. Now try a different pair. How quickly can you tell how far apart they are?",
-    ],
+    searchTitle: "How Rankdat compares volunteering rates",
     second: [
-      "Why mark the distance between the bars?",
-      "It’s easy enough to subtract 37 from 57 once. When you’re comparing several countries, you have to do the maths every time you change a name.",
-      "I gave each bar room for all 100 people and marked the gap in yellow. The number below the chart tells you how big that gap is in percentage points. A single point stands for one person in a hundred.",
-    ],
-    third: [
-      "Keep the original question close.",
-      "This measure concerns people aged 15 and older volunteering through organisations. A person helping a neighbour directly might have a very different answer to a broader question about volunteering.",
-      "The year, population, source and underlying values take up space. I’d rather give a reader those few words than let a precise number suggest a conclusion the data can’t support.",
+      "Two points or twenty?",
+      "Australia’s volunteering rate was 35%. New Zealand’s was 37%. Zooming in would make that small difference look dramatic. On a scale from 0 to 100%, it’s easy to miss.",
+      "I kept the full scale and labelled the gap. New Zealand’s rate was two percentage points higher than Australia’s. Compare it with Indonesia’s and it was 20 points lower. You can read both answers straight off the chart.",
     ],
     gallery: [],
-    caption: "A fixed OECD snapshot from Rankdat, covering 45 countries. Try a pair with similar values.",
+    caption: "The OECD figures cover volunteering through organisations. Informal help, like shopping for a neighbour, falls outside this measure.",
     related: ["a-queue-for-large-downloads", "evidence-in-ai-reviews", "pin-or-like-a-loan"],
   },
   "tree-test-or-first-click": {

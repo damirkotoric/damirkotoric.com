@@ -1,4 +1,4 @@
-import { CaretDownIcon, FlagPennantIcon, HandPalmIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRightIcon, CaretDownIcon, FlagPennantIcon, HandPalmIcon } from "@phosphor-icons/react/dist/ssr";
 import { Verdict } from "./verdict";
 import { Artwork } from "./artwork";
 import "./evidence.css";
@@ -10,7 +10,7 @@ export function Evidence({ anchor }: { anchor?: string }) {
     <section className="dk-review-demo" aria-label="DoNotStay sample listing and review">
       <div className="dk-stay-example">
         <div className="dk-stay-heading">
-          <div><h3>Seaside retreat</h3><span>Guest rating<span className="sr-only"> 9.2 out of 10</span></span></div>
+          <div><h3>Seaside retreat</h3><span>Guest rating<span className="sr-only"> 9.2 out of 10</span> · Fictional hotel</span></div>
           <strong aria-hidden="true">9.2</strong>
         </div>
         <div className="dk-stay-view">
@@ -49,7 +49,7 @@ export function ReviewEvidence({ showBrand = true, anchor }: { showBrand?: boole
           <span>AI analysis of 126 guest reviews.</span>
         </div>
       </Verdict>
-      <p>Guests loved the view and the evening jazz. If you’re an early sleeper, ask for a garden room away from the terrace.</p>
+      <p>Guests praised the sea views. A jazz trio plays on the terrace in the evenings.</p>
       <h4 className="dk-stay-flags"><FlagPennantIcon weight="fill" size={20} aria-hidden="true" /> Red Flags</h4>
       <details>
         <summary>
@@ -57,7 +57,7 @@ export function ReviewEvidence({ showBrand = true, anchor }: { showBrand?: boole
             <b>Evening music <CaretDownIcon weight="bold" size={15} aria-hidden="true" /></b>
             <span className="dk-stay-severity">Moderate</span>
           </span>
-          <span className="dk-stay-count">Mentioned 12 times, last 5 days ago</span>
+          <span className="dk-stay-count">Mentioned in 12 of 126 reviews</span>
           <em>“The trio played until eleven.”</em>
           <span className="dk-read-review">Read the review</span>
           <span className="dk-close-review">Hide the review</span>
@@ -67,7 +67,7 @@ export function ReviewEvidence({ showBrand = true, anchor }: { showBrand?: boole
       <small>
         This example uses fictional reviews. The score of {score}/100 reflects the concerns DoNotStay found in the comments. A higher score means fewer serious concerns.{" "}
         <a href="https://donotstay.app/methodology" target="_blank" rel="noopener noreferrer">
-          How DoNotStay weighs reviews <span aria-hidden="true">↗</span>
+          How DoNotStay weighs reviews <ArrowUpRightIcon aria-hidden="true" size={14} weight="bold" />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </small>

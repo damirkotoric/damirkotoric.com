@@ -1,20 +1,22 @@
 Damir Kotorić
 
-Rankdat  ·  Show the gap in percentage points.
+Rankdat  ·  Label the gap between countries.
 
 Text version
 
-In 2019, 57% of people aged 15 or older in Indonesia volunteered through organisations. In New Zealand, 37% did.
+Where was volunteering more common in 2019, Australia or New Zealand?
 
-Picture 100 people in each country. That’s 57 volunteers in Indonesia and 37 in New Zealand. The difference is 20 people.
+In 2019, 35% of Australians and 37% of New Zealanders aged 15 or older volunteered through an organisation.
 
-You could count the yellow dots or subtract 37 from 57. If you’re comparing several countries, that gets tedious.
+That’s a difference of 2 percentage points. New Zealand had the higher rate.
 
-I label the gap directly on the chart. Twenty percentage points means 20 more volunteers in Indonesia for every 100 people.
+Now replace Australia with Indonesia, where 57% volunteered. The gap grows to 20 percentage points and Indonesia has the higher rate.
+
+I labelled the gap on the chart so you can compare several pairs without doing the maths each time.
 
 On screen
 
-Each country has a grid of 100 dots. Indonesia has 57 volunteers and New Zealand has 37. Twenty dots turn yellow in Indonesia’s grid. The grids become two bars with the gap marked between them.
+Two grids of 100 dots turn into bars for Australia and New Zealand. A yellow bracket spans the distance between the ends of the bars. The label reads “2 percentage points higher in New Zealand”. Indonesia replaces Australia. The bracket widens and the label changes to “20 percentage points higher in Indonesia”.
 
 Sound
 
@@ -28,6 +30,6 @@ Sound
 
 Credits
 
-OECD via Rankdat. Share of people aged 15 and older volunteering through organisations in 2019.
+Rankdat, designed and built by Damir Kotorić. The figures come from the OECD’s 2019 data on volunteering through organisations among people aged 15 and over.
 
 damirkotoric.com/decisions/percentage-points#film
