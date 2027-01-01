@@ -323,10 +323,7 @@ export default function Craft() {
           <div className="craft-copy">
             <span className="dk-kicker">Lazy Loading</span>
             <Heading as="h2">Load the essentials first.</Heading>
-            <p>
-              If you scroll past this video, you save nearly 7 MB of data. Your browser loads
-              a small preview image and waits for you to press play.
-            </p>
+            <p>This video only loads when you press play, so the page opens faster.</p>
           </div>
           <div className="dk-featured-film"><FilmPoster id="undo-audiobook-skips" lazy /></div>
         </section>

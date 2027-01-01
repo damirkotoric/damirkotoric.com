@@ -3,7 +3,7 @@
  * Set PREVIEW_PORT to the local port. No outgoing email or third-party requests.
  */
 import assert from "node:assert/strict";
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { PDFDocument, PDFName } from "pdf-lib";
 import { require as tsRequire } from "tsx/cjs/api";
 const registry = tsRequire("../src/data/decisions.ts", import.meta.url);
@@ -32,7 +32,7 @@ function attrs(html, tag) {
 // All indexable pages must ship as build artifacts. Catch a request-time
 // API (cookies, headers, dynamic searchParams) accidentally deopting a route.
 const { routes } = JSON.parse(await readFile(".next/prerender-manifest.json", "utf8"));
-// Craft displays a byte count, but the media itself must stay out of the server function.
+// Keep Craft’s media out of the server function.
 const craftTrace = JSON.parse(await readFile(".next/server/app/craft/page.js.nft.json", "utf8"));
 assert(!craftTrace.files.some((file) => file.includes("/public/")), "Craft bundled public assets");
 const sitemap = await (await get("/sitemap.xml")).text();
@@ -747,12 +747,9 @@ for (const card of filmCards) {
 const lazyVideo = pages.get("/craft").split('id="performance"')[1]?.split("</section>")[0];
 assert(lazyVideo?.includes('data-film-play="undo-audiobook-skips"'));
 assert(!lazyVideo.includes("<video") && lazyVideo.includes('loading="lazy"'));
-if (lazyVideo.includes("nearly 7 MB")) {
-  for (const file of ["film.mp4", "mobile.mp4"]) {
-    const { size } = await stat("public/films/undo-audiobook-skips/" + file);
-    assert(size >= 6_500_000 && size < 7_000_000, "Review the file size quoted in Craft");
-  }
-}
+assert(!attrs(pages.get("/craft"), "link").some((link) =>
+  link.rel === "preload" && link.href?.includes("/films/undo-audiobook-skips/") && link.href.includes(".mp4")
+), "The Craft video should only load on play");
 const releaseNotes = linksOn("/craft").find(a => a.href === "https://getbeamy.app/changelog/bookmarks");
 assert.equal(releaseNotes?.target, "_blank");
 assert(releaseNotes.rel.includes("noopener"));
