@@ -1,8 +1,9 @@
+import { ArrowUpRight } from "lucide-react";
 import type { ScreenDetail } from "@/data/screen-details";
 import { getImageDimensions } from "@/lib/image-dimensions";
 import type { Artifact } from "./artifacts";
 import { ScreenCrop } from "./screen-crop";
-import { ZoomImage } from "./zoom";
+import { ImageViewer } from "./image-viewer";
 
 function Ink({ bounds, note, ring, above }: ScreenDetail) {
   const height = (400 * bounds[3]) / bounds[2];
@@ -37,18 +38,52 @@ export function Closeup({ image, detail, nested }: { image: Artifact; detail: Sc
   const { src, alt } = image;
   const dimensions = getImageDimensions(src)!;
   const Heading = nested ? "h4" : "h3";
+  const { tour } = detail;
+  const preview = (
+    <div className="dk-annotated-screen" data-above={detail.above}>
+      <ScreenCrop src={src} alt={tour ? "" : alt} bounds={detail.bounds} />
+      <Ink {...detail} />
+    </div>
+  );
+  // A project sheet already shows the designs at reading width. A cropped
+  // detail in that sheet links to the original without opening another dialog.
+  const link = (tour || nested) && {
+    href: tour?.href ?? src,
+    "aria-label": tour?.label ?? `View full design. ${alt} (opens in a new tab)`,
+    target: "_blank",
+    rel: "noopener noreferrer",
+  };
   return (
-    <figure className="dk-closeup">
+    <figure className="dk-closeup" id={tour?.id}>
       <figcaption>
         <Heading>{detail.title}</Heading>
         <p>{detail.copy}</p>
+        {tour && link && (
+          <ImageViewer src={src} alt={alt} {...dimensions} label="View full design"
+            overlay={<a {...link} className="dk-tour-hotspot" style={hotspot(detail, dimensions)} />} />
+        )}
       </figcaption>
-      <ZoomImage src={src} alt={alt} {...dimensions} preview={
-        <div className="dk-annotated-screen" data-above={detail.above}>
-          <ScreenCrop src={src} alt={alt} bounds={detail.bounds} />
-          <Ink {...detail} />
-        </div>
-      } />
+      {link ? (
+        <a {...link} className="dk-closeup-link">
+          {preview}
+          <ArrowUpRight size={20} aria-hidden="true" />
+        </a>
+      ) : (
+        <ImageViewer src={src} alt={alt} {...dimensions} preview={preview} />
+      )}
     </figure>
   );
+}
+
+// Keep the same control live in the full design. The ring is measured in crop units.
+function hotspot({ bounds, ring }: ScreenDetail, { width, height }: { width: number; height: number }) {
+  const [x, y, w] = bounds;
+  const [cx, cy, rx, ry] = ring;
+  const unit = w / 400;
+  return {
+    left: (100 * (x + cx * unit)) / width + "%",
+    top: (100 * (y + cy * unit)) / height + "%",
+    width: (200 * rx * unit) / width + "%",
+    height: (200 * ry * unit) / height + "%",
+  };
 }

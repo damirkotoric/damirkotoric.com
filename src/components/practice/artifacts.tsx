@@ -3,7 +3,7 @@ import type { ImageBlock } from "@/lib/portfolio-data";
 import { getImageDimensions } from "@/lib/image-dimensions";
 import { ProjectFilm } from "./project-film";
 import Image from "next/image";
-import { ZoomImage } from "./zoom";
+import { ImageViewer } from "./image-viewer";
 
 export type Artifact = ImageBlock["images"][number];
 export function Artwork({ image, single, eager }: { image: Artifact; single?: boolean; eager?: boolean }) {
@@ -64,7 +64,7 @@ export function Artwork({ image, single, eager }: { image: Artifact; single?: bo
     );
   }
   return (
-    <ZoomImage
+    <ImageViewer
       src={src}
       alt={alt}
       width={width}
@@ -74,7 +74,7 @@ export function Artwork({ image, single, eager }: { image: Artifact; single?: bo
     />
   );
 }
-export function Gallery({ images, eager = false, full = false, enlarge = false }: { images: Artifact[]; eager?: boolean; full?: boolean; enlarge?: boolean }) {
+export function Gallery({ images, eager = false, full = false }: { images: Artifact[]; eager?: boolean; full?: boolean }) {
   if (!images.length) return null;
   const count = images.length;
   if (full && count > 1) {
@@ -83,7 +83,7 @@ export function Gallery({ images, eager = false, full = false, enlarge = false }
   return (
     <div className={"dk-photo-grid" + (count === 3 ? " is-trio" : "")}>
       {images.map((img, i) => (
-        <Artwork key={img.src} image={img} single={count === 1 && !enlarge} eager={eager && i === 0} />
+        <Artwork key={img.src} image={img} single={count === 1} eager={eager && i === 0} />
       ))}
     </div>
   );

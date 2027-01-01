@@ -80,3 +80,47 @@
   .dk-closeup figcaption :is(h3, h4) { font-size: clamp(27px, 8cqi, 36px); }
   .dk-closeup .dk-enlarge .dk-zoom-icon { width: 34px; height: 34px; }
 }
+
+.dk-closeup[id] { scroll-margin-top: clamp(70px, 12vh, 120px); }
+.dk-view-design {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: clamp(15px, 1.45cqi, 17px);
+  font-weight: 540;
+  color: #fff;
+}
+.dk-view-design:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.dk-closeup-link {
+  display: block;
+  position: relative;
+  border-radius: 12px;
+}
+.dk-closeup-link > svg {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: clamp(30px, 4cqi, 42px);
+  height: auto;
+  padding: 1.7%;
+  border-radius: 50%;
+  color: #fff;
+  background: #18181bbf;
+  transition: color .2s, background-color .2s;
+}
+.dk-closeup-link:is(:hover, :focus-visible) > svg {
+  color: #131416;
+  background: #fff;
+}
+.dk-tour-hotspot {
+  position: absolute;
+  translate: -50% -50%;
+  min-height: 44px;
+  border-radius: 100px;
+}
+.dk-tour-hotspot:hover { outline: 3px solid var(--gold); }

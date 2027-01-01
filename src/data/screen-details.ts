@@ -8,6 +8,7 @@ export type ScreenDetail = {
   ring: [number, number, number, number];
   above?: boolean;
   overview?: boolean;
+  tour?: { id: string; href: string; label: string };
 };
 
 export const screenDetails: Record<string, ScreenDetail> = {
@@ -109,9 +110,14 @@ export const screenDetails: Record<string, ScreenDetail> = {
   "orpheus/red-monastery": {
     bounds: [439, 1590, 2320, 1000],
     title: "Inside the Red Monastery.",
-    copy: "I put a 360° tour above the gallery so visitors could see where the murals sit in the church before studying them up close.",
-    note: "A tour from a laser scan",
+    copy: "I put a 360° view above the photo gallery so visitors could see where the murals sit inside the church.",
+    note: "Look around",
     ring: [200, 87, 48, 15],
+    tour: {
+      id: "red-monastery-tour",
+      href: "https://www.360cities.net/image/red-monastery-sohag-egypt/vr",
+      label: "Start 360° tour of the Red Monastery. Panorama by Matjaz Kacicnik on 360Cities (opens in a new tab)",
+    },
   },
   "zhejiang/onboarding-permission": {
     overview: true,

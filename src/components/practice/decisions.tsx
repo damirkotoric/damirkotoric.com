@@ -5,7 +5,7 @@ import { DetailLink } from "./detail-link";
 import { ArrowRight, Plus } from "lucide-react";
 import Link from "@/components/route-link";
 import { getImageDimensions } from "@/lib/image-dimensions";
-import { ZoomImage } from "./zoom";
+import { ImageViewer } from "./image-viewer";
 import { Artwork } from "@/components/practice/artwork";
 import {
   decisionList,
@@ -59,7 +59,7 @@ function DecisionArt({
   }
   const dimensions = getImageDimensions(d.original);
   if (!dimensions) throw new Error("Missing decision screenshot " + d.original);
-  return <ZoomImage src={d.original} alt={d.artAlt ?? d.title} {...dimensions} preview={preview} />;
+  return <ImageViewer src={d.original} alt={d.artAlt ?? d.title} {...dimensions} preview={preview} />;
 }
 
 export function DecisionCard({

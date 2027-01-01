@@ -465,6 +465,15 @@ for (const path of ["/work/orpheus", "/craft", "/decisions"]) {
 assert(archiveStudy.includes("<figcaption>Layout studies for Archimedes Digital.</figcaption>"));
 assert(archiveStudy.includes('lang="ar" dir="rtl"') && archiveStudy.includes("كنوز دير سانت كاترين"));
 assert(archiveStudy.includes("/fit/sinai-gallery.webp") && archiveStudy.includes("/fit/sinai-gallery-rtl.webp"));
+assert.equal(attrs(archiveStudy, "span").filter(s => s.class === "dk-sinai-strip").length, 9,
+  "Each language needs three direction-aware collections");
+assert(archiveStudy.includes('id="red-monastery-tour"'));
+const tour = linksOn("/work/orpheus").find(a => a.class === "dk-closeup-link");
+assert.equal(tour?.href, "https://www.360cities.net/image/red-monastery-sohag-egypt/vr");
+assert.equal(tour.target, "_blank");
+assert(tour.rel.includes("noopener") && tour.rel.includes("noreferrer"));
+assert(linksOn("/work/orpheus").some(a => a.href === "/images/portfolio/orpheus/red-monastery.avif"
+  && a["aria-haspopup"] === "dialog" && a.class === "dk-view-design"));
 assert(!(archiveStudy + section).includes("/images/portfolio/orpheus/internationalisation.avif"), "Uncorrected Arabic in study");
 const pdfs = new Set();
 async function overviewLinks(bytes) {
@@ -622,8 +631,12 @@ assert.match(brokerStudy, /dk-deal-cards.*dk-comparison-stage/s);
 assert.equal(attrs(brokerStudy, "input").filter((input) => input.type === "range").length, 2);
 assert(!brokerStudy.includes("Compare deal cards") && !brokerStudy.includes("Design Overhaul"));
 for (const [path, page] of pages) {
+  assert.doesNotMatch(page, /aria-label="(?:Show full size|Fit to window|Zoom in|Zoom out)"/, path);
   if (!path.startsWith("/work/")) continue;
   assert(!page.includes("dk-appendix"), "Unsorted gallery on " + path);
+  for (const sheet of page.split('class="dk-detail dk-project-screens"').slice(1)) {
+    assert(!sheet.split("</dialog>")[0].includes("<dialog"), "Nested viewer on " + path);
+  }
   assert.equal(attrs(page, "button").filter(b => b.class === "dk-more-screens").length,
     attrs(page, "dialog").filter(d => d.class?.includes("dk-project-screens")).length, path);
 }

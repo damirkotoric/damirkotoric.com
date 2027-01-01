@@ -938,7 +938,7 @@
   padding-bottom: 6px;
   min-height: 44px;
   font-weight: 560;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 .dk-sinai-sheet button::after {
   content: "";
@@ -1005,46 +1005,37 @@
   margin-top: 4%;
   gap: 2%;
 }
-.dk-sinai-collections span {
+.dk-sinai-collections > div > span {
   border: 1px solid #e7e4e1;
   border-radius: .6cqi;
   background: white;
   padding: 5%;
   font: 550 2.8cqi/1.5 var(--text);
 }
-.dk-sinai-collections img {
+.dk-sinai-strip {
+  display: flex;
   margin-bottom: 7%;
+  mask-image: linear-gradient(to right, #000 86%, transparent);
+}
+.dk-sinai-strip > span {
+  background-image: var(--strip);
+  background-repeat: no-repeat;
+}
+.dk-sinai-page[dir="rtl"] .dk-sinai-strip {
+  mask-image: linear-gradient(to left, #000 86%, transparent);
 }
 .dk-sinai-view {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0 12px 24px;
-  outline-offset: -5px;
-  margin-block: auto;
-}
-.dk-sinai-view .dk-sinai-page {
+  flex: none;
   width: min(clamp(480px, 59dvh, 680px), 100%);
-  margin-inline: auto;
+  margin: auto;
 }
 .dk-sinai-zoom .dk-sinai-languages {
   --ink: #fff;
   --paper: #151518;
   --edge: #ffffff24;
-  margin-right: auto;
-}
-.dk-sinai-zoom .dk-sinai-languages button {
-  width: auto;
-  border-radius: 24px;
-}
-.dk-sinai-zoom .dk-sinai-languages button[aria-pressed="false"]:not(:hover) {
-  background: none;
-}
-.dk-sinai-zoom .dk-zoom-bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-}
-.dk-sinai-zoom .dk-zoom-bar > button {
-  justify-self: end;
+  align-self: center;
+  flex: none;
+  margin-bottom: 18px;
 }
 .dk-sinai-sheet button:disabled {
   cursor: auto;
@@ -1069,13 +1060,6 @@
   .dk-sinai[data-ready="true"] .dk-sinai-sheet[data-current="false"],
   .dk-sinai[data-ready="true"] .dk-sinai-sheet > button {
     display: none;
-  }
-  .dk-sinai-zoom .dk-zoom-bar {
-    grid-template-columns: 1fr auto;
-  }
-  .dk-sinai-zoom .dk-zoom-bar > span {
-    position: absolute;
-    clip-path: inset(50%);
   }
 }
 .exhibit-direction .dk-exhibit-bar {

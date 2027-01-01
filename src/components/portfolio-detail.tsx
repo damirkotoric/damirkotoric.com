@@ -62,7 +62,7 @@ function StoryScreens({ images, full, nested }: { images: Artifact[]; full?: boo
       </>
     );
   }
-  return <Gallery images={images} enlarge={nested} />;
+  return <Gallery images={images} />;
 }
 
 function ProjectStory({ project: p }: { project: PortfolioProject }) {

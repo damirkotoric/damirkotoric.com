@@ -3,7 +3,7 @@
 import { useHydrated } from "@/hooks/use-hydrated";
 import { Maximize2, X } from "lucide-react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 
 const translations = [
   {
@@ -36,6 +36,36 @@ const translations = [
 ] as const;
 type Translation = (typeof translations)[number];
 
+// Boundaries fall in the gutters of each strip on the original board.
+// Flex follows the page direction while each artwork keeps its orientation.
+const strips = [
+  { file: "icons", edges: [0, 29, 60, 86, 115, 150, 191, 216, 251, 282] },
+  { file: "books", edges: [0, 90, 160, 213, 244, 278] },
+  { file: "murals", edges: [0, 71, 127, 168, 206, 268, 278] },
+];
+
+function Thumbnails({ file, edges }: (typeof strips)[number]) {
+  const width = edges[edges.length - 1];
+  return (
+    <span className="dk-sinai-strip" aria-hidden="true" style={{
+      aspectRatio: width / 40,
+      "--strip": `url(/fit/sinai-${file}.webp)`,
+    } as CSSProperties}>
+      {edges.slice(1).map((end, index) => {
+        const start = edges[index];
+        const size = end - start;
+        return (
+          <span key={start} style={{
+            flex: size,
+            backgroundSize: (100 * width) / size + "% 100%",
+            backgroundPosition: (100 * start) / (width - size) + "% 0",
+          }} />
+        );
+      })}
+    </span>
+  );
+}
+
 function Collection({ copy }: { copy: Translation }) {
   return (
     <div className="dk-sinai-page" lang={copy.lang} dir={copy.dir}>
@@ -55,9 +85,9 @@ function Collection({ copy }: { copy: Translation }) {
       <div className="dk-sinai-collections">
         <b>{copy.collections}</b>
         <div>
-          {["icons", "books", "murals"].map((key, i) => (
-            <span key={key}>
-              <Image src={"/fit/sinai-" + key + ".webp"} unoptimized width={280} height={40} alt="" />
+          {strips.map((strip, i) => (
+            <span key={strip.file}>
+              <Thumbnails {...strip} />
               {copy.labels[i]}
             </span>
           ))}
@@ -109,6 +139,8 @@ export function ArchiveStudy() {
               select(copy);
               setOpen(true);
               viewer.current?.showModal();
+              viewer.current?.focus({ preventScroll: true });
+              viewer.current?.scrollTo(0, 0);
             }}
           >
             {copy.name}
@@ -118,7 +150,7 @@ export function ArchiveStudy() {
         </div>
       ))}
       <dialog
-        className="dk-zoom dk-sinai-zoom"
+        className="dk-lightbox dk-sinai-zoom"
         aria-labelledby="sinai-title"
         ref={viewer}
         onClose={() => setOpen(false)}
@@ -126,14 +158,12 @@ export function ArchiveStudy() {
           if (event.target === event.currentTarget) viewer.current?.close();
         }}
       >
-        <div className="dk-zoom-bar">
-          <span id="sinai-title">St Catherine’s Monastery</span>
-          <Languages current={current} select={select} zoom />
-          <button type="button" aria-label="Close image" onClick={() => viewer.current?.close()}>
-            <X />
-          </button>
-        </div>
-        <div className="dk-sinai-view" id="sinai-view" tabIndex={0}>
+        <span className="sr-only" id="sinai-title">St Catherine’s Monastery</span>
+        <button className="dk-lightbox-close" type="button" aria-label="Close image" onClick={() => viewer.current?.close()}>
+          <X size={22} aria-hidden="true" />
+        </button>
+        <Languages current={current} select={select} zoom />
+        <div className="dk-sinai-view" id="sinai-view">
           {open && <Collection copy={current} />}
         </div>
       </dialog>

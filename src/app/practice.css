@@ -503,16 +503,6 @@ body:has(.dk) {
 :root:has(dialog[open]) {
   overflow: hidden;
 }
-@keyframes dk-rise {
-  from {
-    opacity: 0.05;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 @media (max-width: 859px) {
   :root {
     --outer: clamp(21px, 5.7vw, 42px);
@@ -1191,21 +1181,6 @@ body:has(.dk) {
     gap: 17px;
   }
 }
-.dk-zoom::backdrop {
-  background: rgb(12 12 14/0.76);
-  backdrop-filter: blur(16px);
-}
-.dk-zoom[open] {
-  animation: dk-rise 0.3s var(--ease);
-}
-.dk-zoom button {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #ffffff18;
-}
 .dk-invite {
   padding-block: clamp(80px, 9vw, 150px);
   text-align: center;
@@ -1229,7 +1204,9 @@ body:has(.dk) {
 }
 .dk-footer-id p {
   margin-top: 13px;
-  line-height: 1.75;
+  max-width: 31ch;
+  text-wrap: balance;
+  line-height: 1.6;
 }
 .dk-footer .dk-copy {
   color: var(--ink);
@@ -3079,7 +3056,6 @@ a.dk-byline:hover strong {
   background: var(--mist);
   border-radius: var(--r);
   overflow: hidden;
-  cursor: zoom-in;
   position: relative;
   isolation: isolate;
 }
@@ -3201,71 +3177,81 @@ a.dk-byline:hover strong {
 .dk-video-link:hover {
   border-color: var(--sub);
 }
-.dk-zoom {
-  width: calc(100% - 26px);
-  height: calc(100dvh - 26px);
+/* Let the image set the shape of the viewer. The surrounding space dismisses it. */
+.dk-lightbox {
+  --inset: clamp(12px, 2vw, 28px);
+  --focus: #9bcaff;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
   max-width: none;
   max-height: none;
-  margin: auto;
+  margin: 0;
   border: 0;
-  background: #151518;
-  color: #fff;
-  border-radius: 15px;
+  padding: max(68px, calc(54px + env(safe-area-inset-top))) var(--inset)
+    max(32px, env(safe-area-inset-bottom));
+  overflow: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff66 transparent;
+  background: transparent;
+  color: #fff;
+  container-type: size;
 }
-.dk-zoom[open] {
+.dk-lightbox[open] {
   display: flex;
   flex-direction: column;
 }
-.dk-zoom-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px 12px 23px;
-  font-size: 15px;
-  line-height: 1.4;
+.dk-lightbox::backdrop {
+  background: rgb(9 10 13 / 86%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
-.dk-zoom-bar span {
-  margin-right: auto;
-}
-.dk-zoom-bar button {
-  flex-shrink: 0;
-}
-.dk-zoom-space {
-  overflow: auto;
-  overscroll-behavior: contain;
-  flex: auto;
-  min-height: 0;
+.dk-lightbox-close {
+  position: fixed;
+  z-index: 1;
+  top: max(var(--inset), env(safe-area-inset-top));
+  right: max(var(--inset), env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  scrollbar-color: #999 transparent;
+  color: white;
+  border-radius: 50%;
+  background: rgb(47 48 52 / 85%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition: background-color .2s, color .2s;
 }
-.dk-zoom-space img {
-  height: 100%;
-  width: 100%;
-  object-fit: contain;
-  cursor: zoom-in;
-  position: absolute;
-  inset: 0;
+.dk-lightbox-close:is(:hover, :focus-visible) {
+  color: #131416;
+  background: #fff;
 }
-.dk-zoom-space[data-large="false"] {
+.dk-lightbox-art {
   position: relative;
-}
-/* A centred grid item wider than the scrollport loses its left half.
-   Auto margins centre smaller images and keep both edges of a large one reachable. */
-.dk-zoom-space[data-large="true"] {
-  display: flex;
-  align-items: flex-start;
-}
-.dk-zoom-space[data-large="true"] img {
   flex: none;
   margin: auto;
-  position: static;
+  max-width: 100%;
+}
+.dk-lightbox-art > img {
+  display: block;
+  width: 100%;
   height: auto;
-  max-width: none;
-  cursor: zoom-out;
-  width: auto;
-  min-width: 100%;
+  border-radius: clamp(6px, 1vw, 16px);
+  box-shadow: 0 12px 60px #0003;
+}
+@media (min-width: 900px) {
+  .dk-lightbox {
+    padding: var(--inset) calc(56px + var(--inset));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dk-lightbox[open]::backdrop { animation: dk-veil-in 180ms ease-out; }
+  .dk-lightbox[open] .dk-lightbox-art { animation: dk-photo-in 230ms var(--ease); }
+}
+@keyframes dk-photo-in {
+  from { opacity: 0; transform: scale(.98); }
 }
 @media (hover: hover) {
   .dk-enlarge:not(.dk-photo-grid .dk-enlarge):hover img {
@@ -3469,14 +3455,6 @@ a.dk-byline:hover strong {
   .dk-figure figcaption {
     font-size: 13px;
     padding-top: 10px;
-  }
-  .dk-zoom-bar {
-    font-size: 13px;
-    padding: 12px;
-    gap: 8px;
-  }
-  .dk-zoom-space[data-large="true"] img {
-    max-width: 335vw;
   }
   .dk-seam > span {
     width: 40px;
@@ -4569,12 +4547,6 @@ a.dk-byline:hover strong {
 .dk-contents a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
 .dk-article-shot .dk-enlarge { border-radius: 12px; }
 .dk-article-shot .dk-enlarge img { height: auto; max-height: none; }
-.dk-article-shot .dk-zoom-bar span {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
 .dk-prose > h2[id] { scroll-margin-top: 1em; }
 .dk-prose {
   font-size: clamp(18px, 1.4vw, 21px);

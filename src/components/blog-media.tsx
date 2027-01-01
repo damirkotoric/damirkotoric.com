@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ZoomImage } from "./practice/zoom";
+import { ImageViewer } from "./practice/image-viewer";
 import { captionParts } from "@/lib/caption-links";
 import { cn } from "@/lib/utils";
 
@@ -81,7 +81,7 @@ export function Shot({
   );
   function enlarge(url: string) {
     return (
-      <ZoomImage
+      <ImageViewer
         src={url}
         alt={alt}
         width={w}
