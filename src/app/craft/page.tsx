@@ -227,16 +227,12 @@ export default function Craft() {
 
         <section className="craft-story craft-reverse" id="ai">
           <div className="craft-copy">
-            <span className="dk-kicker">AI releases</span>
-            <Heading as="h2">Would I switch?</Heading>
+            <span className="dk-kicker">Working with AI</span>
+            <Heading as="h2">The right tool for the job.</Heading>
             <p>
-              I follow these teams on X for news about their AI tools. Before switching, I’d give
-              the new version a task where a small mistake matters. Can it tell the difference
-              between a target date and a promise?
+              I often use one AI tool to design a screen and another to write the code behind it.
+              I follow these teams on X to keep up with what each tool does best.
             </p>
-            <Link href="/ai-integration-services#brief" className="dk-text-link">
-              Check a draft against the call <ArrowRight />
-            </Link>
           </div>
           <ul className="craft-sources" aria-label="AI updates on X">
             {[
@@ -263,7 +259,7 @@ export default function Craft() {
             <Heading as="h2">What do your customers search for?</Heading>
             <p>
               I use Ahrefs to find the phrases people search for when they’re ready to buy.
-              I build pages around those searches to grow your organic traffic over time.
+              I build pages around those searches to grow organic traffic over time.
             </p>
             <Link href="/blog/seo-with-ahrefs-and-claude" className="dk-text-link">
               How I work on SEO <ArrowRight />
@@ -328,9 +324,8 @@ export default function Craft() {
             <span className="dk-kicker">Lazy Loading</span>
             <Heading as="h2">Load the essentials first.</Heading>
             <p>
-              The next clip shows what happens when you skip too far in Beamy. At nearly 7 MB, it can take several seconds
-              to download on a slow connection. I load the cover first so you can read the page straight away.
-              The video downloads when you press play.
+              If you scroll past this video, you save nearly 7 MB of data. Your browser loads
+              a small preview image and waits for you to press play.
             </p>
           </div>
           <div className="dk-featured-film"><FilmPoster id="undo-audiobook-skips" lazy /></div>

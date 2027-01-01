@@ -782,9 +782,13 @@
   margin-left: auto;
   width: 1.1em;
 }
-.craft-sources a:hover span {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .craft-sources svg {
+    transition: transform 180ms var(--ease);
+  }
+  .craft-sources a:hover svg {
+    transform: translate(3px, -3px);
+  }
 }
 .dark .craft-sources li:not(:last-child) img {
   filter: invert(1);

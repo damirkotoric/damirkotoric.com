@@ -9,7 +9,6 @@ const groups = [
   {
     title: "Design & research",
     tools: [
-      ["Claude", "claude"],
       ["Figma", "figma"],
       ["Recraft", "recraft.png"],
       ["Adobe Creative Suite", "adobe"],
@@ -50,6 +49,9 @@ const groups = [
   {
     title: "AI & automation",
     tools: [
+      ["Claude", "claude"],
+      ["ChatGPT", "openai-mark"],
+      ["Gemini", "gemini"],
       ["Claude Code", "claude-code"],
       ["Anthropic API", "anthropic"],
       ["OpenAI API", "openai-mark"],
@@ -66,8 +68,6 @@ const groups = [
       ["CapCut", "capcut"],
       ["Blender", "blender"],
       ["Kling.ai", "kling"],
-      ["Gemini", "gemini"],
-      ["ChatGPT", "openai-mark"],
     ],
   },
   {

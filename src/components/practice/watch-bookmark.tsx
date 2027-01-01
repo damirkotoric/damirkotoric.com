@@ -161,9 +161,6 @@ export function WatchBookmark() {
           </button>
         ))}
       </div>
-      <div className="dw-hint">
-        Hold the cover or <button type="button" onClick={() => begin(null)}>play the demo</button>.
-      </div>
     </div>
   );
 }

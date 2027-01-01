@@ -3,7 +3,7 @@
  * Set PREVIEW_PORT to the local port. No outgoing email or third-party requests.
  */
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import { PDFDocument, PDFName } from "pdf-lib";
 import { require as tsRequire } from "tsx/cjs/api";
 const registry = tsRequire("../src/data/decisions.ts", import.meta.url);
@@ -344,7 +344,11 @@ for (const slug of ["booking-com", "brokerengine", "nametag"]) {
   assert(clients?.includes('href="/work/' + slug + '"'), "Missing redesign film project " + slug);
 }
 assert(pages.get("/ai-integration-services").includes('id="brief"'));
-assert(linksOn("/craft").some(a => a.href === "/ai-integration-services#brief"));
+const aiTools = pages.get("/craft").split('id="ai"')[1]?.split("</section>")[0];
+assert(aiTools?.includes('class="craft-sources"'));
+assert.deepEqual(attrs(aiTools, "a").map(a => a.href), [
+  "https://x.com/AnthropicAI", "https://x.com/OpenAI", "https://x.com/GeminiApp",
+]);
 assert(pages.get("/data-visualization-services").includes("/fit/beyondwords-analytics.webp"));
 // The story opens on the first pair in the film. The product page starts
 // with the second pair. Both use the rates as endpoints for the bracket.
@@ -727,6 +731,15 @@ for (const card of filmCards) {
   assert.equal(card["data-film-play"], card.href.split("/").pop(), "Film cards should open the player directly");
   assert(!card["data-detail"], "Avoid an intermediate detail dialog");
 }
+const lazyVideo = pages.get("/craft").split('id="performance"')[1]?.split("</section>")[0];
+assert(lazyVideo?.includes('data-film-play="undo-audiobook-skips"'));
+assert(!lazyVideo.includes("<video") && lazyVideo.includes('loading="lazy"'));
+if (lazyVideo.includes("nearly 7 MB")) {
+  for (const file of ["film.mp4", "mobile.mp4"]) {
+    const { size } = await stat("public/films/undo-audiobook-skips/" + file);
+    assert(size >= 6_500_000 && size < 7_000_000, "Review the file size quoted in Craft");
+  }
+}
 const releaseNotes = linksOn("/craft").find(a => a.href === "https://getbeamy.app/changelog/bookmarks");
 assert.equal(releaseNotes?.target, "_blank");
 assert(releaseNotes.rel.includes("noopener"));
@@ -783,6 +796,11 @@ const unique = new Set(decisions);
 assert.equal(unique.size, decisions.length, "Duplicate decision cards");
 assert(unique.has("/products/beamy#decision-watch-bookmark"));
 assert(pages.get("/craft").includes('id="watch-bookmark"'));
+for (const path of ["/craft", "/products/beamy"]) {
+  const watch = pages.get(path);
+  assert(watch.includes('aria-label="Watch position"'), path);
+  assert(!watch.includes("Hold the cover or"), path);
+}
 assert.equal(unique.size, registry.decisionList.length, "Decision index and registry disagree");
 assert.equal(essays.length, registry.essays.length, "Standalone decisions missing from sitemap");
 assert.equal(essays.length + notes.length, decisions.length);
