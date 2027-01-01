@@ -63,7 +63,7 @@ export function ZoomImage({ src, alt, width, height, preview, caption, single, e
             }
           />
         )}
-        <span aria-hidden="true">
+        <span className="dk-zoom-icon" aria-hidden="true">
           <Maximize2 size={18} />
         </span>
       </a>

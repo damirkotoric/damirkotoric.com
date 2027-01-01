@@ -196,7 +196,7 @@ export const stories: Record<string, Story> = {
       {
         title: "Back at the office.",
         more: ["See Queensland’s design framework", "Design & Delivery"],
-        copy: "A day in the field might turn up files from several different surveys. I kept them together in a download queue so the team could review the list and remove anything they didn’t need before starting the transfer.",
+        copy: "A surveyor might find files from several surveys in a single trip. In this example the queue holds three datasets totalling 2 TB. Back at the office, the team could review the list and remove anything they didn’t need before starting the transfer.",
         plates: [["downloads"]],
       },
     ],

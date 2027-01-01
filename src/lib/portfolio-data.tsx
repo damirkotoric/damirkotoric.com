@@ -1206,7 +1206,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "The Product",
         description:
-          "Ideaverse was built around the metaphor of an infinite universe of ideas. Users could explore AI-generated creative concepts, collect inspiration, fine-tune creative direction through intuitive controls, and collaborate with teammates using version control designed for creatives. I delivered the complete design — concept through clickable prototype — in the second week. The prototype helped reassure investors, clarify requirements for developers, and align the team on the road ahead.",
+          "In the prototype, a team could collect reference images on a shared board, adjust how much each influence shaped the results and look back through earlier versions. I used a car design to show investors how that would work.",
         imageBlocks: [
           {
             layout: "full",
@@ -1235,14 +1235,14 @@ export const portfolioProjects: PortfolioProject[] = [
             images: [
               {
                 src: "/images/portfolio/creative-ai/ideaverse-finetune.avif",
-                alt: "Fine-tune creative direction with intuitive controls",
-                caption: "Fine-tune creative direction with intuitive controls",
+                alt: "The car design board with the Apple and Parametricism sliders locked.",
+                caption: "Two influences are locked while the designer adjusts the rest.",
                 zoomable: true,
               },
               {
                 src: "/images/portfolio/creative-ai/ideaverse-collaborate.avif",
-                alt: "Git for creatives — version control for design work",
-                caption: "Git for creatives — version control for design work",
+                alt: "Earlier versions of the design board and comments from the team.",
+                caption: "The team could look back through the history of a shared board.",
                 zoomable: true,
               },
             ],
@@ -2011,21 +2011,21 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         heading: "Buyer & Seller Dashboard",
         description:
-          "Unlike typical eCommerce, Krakatoa lets users bid and make offers to each other, and purchased skins need to transfer between Krakatoa and Steam. I designed the full account dashboard covering purchases, transfers, bids, offers, and account settings, with thorough handoff documentation reducing back-and-forth with the development team.",
+          "A player checking a payment needs an order number. A player moving a skin between Steam and Krakatoa looks for its name. I designed a purchase history for the first task and an inventory for the second. In the Steam inventory below, Jaguar is on its way to Krakatoa while Wild Child is still available to transfer.",
         imageBlocks: [
           {
             layout: "full",
             images: [
               {
                 src: "/images/portfolio/krakatoa/dashboard-1.avif",
-                alt: "Buyer dashboard — purchases and transfers",
-                caption: "Buyer dashboard — purchases and transfers",
+                alt: "The buyer’s dashboard lists payments by order and shows the skins available to transfer.",
+                caption: "Order 893 includes two items under one payment.",
                 zoomable: true,
               },
               {
                 src: "/images/portfolio/krakatoa/dashboard-2.avif",
-                alt: "Seller dashboard — bids and offers",
-                caption: "Seller dashboard — bids and offers",
+                alt: "Steam inventory with an AK-47 Jaguar marked Transferring to Krakatoa.",
+                caption: "Each skin has its own status in the Steam inventory.",
                 zoomable: true,
               },
             ],

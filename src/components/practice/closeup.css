@@ -48,7 +48,7 @@
   overflow: visible;
 }
 .dk-closeup .dk-enlarge::after { border: 0; border-radius: var(--round); }
-.dk-closeup .dk-enlarge span { right: 10px; bottom: 10px; }
+.dk-closeup .dk-enlarge .dk-zoom-icon { right: 10px; bottom: 10px; }
 .dk-closeup .dk-enlarge img { max-height: none; transition: none; }
 .dk-annotated-screen {
   position: relative;
@@ -78,5 +78,5 @@
   }
   .dk-closeup > * { width: min(100%, 460px); margin-inline: auto; }
   .dk-closeup figcaption :is(h3, h4) { font-size: clamp(27px, 8cqi, 36px); }
-  .dk-closeup .dk-enlarge span { width: 34px; height: 34px; }
+  .dk-closeup .dk-enlarge .dk-zoom-icon { width: 34px; height: 34px; }
 }

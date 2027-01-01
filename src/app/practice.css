@@ -3110,7 +3110,7 @@ a.dk-byline:hover strong {
   outline: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
   outline-offset: -1px;
 }
-.dk-enlarge span {
+.dk-enlarge .dk-zoom-icon {
   position: absolute;
   bottom: 16px;
   right: 16px;
@@ -3271,11 +3271,11 @@ a.dk-byline:hover strong {
   .dk-enlarge:not(.dk-photo-grid .dk-enlarge):hover img {
     transform: scale(1.014);
   }
-  .dk-enlarge span {
+  .dk-enlarge .dk-zoom-icon {
     opacity: 0;
     transform: translateY(6px);
   }
-  .dk-enlarge:is(:hover, :focus-visible) span {
+  .dk-enlarge:is(:hover, :focus-visible) .dk-zoom-icon {
     opacity: 1;
     transform: none;
   }

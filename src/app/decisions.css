@@ -2182,3 +2182,55 @@
   align-self: center;
   margin-top: 1cqw;
 }
+
+.dk-note-preview {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: clip;
+  container-type: inline-size;
+}
+.dk-note-preview > span {
+  position: absolute;
+  border-radius: 3cqw;
+  overflow: hidden;
+  box-shadow: 0 2cqw 4cqw #15122b38, 0 .4cqw 1cqw #15122b12;
+}
+.dk-note-preview[data-note] > span > img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  transform: none;
+}
+.dk-note-preview[data-note="tune-an-idea"] {
+  background: linear-gradient(135deg, #ffa4cc, #e63377 80%);
+}
+.dk-note-preview[data-note="tune-an-idea"] > span:first-child {
+  width: 54%;
+  left: 6%;
+  top: 9%;
+  rotate: -7deg;
+}
+.dk-note-preview[data-note="tune-an-idea"] > span:last-child {
+  width: 53%;
+  right: 5%;
+  bottom: 13%;
+  rotate: 5deg;
+}
+.dk-note-preview[data-note="buying-and-receiving"] {
+  background: linear-gradient(145deg, #dce6ff, #809cee);
+}
+.dk-note-preview[data-note="buying-and-receiving"] > span:first-child {
+  width: 75%;
+  left: 6%;
+  top: 10%;
+  rotate: -4deg;
+}
+.dk-note-preview[data-note="buying-and-receiving"] > span:last-child {
+  width: 64%;
+  right: 6%;
+  bottom: 9%;
+  rotate: 3deg;
+}

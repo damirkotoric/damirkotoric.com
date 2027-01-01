@@ -1,3 +1,4 @@
+import { NotePreview } from "./note-preview";
 import { ClaimMessages } from "./claim-messages";
 import { Heading } from "@/components/practice/heading";
 import type { ReactNode } from "react";
@@ -40,15 +41,17 @@ function DecisionArt({
     return <span className="dk-decision-art"><ClaimMessages decorative={format !== "project"} /></span>;
   }
   const preview = (
-    <Artwork
-      src={"/images/decisions/" + d.slug + ".jpg"}
-      width={840}
-      height={560}
-      alt={format === "project" ? d.artAlt ?? "" : ""}
-      sizes={decisionSizes[format]}
-      fetchPriority={eager ? "auto" : "low"}
-      loading={eager ? "eager" : "lazy"}
-    />
+    <NotePreview decision={d} alt={format === "project" ? d.artAlt ?? "" : ""} eager={eager}>
+      <Artwork
+        src={"/images/decisions/" + d.slug + ".jpg"}
+        width={840}
+        height={560}
+        alt={format === "project" ? d.artAlt ?? "" : ""}
+        sizes={decisionSizes[format]}
+        fetchPriority={eager ? "auto" : "low"}
+        loading={eager ? "eager" : "lazy"}
+      />
+    </NotePreview>
   );
   if (format !== "project" || !d.original) {
     return (

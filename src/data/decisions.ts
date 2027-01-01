@@ -86,11 +86,11 @@ export const decisions = {
   "keep-the-task-list-visible": {
     project: "brokerengine",
     topic: "find",
-    title: "Open a task beside the queue.",
-    summary: "I kept the task list visible while a broker checked the details of a deal.",
-    note: "A broker about to call a new lead needs the deal details. I put them on the right and kept “Call New Lead” highlighted in the queue on the left. When the call ends, the next job is still in sight.",
+    title: "What does a broker need on a call?",
+    summary: "I pulled the loan amount, lender and key dates into the task so a broker could check them during a call.",
+    note: "Open “Call New Lead” and you can see the loan amount, the lender and when settlement is due. I kept the client’s correspondence in the full deal. That left room for the broker to see the next task while wrapping up the call.",
     original: "/images/portfolio/brokerengine/tasks.avif",
-    artAlt: "Call New Lead is highlighted in the Critical list. The selected task and its linked deal appear alongside it.",
+    artAlt: "Call New Lead is selected. A small card beside the queue shows a $450,000 loan with ANZ and the finance and settlement dates.",
   },
   "pin-or-like-a-loan": {
     project: "brokerengine",
@@ -187,9 +187,9 @@ export const decisions = {
   "a-queue-for-large-downloads": {
     project: "gsq-open-data-portal",
     topic: "find",
-    title: "Give downloads a place of their own.",
+    title: "Choose files in the field. Download them later.",
     summary: "I gave surveyors a queue so they could choose files in the field and download them back at the office.",
-    note: "A surveyor in Queensland finds a geological map on a patchy connection. The five files add up to 7.8 GB. I put a queue beside search so the surveyor could save the selection in the field and download it back at the office.",
+    note: "Imagine finding the geological maps you need on a patchy connection in outback Queensland. Downloading them could take hours. I put a queue beside search so surveyors could save their selection and start the download back at the office.",
     original: "/images/portfolio/gsq/downloads.avif",
     artAlt: "Three datasets selected for download, with individual files listed under each dataset.",
   },
@@ -222,12 +222,12 @@ export const decisions = {
     era: "creative",
     project: "creative-ai",
     topic: "data",
-    title: "Let designers save a version before experimenting.",
+    title: "Lock one influence. Play with the rest.",
     summary:
-      "I gave designers a way to keep a promising result before trying a different direction.",
-    note: "In Ideaverse, a designer could adjust sliders to explore different visual styles. One change could take them a long way from an idea they liked. I let them save a version first so they could compare the two with a teammate.",
-    original: "/images/portfolio/creative-ai/ideaverse-collaborate.avif",
-    artAlt: "Ideaverse shows the current set of images alongside earlier versions and comments from collaborators.",
+      "In the Ideaverse prototype, designers could lock individual sliders while exploring a new mix of visual references.",
+    note: "How would a car inspired by Apple look with a little more Porsche? In our Ideaverse prototype, each visual influence had a slider. I added a lock to each one so a designer could keep Apple’s influence steady while turning up Porsche’s.",
+    original: "/images/portfolio/creative-ai/ideaverse-finetune.avif",
+    artAlt: "The Apple and Parametricism sliders are locked. The Porsche slider is free to move beside a board of design references.",
   },
   "the-third-course": {
     project: "cosmitto",
@@ -242,12 +242,12 @@ export const decisions = {
   "buying-and-receiving": {
     project: "krakatoa",
     topic: "respond",
-    title: "Track purchases and transfers separately.",
+    title: "Track payments by order and transfers by item.",
     summary:
-      "I split purchases from transfers so buyers could see what they’d paid for and what had reached Steam.",
-    note: "On Krakatoa, you could pay for an item and still be waiting for it to arrive in your Steam account. I separated purchases from transfers so buyers could see that payment had cleared and check where the item was.",
+      "I grouped payments by order and showed transfer status on each game item.",
+    note: "A player could buy several game items in one order, then move them between Krakatoa and Steam one at a time. I kept a single receipt for the order and put “Transferable” beside each item that was ready to move.",
     original: "/images/portfolio/krakatoa/dashboard-1.avif",
-    artAlt: "The Krakatoa buyer dashboard shows the purchase history and item transfers separately.",
+    artAlt: "Purchases lists one payment per order. The Items list shows Wild Child and Blizzard Marbleized marked Transferable.",
   },
   "the-location-is-the-key": {
     project: "storyverse",

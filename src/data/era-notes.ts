@@ -50,7 +50,7 @@ export const eraNotes = {
   },
   creative: {
     when: "Back in 2016",
-    text: "DALL·E was still five years away. The images our models produced were unpredictable, so we gave designers a way to hold on to a good result as they experimented.",
+    text: "We had two weeks to show investors how designers might work with AI. I spent the second week building this clickable prototype.",
   },
   oracy: {
     when: "Back in 2017",

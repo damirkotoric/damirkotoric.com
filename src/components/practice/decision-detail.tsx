@@ -1,3 +1,4 @@
+import { NotePreview } from "./note-preview";
 import { useRef, useState } from "react";
 import { ClaimMessages } from "./claim-messages";
 import { CopyLink } from "./copy-link";
@@ -126,9 +127,13 @@ function NoteImage({ decision }: { decision: Decision }) {
             setLarge(!large);
             position(large ? 0 : x, large ? 0 : y);
           }}>
-          <Artwork key={original ? "original" : "crop"} src={original ? decision.original : preview}
-            alt=""
-            loading="eager" sizes={large ? "1500px" : expanded ? "900px" : "430px"} />
+          {original ? (
+            <Artwork src={decision.original} alt="" loading="eager" />
+          ) : (
+            <NotePreview decision={decision} alt="" eager>
+              <Artwork src={preview} alt="" loading="eager" sizes={large ? "1500px" : expanded ? "900px" : "430px"} />
+            </NotePreview>
+          )}
         </button>
       </div>
       {large && <p className="dk-note-hint">Scroll to see more. Select the image to zoom out.</p>}
