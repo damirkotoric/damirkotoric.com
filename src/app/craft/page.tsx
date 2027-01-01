@@ -158,10 +158,10 @@ export default function Craft() {
         <section className="craft-story craft-reverse" id="appearance">
           <div className="craft-copy">
             <span className="dk-kicker">Dark Mode</span>
-            <Heading as="h2">Let people choose.</Heading>
+            <Heading as="h2">Light or dark. Your call.</Heading>
             <p>
-              I design and build dark mode for your product. People can switch between light and
-              dark or follow their device settings. I check that text and controls are easy to see in both.
+              Choose a look for this site, or let it follow your device. I check that text and
+              controls are easy to see in both modes.
             </p>
           </div>
           <Appearance />
