@@ -5,6 +5,21 @@ import {
 
 export type Answer = { text: string; change?: Change };
 
+// Scope “with” and “without” to the options that follow them. Keep any
+// options the buyer didn’t mention when applying the answer to the planner.
+function requestedOptions(question: string) {
+  const request: Partial<Record<Extra, boolean>> = {};
+  const clauses = question.split(/\b(with|keep|add|include|plus|without|take off|remove|drop|skip|leave out|get rid of|no)\b/);
+  for (let i = 0; i < clauses.length; i += 2) {
+    const include = i === 0 || ["with", "keep", "add", "include", "plus"].includes(clauses[i - 1]);
+    const words = clauses[i];
+    if (/\b(deck|terrace|patio)\b/.test(words)) request.deck = include && !words.includes("standard deck");
+    if (/\b(solar|battery|batteries|panels?)\b/.test(words)) request.solar = include;
+    if (/\b(rainwater|rain|water|tanks?)\b/.test(words)) request.tank = include;
+  }
+  return request;
+}
+
 // A small, local FAQ. Keep all money and eligibility decisions in the quote engine.
 export function answer(message: string, current: Design, rate: number): Answer {
   const q = message.toLowerCase().replaceAll("’", "'").replaceAll(",", "");
@@ -59,7 +74,8 @@ export function answer(message: string, current: Design, rate: number): Answer {
       return p.cabin.name + " is " + money(p.total ?? p.subtotal);
     }).join(", ") + (total === null ? " before delivery." : " including delivery.") + " Glen is a studio, Ridge has one bedroom and Bay has two.");
   }
-  const remove = /without|take off|remove|drop|skip|leave out|get rid of|standard deck|no (deck|solar|tank|battery|rainwater)/.test(q);
+  const request = requestedOptions(q);
+  const remove = options.some(o => request[o] === false);
   const saving = /cheaper|save|less expensive|reduce|cut cost|bring .*down|lower (the |my )?price/.test(q);
   if (/budget|afford|too (much|expensive)|spend/.test(q) || budget >= 10000 || saving && !remove) {
     if (total === null) return say(delivery());
@@ -74,18 +90,24 @@ export function answer(message: string, current: Design, rate: number): Answer {
     if (!pick) return say(intro + "Our lowest estimate is " + money(estimate({ ...design, model: "glen", upgrades: [] }, rate).total!) + " for a standard Glen, including delivery.");
     return { text: intro + pick.note, change: pick.change };
   }
-  const mentions: Record<Extra, RegExp> = { deck: /deck|terrace|patio/, solar: /solar|batter|panels?/, tank: /rain|water|tank/ };
-  const asked = options.filter(o => mentions[o].test(q));
+  const asked = options.filter(o => request[o] !== undefined);
   if (asked.length) {
-    const picks = options.filter(o => asked.includes(o) ? !remove : upgrades.includes(o));
+    const picks = options.filter(o => request[o] ?? upgrades.includes(o));
     const proposed = estimate({ ...design, upgrades: picks }, rate);
+    const changed = model !== current.model || asked.some(o => request[o] !== upgrades.includes(o));
+    const suffix = total === null ? " before delivery." : " including delivery.";
+    if (remove && asked.some(o => request[o])) {
+      const names = { deck: "the deck extension", solar: "the solar and battery package", tank: "the rainwater system" };
+      const list = (include: boolean) => new Intl.ListFormat("en-AU").format(asked.filter(o => request[o] === include).map(o => names[o]));
+      const text = cabin.name + " comes to " + money(proposed.total ?? proposed.subtotal) + suffix +
+        " That includes " + list(true) + " and leaves out " + list(false) + ".";
+      return changed ? { text, change: { model, upgrades: picks } } : say(text);
+    }
     const detail = asked.map(o => {
       const label = o === "deck" ? "Doubling the deck depth from 1.2 m to 2.4 m" : o === "solar" ? "The solar and battery package" : "The rainwater system";
       return label + " adds " + money(cost(model, o)) + ".";
     }).join(" ");
-    const changed = model !== current.model || picks.length !== upgrades.length;
     if (!changed) return say(detail + (remove ? " You already have the standard specification." : " That’s already included in your estimate.") + " Your " + cabin.name + " is " + price + ".");
-    const suffix = total === null ? " before delivery." : " including delivery.";
     const impact = remove && model === current.model ? "You’d save " + money(subtotal - proposed.subtotal) + "." : detail;
     return { text: impact + " That would bring " + cabin.name + " to " + money(proposed.total ?? proposed.subtotal) + suffix, change: { model, upgrades: picks } };
   }

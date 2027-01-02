@@ -10,6 +10,7 @@ function changeLabel(design: Design, change: Change) {
   if (change.model !== design.model) return "Try " + cabins[change.model].name;
   const added = change.upgrades.filter(o => !design.upgrades.includes(o));
   const dropped = design.upgrades.filter(o => !change.upgrades.includes(o));
+  if (added.length && dropped.length) return "Apply changes";
   if (added.length === 1) return "Add " + extras[added[0]].toLowerCase();
   if (dropped.length === 1) return dropped[0] === "deck" ? "Use the standard deck" : "Remove " + extras[dropped[0]].toLowerCase();
   return "Try this design";
