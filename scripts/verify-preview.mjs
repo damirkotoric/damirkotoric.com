@@ -562,7 +562,18 @@ const rateCard = "/media/week/tarn-rates.pdf";
 assert(linksOn("/services/week-one").some(a => a.href === rateCard));
 assert.equal((await PDFDocument.load(await (await get(rateCard)).arrayBuffer())).getPageCount(), 1);
 const quotes = tsRequire("../src/app/services/week-one/quoting.ts", import.meta.url);
+const photos = tsRequire("../src/app/services/week-one/regions.ts", import.meta.url);
+const { plan } = tsRequire("../src/app/services/week-one/plan.ts", import.meta.url);
+assert(project.includes("3D model") && project.includes("Floor plan"));
 for (const model of quotes.models) {
+  assert.equal((await get(photos.withOptions(model))).headers.get("content-type"), "image/avif");
+  assert.deepEqual(photos.layers(model).map(l => l.option), quotes.options);
+  const plans = new Set();
+  for (let mask = 0; mask < 8; mask++) {
+    const upgrades = quotes.options.filter((_, i) => mask & (1 << i));
+    plans.add(plan({ ...quotes.initial, model, upgrades }).src);
+  }
+  assert.equal(plans.size, 8);
   for (const small of [false, true]) {
     const photo = quotes.modelPhoto(model, small);
     assert.equal((await get(photo)).headers.get("content-type"), small ? "image/webp" : "image/avif");

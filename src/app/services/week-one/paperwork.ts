@@ -1,6 +1,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
 import { zipSync, strToU8 } from "fflate";
-import { modelPhoto, money, salesRows, type Result } from "./quoting";
+import { layers, withOptions } from "./regions";
+import { modelPhoto, money, salesRows, type Design, type Result } from "./quoting";
 import { SITE_URL } from "@/data/socials";
 import { plan } from "./plan";
 
@@ -14,7 +15,8 @@ const height = 842;
 const left = 40;
 const right = width - left;
 
-async function imageBytes(src: string, drawing = false) {
+async function imageBytes(src: string, design?: Design) {
+  const drawing = !design;
   const image = new Image();
   image.src = src;
   await image.decode();
@@ -26,6 +28,20 @@ async function imageBytes(src: string, drawing = false) {
   pen.fillStyle = "#f7f5ee";
   pen.fillRect(0, 0, canvas.width, canvas.height);
   pen.drawImage(image, 0, 0, canvas.width, canvas.height);
+  if (design?.upgrades.length) {
+    const upgraded = new Image();
+    upgraded.src = withOptions(design.model);
+    await upgraded.decode();
+    for (const { option, points } of layers(design.model)) {
+      if (!design.upgrades.includes(option)) continue;
+      pen.save();
+      pen.beginPath();
+      for (const [x, y] of points) pen.lineTo(x * canvas.width / 100, y * canvas.height / 100);
+      pen.clip();
+      pen.drawImage(upgraded, 0, 0, canvas.width, canvas.height);
+      pen.restore();
+    }
+  }
   return await new Promise<Uint8Array>((resolve, reject) => {
     canvas.toBlob(blob => {
       if (!blob) return reject(new Error("Could not render cabin"));
@@ -35,9 +51,10 @@ async function imageBytes(src: string, drawing = false) {
 }
 
 type Cache = Map<string, Promise<Uint8Array>>;
-function cached(cache: Cache, src: string, drawing = false) {
-  if (!cache.has(src)) cache.set(src, imageBytes(src, drawing));
-  return cache.get(src)!;
+function cached(cache: Cache, src: string, design?: Design) {
+  const key = design ? src + "/" + [...design.upgrades].sort().join(",") : src;
+  if (!cache.has(key)) cache.set(key, imageBytes(src, design));
+  return cache.get(key)!;
 }
 
 async function makePDF({ lead, price }: Result, rate: number, cache: Cache) {
@@ -50,8 +67,8 @@ async function makePDF({ lead, price }: Result, rate: number, cache: Cache) {
     document.embedFont(StandardFonts.Helvetica),
     document.embedFont(StandardFonts.HelveticaBold),
     document.embedFont(StandardFonts.TimesRoman),
-    cached(cache, modelPhoto(lead.model)).then(bytes => document.embedJpg(bytes)),
-    cached(cache, plan(lead).src, true).then(bytes => document.embedPng(bytes)),
+    cached(cache, modelPhoto(lead.model), lead).then(bytes => document.embedJpg(bytes)),
+    cached(cache, plan(lead).src).then(bytes => document.embedPng(bytes)),
   ]);
   function page(n: number) {
     const sheet = document.addPage([width, height]);

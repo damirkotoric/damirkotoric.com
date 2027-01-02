@@ -7,6 +7,9 @@ import { TarnMark } from "@/components/practice/tarn-mark";
 import { track } from "@/lib/analytics";
 import { useProject } from "./deliverables";
 import { plan } from "./plan";
+import { Exterior } from "./exterior";
+import { Viewer } from "./viewer";
+import { exteriorAlt } from "./regions";
 import { DownloadFile } from "./download";
 import {
   cabins, cost, estimate, enquiry, extras, models, money, modelPhoto, options, processBatch,
@@ -20,7 +23,7 @@ function Drawing({ design }: { design: Design }) {
   const cabin = cabins[design.model];
   return (
     <Artwork src={src} width={width} height={height}
-      alt={cabin.name + " concept plan. " + cabin.rooms + ", " + cabin.length + " by " + cabin.width + " metres, with " + (design.upgrades.includes("deck") ? "an extended 2.4 metre" : "a standard 1.2 metre") + " deck."} />
+      alt={cabin.name + " concept plan. " + cabin.rooms + ", " + cabin.length + " by " + cabin.width + " metres, with " + (design.upgrades.includes("deck") ? "an extended 2.4 metre" : "a standard 1.2 metre") + " deck." + exteriorAlt(design.upgrades.filter(u => u !== "deck"))} />
   );
 }
 
@@ -41,7 +44,7 @@ export function PriceLines({ design, rate }: { design: Design; rate: number }) {
 export function CabinBuilder() {
   const { design, revise, rate, ready, run } = useProject();
   const { model, upgrades, km, budget, access } = design;
-  const [view, setView] = useState<"photo" | "plan">("photo");
+  const [view, setView] = useState<"photo" | "plan" | "3d">("photo");
   const [compare, showComparison] = useState(false);
   const { cabin, total, subtotal, review, over } = estimate(design, rate);
   function choose(m: Model) {
@@ -65,7 +68,7 @@ export function CabinBuilder() {
               const { cabin: c, total: sum, subtotal: base } = estimate(option, rate);
               return (
                 <button type="button" key={m} aria-pressed={m === model} onClick={() => choose(m)}>
-                  <Artwork src={modelPhoto(m, true)} alt="" width={498} height={332} />
+                  <Exterior design={option} />
                   <Drawing design={option} />
                   <span><b>{c.name}</b>{c.rooms}<span className="tn-area">{c.width * c.length} m²</span><strong>{money(sum ?? base)}</strong>
                   <small>{sum === null ? "Before delivery" : sum > budget ? money(sum - budget) + " over budget" : money(budget - sum) + " to spare"}</small></span>
@@ -81,11 +84,12 @@ export function CabinBuilder() {
           <div className="tn-showcase">
             <div className="tn-picture" data-plan={view === "plan" || undefined}>
               {view === "plan" ? <Drawing design={design} /> :
-                <Artwork key={model} src={modelPhoto(model)} alt={cabin.alt} width={1350} height={900} />}
-              <div className="tn-pills" role="group" aria-label="Cabin view">
-                <button type="button" disabled={!ready} aria-pressed={view === "photo"} onClick={() => setView("photo")}>Exterior</button>
-                <button type="button" disabled={!ready} aria-pressed={view === "plan"} onClick={() => setView("plan")}>Floor plan</button>
-              </div>
+                view === "3d" ? <Viewer design={design} /> : <Exterior design={design} />}
+            </div>
+            <div className="tn-pills tn-views" role="group" aria-label="Cabin view">
+              <button type="button" disabled={!ready} aria-pressed={view === "photo"} onClick={() => setView("photo")}>Exterior</button>
+              <button type="button" disabled={!ready} aria-pressed={view === "plan"} onClick={() => setView("plan")}>Floor plan</button>
+              <button type="button" disabled={!ready} aria-pressed={view === "3d"} onClick={() => setView("3d")}>3D model</button>
             </div>
             <div className="tn-model-copy">
               <h2>{cabin.name}</h2>

@@ -58,9 +58,9 @@ export function plan({ model, upgrades }: Design) {
       + group(1010, 54, living) + glass(65, h, 220) + entry(455, 710) + glass(1340, h, 212),
   };
 
-  const top = -78;
-  const vw = w + 148;
-  const vh = h + 350;
+  const top = upgrades.includes("solar") ? -152 : -78;
+  const vw = w + (upgrades.includes("tank") ? 250 : 148);
+  const vh = h + 272 - top;
   const size = w > 1200 ? 32 : 26;
   const dimensions = path("M0 -17v-36m0 18h" + w + "m0 -18v36M-17 0h-36m18 0v" + h + "m-18 0h36")
     + path("M" + (w + 13) + " " + h + "h40m-18 0v" + deck + "m-22 0h40")
@@ -73,10 +73,18 @@ export function plan({ model, upgrades }: Design) {
   const patio = box(0, h, w, deck, "url(#deck)") + (deck > 120
     ? group(w * .63, h + 99, box(0, 0, 54, 62, paper, 6) + box(98, 0, 54, 62, paper, 6) + circle(76, 33, 17, timber)) : "");
 
+  const tank = upgrades.includes("tank") ? group(w, h - 98,
+    path("M0 -93h96v77", 6) + circle(96, 0, 72, stone) + circle(96, 0, 64)
+    + circle(96, 0, 53, "#cbd9d8") + circle(96, 0, 13, fine)) : "";
+  const solar = upgrades.includes("solar") ? group(w / 2 - 252, -130,
+    Array.from({ length: 5 }, (_, i) => group(i * 54, 0, box(0, 0, 50, 36, "#405869", 3)
+      + path("M0 18h50M17 0v36M33 0v36", 1, "#b5c6d5"))).join("")
+    + '<text x="288" y="28" font-size="29" fill="' + ink + '" stroke="none" font-family="Arial">Solar &amp; battery</text>') : "";
+
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-74 ' + top + ' ' + vw + ' ' + vh + '" width="' + vw + '" height="' + vh + '">'
     + '<defs><pattern id="deck" patternUnits="userSpaceOnUse" width="16" height="16"><rect width="16" height="16" fill="' + timber + '"/><path stroke="#aa9471" d="M0 0v16"/></pattern></defs>'
     + '<g stroke="' + fine + '" stroke-width="1.8" stroke-linejoin="round">' + patio
-    + box(0, 0, w, h) + path("M0 0H" + w + "V" + h + "H0Z", 14, ink) + layouts[model] + dimensions
+    + box(0, 0, w, h) + path("M0 0H" + w + "V" + h + "H0Z", 14, ink) + layouts[model] + dimensions + tank + solar
     + '</g></svg>';
   return { src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), width: vw, height: vh };
 }

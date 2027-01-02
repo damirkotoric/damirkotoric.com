@@ -2,12 +2,12 @@
 
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown, Download, RotateCcw } from "lucide-react";
-import { Artwork } from "@/components/practice/artwork";
+import { Exterior } from "./exterior";
 import { TarnMark } from "@/components/practice/tarn-mark";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { usePageQuery } from "@/hooks/use-page-query";
 import { track } from "@/lib/analytics";
-import { audit, cabins, type Design, modelPhoto, models, money, savedDesign, standardRate } from "./quoting";
+import { audit, cabins, type Design, models, money, savedDesign, standardRate } from "./quoting";
 
 export function Timeline({ stages }: { stages: { id: string; name: string; day: string }[] }) {
   const [current, setCurrent] = useState(stages[0].id);
@@ -86,7 +86,8 @@ export function useProject() {
 }
 
 export function HeroCabin() {
-  const { design: { model }, revise, ready } = useProject();
+  const { design, revise, ready } = useProject();
+  const { model } = design;
   const cabin = cabins[model];
   function choose(step: number) {
     revise({ model: models[(models.indexOf(model) + step + models.length) % models.length] });
@@ -94,8 +95,7 @@ export function HeroCabin() {
   return (
     <div className="tn-hero" role="group" aria-label="Explore the cabin designs">
       <a href="#planner" aria-label={"Configure " + cabin.name}>
-        <Artwork key={model} src={modelPhoto(model)} width={1350} height={900}
-          alt={cabin.alt} loading="eager" fetchPriority="high" />
+        <Exterior design={design} priority />
         <TarnMark />
         <span className="tn-hero-name" aria-live="polite" aria-atomic="true">
           <strong>{cabin.name}</strong>

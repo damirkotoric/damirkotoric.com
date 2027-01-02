@@ -97,7 +97,7 @@ export default function SampleProject() {
               <section id="prototype" className="dk-update">
                 <Day>{projectDays[1].date}</Day>
                 <Message at="9:48 AM">
-                  <p>I’ve turned the drawings into interactive floor plans. Try extending the deck. You can see how much space you gain and what it adds to the price.</p>
+                  <p>You can now turn each cabin around in 3D. Try extending the deck or adding solar. The photo, floor plan and price all update together.</p>
                 </Message>
                 <WebsiteMessage />
                 <div className="dk-attachment"><CabinBuilder /></div>
