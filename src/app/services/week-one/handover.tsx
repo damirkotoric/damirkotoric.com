@@ -58,7 +58,7 @@ export function Handover({ text, file }: { text: string; file: string }) {
             }
             return <p key={block}>{block}</p>;
           })}
-          <a href={file} download="Checkout-handover.txt" className="dk-text-link">
+          <a href={file} download="Low-Tide-release-checklist.txt" className="dk-text-link">
             <Download size={18} aria-hidden="true" /> Download a blank copy (.txt)
           </a>
         </article>

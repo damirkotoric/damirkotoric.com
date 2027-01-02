@@ -109,7 +109,7 @@ function Payment() {
               : "That’s what the prototype showed. The booking was marked as paid. Some travellers still expected a review screen."}
         </p>
         {expectation && (
-          <Link href="/services/week-one#prototype" className="dk-text-link">
+          <Link href="/product-redesign#example" className="dk-text-link">
             Compare two sample checkouts <MoveRight aria-hidden="true" />
           </Link>
         )}

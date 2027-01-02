@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { ProjectStages } from "./project-stages";
-import { ArrowUpRight, Hash } from "lucide-react";
+import { ArrowUpRight, Hash, Mail, Globe, Camera } from "lucide-react";
 import { FULL_NAME } from "@/data/socials";
 import Link from "@/components/route-link";
 import { Artwork } from "./artwork";
+import { LabelMark, Record, Sleeve } from "./record";
 import "./project-messages.css";
 
 function SlackMark() {
@@ -19,7 +20,7 @@ function SlackMark() {
   );
 }
 
-export function Channel({ name = "checkout", children }: { name?: string; children: ReactNode }) {
+export function Channel({ name = "undertow", children }: { name?: string; children: ReactNode }) {
   return (
     <div className="dk-channel" role="region" aria-label={"Sample Slack channel, " + name}>
       <div className="dk-slack-bar"><SlackMark /> Slack <span>Sample conversation</span></div>
@@ -33,7 +34,7 @@ export function Day({ children }: { children: ReactNode }) {
   return <div className="dk-channel-day"><span>{children}</span></div>;
 }
 
-export function Message({ client = false, at, children }: { client?: boolean; at: string; children: ReactNode }) {
+export function Message({ client = false, at, children }: { client?: boolean | string; at: string; children: ReactNode }) {
   return (
     <div className="dk-message">
       {client ? (
@@ -44,7 +45,7 @@ export function Message({ client = false, at, children }: { client?: boolean; at
       <div className="dk-message-content">
         <div className="dk-message-who">
           <strong>{client ? "Maya" : FULL_NAME}</strong>
-          {client && <span>Product lead</span>}
+          {client && <span>{typeof client === "string" ? client : "Product lead"}</span>}
           <span>{at}</span>
         </div>
         {children}
@@ -53,128 +54,78 @@ export function Message({ client = false, at, children }: { client?: boolean; at
   );
 }
 
-export function AuditMessage() {
+export function BriefMessage() {
   return (
     <Message at="10:42 AM">
-      <p>On mobile, <b>Pay now</b> charges the card straight away. Guests can see their dates, but there’s no separate review after they tap. I marked the gap on the board.</p>
-      <p><span className="dk-mention">@Maya</span>, do we always charge the full amount?</p>
+      <p>I’d use the album page to draft the newsletter and Instagram post. If the record gets delayed, you only have to change the date once.</p>
+      <p><span className="dk-mention">@Maya</span>, who signs off before anything goes out?</p>
     </Message>
   );
 }
 
-export function PrototypeMessage() {
+export function DesignMessage() {
   return (
     <Message at="2:16 PM">
-      <p>In A, one tap charges the card. In B, <b>Review booking</b> takes you to a separate screen where you can check the dates before you pay.</p>
-      <p><span className="dk-mention">@Maya</span>, can you try both on your phone? Is that extra check worth a second tap?</p>
+      <p>I’ve put both pressings on one page so you can see each colour against the sleeve. How does it look on your phone?</p>
     </Message>
   );
 }
 
-export function BuildMessage() {
+export function LaunchMessage() {
   return (
-    <Message at="3:52 PM">
-      <p>The build is ready. Pick <b>Deposit</b>, then <b>Decline first attempt</b>. You can switch cards and keep the same dates and rate.</p>
-      <p>Is that how you’d expect a retry to work?</p>
+    <Message at="11:20 AM">
+      <p>Try pushing the release back to <b>21 May</b>. The shop and newsletter will pick up the new date. So will the Instagram artwork.</p>
     </Message>
   );
 }
 
-function BoardCursor({ name }: { name: "Maya" | "Damir" }) {
-  return (
-    <span aria-hidden="true" className={"dk-board-cursor dk-cursor-" + name}>
-      <svg width="21" height="24" viewBox="0 0 24 26" fill="currentColor">
-        <path d="M2 2.6c-.12-1.4.83-1.78 1.82-1.01L22 15.5c.8.64.53 1.5-.6 1.5l-9.76.36-6.73 7.09c-.72.78-1.54.57-1.59-.61Z" stroke="white" strokeWidth="1.7" />
-      </svg>
-      <span>{name}</span>
-    </span>
+export const projectDays = [
+  { id: "audit", name: "The brief", date: "Monday, 3 May", action: "See the brief", note: BriefMessage },
+  { id: "prototype", name: "Album page", date: "Wednesday, 5 May", action: "Try the album page", note: DesignMessage },
+  { id: "build", name: "Automation", date: "Friday, 7 May", action: "Try the automation", note: LaunchMessage },
+];
+
+function AttachmentPreview({ stage }: { stage: string }) {
+  if (stage === "prototype") return (
+    <div className="dk-mini-shop">
+      <Record ember />
+      <div><LabelMark /><strong>Undertow</strong>Mira Vale<span>Red vinyl · £28</span></div>
+    </div>
   );
-}
-
-function PrototypeAttachment() {
-  return <div className="dk-pay-options">
-    <Link nearby href="/services/week-one?version=A#prototype" aria-label="Open checkout A, one tap pays for the stay">
-      <small>A · One tap</small>
-      <strong>Your booking</strong>
-      <span>The Courtyard</span><span>22–24 May · 2 adults</span>
-      <span>Visa •••• 4444</span><strong>€225.50</strong>
-      <b>Pay now</b>
-    </Link>
-    <Link nearby href="/services/week-one?version=B#prototype" aria-label="Open checkout B, review before payment">
-      <small>B · Review first</small>
-      <strong>The Courtyard</strong>
-      <span>22 May → 24 May</span>
-      <span>2 nights × €112.75</span>
-      <span>€225.50 due today</span>
-      <b>Review booking →</b>
-    </Link>
-  </div>;
-}
-
-function BuildAttachment() {
+  if (stage === "build") return (
+    <div className="dk-mini-release">
+      <div><LabelMark /><b>Mira Vale</b><strong>Undertow</strong><span>Out 21 May</span></div>
+    </div>
+  );
   return (
-    <div className="dk-build-attachment" aria-hidden="true">
-      <Artwork src="/media/week/stay.webp" alt="" width={640} height={542} />
-      <div>
-        <span>The Courtyard</span>
-        <small>22–24 May · 2 adults</small>
-        <dl>
-          <div><dt>Total</dt><dd>€225.50</dd></div>
-          <div><dt>Deposit today</dt><dd>€45</dd></div>
-          <div><dt>Balance</dt><dd>€180.50</dd></div>
-        </dl>
-        <b>Pay €45 now</b>
+    <div className="dk-mini-brief">
+      <Sleeve />
+      <div><strong>14 May</strong>
+        <span><Globe /> Shop</span><span><Mail /> Newsletter</span><span><Camera /> Instagram</span>
       </div>
     </div>
   );
 }
 
-const updates = [
-  { slug: "audit", date: "Monday, 7 April", note: <AuditMessage />, label: "Open the checkout audit" },
-  { slug: "prototype", date: "Wednesday, 9 April", note: <PrototypeMessage />, label: "Try both prototypes" },
-  { slug: "build", date: "Wednesday, 16 April", note: <BuildMessage />, label: "Test the checkout" },
-];
-
-/** Every preview is a direct link to a working deliverable. No Slack connection. */
+/** Every preview links to the same message and attachment in the sample channel. */
 export function ProjectPreview({ prototype = false }: { prototype?: boolean }) {
   return (
     <ProjectStages initial={prototype ? 1 : 0}>
-      {updates.map(({ slug, date, note, label }) => slug === "prototype" ? (
-        <div key={slug} className="dk-thread-preview">
-          <Link className="dk-prototype-intro" href="/services/week-one#prototype" nearby aria-label={label + " in the sample project"}>
-            <Channel>
-              <Day>{date}</Day>
-              {note}
-              <span className="dk-attachment-action">{label} <ArrowUpRight size={16} aria-hidden="true" /></span>
-            </Channel>
-          </Link>
-          <div className="dk-message-preview dk-preview-prototype">
-            <PrototypeAttachment />
-          </div>
-        </div>
-      ) : (
+      {projectDays.map(({ id, date, note: Note, action }) => (
         <Link
-          key={slug}
-          href={"/services/week-one#" + slug}
+          key={id}
+          href={"/services/week-one#" + id}
           className="dk-thread-preview"
           nearby
-          aria-label={label + " in the sample project"}
+          aria-label={action + " in the sample project"}
         >
           <Channel>
             <Day>{date}</Day>
-            {note}
-            <span className="dk-attachment-action">{label} <ArrowUpRight size={16} aria-hidden="true" /></span>
+            <Note />
+            <span className="dk-attachment-action">{action} <ArrowUpRight size={16} aria-hidden="true" /></span>
           </Channel>
-          <div className={"dk-message-preview dk-preview-" + slug}>
-            {slug === "build" ? <BuildAttachment /> : (
-              <Artwork
-                src="/media/week/checkout-audit.webp"
-                width={1152}
-                height={639}
-                alt="Three checkout screens annotated on the audit board"
-              />
-            )}
-            {slug === "audit" && <><BoardCursor name="Maya" /><BoardCursor name="Damir" /></>}
+          <div className="dk-message-preview" aria-hidden="true">
+            <AttachmentPreview stage={id} />
           </div>
         </Link>
       ))}

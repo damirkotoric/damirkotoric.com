@@ -12,8 +12,8 @@ import { Example } from "./examples";
 import { ProductTour } from "./product-tour";
 import { MvpSteps } from "./mvp-steps";
 import { BriefCheck } from "./brief-check";
-import { Checkout } from "@/app/services/week-one/try";
-import "@/app/services/week-one/week.css";
+import { Checkout } from "@/app/product-redesign/checkout";
+import "@/app/product-redesign/checkout.css";
 import "@/app/products/tour.css";
 import "./service-examples.css";
 import { FilmPoster } from "./film-poster";
@@ -157,11 +157,11 @@ function StandardService({ service: key }: { service: Exclude<ServiceKey, "autom
           <div>
             <Heading as="h2">When does the card get charged?</Heading>
             <p>You’re booking two nights in Split. Before you tap the button, picture the next screen. Will you get one last look at your dates, or will the booking be paid? Try both versions with the test card.</p>
-            <Link nearby className="dk-text-link" href="/services/week-one#research">
+            <Link nearby className="dk-text-link" href="/craft/testing-the-pay-button">
               See how I’d test it <ArrowRight />
             </Link>
           </div>
-          <Checkout comparison />
+          <Checkout />
         </section>
       ) : s.example === "donotstay" && (
         <div id={key === "ai" ? "hard-part" : "example"}>

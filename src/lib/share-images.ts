@@ -42,7 +42,7 @@ const captions = new Map<string, string>([
   ["blog", "Notes on making software. A wall of sketches and votes on sticky notes."],
   ["testimonials", "In their words. Gold quotation marks introduce feedback about working with Damir Kotorić."],
   ["services", "Work with me. Damir Kotorić’s audiobook player, a hotel review and the Giza Project."],
-  ["week-one", "A checkout redesign in Slack. Damir shares a product audit with three annotated screens."],
+  ["week-one", "A week in Slack. The sleeve and vinyl record for Undertow, a sample release for an independent label."],
   ["product-redesign", "Start where people get stuck. A hotel booking on two phone screens at Booking.com."],
   ["mvp-development", "From an idea to the first release. The Beamy player on a phone."],
   ["ai-integration-services", "What are your users pasting into ChatGPT? A hotel terrace and a DoNotStay warning about live music."],

@@ -2,19 +2,16 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { Check, Copy, RotateCcw, ArrowLeft, ArrowRight, TicketCheck } from "lucide-react";
+import { Check, RotateCcw, ArrowLeft, ArrowRight, TicketCheck } from "lucide-react";
 import { useCheckoutAction } from "./use-checkout-action";
-import { usePageQuery } from "@/hooks/use-page-query";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { track } from "@/lib/analytics";
 
 type Version = "A" | "B";
 type Screen = "booking" | "confirm" | "done";
 
-export function Checkout({ comparison = false }: { comparison?: boolean } = {}) {
-  const requested = usePageQuery().get("version");
-  const [choice, setVersion] = useState<Version>();
-  const version = choice ?? (!comparison && requested === "B" ? "B" : "A");
+export function Checkout() {
+  const [version, setVersion] = useState<Version>("A");
   const [screen, setScreen] = useState<Screen>("booking");
   const [seen, setSeen] = useState<Partial<Record<Version, boolean>>>({});
   const [announced, announce] = useState("");
@@ -27,21 +24,15 @@ export function Checkout({ comparison = false }: { comparison?: boolean } = {}) 
   const buttonText = review ? "Pay €225.50 now" : version === "A" ? "Pay now" : "Review booking";
 
   function begin(v: Version, focus = false) {
-    if (!comparison && v !== version) {
-      const url = new URL(location.href);
-      url.searchParams.set("version", v);
-      url.hash = "prototype";
-      history.replaceState(history.state, "", url);
-    }
     setVersion(v);
     setScreen("booking");
-    announce((comparison ? (v === "A" ? "Before" : "After") : "Version " + v) + ". A two-night stay for two adults. Total €225.50.");
+    announce((v === "A" ? "Before" : "After") + ". A two-night stay for two adults. Total €225.50.");
     if (focus) go.current?.focus({ preventScroll: true });
   }
 
   function step() {
     if (done) return begin(both ? version : other);
-    track("demo_used", { item: "week_one_checkout" });
+    track("demo_used", { item: "redesign_checkout" });
     if (version === "B" && !review) {
       setScreen("confirm");
       announce("Review your booking. A two-night stay for two adults. €225.50 due today. No payment yet.");
@@ -69,7 +60,7 @@ export function Checkout({ comparison = false }: { comparison?: boolean } = {}) 
             aria-pressed={version === v}
             onClick={() => begin(v)}
           >
-            {comparison ? (v === "A" ? "Before" : "After") : v === "A" ? "A · Original" : "B · Review first"}
+            {v === "A" ? "Before" : "After"}
             {seen[v] && <Check aria-label="Tried" size={15} />}
           </button>
         ))}
@@ -158,7 +149,7 @@ export function Checkout({ comparison = false }: { comparison?: boolean } = {}) 
                 </>
               ) : (
                 <>
-                  {comparison ? (other === "B" ? "Try the redesign" : "Try the original") : "Try version " + other}
+                  {other === "B" ? "Try the redesign" : "Try the original"}
                   <ArrowRight size={18} />
                 </>
               )
@@ -177,111 +168,6 @@ export function Checkout({ comparison = false }: { comparison?: boolean } = {}) 
           shows the amount on the final button.
         </p>
       </noscript>
-    </section>
-  );
-}
-
-const studies = [
-  {
-    label: "Pay in full",
-    task: "Book two nights for two people. You have €250 for the hotel.",
-    question: "“At what point do you expect money to leave your account?”",
-    signal: "Can travellers identify the last step and the full charge before they commit?",
-    watch: "Completed bookings and questions about unexpected charges per 1,000 bookings.",
-  },
-  {
-    label: "Deposit",
-    task: "Book two nights. You have €60 today and can pay the rest next month.",
-    question: "“What would you see on your bank statement today? And next month?”",
-    signal: "Can travellers explain the €45 deposit and when the remaining €180.50 is due?",
-    watch: "Completed bookings and questions about the timing of the balance per 1,000 bookings.",
-  },
-] as const;
-
-function lines(index: number) {
-  const spec = studies[index];
-  return [
-    ["Set up the test", index === 0
-      ? "Use a test card. Alternate which checkout people see first, A or B. Let them book without coaching."
-      : "In the test build, choose Deposit and use a test card. Let each traveller book without coaching."],
-    ["Give them a task", spec.task],
-    ["Pause before the final tap", "“What do you expect to happen next?”"],
-    ["Then ask", spec.question],
-    ["Listen for", spec.signal],
-    ["If we test at scale", spec.watch],
-    ["When to pause", "If the rate of questions about charges rises, pause the rollout and investigate, even if more people book."],
-  ];
-}
-
-export function Study() {
-  const ready = useHydrated();
-  const [index, choose] = useState(0);
-  const [status, setStatus] = useState<"ready" | "copied" | "manual">("ready");
-  const fallback = useRef<HTMLTextAreaElement>(null);
-  const experiment = [
-    "Checkout study · " + studies[index].label,
-    ...lines(index).map(([key, body]) => key + "\n" + body),
-    "Test checkout · https://damirkotoric.com/services/week-one#" + (index === 0 ? "prototype" : "build"),
-    "Damir Kotorić’s sample study · https://damirkotoric.com/services/week-one#research",
-  ].join("\n\n");
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(experiment);
-      setStatus("copied");
-    } catch {
-      setStatus("manual");
-      requestAnimationFrame(() => {
-        fallback.current?.focus();
-        fallback.current?.select();
-      });
-    }
-  }
-  return (
-    <section className="dk-week-experiment" aria-label="Sample research plan">
-      <div
-        className="dk-week-switch"
-        role="group"
-        aria-label="Type of booking"
-        data-second={index === 1 || undefined}
-      >
-        {studies.map(({ label }, i) => (
-          <button
-            key={label}
-            type="button"
-            aria-pressed={i === index}
-            disabled={!ready}
-            onClick={() => {
-              choose(i);
-              setStatus("ready");
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <dl aria-live="polite" aria-atomic="true">
-        {lines(index).map(([label, body]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{body}</dd>
-          </div>
-        ))}
-      </dl>
-      <a href={index === 0 ? "#prototype" : "#build"} className="dk-text-link">
-        {index === 0 ? "Compare checkouts A and B" : "Open the test build and choose Deposit"} <ArrowRight />
-      </a>
-      {ready && (
-        <button type="button" onClick={copy} className="dk-text-link" aria-live="polite">
-          {status === "copied" ? <Check /> : <Copy />}
-          {status === "copied" ? "Test plan copied" : "Copy test plan"}
-        </button>
-      )}
-      {status === "manual" && (
-        <label>
-          Copy the selected text
-          <textarea readOnly value={experiment} rows={6} ref={fallback} />
-        </label>
-      )}
     </section>
   );
 }

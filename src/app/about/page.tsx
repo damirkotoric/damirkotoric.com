@@ -68,11 +68,8 @@ export default function About() {
             <p className="dk-body-lead">
               I meet with my teammates every week. In between, I share short updates in Slack with a link to the latest build.
             </p>
-            <p className="dk-body-lead">
-              This sample conversation is based on checkout research I did at Booking.com.
-            </p>
-            <Link nearby className="dk-text-link" href="/work/booking-com">
-              Read the Booking.com case study <ArrowRight />
+            <Link nearby className="dk-text-link" href="/services/week-one">
+              See a week of Slack updates <ArrowRight />
             </Link>
           </div>
           <ProjectPreview prototype />

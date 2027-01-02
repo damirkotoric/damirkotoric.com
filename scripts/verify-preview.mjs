@@ -546,12 +546,29 @@ for (const path of ["/services", "/services/week-one"]) {
 const handover = linksOn("/services/week-one").find(a => a.class === "dk-delivery-file");
 assert.equal(handover["aria-haspopup"], "dialog");
 assert(!handover.download);
-assert.equal(attrs(week, "input").filter(i => i.type === "checkbox").length >= 6, true);
-assert(week.includes("Duplicate taps and slow responses") && week.includes("Before releasing"));
+const project = week.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
+assert.doesNotMatch(project, /week two|two weeks|checkout|booking\.com/i);
+assert.deepEqual(
+  Array.from(project.matchAll(/class="dk-channel-day"><span>([^<]+)<\/span>/g), m => m[1]),
+  ["Monday, 3 May", "Wednesday, 5 May", "Friday, 7 May"],
+);
+assert(project.includes('aria-label="Vinyl colour"') && project.includes('aria-label="Record release automation"'));
+assert(project.includes('aria-label="Release date"') && project.includes("Approve drafts"));
+assert(project.includes("Newsletter") && project.includes("Instagram") && project.includes("Shop"));
+assert.equal(attrs(project, "input").filter(i => i.type === "checkbox").length, 8);
+assert(project.includes("Move the date") && project.includes("Try a late change") && project.includes("Before approval"));
+assert.equal(handover.href, "/media/week/release-checklist.txt");
+assert((await (await get(handover.href)).text()).includes("Low Tide Records"));
+for (const cover of ["/media/week/undertow.webp", "/media/week/undertow-560.webp"]) {
+  assert(attrs(project, "img").some(img => img.src === cover));
+  assert.equal((await get(cover)).headers.get("content-type"), "image/webp");
+}
+assert(linksOn("/product-redesign").some(a => a.href === "/craft/testing-the-pay-button"));
+assert(linksOn("/craft/testing-the-pay-button").some(a => a.href === "/product-redesign#example"));
 for (const id of ["audit", "prototype", "research", "system", "build", "handover"]) {
   assert(week.includes('id="' + id + '"'), "Missing sample stage " + id);
   if (["audit", "prototype", "build"].includes(id)) {
-    for (const from of ["/", "/services", "/about"]) {
+    for (const from of ["/", "/services", "/about", "/craft"]) {
       assert(
         linksOn(from).some((a) => a.href === "/services/week-one#" + id),
         "Missing link from " + from + " to " + id,

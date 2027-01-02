@@ -179,7 +179,7 @@ export function ArticlePage({ article: d }: { article: Article }) {
         {story.third && <Part part={story.third} />}
         {d.slug === "testing-the-pay-button" && (
           <div className="dk-essay-copy dk-payment-plan">
-            <Link nearby className="dk-text-link" href="/services/week-one#prototype">
+            <Link nearby className="dk-text-link" href="/product-redesign#example">
               Compare two sample checkouts based on this study <ArrowRight />
             </Link>
           </div>

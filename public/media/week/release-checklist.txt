@@ -1,0 +1,41 @@
+Low Tide Records · Mira Vale · Undertow
+Release checklist
+
+Damir Kotorić
+Friday, 7 May
+Sample project for a fictional record label.
+
+A change to the release date updates the album page, the email and the Instagram artwork. Every change clears approval.
+
+Keep the drafts private until the label manager has checked the release date and the pressing plant has confirmed delivery.
+
+BEFORE APPROVAL
+
+[ ] Confirm the pressing date
+Check the plant’s latest delivery estimate. Allow time for packing and shipping before promising a date to fans.
+
+[ ] Check the shop
+Switch between black vinyl (£24) and red vinyl (£28). The sleeve stays the same. The record colour and price change together.
+
+[ ] Move the date
+Change 14 May to 21 May. Check the shop, the newsletter subject and body, the caption and the date printed on the Instagram artwork.
+
+[ ] Check the artwork
+Preview the square post on a phone. Make sure the album title and new date are legible. Add a description of the cover for screen readers.
+
+[ ] Try a late change
+Approve the drafts, then change the date again. Check that approval clears and the previous files are no longer offered for download. Discard any copies you downloaded earlier.
+
+BEFORE CONNECTING LIVE ACCOUNTS
+
+[ ] Check the links
+Open the shop link from a test email and the link in the label’s Instagram profile. Confirm they lead to the same record on mobile and desktop.
+
+[ ] Check who can publish
+Use a private channel and a test mailing list first. Only the label manager should be able to send or schedule approved material.
+
+[ ] Rehearse a delay
+If an announcement has already been scheduled, pause it before changing the date. If it has gone out, send an update to the people affected.
+
+Next decision
+Should the label manager schedule each channel separately or release everything at once?

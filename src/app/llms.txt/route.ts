@@ -32,7 +32,7 @@ export async function GET() {
       entry(
         "A sample project in Slack",
         "/services/week-one",
-        "Follow a checkout redesign from product audit and prototype to design system, test build and handover",
+        "A week with a fictional record label. Try the album page and turn one release date into shop, email and Instagram drafts",
       ),
       ...serviceKeys.map((key) => entry(services[key].name, services[key].path, services[key].line)),
       entry("Contact", "/contact", "Project enquiries via the form or " + EMAIL),
