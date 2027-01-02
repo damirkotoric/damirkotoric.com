@@ -98,9 +98,10 @@ export const sample: Enquiry[] = [
 export function enquiry(design: Design): Enquiry {
   return { ...design, name: "Your cabin", id: "TC-109", contact: "visitor", town: "Your site" };
 }
-export const states = { ready: "Proposal ready", access: "Site check", budget: "Over budget", duplicate: "Duplicate" };
+export const states = { ready: "Estimate sent", access: "Site check", budget: "Over budget", duplicate: "Duplicate" };
 export type State = keyof typeof states;
-type Alternative = { path: string; note: string };
+export type Change = Pick<Design, "model" | "upgrades">;
+type Alternative = { path: string; note: string; change: Change };
 
 // Only share the choices that affect this estimate. A link never carries a buyer's identity.
 function designPath(design: Design, rate: number) {
@@ -126,7 +127,7 @@ export function savedDesign(params: URLSearchParams) {
 
 // Preserve bedrooms first, then as many requested options as possible.
 // At most three models × eight subsets. Use the same freight and deck rules as the buyer.
-function findAlternative(lead: Enquiry, rate: number): Alternative | undefined {
+export function findAlternative(lead: Design, rate: number): Alternative | undefined {
   const combinations = lead.upgrades.reduce<Extra[][]>((sets, item) =>
     [...sets, ...sets.map(set => [...set, item])], [[]]);
   for (const model of [...models].reverse()) {
@@ -148,9 +149,9 @@ function findAlternative(lead: Enquiry, rate: number): Alternative | undefined {
     } else {
       const items = design.upgrades.map(o => extras[o].toLowerCase());
       const spec = items.length ? " with the " + items.join(" and ") : " with the standard fittings";
-      note = "We could deliver the " + cabin.name + spec + " for " + price + ".";
+      note = "The " + cabin.name + spec + " comes to about " + price + " delivered.";
     }
-    return { path: designPath(design, rate), note };
+    return { path: designPath(design, rate), note, change: { model, upgrades: design.upgrades } };
   }
 }
 
@@ -163,6 +164,9 @@ export interface Result {
   reply: string;
   owner: string;
   alternative?: Alternative;
+  followedUp?: boolean;
+  quote?: "review" | "sent";
+  note?: string;
 }
 export function processBatch(input: Enquiry[], rate: number): Result[] {
   const known = new Map<string, string>();
@@ -184,10 +188,10 @@ export function processBatch(input: Enquiry[], rate: number): Result[] {
       const request = km > lastKm
         ? "Your site is beyond our standard delivery area. Could you send the site address so I can get a transport price?"
         : access === "tight" ? "Could you send the width at the narrowest point of your driveway and a photo of the turn in from the road?"
-          : "Could you send a photo of the entrance and let me know whether a delivery truck can reach the site?";
+          : "Could you send a photo of the entrance and the width of the narrowest part of your driveway?";
       return {
         ...base, state: "access", owner: "Logistics", task: km > lastKm ? "Request a freight price" : "Check the delivery route",
-        reason: review + ". Hold the proposal until we have a delivery plan.",
+        reason: review + ". Confirm delivery before quoting a total.",
         reply: start + "Thanks for choosing " + cabin.name + ". " + request + finish,
       };
     }
@@ -197,24 +201,75 @@ export function processBatch(input: Enquiry[], rate: number): Result[] {
       return {
         ...base, alternative, state: "budget", owner: "Sales", task: "Discuss alternatives",
         reason: money(over) + " over budget. Check the options with the buyer first.",
-        reply: start + "Your " + cabin.name + " comes to " + money(total) + " including delivery, " + money(over) + " above your budget. " + next + finish,
+        reply: start + "We estimate " + money(total) + " for " + cabin.name + " including delivery. That’s " + money(over) + " above your budget. " + next + " We’ll email a final quote after we talk through your options and site access." + finish,
       };
     }
     return {
-      ...base, state: "ready", owner: "Sales", task: "Review the proposal",
-      reason: "Standard access and within budget. Check the proposal before sending.",
-      reply: start + "I’ve attached your " + cabin.name + " floor plan and the itemised estimate of " + money(total) + " including delivery and GST. Site works, permits and utility connections are separate. Would you like to walk through the plan together?" + finish,
+      ...base, state: "ready", owner: "Sales", task: "Confirm the details by phone",
+      reason: "The buyer has a rough estimate. Check the design and truck access on the call before you approve a final quote.",
+      reply: start + "Your " + cabin.name + " comes to about " + money(total) + " including delivery and GST. I’ve attached your floor plan and the breakdown. Site works, foundations, permits and utility connections are separate.\n\nThis is a rough estimate. We’ll email a final quote after a quick call to confirm your design and site access. When suits you?" + finish,
     };
   });
 }
 
+export type Action = "access" | "agree" | "followUp" | "call" | "back" | "edit" | "send";
+
+// These transitions are local to the sample inbox. Never dispatch an email.
+// Re-price confirmed changes with the same checks as a new enquiry.
+export function advance(row: Result, rate: number, action: Action, note = ""): Result {
+  if (row.state === "duplicate" || row.quote === "sent") return row;
+  if (action === "access" && row.state === "access" && row.lead.km <= lastKm) {
+    return processBatch([{ ...row.lead, access: "clear" }], rate)[0];
+  }
+  if (action === "agree" && row.state === "budget" && row.alternative) {
+    return processBatch([{ ...row.lead, ...row.alternative.change }], rate)[0];
+  }
+  if (action === "followUp" && row.state !== "ready" && !row.followedUp) {
+    return { ...row, followedUp: true, task: "Waiting for a reply" };
+  }
+  if (row.state !== "ready" || row.price.total === null) return row;
+  if (action === "call" && !row.quote) {
+    return { ...row, quote: "review", task: "Review the final quote" };
+  }
+  if (action === "back" && row.quote === "review") {
+    return { ...row, quote: undefined, task: "Confirm the details by phone" };
+  }
+  if (action === "edit" && row.quote === "review") return { ...row, note: note.slice(0, 280) };
+  if (action === "send" && row.quote === "review") {
+    return { ...row, quote: "sent", note: row.note?.trim(), task: "Final quote sent" };
+  }
+  return row;
+}
+
+export function status(row: Result) {
+  if (row.quote === "sent") return "Quote sent";
+  if (row.quote === "review") return "For review";
+  if (row.followedUp) return "Follow-up sent";
+  return states[row.state];
+}
+export const recipient = ({ lead }: Result) => lead.contact + "@example.com";
+export function emailSubject(row: Result) {
+  return "Your " + row.price.cabin.name + (row.quote ? " final quote" : row.state === "ready" ? " estimate" : " enquiry");
+}
+export function emailBody(row: Result, note = row.note) {
+  if (!row.quote || row.price.total === null) return row.reply;
+  const { name, contact } = row.lead;
+  const greeting = "Hi " + (contact === "visitor" ? "there" : name.split(" ")[0]) + ",\n\n";
+  return greeting + "Thanks for the call. I’ve attached the floor plan and final quote for your " + row.price.cabin.name +
+    ". The total is " + money(row.price.total) + " including delivery and GST. Site works, foundations, permits and utility connections are separate." +
+    (note?.trim() ? "\n\n" + note.trim() : "") + "\n\nMaya\nTarn Cabins";
+}
+
 export function salesRows(rows: Result[]) {
   const values = [
-    ["Request", "Name", "Email", "Location", "Cabin", "Options", "Distance (km)", "Access", "Budget (AUD)", "Cabin and extras (AUD)", "Delivery (AUD)", "Estimate (AUD)", "Status", "Team", "Next action"],
-    ...rows.map(({ lead, price, state, owner, task }) => [
-      lead.id, lead.name, lead.contact + "@example.com", lead.town, price.cabin.name, lead.upgrades.map(o => extras[o]).join(" + "), lead.km, lead.access, lead.budget,
-      price.subtotal, price.freight ?? "", state === "duplicate" ? "" : price.total ?? "", states[state], owner, task,
-    ]),
+    ["Request", "Name", "Email", "Location", "Cabin", "Options", "Distance (km)", "Access", "Budget (AUD)", "Cabin and extras (AUD)", "Delivery (AUD)", "Estimate (AUD)", "Status", "Team", "Next action", "Final quote sent (AUD)"],
+    ...rows.map(row => {
+      const { lead, price, state, owner, task } = row;
+      return [
+        lead.id, lead.name, recipient(row), lead.town, price.cabin.name, lead.upgrades.map(o => extras[o]).join(" + "), lead.km, lead.access, lead.budget,
+        price.subtotal, price.freight ?? "", state === "duplicate" ? "" : price.total ?? "", status(row), owner, task, row.quote === "sent" ? price.total : "",
+      ];
+    }),
   ];
   return values.map(row => row.map(field => '"' + String(field).replaceAll('"', '""') + '"').join(",")).join("\r\n") + "\r\n";
 }

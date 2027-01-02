@@ -550,13 +550,13 @@ assert.deepEqual(
   Array.from(project.matchAll(/class="dk-channel-day"><span>([^<]+)<\/span>/g), m => m[1]),
   ["Monday, 3 May", "Wednesday, 5 May", "Friday, 7 May"],
 );
-for (const area of ["Quote audit", "Design a Tarn cabin", "Tarn sales inbox"]) {
+for (const area of ["Quote audit", "Design a Tarn cabin", "Ask Tarn", "Tarn sales inbox"]) {
   assert(project.includes('aria-label="' + area + '"'), "Missing sample tool " + area);
 }
 assert.equal(attrs(project, "div").filter(el => el.class === "tn-audit-row").length, 6);
 assert.equal(attrs(project, "input").filter(i => i.type === "checkbox").length, 3);
 assert.equal(attrs(project, "input").filter(i => i.type === "range").length, 3);
-assert(project.includes("8 of 8 passed") && project.includes("Process 9 enquiries"));
+assert(project.includes("12 of 12 passed") && project.includes("Process 9 enquiries"));
 assert(project.includes("$183,800") && project.includes("3 of 6 differ"));
 const rateCard = "/media/week/tarn-rates.pdf";
 assert(linksOn("/services/week-one").some(a => a.href === rateCard));
@@ -586,6 +586,46 @@ const cases = [ownCabin, ...quotes.sample];
 const batch = quotes.processBatch(cases, 40);
 assert.deepEqual(batch.map(row => row.state), ["ready", "ready", "access", "budget", "ready", "access", "ready", "access", "duplicate"]);
 assert.equal(batch[0].price.total, 183800);
+const { answer } = tsRequire("../src/app/services/week-one/answers.ts", import.meta.url);
+assert.match(answer("What's included?", ownCabin, 40).text, /kitchen/);
+assert.match(answer("How much is delivery?", ownCabin, 40).text, /\$2,800/);
+assert.match(answer("How much is delivery?", ownCabin, 45).text, /\$3,150/);
+assert.match(answer("How much with solar?", ownCabin, 40).text, /\$199,800/);
+assert.match(answer("Can a truck get in?", cases[2], 40).text, /photo/);
+assert.match(answer("How much is delivery 305 km away?", ownCabin, 40).text, /site address/);
+assert.match(answer("Do you offer a warranty?", ownCabin, 40).text, /call/);
+assert.match(answer("How big is the deck?", ownCabin, 40).text, /12 m/);
+assert.match(answer("How much would I save without the extended deck?", ownCabin, 40).text, /save \$12,000/);
+assert.match(answer("What’s the battery capacity?", ownCabin, 40).text, /confirm capacity/);
+assert.match(answer("Is this a final quote?", ownCabin, 40).text, /rough estimate/);
+assert.equal(answer("How much for two bedrooms?", ownCabin, 40).change.model, "bay");
+const jo = answer("Can I keep both bedrooms on a $260,000 budget?", cases[3], 40);
+assert.deepEqual(jo.change, { model: "bay", upgrades: ["tank"] });
+assert.equal(quotes.estimate({ ...cases[3], ...jo.change }, 40).total, 258900);
+assert.match(batch[0].reply, /rough estimate/);
+assert.match(batch[0].reply, /email a final quote/);
+for (const row of batch) {
+  assert.equal(quotes.advance(row, 40, "send"), row);
+  if (row.state !== "ready") assert.equal(quotes.advance(row, 40, "call"), row);
+  if (row.state === "duplicate") assert.equal(quotes.advance(row, 40, "followUp"), row);
+}
+const review = quotes.advance(batch[0], 40, "call");
+assert.equal(review.quote, "review");
+assert.equal(quotes.advance(review, 40, "back").quote, undefined);
+const edited = quotes.advance(review, 40, "edit", "Thanks for confirming the gate width.");
+assert.match(quotes.emailBody(edited), /gate width/);
+const complete = quotes.advance(edited, 40, "send");
+assert.equal(complete.quote, "sent");
+assert.match(quotes.emailBody(complete), /\$183,800/);
+assert.match(quotes.emailBody(complete), /gate width/);
+assert.equal(quotes.advance(complete, 40, "send"), complete);
+assert.equal(quotes.advance(complete, 40, "edit", "changed"), complete);
+assert.match(quotes.salesRows([complete]), /Quote sent/);
+const waiting = quotes.advance(batch[2], 40, "followUp");
+assert.equal(quotes.advance(waiting, 40, "followUp"), waiting);
+assert.equal(quotes.advance(waiting, 40, "access").price.total, 185800);
+assert.equal(quotes.advance(batch[7], 40, "access"), batch[7]);
+assert.equal(quotes.advance(batch[3], 40, "agree").price.total, 258900);
 assert.equal(batch[3].price.over, 14900);
 assert(batch[3].reply.includes("$258,900"));
 const revised = new URL(batch[3].alternative.path, base);
@@ -611,7 +651,7 @@ assert.deepEqual(quotes.processBatch([
 ], 40).map(row => row.state), ["budget", "duplicate", "ready"]);
 assert(linksOn("/product-redesign").some(a => a.href === "/craft/testing-the-pay-button"));
 assert(linksOn("/craft/testing-the-pay-button").some(a => a.href === "/product-redesign#example"));
-for (const id of ["audit", "prototype", "planner", "research", "system", "build", "handover"]) {
+for (const id of ["audit", "prototype", "planner", "chat", "research", "system", "build", "handover"]) {
   assert(week.includes('id="' + id + '"'), "Missing sample stage " + id);
   if (["audit", "prototype", "build"].includes(id)) {
     for (const from of ["/", "/services", "/about", "/craft"]) {

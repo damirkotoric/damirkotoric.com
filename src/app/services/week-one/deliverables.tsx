@@ -7,7 +7,10 @@ import { TarnMark } from "@/components/practice/tarn-mark";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { usePageQuery } from "@/hooks/use-page-query";
 import { track } from "@/lib/analytics";
-import { audit, cabins, type Design, models, money, savedDesign, standardRate } from "./quoting";
+import {
+  advance, audit, cabins, enquiry, models, money, processBatch, sample, savedDesign, standardRate,
+  type Action, type Design, type Result,
+} from "./quoting";
 
 export function Timeline({ stages }: { stages: { id: string; name: string; day: string }[] }) {
   const [current, setCurrent] = useState(stages[0].id);
@@ -43,28 +46,57 @@ export function Timeline({ stages }: { stages: { id: string; name: string; day: 
 }
 
 function useProjectState(start: ReturnType<typeof savedDesign>) {
-  const [design, setDesign] = useState<Design>(start.design);
+  const [personal, setDesign] = useState<Design>(start.design);
+  const [example, setExample] = useState<{ question: string; design: Design } | null>(null);
+  const design = example?.design ?? personal;
   const [rate, setRate] = useState(start.rate);
   const [processed, setProcessed] = useState(false);
+  const [batch, setBatch] = useState<Result[] | null>(null);
   const [active, select] = useState(0);
   const ready = useHydrated();
 
+  function tryRequest(id: string, question: string) {
+    const { model, upgrades, km, budget, access } = sample.find(row => row.id === id)!;
+    setExample({ question, design: { model, upgrades, km, budget, access } });
+  }
   function revise(change: Partial<Design>) {
+    if (example) {
+      setExample({ ...example, design: { ...example.design, ...change } });
+      return;
+    }
     setDesign(old => ({ ...old, ...change }));
-    // A change to the price or the site invalidates the entire previous export.
+    // Reprocess the visitor’s design without undoing calls logged for other buyers.
     setProcessed(false);
     select(0);
   }
   function reprice(next: number) {
     setRate(next);
+    setBatch(null);
     setProcessed(false);
   }
   function run(fromBuilder = false) {
-    if (fromBuilder) select(0);
+    if (fromBuilder) {
+      if (example) {
+        setDesign(example.design);
+        setExample(null);
+      }
+      select(0);
+    }
+    setBatch(previous => {
+      if (previous && processed && !(fromBuilder && example)) return previous;
+      const mine = enquiry(fromBuilder ? design : personal);
+      if (!previous) return processBatch([mine, ...sample], rate);
+      return [...processBatch([mine], rate), ...previous.slice(1)];
+    });
     setProcessed(true);
     track("demo_used", { item: "tarn_sales" });
   }
-  return { design, revise, rate, reprice, ready, processed, active, select, run };
+  function act(id: string, action: Action, note?: string) {
+    setBatch(previous => previous?.map(row => row.lead.id === id ? advance(row, rate, action, note) : row) ?? null);
+  }
+  const rows = processed && batch ? batch : processBatch([enquiry(personal), ...sample], rate);
+  return { design, revise, rate, reprice, ready, processed, active, select, run, act, rows,
+    example, tryRequest, restore: () => setExample(null) };
 }
 
 const Context = createContext<ReturnType<typeof useProjectState> | null>(null);
@@ -83,6 +115,17 @@ export function useProject() {
   const project = useContext(Context);
   if (!project) throw new Error("Tarn controls need a project");
   return project;
+}
+
+export function TryRequest({ site = false }: { site?: boolean }) {
+  const { tryRequest } = useProject();
+  return (
+    <a href="#chat" onClick={() => site
+      ? tryRequest("TC-107", "I’m not sure a truck can get in. What do you need?")
+      : tryRequest("TC-106", "Can I keep both bedrooms on a $260,000 budget?")}>
+      {site ? "See what Tarn asks Rose" : "Try Jo’s budget"}
+    </a>
+  );
 }
 
 export function HeroCabin() {
@@ -155,7 +198,7 @@ export function PricingAudit() {
         <span role="status">{flagged.length} of {rows.length} differ</span>
         <button type="button" disabled={rate === standardRate} onClick={() => reprice(standardRate)} className="tn-inline"><RotateCcw /> Reset</button>
       </div>
-      <p className="tn-fine">Changing this rate reprices all six jobs, the cabin builder and the sales inbox.</p>
+      <p className="tn-fine">Changing the rate updates all six jobs and the cabin planner. It also resets the sales inbox.</p>
     </section>
   );
 }

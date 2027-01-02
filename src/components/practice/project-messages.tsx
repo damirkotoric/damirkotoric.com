@@ -66,7 +66,7 @@ export function PricingMessage() {
 export function WebsiteMessage() {
   return (
     <Message at="12:40 PM">
-      <p>I’ve built the planner. Try adding solar to the two-bedroom cabin, then switch to the studio. It’ll keep your options and show how much you’d save, including delivery.</p>
+      <p>I’ve added a chat beside the calculator. Ask Tarn what delivery costs, then change the distance. The answer updates with the estimate.</p>
     </Message>
   );
 }
@@ -74,15 +74,15 @@ export function WebsiteMessage() {
 export function SalesMessage() {
   return (
     <Message at="11:35 AM">
-      <p>I’ve connected the planner to the sales inbox. You can now turn a whole batch of enquiries into proposals and draft replies in one go. Any tricky deliveries go to logistics.</p>
+      <p>The sales inbox is ready. Process the batch and buyers get a rough estimate automatically. If the site or budget needs a closer look, you get a draft follow-up instead.</p>
     </Message>
   );
 }
 
 export const projectDays = [
   { id: "audit", name: "Pricing audit", date: "Monday, 3 May", action: "Check the quotes", note: PricingMessage },
-  { id: "prototype", name: "Cabin builder", date: "Wednesday, 5 May", action: "Design a cabin", note: WebsiteMessage },
-  { id: "build", name: "Sales automation", date: "Friday, 7 May", action: "Run the batch", note: SalesMessage },
+  { id: "prototype", name: "Planner and chat", date: "Wednesday, 5 May", action: "Design a cabin", note: WebsiteMessage },
+  { id: "build", name: "Refinements and sales", date: "Friday, 7 May", action: "Review proposals", note: SalesMessage },
 ];
 
 function AttachmentPreview({ stage }: { stage: string }) {

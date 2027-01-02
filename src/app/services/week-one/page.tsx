@@ -11,12 +11,12 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { Handover } from "./handover";
 import { CabinBuilder } from "./builder";
 import { SalesInbox } from "./inbox";
-import { HeroCabin, Project, PricingAudit, Timeline } from "./deliverables";
+import { HeroCabin, Project, PricingAudit, Timeline, TryRequest } from "./deliverables";
 import "./week.css";
 
 const path = "/services/week-one";
 const title = "What I’d build in a week";
-const description = "Design and price a cabin, then process a batch of sales enquiries. A sample week of product design and automation with Damir Kotorić for a fictional cabin builder.";
+const description = "Design a cabin in 3D, ask about the price and send a final quote from the sales inbox. A sample week of design and automation for a fictional cabin builder.";
 
 export const metadata = pageMetadata({
   title: title + " — Design and automation with " + FULL_NAME,
@@ -62,8 +62,8 @@ export default function SampleProject() {
               <Breadcrumb section="Services">Sample project</Breadcrumb>
               <Heading as="h1">What I’d build in a week.</Heading>
               <p className="dk-body-lead">
-                I built a website where buyers can design a cabin and see the price as they go. It checks delivery costs and{" "}
-                <strong className="dk-brush">drafts the proposal</strong> for the sales team.
+                I built a site where buyers design a cabin in 3D and get a rough price straight away. After a call, the sales team can review and{" "}
+                <strong className="dk-brush">send the final quote</strong>.
               </p>
               <div className="dk-actions">
                 <a className="dk-button" href="#planner">Design a cabin <ArrowDown /></a>
@@ -97,36 +97,40 @@ export default function SampleProject() {
               <section id="prototype" className="dk-update">
                 <Day>{projectDays[1].date}</Day>
                 <Message at="9:48 AM">
-                  <p>You can now turn each cabin around in 3D. Try extending the deck or adding solar. The photo, floor plan and price all update together.</p>
+                  <p>I’ve built 3D models of Glen, Ridge and Bay. Try adding solar or extending the deck. The photo, floor plan and price all change with your selections.</p>
                 </Message>
                 <WebsiteMessage />
                 <div className="dk-attachment"><CabinBuilder /></div>
                 <Message client="Tarn Cabins" at="1:08 PM">
-                  <p>Our buyers usually have a number in mind. If I’m over budget, can I try the same options on a smaller cabin without starting over?</p>
+                  <p>I tried Bay with a bigger deck and a rainwater tank. I’m over budget, but I need both bedrooms. Can the chat help me work out what to give up?</p>
                 </Message>
                 <Message at="3:56 PM">
-                  <p>Yes. Choose “Compare models” and you’ll see all three with your extras and delivery included. The deck gets cheaper on a smaller cabin because it runs the length of the building.</p>
-                  <p>Buyers can download the floor plan and an itemised estimate as a PDF, too.</p>
+                  <p>Right now “Compare models” shows what you’d save with a smaller cabin. I’ll have the calculator try cheaper combinations on the same cabin first.</p>
+                  <p>I’ve also put the price breakdown and floor plan in one PDF so buyers can take it home.</p>
                 </Message>
               </section>
               <section id="build" className="dk-update">
                 <Day>{projectDays[2].date}</Day>
+                <Message at="9:12 AM">
+                  <p>Jo has $260,000 to spend and needs two bedrooms. The calculator now checks which extras she can keep on Bay before suggesting a smaller cabin. <TryRequest />.</p>
+                  <p>Rose isn’t sure a truck can turn into her driveway. The chat now asks for a photo and the width of the entrance so you can check the route. <TryRequest site />.</p>
+                </Message>
                 <SalesMessage />
                 <Message at="11:42 AM">
-                  <p>Have a look at Jo’s enquiry. Her draft links to a version she can afford. At your current rates, she can keep both bedrooms and the rainwater tank by sticking with the standard deck.</p>
+                  <p>Open a proposal and simulate the call. Once you’ve confirmed the design and truck access, you can add a personal note and send the final quote.</p>
                 </Message>
                 <div className="dk-attachment" id="system"><SalesInbox /></div>
                 <Message client="Tarn Cabins" at="12:14 PM">
                   <p>Eli filled in the form twice. Will he get two emails? And what happens when we’ve checked Rose’s driveway?</p>
                 </Message>
                 <Message at="12:36 PM">
-                  <p>There’s one draft for Eli. The system checks his email and the full spec, so if he prices a different cabin we’ll keep both requests.</p>
-                  <p>Open Rose’s enquiry and confirm the truck can get in. Her proposal will be in the next download.</p>
+                  <p>Eli gets one estimate. We check the email address and the full design, so if he asks about a different cabin we keep both requests.</p>
+                  <p>Confirm clear access on Rose’s enquiry. She’ll get an estimate including delivery, ready for your call.</p>
                 </Message>
               </section>
               <section id="handover" className="dk-update">
                 <Message at="4:02 PM">
-                  <p>I’ve put the proposals, draft replies and a spreadsheet for your CRM in one download. Your team reviews everything before it goes out.</p>
+                  <p>The sales pack includes the emails, PDFs and a spreadsheet for your CRM. You can see who’s waiting on a site check, who needs a call and who’s had a final quote.</p>
                   <p>I’d try this on Monday’s enquiries alongside your usual process. We can check the prices match and time how long it takes to get back to buyers.</p>
                 </Message>
                 <div className="dk-attachment"><Handover /></div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, Columns2, X } from "lucide-react";
+import { ArrowRight, Check, Columns2, MessageCircle, X } from "lucide-react";
 import { Artwork } from "@/components/practice/artwork";
 import { TarnMark } from "@/components/practice/tarn-mark";
 import { track } from "@/lib/analytics";
@@ -9,11 +9,12 @@ import { useProject } from "./deliverables";
 import { plan } from "./plan";
 import { Exterior } from "./exterior";
 import { Viewer } from "./viewer";
+import { CabinChat } from "./chat";
 import { exteriorAlt } from "./regions";
 import { DownloadFile } from "./download";
 import {
   cabins, cost, estimate, enquiry, extras, models, money, modelPhoto, options, processBatch,
-  type Access, type Design, type Model, initial, includedKm,
+  type Access, type Design, type Model, initial,
 } from "./quoting";
 
 const accessChoices: [Access, string][] = [["clear", "Clear"], ["tight", "Tight"], ["unknown", "Not sure"]];
@@ -27,7 +28,7 @@ function Drawing({ design }: { design: Design }) {
   );
 }
 
-export function PriceLines({ design, rate }: { design: Design; rate: number }) {
+export function PriceLines({ design, rate, final }: { design: Design; rate: number; final?: boolean }) {
   const { lines, freight, distance, subtotal, total } = estimate(design, rate);
   return (
     <dl className="tn-lines">
@@ -36,12 +37,17 @@ export function PriceLines({ design, rate }: { design: Design; rate: number }) {
         <dt>Delivery {freight ? "(" + distance + " km × " + money(rate) + ")" : ""}</dt>
         <dd>{freight === null ? "Site check" : freight === 0 ? "Included" : money(freight)}</dd>
       </div>
-      <div><dt>{total === null ? "Before delivery" : "Estimate incl. GST"}</dt><dd>{money(total ?? subtotal)}</dd></div>
+      <div><dt>{total === null ? "Before delivery" : final ? "Quote incl. GST" : "Estimate incl. GST"}</dt><dd>{money(total ?? subtotal)}</dd></div>
     </dl>
   );
 }
 
 export function CabinBuilder() {
+  const { example } = useProject();
+  return <Planner key={example?.question ?? "custom"} />;
+}
+
+function Planner() {
   const { design, revise, rate, ready, run } = useProject();
   const { model, upgrades, km, budget, access } = design;
   const [view, setView] = useState<"photo" | "plan" | "3d">("photo");
@@ -56,8 +62,9 @@ export function CabinBuilder() {
     <section id="planner" aria-label="Design a Tarn cabin" className="tn tn-builder">
       <div className="tn-toolbar">
         <TarnMark />
-        <button type="button" disabled={!ready} className="tn-inline" aria-expanded={compare} aria-controls="compare-cabins" onClick={() => showComparison(!compare)}>
-          {compare ? <><X /> Close comparison</> : <><Columns2 /> Compare models</>}
+        {!compare && <a className="tn-inline tn-chat-link" href="#chat"><MessageCircle /> Ask Tarn</a>}
+        <button type="button" disabled={!ready} className="tn-inline" aria-label={compare ? undefined : "Compare models"} aria-expanded={compare} aria-controls="compare-cabins" onClick={() => showComparison(!compare)}>
+          {compare ? <><X /> Close comparison</> : <><Columns2 /> <span>Compare<span className="tn-model-word"> models</span></span></>}
         </button>
       </div>
       <div id="compare-cabins" hidden={!compare}>
@@ -149,16 +156,18 @@ export function CabinBuilder() {
           </div>
         </div>
       )}
-      <details className="tn-inclusions" hidden={compare}>
-        <summary>Price breakdown <ChevronDown /></summary>
-        <PriceLines design={design} rate={rate} />
-        <p>Includes the kitchen, bathroom, standard deck and the first {includedKm} km of standard delivery. Allow separately for site works, foundations, permits and utility connections.</p>
-      </details>
-      <div className="tn-actions" hidden={compare}>
-        <div className="tn-fine">AUD incl. GST · Sample estimate</div>
-        <div>
-          {total !== null && <DownloadFile kind="estimate" rows={processBatch([enquiry(design)], rate)} rate={rate} />}
-          <a className="tn-button" href="#system" onClick={() => run(true)}>See the sales inbox <ArrowRight /></a>
+      <div className="tn-order" hidden={compare}>
+        <CabinChat />
+        <div className="tn-summary">
+          <h3>Price breakdown</h3>
+          <PriceLines design={design} rate={rate} />
+          <p className="tn-fine">{review
+            ? "We’ll check the route before pricing delivery."
+            : "This is a rough estimate in AUD. We’ll email a final quote after a call to confirm your design and site access."}</p>
+          <div className="tn-order-actions">
+            {total !== null && <DownloadFile kind="estimate" rows={processBatch([enquiry(design)], rate)} rate={rate} />}
+            <a className="tn-button" href="#system" onClick={() => run(true)}>See the sales inbox <ArrowRight /></a>
+          </div>
         </div>
       </div>
       {compare && <button className="tn-inline tn-reset" type="button" onClick={() => { revise(initial); showComparison(false); }}>Reset to original design</button>}

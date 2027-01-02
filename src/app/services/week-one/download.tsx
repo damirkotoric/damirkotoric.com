@@ -10,7 +10,7 @@ type Props = { kind: "estimate" | "proposal" | "pack"; rows: Result[]; rate: num
 
 export function DownloadFile(props: Props) {
   // Unmount the pending link if any input changes while a document is being generated.
-  return <DownloadAction key={JSON.stringify([props.rate, props.rows.map(r => r.lead)])} {...props} />;
+  return <DownloadAction key={JSON.stringify([props.rate, props.rows.map(r => [r.lead, r.quote, r.followedUp, r.note])])} {...props} />;
 }
 
 function DownloadAction({ kind, rows, rate }: Props) {
@@ -18,7 +18,7 @@ function DownloadAction({ kind, rows, rate }: Props) {
   const link = useRef<HTMLAnchorElement>(null);
   const [status, setStatus] = useState<"idle" | "busy" | "error">("idle");
   const batch = kind === "pack";
-  const label = { estimate: "Estimate PDF", proposal: "Proposal PDF", pack: "Download sales pack" }[kind];
+  const label = { estimate: "Estimate PDF", proposal: rows[0].quote ? "Final quote PDF" : "Estimate PDF", pack: "Download sales pack" }[kind];
   async function save() {
     if (status === "busy") return;
     setStatus("busy");
@@ -28,7 +28,7 @@ function DownloadAction({ kind, rows, rate }: Props) {
       if (!link.current) return;
       const url = URL.createObjectURL(file);
       link.current.href = url;
-      link.current.download = batch ? "Tarn-sales-pack.zip" : "Tarn-" + rows[0].price.cabin.name + "-" + rows[0].lead.id + ".pdf";
+      link.current.download = batch ? "Tarn-sales-pack.zip" : (rows[0].quote ? "Tarn-Quote-" : "Tarn-") + rows[0].price.cabin.name + "-" + rows[0].lead.id + ".pdf";
       link.current.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 30000);
       setStatus("idle");
