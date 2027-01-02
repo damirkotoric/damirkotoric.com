@@ -45,8 +45,8 @@ export default function About() {
           <p className="dk-body-lead">
             I’ve been designing products <strong className="dk-brush">since 2009</strong>. I help founders{" "}
             <span className="inline-block"><Link className="underline underline-offset-4" href="/mvp-development">launch their first app</Link>,</span>{" "}
-            <span className="inline-block"><Link className="underline underline-offset-4" href="/product-redesign">redesign an existing one</Link>,</span> and{" "}
-            <Link className="inline-block underline underline-offset-4" href="/business-process-automation-services">cut costs</Link> by automating repetitive work with&nbsp;AI.
+            <span className="inline-block">redesign an existing one,</span> and cut costs by{" "}
+            <Link className="underline underline-offset-4" href="/ai-integration-services">automating repetitive work with&nbsp;AI</Link>.
           </p>
           <p className="dk-body-lead">
             I’ve worked remotely since 2018, collaborating with people across Europe, Australia and North America.
