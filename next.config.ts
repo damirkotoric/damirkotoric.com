@@ -60,9 +60,13 @@ const nextConfig: NextConfig = {
       },
       {
         // Vercel's filename takes precedence over the download attribute.
-        // Keep direct links readable in the browser and give each film its own filename.
+        // Keep direct links readable and downloads easy to identify.
         source: "/films/:slug([a-z0-9-]+)/transcript.txt",
         headers: [{ key: "Content-Disposition", value: 'inline; filename=":slug.txt"' }],
+      },
+      {
+        source: "/media/week/release-checklist.txt",
+        headers: [{ key: "Content-Disposition", value: 'inline; filename="Low-Tide-release-checklist.txt"' }],
       },
     ];
   },

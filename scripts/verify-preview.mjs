@@ -558,7 +558,9 @@ assert(project.includes("Newsletter") && project.includes("Instagram") && projec
 assert.equal(attrs(project, "input").filter(i => i.type === "checkbox").length, 8);
 assert(project.includes("Move the date") && project.includes("Try a late change") && project.includes("Before approval"));
 assert.equal(handover.href, "/media/week/release-checklist.txt");
-assert((await (await get(handover.href)).text()).includes("Low Tide Records"));
+const checklist = await get(handover.href);
+assert.equal(checklist.headers.get("Content-Disposition"), 'inline; filename="Low-Tide-release-checklist.txt"');
+assert((await checklist.text()).includes("Low Tide Records"));
 for (const cover of ["/media/week/undertow.webp", "/media/week/undertow-560.webp"]) {
   assert(attrs(project, "img").some(img => img.src === cover));
   assert.equal((await get(cover)).headers.get("content-type"), "image/webp");
