@@ -453,7 +453,7 @@ const section = pages.get("/craft").split('id="internationalisation"')[1].split(
 assert(section.includes('id="archive-gallery"') && section.includes('lang="ar"'));
 const watchArchive = attrs(section, "a").find((a) => a["data-film-play"] === archiveFilm);
 assert.equal("/craft#" + watchArchive?.id, filmPath(archiveFilm));
-assert(section.includes('href="/work/orpheus#archive-layouts"'));
+assert(!section.includes('href="/work/orpheus#archive-layouts"'));
 assert(linksOn("/work/orpheus").some((a) => a.href === "/craft#internationalisation"));
 const archiveStudy = pages.get("/work/orpheus");
 assert(archiveStudy.includes('id="archive-layouts"'));

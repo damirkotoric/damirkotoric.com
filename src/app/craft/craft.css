@@ -127,16 +127,7 @@
 }
 #internationalisation-video {
   scroll-margin-top: min(40svh, 420px);
-}
-.craft-archive-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 24px;
   margin-top: clamp(19px, 2vw, 32px);
-}
-.craft-archive-actions .dk-text-link {
-  margin: 0;
 }
 .craft-studies .dk-text-link {
   display: grid;

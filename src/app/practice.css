@@ -484,6 +484,25 @@ body:has(.dk) {
   border-bottom: 1px solid var(--edge);
   padding-block: clamp(12px, 2vh, 24px);
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dk-menu-list a:is(:hover, :focus-visible) > svg {
+    animation: dk-menu-arrow 320ms ease-in;
+  }
+  @keyframes dk-menu-arrow {
+    0%, 100% { transform: translateX(0); opacity: 1; }
+    42% { transform: translateX(65%); opacity: 0; }
+    43% {
+      transform: translateX(-65%);
+      opacity: 0;
+      animation-timing-function: cubic-bezier(.16, .75, .3, 1);
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .dk-menu-list a:hover > svg {
+    stroke-width: 2.75;
+  }
+}
 .dk-menu-meta {
   display: flex;
   gap: 10px;

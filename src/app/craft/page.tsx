@@ -70,7 +70,10 @@ export default function Craft() {
             <h1>
               Little <span className="dk-brush">big</span> details.
             </h1>
-            <p>Try a few of the things I check before launch. <a href="#upload">Retry a failed upload</a>, <a href="#accessibility">double the text size</a> on a train ticket or <a href="#watch-bookmark">switch wrists</a> on an Apple Watch.</p>
+            <p>
+              You’ve uploaded 49 of 50 files when your connection drops.
+              One tap to <a href="#upload">retry the last file</a> saves you from starting over.
+            </p>
             <Link nearby className="dk-text-link" href="/decisions">
               See the decisions behind my work <ArrowRight />
             </Link>
@@ -131,12 +134,7 @@ export default function Craft() {
               Orpheus helps archivists publish collections online. Switch from English or Greek
               to Arabic to see the whole layout change direction.
             </p>
-            <div className="craft-archive-actions">
-              <Watch slug={archiveFilm} variant="solid" anchor />
-              <Link href="/work/orpheus#archive-layouts" className="dk-text-link">
-                Compare full layouts <ArrowRight />
-              </Link>
-            </div>
+            <Watch slug={archiveFilm} variant="solid" anchor />
           </div>
           <div id="archive-gallery" tabIndex={-1}>
             <ArchiveGallery />
@@ -168,8 +166,8 @@ export default function Craft() {
         </section>
 
         <Platforms>
-          I design for mobile first. On Rankdat, the layout adapts from a single menu on a
-          phone to separate export and embed buttons on a laptop.
+          I design for mobile first. For a music player, that means putting Pause within
+          thumb’s reach. On a TV, the same button needs to be easy to spot from the sofa.
         </Platforms>
 
         <section className="craft-story" id="measurement">
