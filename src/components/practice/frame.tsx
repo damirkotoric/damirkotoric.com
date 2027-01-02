@@ -100,7 +100,7 @@ export function SiteFooter({ contact }: { contact: string }) {
           <div className="dk-footer-id">
             <Signature />
             <div>
-              <p>Product designer and builder, pushing pixels since 2009.</p>
+              <p>Product designer and builder since 2009. Remote since 2018.</p>
               <CopyEmail small />
               <div className="dk-profiles">
                 {profiles.map(({ name, url, Icon }) => (
