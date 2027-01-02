@@ -122,7 +122,7 @@
 }
 @media (max-width: 760px) {
   .dk-automation { padding-top: clamp(45px,9vw,70px); }
-  .dk .dk-time-intro h1 { font-size: clamp(48px, 13vw, 76px); max-width: 7.8em; margin: auto; }
+  .dk .dk-time-intro h1 { font-size: clamp(38px, 12.5vw, 76px); max-width: 7.8em; margin: auto; }
   .dk-time-intro .dk-eyebrow { gap: 6px; font-size: 13px; margin-bottom: 19px; }
   .dk-time-intro p { font-size: clamp(17px, 4.45vw, 22px); max-width: 29em; }
   .dk-light { width: 116%; left: -11%; height: min(55vw,255px); }
@@ -915,6 +915,7 @@ body:has(.dk-calc-dialog[open]) { overflow: hidden; }
   .dk-build-price .dk-button { width: min(100%,340px); }
 }
 @media (max-width: 365px) {
+  .dk-build-price h2 { font-size: clamp(32px, 10.7vw, 38px); }
   .dk-build-plans h3 { font-size: 20px; }
   .dk-build-plans h3 span { font-size: 21px; }
   .dk-build-plans h3 + p { font-size: 14px; }

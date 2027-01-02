@@ -322,7 +322,7 @@
 .dk-hire,.dk-services-intro,.dk-remote-sample {overflow: visible;}
 .dk-services-intro {padding-block: clamp(55px,6.4vw,115px) clamp(69px,8.5vw,138px);}
 .dk-services-intro .dk-pagehead {padding-block: 0;}
-.dk-services-intro .dk-pagehead h1 {font-size:clamp(55px,5.86vw,92px);max-width:7.72em;}
+.dk-services-intro .dk-pagehead h1 {font-size:clamp(46px,4.95vw,84px);max-width:7.72em;}
 .dk-services-intro .dk-body-lead {max-width:22.8em;font-size:clamp(20px,1.72vw,26px);}
 .dk-hire {margin-bottom: clamp(54px,6.3vw,106px);}
 .dk-hire .dk-body-lead {margin:clamp(20px,2.1vw,36px) 0 0; max-width:21.5em;}
