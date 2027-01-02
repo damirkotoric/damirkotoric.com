@@ -131,8 +131,8 @@ export default function Craft() {
             <span className="dk-kicker">Internationalisation</span>
             <Heading as="h2">Right‑to‑left layouts.</Heading>
             <p>
-              Orpheus helps archivists publish collections online. Switch from English or Greek
-              to Arabic to see the whole layout change direction.
+              I design the layout and navigation around the way people read, so browsing a gallery
+              feels just as natural in Arabic as it does in English.
             </p>
             <Watch slug={archiveFilm} variant="solid" anchor />
           </div>

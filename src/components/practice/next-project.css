@@ -6,9 +6,12 @@
   border-block: 1px solid var(--edge);
   padding-block: calc(var(--pad) * .78);
 }
+.dk-project-next a > div:first-child {
+  container-type: inline-size;
+}
 .dk-project-next h2 {
   margin-block: 0 .32em;
-  font-size: clamp(36px, 5.25vw, 86px);
+  font-size: clamp(32px, 12cqi, 86px);
   line-height: 1;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -97,5 +100,5 @@
   .dk-project-next-art { grid-row: 1; }
   .dk-project-next a.dk-next-with-screens { row-gap: 12px; }
   .dk-next-with-screens > div:first-child { padding-bottom: 0; }
-  .dk-project-next h2 { font-size: clamp(34px, 11vw, 56px); }
+  .dk-project-next h2 { font-size: min(12cqi, 56px); }
 }

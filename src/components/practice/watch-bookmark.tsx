@@ -6,6 +6,7 @@ import "./watch-bookmark.css";
 
 type Phase = "idle" | "hint" | "holding" | "filled" | "flying" | "saved";
 const hold = 550;
+const replayCooldown = 1000;
 
 function Skip({ seconds }: { seconds: 15 | 30 }) {
   return (
@@ -28,12 +29,18 @@ export function WatchBookmark() {
   const timer = useRef<number | undefined>(undefined);
   const pointer = useRef<number | null>(null);
   const started = useRef(0);
+  const resumeMouseAt = useRef(0);
   const cursor = useRef<HTMLSpanElement>(null);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  function ignoreMouse(e: React.PointerEvent) {
+    return e.pointerType === "mouse" && performance.now() < resumeMouseAt.current;
+  }
+
   // Keep high-frequency pointer movement out of the React render cycle.
   function follow(e: React.PointerEvent<HTMLDivElement>) {
-    if (!cursor.current || !e.isPrimary || (e.pointerType === "touch" && pointer.current === null)) return;
+    if (!cursor.current || !e.isPrimary || ignoreMouse(e)) return;
+    if (e.pointerType === "touch" && pointer.current === null) return;
     const bounds = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - bounds.left;
     const y = e.clientY - bounds.top;
@@ -53,6 +60,7 @@ export function WatchBookmark() {
   function reset() {
     window.clearTimeout(timer.current);
     pointer.current = null;
+    resumeMouseAt.current = 0;
     setReplay(false);
     setPhase("idle");
   }
@@ -60,6 +68,7 @@ export function WatchBookmark() {
   // Beamy commits at the hold threshold, even while the finger is down.
   function save() {
     window.clearTimeout(timer.current);
+    const automatic = pointer.current === null;
     pointer.current = null;
     setPhase("filled");
     timer.current = window.setTimeout(() => {
@@ -67,6 +76,7 @@ export function WatchBookmark() {
       setReplay(false);
       timer.current = window.setTimeout(() => {
         setPhase("saved");
+        if (automatic) resumeMouseAt.current = performance.now() + replayCooldown;
         timer.current = window.setTimeout(reset, 2300);
       }, 260);
     }, 90);
@@ -75,6 +85,8 @@ export function WatchBookmark() {
   function begin(id: number | null) {
     reset();
     if (id === null) {
+      // Start the cooldown when the bookmark lands, even if the animation runs late.
+      resumeMouseAt.current = Infinity;
       hideCursor();
       setReplay(true);
     }
@@ -113,7 +125,7 @@ export function WatchBookmark() {
               aria-label="Hold to bookmark, or press Enter to play the example"
               onContextMenu={(e) => e.preventDefault()}
               onPointerDown={(e) => {
-                if (!e.isPrimary || e.button !== 0) return;
+                if (!e.isPrimary || e.button !== 0 || ignoreMouse(e)) return;
                 e.currentTarget.setPointerCapture(e.pointerId);
                 begin(e.pointerId);
               }}
