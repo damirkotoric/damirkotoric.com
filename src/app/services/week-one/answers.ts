@@ -1,5 +1,5 @@
 import {
-  cost, estimate, extras, findAlternative, includedKm, lastKm, models, money, options,
+  cost, estimate, findAlternative, includedKm, lastKm, models, money, options,
   type Change, type Design, type Extra,
 } from "./quoting";
 
@@ -97,8 +97,13 @@ export function answer(message: string, current: Design, rate: number): Answer {
     return say(cabin.name + " is " + cabin.length + " × " + cabin.width + " m (" + cabin.length * cabin.width + " m²) in " + cabin.material.toLowerCase() + ". " + cabin.description + " The deck is extra floor space.");
   }
   if (/include|inclusion|come[s]? with|extra|gst|tax|kitchen|bath|standard|options?/.test(q)) {
-    return say("Every cabin includes a fitted kitchen, bathroom and 1.2 m deck. " +
-      (upgrades.length ? "Your estimate also covers the " + upgrades.map(o => extras[o].toLowerCase()).join(" and ") + ". " : "") +
+    const deck = upgrades.includes("deck") ? "an extended 2.4 m deck" : "a standard 1.2 m deck";
+    const systems = [
+      ...(upgrades.includes("solar") ? ["solar panels", "battery storage"] : []),
+      ...(upgrades.includes("tank") ? ["a rainwater system"] : []),
+    ];
+    return say("Your " + cabin.name + " comes with a fitted kitchen, a bathroom and " + deck + ". " +
+      (systems.length ? "Your estimate also covers " + new Intl.ListFormat("en-AU").format(systems) + ". " : "") +
       "Prices include GST. Site works, foundations, permits and utility connections are separate.");
   }
   if (/cost|much|price|pay|quote|total|estimate|\b(glen|ridge|bay)\b/.test(q)) {
