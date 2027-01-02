@@ -678,6 +678,10 @@ for (const link of logoLinks) {
     "Logo must link to a published project: " + link.href);
 }
 assert.doesNotMatch(pages.get("/about"), /toptal\.com/i);
+const aboutIntro = pages.get("/about").split("dk-about-intro")[1].split('class="dk-actions"')[0];
+assert.deepEqual(attrs(aboutIntro, "a").map(a => a.href), [
+  "/mvp-development", "/product-redesign", "/ai-integration-services",
+]);
 const contact = pages.get("/contact");
 assert.doesNotMatch(contact, /href="\/working-together\//);
 const email = live ? "mail@damirkotoric.com" : "hi@damirkotoric.com";
