@@ -543,31 +543,64 @@ assert(!pages.get("/services").includes('class="dk-price-options"'));
 for (const path of ["/services", "/services/week-one"]) {
   assert(!linksOn(path).some(a => a.href?.startsWith("/working-together/")));
 }
-const handover = linksOn("/services/week-one").find(a => a.class === "dk-delivery-file");
-assert.equal(handover["aria-haspopup"], "dialog");
-assert(!handover.download);
-const project = week.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
-assert.doesNotMatch(project, /week two|two weeks|checkout|booking\.com/i);
+const project = week.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replaceAll("<!-- -->", "")
+  .match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
+assert.doesNotMatch(project, /week two|two weeks|checkout|booking\.com|record label|undertow|low tide/i);
 assert.deepEqual(
   Array.from(project.matchAll(/class="dk-channel-day"><span>([^<]+)<\/span>/g), m => m[1]),
   ["Monday, 3 May", "Wednesday, 5 May", "Friday, 7 May"],
 );
-assert(project.includes('aria-label="Vinyl colour"') && project.includes('aria-label="Record release automation"'));
-assert(project.includes('aria-label="Release date"') && project.includes("Approve drafts"));
-assert(project.includes("Newsletter") && project.includes("Instagram") && project.includes("Shop"));
-assert.equal(attrs(project, "input").filter(i => i.type === "checkbox").length, 8);
-assert(project.includes("Move the date") && project.includes("Try a late change") && project.includes("Before approval"));
-assert.equal(handover.href, "/media/week/release-checklist.txt");
-const checklist = await get(handover.href);
-assert.equal(checklist.headers.get("Content-Disposition"), 'inline; filename="Low-Tide-release-checklist.txt"');
-assert((await checklist.text()).includes("Low Tide Records"));
-for (const cover of ["/media/week/undertow.webp", "/media/week/undertow-560.webp"]) {
-  assert(attrs(project, "img").some(img => img.src === cover));
-  assert.equal((await get(cover)).headers.get("content-type"), "image/webp");
+for (const area of ["Quote audit", "Design a Tarn cabin", "Tarn sales inbox"]) {
+  assert(project.includes('aria-label="' + area + '"'), "Missing sample tool " + area);
 }
+assert.equal(attrs(project, "div").filter(el => el.class === "tn-audit-row").length, 6);
+assert.equal(attrs(project, "input").filter(i => i.type === "checkbox").length, 3);
+assert.equal(attrs(project, "input").filter(i => i.type === "range").length, 3);
+assert(project.includes("8 of 8 passed") && project.includes("Process 9 enquiries"));
+assert(project.includes("$183,800") && project.includes("3 of 6 differ"));
+const rateCard = "/media/week/tarn-rates.pdf";
+assert(linksOn("/services/week-one").some(a => a.href === rateCard));
+assert.equal((await PDFDocument.load(await (await get(rateCard)).arrayBuffer())).getPageCount(), 1);
+const quotes = tsRequire("../src/app/services/week-one/quoting.ts", import.meta.url);
+for (const model of quotes.models) {
+  for (const small of [false, true]) {
+    const photo = quotes.modelPhoto(model, small);
+    assert.equal((await get(photo)).headers.get("content-type"), small ? "image/webp" : "image/avif");
+    if (small) assert(attrs(project, "img").some(img => img.src === photo));
+  }
+}
+assert.deepEqual(quotes.audit(40).map(row => row.difference), [4800, 4000, -2000, 0, 0, 0]);
+const ownCabin = quotes.enquiry(quotes.initial);
+const cases = [ownCabin, ...quotes.sample];
+const batch = quotes.processBatch(cases, 40);
+assert.deepEqual(batch.map(row => row.state), ["ready", "ready", "access", "budget", "ready", "access", "ready", "access", "duplicate"]);
+assert.equal(batch[0].price.total, 183800);
+assert.equal(batch[3].price.over, 14900);
+assert(batch[3].reply.includes("$258,900"));
+const revised = new URL(batch[3].alternative.path, base);
+assert.equal(revised.hash, "#planner");
+assert(!revised.href.includes("Martin"));
+const saved = quotes.savedDesign(revised.searchParams);
+assert.deepEqual(saved.design.upgrades, ["tank"]);
+assert.equal(saved.design.model, "bay");
+assert.equal(quotes.estimate(saved.design, saved.rate).total, 258900);
+assert.equal(quotes.savedDesign(new URLSearchParams("cabin=bay&budget=60000&rate=-4&km=-1")).design, quotes.initial);
+assert(!quotes.processBatch([{ ...ownCabin, budget: 100000 }], 40)[0].alternative);
+const changedRate = quotes.processBatch(cases, 70)[3];
+const cheaper = quotes.savedDesign(new URL(changedRate.alternative.path, base).searchParams);
+assert.equal(cheaper.rate, 70);
+assert.equal(quotes.estimate(cheaper.design, cheaper.rate).total, 253200);
+assert.equal(batch.filter(row => row.reply).length, 8);
+assert.equal(quotes.salesRows(batch).trim().split("\r\n").length, 10);
+assert.equal(quotes.processBatch(cases, 45)[0].price.total, 184150);
+assert.equal(quotes.processBatch([{ ...cases[2], access: "clear" }], 40)[0].price.total, 185800);
+assert.deepEqual([50, 51, 300, 301].map(km => quotes.estimate({ ...ownCabin, km }, 40).freight), [0, 40, 10000, null]);
+assert.deepEqual(quotes.processBatch([
+  cases[3], { ...cases[3], upgrades: [...cases[3].upgrades].reverse() }, { ...cases[3], budget: 274900 },
+], 40).map(row => row.state), ["budget", "duplicate", "ready"]);
 assert(linksOn("/product-redesign").some(a => a.href === "/craft/testing-the-pay-button"));
 assert(linksOn("/craft/testing-the-pay-button").some(a => a.href === "/product-redesign#example"));
-for (const id of ["audit", "prototype", "research", "system", "build", "handover"]) {
+for (const id of ["audit", "prototype", "planner", "research", "system", "build", "handover"]) {
   assert(week.includes('id="' + id + '"'), "Missing sample stage " + id);
   if (["audit", "prototype", "build"].includes(id)) {
     for (const from of ["/", "/services", "/about", "/craft"]) {

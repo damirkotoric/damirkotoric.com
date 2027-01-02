@@ -64,10 +64,6 @@ const nextConfig: NextConfig = {
         source: "/films/:slug([a-z0-9-]+)/transcript.txt",
         headers: [{ key: "Content-Disposition", value: 'inline; filename=":slug.txt"' }],
       },
-      {
-        source: "/media/week/release-checklist.txt",
-        headers: [{ key: "Content-Disposition", value: 'inline; filename="Low-Tide-release-checklist.txt"' }],
-      },
     ];
   },
   async redirects() {

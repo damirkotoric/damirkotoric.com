@@ -1,68 +1,35 @@
-"use client";
+import { Check, ChevronDown, CircleAlert } from "lucide-react";
+import { initial, enquiry, processBatch, sample, standardRate, type Design } from "./quoting";
 
-import { useRef } from "react";
-import { Download, FileText, Maximize2, X } from "lucide-react";
+function check(change: Partial<Design>) {
+  return processBatch([enquiry({ ...initial, ...change })], standardRate)[0];
+}
 
-export function Handover({ text, file }: { text: string; file: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [heading, meta, decision, rule, ...body] = text.trim().split(/\n\s*\n/);
-  const [project, title] = heading.split("\n");
-  const [author, date, disclosure] = meta.split("\n");
-
+export function Handover() {
+  const exact = check({ budget: 183800 });
+  const tight = check({ access: "tight" });
+  const distance = check({ km: 301 });
+  const original = sample[0];
+  const [first, repeat, changed] = processBatch([original, { ...original, id: "test-repeat" }, { ...original, id: "test-change", model: "ridge" }], standardRate);
+  const checks: [string, boolean][] = [
+    ["First 50 km included", check({ km: 50 }).price.freight === 0],
+    ["Only the extra kilometre charged at 51 km", check({ km: 51 }).price.freight === 40],
+    ["No delivery figure beyond 300 km", distance.price.freight === null && distance.state === "access"],
+    ["Restricted access holds the proposal", tight.state === "access" && tight.price.total === null],
+    ["A cabin exactly on budget qualifies", exact.state === "ready" && exact.price.over === 0],
+    ["Over budget by one dollar triggers a follow-up", check({ budget: 183799 }).state === "budget"],
+    ["Identical requests get one reply", first.state === "ready" && repeat.state === "duplicate" && !repeat.reply],
+    ["A new model from the same buyer stays in the inbox", changed.state !== "duplicate" && !!changed.reply],
+  ];
   return (
-    <>
-      <a className="dk-delivery-file" href={file} aria-haspopup="dialog" aria-label={"Preview " + title}
-        onClick={(event) => {
-          if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || !dialog.current?.showModal) return;
-          event.preventDefault();
-          dialog.current.showModal();
-          dialog.current.scrollTop = 0;
-        }}>
-        <span className="dk-document-label">
-          <FileText aria-hidden="true" />
-          <span><strong>{title}</strong><small>Text document</small></span>
-          <Maximize2 size={18} aria-hidden="true" />
-        </span>
-        <span className="dk-document-excerpt" aria-hidden="true">
-          <strong>{project}</strong>
-          {rule}
-        </span>
-      </a>
-      <dialog ref={dialog} aria-labelledby="checklist-title" className="dk-detail dk-checklist"
-        onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-        <div className="dk-document-bar">
-          <FileText size={21} aria-hidden="true" />{project}
-          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close document">
-            <X size={21} aria-hidden="true" />
-          </button>
-        </div>
-        <article>
-          <h2 id="checklist-title">{title}</h2>
-          <p className="dk-doc-meta">{author}<br />{date}<br />{disclosure}</p>
-          {[decision, rule, ...body].map((block) => {
-            if (block.startsWith("[ ] ")) {
-              const [name, ...description] = block.slice(4).split("\n");
-              return (
-                <label key={name}>
-                  <input type="checkbox" />
-                  <span><strong>{name}</strong>{description.join(" ")}</span>
-                </label>
-              );
-            }
-            if (block === block.toUpperCase()) {
-              return <h3 key={block}>{block[0] + block.slice(1).toLowerCase()}</h3>;
-            }
-            if (block.startsWith("Next decision")) {
-              const [heading, question] = block.split("\n");
-              return <div key={heading}><h3>{heading}</h3><p>{question}</p></div>;
-            }
-            return <p key={block}>{block}</p>;
-          })}
-          <a href={file} download="Low-Tide-release-checklist.txt" className="dk-text-link">
-            <Download size={18} aria-hidden="true" /> Download a blank copy (.txt)
-          </a>
-        </article>
-      </dialog>
-    </>
+    <details className="tn tn-checks">
+      <summary><span>Pricing and sales checks</span><b>{checks.filter(([, ok]) => ok).length} of {checks.length} passed</b><ChevronDown /></summary>
+      <p className="tn-fine">These checks use the original $40/km rate.</p>
+      <ul>
+        {checks.map(([label, ok]) => (
+          <li key={label}>{ok ? <Check aria-label="Passed" /> : <CircleAlert aria-label="Failed" />}{label}</li>
+        ))}
+      </ul>
+    </details>
   );
 }

@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 
-const labels = ["Brief", "Design", "Build"];
+const labels = ["Pricing", "Website", "Sales"];
 
 export function ProjectStages({ initial, children }: { initial: number; children: ReactNode[] }) {
   const [current, setCurrent] = useState(initial);

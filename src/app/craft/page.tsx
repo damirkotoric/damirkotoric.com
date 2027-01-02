@@ -217,7 +217,7 @@ export default function Craft() {
               prototypes. You can see what changed, try it yourself and answer questions in the thread.
             </p>
             <Link href="/services/week-one" className="dk-text-link">
-              Read the sample Slack conversation <ArrowRight />
+              Follow a week in Slack <ArrowRight />
             </Link>
           </div>
           <ProjectPreview />

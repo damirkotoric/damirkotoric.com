@@ -69,7 +69,7 @@ export default function About() {
               I meet with my teammates every week. In between, I share short updates in Slack with a link to the latest build.
             </p>
             <Link nearby className="dk-text-link" href="/services/week-one">
-              See a week of Slack updates <ArrowRight />
+              See what I’d build in a week <ArrowRight />
             </Link>
           </div>
           <ProjectPreview prototype />

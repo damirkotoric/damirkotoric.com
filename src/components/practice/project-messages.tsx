@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { ProjectStages } from "./project-stages";
-import { ArrowUpRight, Hash, Mail, Globe, Camera } from "lucide-react";
+import { ArrowUpRight, Hash, Check } from "lucide-react";
 import { FULL_NAME } from "@/data/socials";
 import Link from "@/components/route-link";
 import { Artwork } from "./artwork";
-import { LabelMark, Record, Sleeve } from "./record";
+import { TarnMark } from "./tarn-mark";
 import "./project-messages.css";
 
 function SlackMark() {
@@ -20,7 +20,7 @@ function SlackMark() {
   );
 }
 
-export function Channel({ name = "undertow", children }: { name?: string; children: ReactNode }) {
+export function Channel({ name = "tarn-cabins", children }: { name?: string; children: ReactNode }) {
   return (
     <div className="dk-channel" role="region" aria-label={"Sample Slack channel, " + name}>
       <div className="dk-slack-bar"><SlackMark /> Slack <span>Sample conversation</span></div>
@@ -54,55 +54,70 @@ export function Message({ client = false, at, children }: { client?: boolean | s
   );
 }
 
-export function BriefMessage() {
+export function PricingMessage() {
   return (
-    <Message at="10:42 AM">
-      <p>I’d use the album page to draft the newsletter and Instagram post. If the record gets delayed, you only have to change the date once.</p>
-      <p><span className="dk-mention">@Maya</span>, who signs off before anything goes out?</p>
+    <Message at="11:18 AM">
+      <p>I checked your last six quotes. Two came in <b>$8,800 short</b> between them. A third listed double the delivery fee.</p>
+      <p>I’ve rebuilt the calculator. Open any quote to see where the figures differ.</p>
     </Message>
   );
 }
 
-export function DesignMessage() {
+export function WebsiteMessage() {
   return (
-    <Message at="2:16 PM">
-      <p>I’ve put both pressings on one page so you can see each colour against the sleeve. How does it look on your phone?</p>
+    <Message at="12:40 PM">
+      <p>I’ve built the planner. Try adding solar to the two-bedroom cabin, then switch to the studio. It’ll keep your options and show how much you’d save, including delivery.</p>
     </Message>
   );
 }
 
-export function LaunchMessage() {
+export function SalesMessage() {
   return (
-    <Message at="11:20 AM">
-      <p>Try pushing the release back to <b>21 May</b>. The shop and newsletter will pick up the new date. So will the Instagram artwork.</p>
+    <Message at="11:35 AM">
+      <p>I’ve connected the planner to the sales inbox. You can now turn a whole batch of enquiries into proposals and draft replies in one go. Any tricky deliveries go to logistics.</p>
     </Message>
   );
 }
 
 export const projectDays = [
-  { id: "audit", name: "The brief", date: "Monday, 3 May", action: "See the brief", note: BriefMessage },
-  { id: "prototype", name: "Album page", date: "Wednesday, 5 May", action: "Try the album page", note: DesignMessage },
-  { id: "build", name: "Automation", date: "Friday, 7 May", action: "Try the automation", note: LaunchMessage },
+  { id: "audit", name: "Pricing audit", date: "Monday, 3 May", action: "Check the quotes", note: PricingMessage },
+  { id: "prototype", name: "Cabin builder", date: "Wednesday, 5 May", action: "Design a cabin", note: WebsiteMessage },
+  { id: "build", name: "Sales automation", date: "Friday, 7 May", action: "Run the batch", note: SalesMessage },
 ];
 
 function AttachmentPreview({ stage }: { stage: string }) {
-  if (stage === "prototype") return (
-    <div className="dk-mini-shop">
-      <Record ember />
-      <div><LabelMark /><strong>Undertow</strong>Mira Vale<span>Red vinyl · £28</span></div>
-    </div>
-  );
   if (stage === "build") return (
-    <div className="dk-mini-release">
-      <div><LabelMark /><b>Mira Vale</b><strong>Undertow</strong><span>Out 21 May</span></div>
+    <div className="dk-mini-inbox">
+      <div><TarnMark /><strong>Sales inbox</strong>
+        <span><i />Proposals</span><span><i />Site checks</span><span><i />Follow-ups</span>
+      </div>
+      <div className="dk-mini-pdf">
+        <Artwork src="/media/week/bay-small.webp" alt="" width={498} height={332} />
+        <span>TC-105 / ESTIMATE</span><strong>Bay</strong><b>$288,200 <Check /></b>
+      </div>
     </div>
   );
+  const shop = stage === "prototype";
   return (
-    <div className="dk-mini-brief">
-      <Sleeve />
-      <div><strong>14 May</strong>
-        <span><Globe /> Shop</span><span><Mail /> Newsletter</span><span><Camera /> Instagram</span>
-      </div>
+    <div className="dk-mini-tarn">
+      <Artwork src="/media/week/ridge-small.webp" alt="" width={498} height={332} />
+      <TarnMark />
+      <strong>Ridge</strong>
+      {shop ? (
+        <div className="dk-mini-plans">
+          <Artwork src="/media/week/glen-small.webp" alt="" width={498} height={332} />
+          <Artwork src="/media/week/ridge-small.webp" alt="" width={498} height={332} />
+          <Artwork src="/media/week/bay-small.webp" alt="" width={498} height={332} />
+        </div>
+      ) : (
+        <div className="dk-mini-quote">
+          <span>MIENA / ESTIMATE</span>
+          <div>Ridge <b>$169,000</b></div>
+          <div>Deck <b>$12,000</b></div>
+          <div>Delivery <b>$4,800</b></div>
+          <div>Total <b>$185,800</b></div>
+        </div>
+      )}
     </div>
   );
 }
