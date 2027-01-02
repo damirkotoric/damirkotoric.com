@@ -28,7 +28,7 @@
   line-height: 1.46;
   letter-spacing: -0.028em;
   color: var(--sub);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .craft-intro p {
   max-width: 31em;

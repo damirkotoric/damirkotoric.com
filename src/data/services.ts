@@ -42,7 +42,7 @@ export const services = {
     seo: "MVP development services for funded startups",
     description:
       "MVP development services for funded startups. I design and build the first working version of your web, iOS or Android app, including AI features.",
-    headline: "Your first release in customers’ hands.",
+    headline: "Your first release in\u00a0customers’ hands.",
     pitch:
       "I help founders choose what to launch first. I design it and use AI to build it. You get a working build to put in front of people every week.",
     highlight: "working build",

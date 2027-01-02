@@ -1,5 +1,10 @@
 import type { ServiceKey } from "./services";
 
+// Keep proper names together in display type without changing the source titles.
+export function projectDisplayTitle(title: string) {
+  return title.replace(/North End|Zhejiang Museum/g, (name) => name.replace(" ", "\u00a0"));
+}
+
 /* Headlines lead with the product decision. Figures come from Damir’s own
  * case studies. Financing and acquisition are context for his role. */
 export type ProjectEdit = {
@@ -46,7 +51,7 @@ export const cases: Record<string, ProjectEdit> = {
     service: "mvp",
   },
   beyondwords: {
-    heading: "An editor for the spoken word.",
+    heading: "An editor for the\u00a0spoken word.",
     summary:
       "Publishers turn articles into audio in BeyondWords. I designed the system behind the voice editor, the publishing flow and a dashboard for understanding what people listen to.",
     highlight: "voice editor",
@@ -68,7 +73,7 @@ export const cases: Record<string, ProjectEdit> = {
     service: "mvp",
   },
   "nsw-climate-data-portal": {
-    heading: "A small part of a very big dataset.",
+    heading: "A small part of a\u00a0very big dataset.",
     summary:
       "The NSW Government needed to share petabytes of climate data. Researchers, emergency services and residents each needed a way to find and download just the part that mattered to them.",
     highlight: "petabytes",

@@ -18,7 +18,7 @@
   font-size: clamp(18px, 1.47vw, 23px);
   line-height: 1.48;
   letter-spacing: -.023em;
-  text-wrap: pretty;
+  text-wrap: balance;
   max-width: 24em;
 }
 .dk-project-next .dk-round-link {

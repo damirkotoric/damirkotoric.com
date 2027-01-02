@@ -20,7 +20,7 @@ import { screenDetails } from "@/data/screen-details";
 import { ProjectFilm } from "./practice/project-film";
 import type { PortfolioProject } from "@/lib/portfolio-data";
 import { stories } from "@/data/chapters";
-import { cases } from "@/data/projects";
+import { cases, projectDisplayTitle } from "@/data/projects";
 import { ProjectCover } from "./practice/project-cover";
 import { ProjectScreens } from "./practice/project-screens";
 import { NextProject } from "./practice/next-project";
@@ -206,13 +206,14 @@ export function PortfolioDetail({
   nextProject: PortfolioProject;
 }) {
   const edit = cases[p.slug];
+  const heading = edit?.heading ?? projectDisplayTitle(p.title);
   const number = decisionsForProject(p.slug).length;
   return (
     <Frame invite={false} entry={{ type: "case_opened", item: p.slug }}>
       <article className="dk-wrap dk-study">
         <header className="dk-pagehead">
           <Breadcrumb section="Work">{edit?.heading ? p.title : null}</Breadcrumb>
-          <Heading as="h1">{edit?.heading ?? p.title}</Heading>
+          <Heading as="h1" data-long={heading.length > 36 || undefined}>{heading}</Heading>
           <p className="dk-body-lead">
             {edit ? <MarkedLead text={edit.summary} phrase={edit.highlight} /> : p.description}
           </p>

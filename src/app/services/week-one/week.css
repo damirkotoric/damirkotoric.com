@@ -10,7 +10,6 @@
   line-height:1.42;
   letter-spacing:-.03em;
   max-width:31em;
-  text-wrap:pretty;
 }
 .dk-origin { margin-top:18px; font-size:16px; color:var(--sub); text-wrap:pretty; max-width:42em; }
 .dk-origin a { text-decoration:underline;text-underline-offset:.18em;color:var(--ink); }

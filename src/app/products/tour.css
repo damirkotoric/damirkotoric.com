@@ -67,7 +67,7 @@
   font-size: clamp(13px, 1.05vw, 16px);
   line-height: 1.46;
   letter-spacing: -0.008em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .dk-tour-desc a {
   color: var(--ink);
@@ -323,7 +323,7 @@
   font-size: clamp(14px, 1.3vw, 17px);
   line-height: 1.48;
   max-width: 36em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .dk-style-retrospective h2 {

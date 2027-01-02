@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "@/components/route-link";
+import { projectDisplayTitle } from "@/data/projects";
 import { getImageDimensions } from "@/lib/image-dimensions";
 import type { PortfolioProject } from "@/lib/portfolio-data";
 import { Artwork } from "./artwork";
@@ -111,7 +112,7 @@ export function NextProject({ project, intro }: { project: PortfolioProject; int
     <nav className="dk-wrap dk-project-next" aria-label="Next project">
       <Link nearby className={layers ? "dk-next-with-screens" : undefined} href={"/work/" + slug}>
         <div>
-          <Heading as="h2">{slug === "harvard" ? "Harvard’s Giza Project" : title}</Heading>
+          <Heading as="h2">{slug === "harvard" ? "Harvard’s Giza Project" : projectDisplayTitle(title)}</Heading>
           <p>{intro ?? introductions[slug] ?? project.description}</p>
           <span className="dk-round-link" aria-hidden="true"><ArrowRight /></span>
         </div>

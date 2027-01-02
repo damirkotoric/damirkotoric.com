@@ -1,4 +1,5 @@
 "use client";
+import { projectDisplayTitle } from "@/data/projects";
 import { Heading } from "@/components/practice/heading";
 import { Artwork } from "./artwork";
 import { useLayoutEffect, useState, type ReactNode } from "react";
@@ -60,7 +61,7 @@ export function Archive({ projects, decisionTitle, stories }: Props) {
                 <span className="dk-index-peek">
                   <Artwork src={p.preview} sizes="(max-width: 600px) 25vw, (max-width: 960px) 19vw, 14vw" width={1200} height={630} alt="" />
                 </span>
-                <h3>{p.title}</h3>
+                <h3>{projectDisplayTitle(p.title)}</h3>
                 <span className="dk-index-line">{p.line}</span>
                 <span className="dk-index-year">{p.year}</span>
                 <ArrowUpRight size={22} aria-hidden="true" />

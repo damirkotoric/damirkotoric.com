@@ -1381,7 +1381,7 @@ body:has(.dk) {
 }
 @media (max-width: 610px) {
   .dk-invite h2 {
-    font-size: clamp(42px, 14vw, 52px);
+    font-size: clamp(39px, 12.7vw, 52px);
     max-width: 9em;
   }
 }
@@ -1650,7 +1650,7 @@ body:has(.dk) {
   color: var(--sub);
   line-height: 1.45;
   letter-spacing: -0.02em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .dk-round-link {
   display: inline-grid;
@@ -2219,7 +2219,7 @@ body:has(.dk) {
   letter-spacing: -0.032em;
   color: var(--sub);
   max-width: 29em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .dk-body-lead strong:not(.dk-brush) {
   color: var(--ink);
@@ -2352,7 +2352,7 @@ body:has(.dk) {
   line-height: 1.48;
   letter-spacing: -0.018em;
   font-size: clamp(16px, 1.22vw, 19px);
-  text-wrap: pretty;
+  text-wrap: balance;
   max-width: 24em;
 }
 .dk-row:hover h3 {
@@ -2501,6 +2501,7 @@ a.dk-byline:hover strong {
   letter-spacing: -0.025em;
 }
 .dk-price-detail dd {
+  text-wrap: pretty;
   font-size: 16px;
   line-height: 1.55;
   color: var(--sub);
@@ -3450,8 +3451,11 @@ a.dk-byline:hover strong {
 }
 @media (max-width: 760px) {
   .dk-study .dk-pagehead h1 {
-    font-size: clamp(40px, 11.4vw, 68px);
+    font-size: clamp(33px, 10.5vw, 68px);
     overflow-wrap: break-word;
+  }
+  .dk-study .dk-pagehead h1[data-long] {
+    font-size: clamp(29px, 9.2vw, 68px);
   }
   .dk-project-meta {
     gap: 20px clamp(18px, 7vw, 55px);
@@ -3675,6 +3679,7 @@ a.dk-byline:hover strong {
   padding-block: 22px;
 }
 .dk-index-line {
+  text-wrap: balance;
   grid-area: summary;
   font-size: clamp(15px, 1.22vw, 19px);
   line-height: 1.4;
@@ -4075,10 +4080,7 @@ a.dk-byline:hover strong {
 }
 @media (max-width: 740px) {
   .dk-product-head h1 {
-    font-size: clamp(44px, 11.4vw, 75px);
-  }
-  .dk-product-head h1:has(.dk-brush) {
-    font-size: min(11.4vw, 75px);
+    font-size: clamp(32px, 10vw, 75px);
   }
   .dk-product-head .dk-button {
     font-size: 14px;
@@ -4184,7 +4186,7 @@ a.dk-byline:hover strong {
   font-size: clamp(17px, 1.29vw, 21px);
   letter-spacing: -0.022em;
   line-height: 1.56;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .dk-related + #why .dk-price,
 #why + .dk-faq {
@@ -4411,6 +4413,9 @@ a.dk-byline:hover strong {
   }
 }
 @media (max-width: 490px) {
+  .dk-about-intro h1 {
+    font-size: clamp(42px, 15vw, 56px);
+  }
   .dk-about-intro .dk-actions {
     gap: clamp(12px, 4vw, 17px);
   }
@@ -4477,7 +4482,7 @@ a.dk-byline:hover strong {
   line-height: 1.5;
   max-width: 28em;
   color: var(--sub);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .dk-story-entry .dk-text-link {
   margin-top: 15px;
@@ -4756,7 +4761,7 @@ a.dk-byline:hover strong {
 .dk-notebook > section {
   display: grid;
   gap: 7%;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   padding-block: calc(var(--pad) * 0.74);
   border-top: 1px solid var(--edge);
@@ -4766,6 +4771,7 @@ a.dk-byline:hover strong {
   margin-bottom: 20px;
 }
 .dk-notebook p {
+  text-wrap: balance;
   font-size: clamp(18px, 1.45vw, 23px);
   color: var(--sub);
   max-width: 33em;
@@ -5000,4 +5006,4 @@ body:has([data-route-pending])::before {
 }
 
 .dk-work .dk-feature-decisions .dk-section-head { margin-bottom:18px; }
-.dk-decision-intro { color:var(--sub); font-size:clamp(18px,1.65vw,26px); max-width:37em; line-height:1.45; letter-spacing:-.025em; margin-bottom:clamp(32px,4vw,56px); }
+.dk-decision-intro { color:var(--sub); font-size:clamp(18px,1.65vw,26px); max-width:37em; line-height:1.45; text-wrap:balance; letter-spacing:-.025em; margin-bottom:clamp(32px,4vw,56px); }
