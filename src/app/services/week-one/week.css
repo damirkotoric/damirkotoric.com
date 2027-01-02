@@ -512,7 +512,27 @@
   .tn-columns { grid-template-columns: minmax(0,1.12fr) 1fr 1fr 1fr 15px; font-size: .94em; gap: .35em; }
   .tn-columns small { font-size: 11px; }
   .tn-choices { grid-template-columns: 1fr; gap: .85em; }
-  .tn-estimate { border-top: 1px solid var(--rule); padding-top: 1.25em; }
+  .tn-choices .tn-estimate {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1px 10px;
+    background: var(--surface);
+    border-block: 1px solid var(--rule);
+    padding: 11px 0;
+  }
+  .tn-choices .tn-estimate span { font-weight: 600; color: var(--pine); }
+  .tn-choices .tn-estimate > strong { grid-row: 1; grid-column: 2; font-size: clamp(29px, 8.9cqi, 42px); }
+  .tn-choices .tn-estimate small { grid-column: 1 / -1; margin-top: 0; }
+  @media (min-height: 620px) {
+    .tn-choices .tn-estimate {
+      position: sticky;
+      top: calc(var(--slack-top) + var(--slack-head));
+      z-index: 2;
+    }
+    .tn-choices :where(button, input) { scroll-margin-top: calc(122px + var(--slack-top) + var(--slack-head)); }
+  }
   .tn-layout { gap: 1.4em; }
   .tn-extras { grid-row: auto; }
   .tn-compare { grid-template-columns: 1fr; gap: 14px; }

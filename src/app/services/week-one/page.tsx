@@ -136,7 +136,7 @@ export default function SampleProject() {
         </Project>
         <section className="dk-week-offer">
           <Heading as="h2">What could I build for you?</Heading>
-          <p className="dk-body-lead">I built this prototype for Tarn Cabins, a fictional business. I work with your team three days a week. What’s the first thing you’d like to change?</p>
+          <p className="dk-body-lead">I built this prototype for Tarn Cabins, a fictional business. I work with your team three days a week, designing what your customers see and automating the work behind it.</p>
           <div className="dk-actions">
             <Link href="/contact" nearby className="dk-button">{HIRE_LABEL} <ArrowUpRight /></Link>
             <DetailLink detail="trial" className="dk-text-link">Pricing &amp; trial <ArrowRight /></DetailLink>

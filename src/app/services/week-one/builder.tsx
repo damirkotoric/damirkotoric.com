@@ -137,8 +137,8 @@ export function CabinBuilder() {
               <span>{review ? "Before delivery" : "Estimated price"}</span>
               <strong>{money(total ?? subtotal)}</strong>
               <small data-attention={!!(review || over) || undefined}>
-                {review ? review + ". We’ll check delivery first."
-                  : over ? money(over) + " over budget. Compare models or change your options."
+                {review ? review + ". Delivery to be confirmed."
+                  : over ? money(over) + " over budget, including delivery."
                     : total === budget ? "Right on budget." : money(budget - total!) + " under budget, including delivery."}
               </small>
             </div>
