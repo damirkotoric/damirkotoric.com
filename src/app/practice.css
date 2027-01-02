@@ -1223,9 +1223,12 @@ body:has(.dk) {
 }
 .dk-footer-id p {
   margin-top: 13px;
-  max-width: 31ch;
-  text-wrap: balance;
+  max-width: 22em;
   line-height: 1.6;
+}
+.dk-footer-id p span {
+  display: inline-block;
+  max-width: 100%;
 }
 .dk-footer .dk-copy {
   color: var(--ink);
